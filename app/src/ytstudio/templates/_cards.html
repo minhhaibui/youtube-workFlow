@@ -1,0 +1,35 @@
+{% macro video_cards(items, show_channel=False) %}
+<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
+  {% for it in items %}{% set v = it.v %}
+  <div class="card" style="margin:0;padding:10px">
+    <a href="/videos/{{v.id}}">
+      {% if it.thumb %}<img src="/files/{{v.id}}/thumbnail.jpg" style="width:100%;border-radius:6px;aspect-ratio:16/9;object-fit:cover">
+      {% else %}<div style="width:100%;aspect-ratio:16/9;border-radius:6px;background:#e9edf3;display:flex;align-items:center;justify-content:center;color:var(--mute)">chưa có ảnh bìa</div>{% endif %}
+    </a>
+    <div style="margin-top:8px"><a href="/videos/{{v.id}}"><b>{{v.title or v.topic or "(chưa có tiêu đề)"}}</b></a></div>
+    <div class="small muted">
+      {% if show_channel %}{{it.channel}} · {% endif %}#{{v.id}} · {{v.created[:10]}}
+      {% if it.duration %} · {{(it.duration // 60)|int}}:{{'%02d'|format((it.duration % 60)|int)}}{% endif %}
+      {% if v.scenes %} · {{v.scenes|length}} cảnh{% endif %}
+    </div>
+    <div style="margin-top:6px">
+      {% set st = v.status[v.step|string] %}
+      {% if it.done %}<span class="pill g">xong</span>
+      {% else %}<span class="pill {{ {'gate':'y','done':'b','error':'r','running':'b'}.get(st,'') }}">ô {{v.step}}/9 · {{STEPS[v.step]}}</span>
+        {% if st == "error" %}<span class="pill r">lỗi</span>{% elif st == "running" %}<span class="pill b">đang chạy</span>{% endif %}
+      {% endif %}
+      {% if it.draw %}<span class="pill b">🎨 {{it.draw.done}}/{{it.draw.total}}</span>{% endif %}
+    </div>
+    <div class="small" style="margin-top:8px">
+      <a href="/videos/{{v.id}}">mở</a>
+      {% if it.images %} · <a href="/videos/{{v.id}}/images">{{it.images}} ảnh</a>{% endif %}
+      {% if it.mp4 %} · <a href="/files/{{v.id}}/video.mp4" target="_blank">xem mp4</a>
+        · <a href="/files/{{v.id}}/video.mp4" download>tải</a>{% endif %}
+      {% if it.renders|length > 1 %}<div class="muted" style="margin-top:4px">{{it.renders|length}} bản đã dựng:
+        {% for r in it.renders %}<a href="/files/{{v.id}}/{{r.file}}" target="_blank">{{r.label}}</a>{{ " · " if not loop.last }}{% endfor %}</div>{% endif %}
+      {% if it.kit %} · <a href="/files/{{v.id}}/bo-roi.zip" download>bộ rời</a>{% endif %}
+    </div>
+  </div>
+  {% else %}<p class="muted">Chưa có video nào.</p>{% endfor %}
+</div>
+{% endmacro %}

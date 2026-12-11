@@ -1,0 +1,59 @@
+{
+ "parallel_count": 0,
+ "maxim_count": 5,
+ "opinion_count": 7,
+ "hook_ok": true,
+ "facts_outside_table": [
+  "\"He had no permission and no plan B.\" — bảng không có gì về 'no plan B'",
+  "\"But nobody in those towns ever became Mexica.\" — câu tuyệt đối. Bảng chỉ nói đế chế không tổ chức lại các xã hội bị chinh phục",
+  "\"A few years on, Huexotzinco broke with the empire.\" — mốc thời gian mơ hồ. Bảng ghi khoảng 1516, gần như cùng lúc vụ Texcoco (1515/1516), không phải 'vài năm sau'",
+  "\"Many of the towns that once sent cloaks and cacao now sent canoes and soldiers.\" — suy rộng. Bảng chỉ xác nhận Texcoco (đồng minh, không phải nước nộp cống) góp người và thuyền. Tlaxcala chưa từng nộp cống. Bảng không nói các thị trấn nộp cống gửi thuyền hay quân vào cuộc vây thành",
+  "\"A Nahua lament written a few years later\" — bảng ghi 'có lẽ sớm nhất là 1528' (khoảng 7 năm, chưa chắc), không phải 'vài năm' nói chắc chắn"
+ ],
+ "promise_kept": true,
+ "score_40": 33,
+ "fixes": [
+  {
+   "old": "He had no permission and no plan B.",
+   "new": "He had no permission."
+  },
+  {
+   "old": "But nobody in those towns ever became Mexica.",
+   "new": "But the empire never reorganized those towns."
+  },
+  {
+   "old": "A few years on, Huexotzinco broke with the empire.",
+   "new": "Around 1516, Huexotzinco broke with the empire."
+  },
+  {
+   "old": "Many of the towns that once sent cloaks and cacao now sent canoes and soldiers.",
+   "new": "Old tribute-payers and old allies were now on the other side, and Texcoco sent men and canoes against the island."
+  },
+  {
+   "old": "A Nahua lament written a few years later put it plainly: \"we have chewed dry twigs and salt grasses.\"",
+   "new": "A Nahua lament, written perhaps as early as 1528, put it plainly: \"we have chewed dry twigs and salt grasses.\""
+  },
+  {
+   "old": "An empire built on tribute, and more and more of the people paying it hated them. Then the strangers came.",
+   "new": "And more and more of the people paying it were angry. Then the strangers came."
+  }
+ ],
+ "notes": "HOOK: Có mở vòng tò mò (\"how did an empire of millions... fall to a few hundred Spaniards?\"). Người kể dặn khán giả \"Keep that in your back pocket\" để gài sợi chỉ xuyên suốt về cống nạp. Mở bằng người rao, đến cảnh bắt Moctezuma thì quay lại (\"That's our crier\"), và câu kết khép vòng (\"Tenochtitlan was the one paying\"). Cấu trúc chặt.\n\nĐẾM: Không có câu song song đối xứng 3 vế (các danh sách đều 4–5 mục hoặc chỉ là liệt kê danh từ). Có 5 câu chốt kiểu châm ngôn: \"Now the empire built on tribute was theirs.\" / \"True or not, the Mexica knew exactly how it felt to pay into an empire built on tribute.\" / \"An empire built on tribute, and more and more of the people paying it hated them.\" / \"The people paying the tribute had just let the strangers in.\" / \"After about 90 years of collecting, Tenochtitlan was the one paying.\" Gần như đoạn nào cũng chốt bằng một câu kiểu này, lại thêm cụm \"empire built on tribute\" lặp 4 lần, nên dễ thành công thức. Đã sửa 1 chỗ. Có 7 câu nêu quan điểm, không câu nào là lời khuyên.\n\nLỜI HỨA TIÊU ĐỀ: Có giữ. Bài đi đủ từ nguồn gốc → 1428 → bộ máy cống nạp → các bước ngoặt → 1519–1521 → kết cục → ngày nay. Hai chỗ mỏng:\n(1) Giai đoạn 1440–1486 gần như bỏ trống, chỉ có trận thua Purépecha, và Ahuitzotl không được nêu tên. Với tiêu đề \"ENTIRE\", khán giả kỹ tính có thể thấy hụt.\n(2) Bảng có chi tiết Cuauhtémoc bị xử tử năm 1525 nhưng kịch bản không dùng. Đó là số phận của vị vua cuối, nên cân nhắc thêm một câu ở đoạn hậu 1521.\n\nĐỘ CHÍNH XÁC:\n- Đoạn trích Britannica bị cắt bằng \"…\", bỏ vế \"and victims for the religious sacrifices\". Đánh dấu cắt là hợp lệ, nhưng đạo diễn nên biết là vế bị cắt đi lại đổi sắc thái.\n- Câu \"Their god told them to look for an eagle perched on a cactus\" vẫn nằm trong vế rào \"According to legend\" của câu trước, chấp nhận được.\n- Các con số khác (400 thị trấn, gần 40 tỉnh, Tochtepec, 11 tàu, 16 ngựa, 440 người, 13 tàu brigantine, 8.000 người/50 ngày, 1,6 triệu người nói tiếng Nahuatl, 1978, 250 năm) khớp bảng và có rào đúng chỗ.\n- Cholula được bỏ hẳn: hợp luật an toàn quảng cáo, không bắt buộc phải có.\n\nCHẤM 33/40: hook và vòng khép 9/10; độ chính xác 8/10 (5 chỗ vượt bảng); mạch và luận điểm 9/10; nhịp và giọng 7/10 (câu chốt dày, lặp cụm từ, khoảng trống giữa thời kỳ).",
+ "narrative_arc_ok": true,
+ "insight_lines": [
+  "But to me, this is the key move. The Mexica didn't scrap the system that had squeezed them. They just took the driver's seat and kind of edited the backstory.",
+  "I get the appeal. It was cheap to run. But nobody in those towns ever became Mexica.",
+  "I doubt the Tlaxcalans forgot it, though.",
+  "What really opened the door was a tax visit.",
+  "But people thrilled to stop paying? I don't doubt that one bit. The people paying the tribute had just let the strangers in.",
+  "A people who'd never paid tribute chose the strangers, and that's the moment I keep coming back to.",
+  "Look, I won't oversell my thread. Without smallpox and the Spaniards, this probably ends differently. But somebody still had to surround that city.",
+  "Now take those tribute arrows pointing at the island, and flip them.",
+  "Here's where I land. The Aztecs built something dazzling, but they never gave most of the people paying for it a reason to want it to last.",
+  "After about 90 years of collecting, Tenochtitlan was the one paying."
+ ],
+ "reads_like_reference": false,
+ "shock_without_story": false,
+ "advice_on_sensitive": false,
+ "policy_notes": "Mạch nhân quả: một sợi chỉ \"cống nạp\" nối từ việc người Mexica đi nộp cống, sang việc họ thu cống, đến cảnh dân nộp cống quay lưng, Tlaxcala chứa người Tây Ban Nha, và vòng mũi tên cống nạp bị lật ngược. Không phải danh sách sự kiện. Có nhiều câu phân tích ở ngôi thứ nhất, kèm lời tự giới hạn (\"I won't oversell my thread\"), nên không đọc như bài bách khoa. Bạo lực xử lý tiết chế: Toxcatl một câu, Noche Triste không tả xác chết, đậu mùa chỉ có chiếu và người chết đói, không tả mụn mủ. Cholula được bỏ. Hiến tế không được nhắc. Mọi mất mát đều phục vụ mạch kể. Không có lời khuyên chuyên môn. Câu về tấm bia Tlatelolco được trình bày như lời của tấm bia, không phải lập trường chính trị của kênh."
+}

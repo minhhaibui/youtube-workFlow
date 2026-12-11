@@ -1,0 +1,10 @@
+<table class="small">
+  <tr><th></th><th>Kênh</th><th>Sub</th><th>Video</th><th>Trung vị 20</th><th title="trung vị 5 video mới nhất">5 mới</th><th>Khuôn (đầu/đuôi lặp quá nửa)</th><th>Video gặp khi tìm</th></tr>
+  {% for c in chs %}
+  <tr><td>{% for f in c.flags %}<span class="pill {{ {'P':'g','Y':'b','D':'r','↓':'y','M':''}[f] }}">{{f}}</span> {% endfor %}</td>
+    <td><a href="https://www.youtube.com{{c.handle}}/videos" target="_blank">{{c.name or c.handle}}</a></td>
+    <td>{{c.subs|k}}</td><td>{{c.videos if c.videos is not none else "?"}}</td><td><b>{{c.median|k}}</b></td><td>{{c.recent|k}}</td>
+    <td>{% if c.template %}<code>{{c.template}}</code>{% else %}<span class="muted">—</span>{% endif %}</td>
+    <td class="muted">{{c.hit}} ({{c.hit_views|k}})</td></tr>
+  {% endfor %}
+</table>

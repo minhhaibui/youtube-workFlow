@@ -1,0 +1,219 @@
+[
+ {
+  "id": 0,
+  "kind": "timeline",
+  "text": "LEGEND (must hedge): the Mexica's ancestors left Aztlan, an island in a lagoon in the north, guided by the god Huitzilopochtli. Nobody has ever located Aztlan.",
+  "source": "Mesoweb, Crónica Mexicayotl (trans. Thelma D. Sullivan) — https://www.mesoweb.com/features/aztecs/migration_text.html",
+  "confidence": "high"
+ },
+ {
+  "id": 1,
+  "kind": "sensory",
+  "text": "LEGEND: the god told them to look for a cactus standing among the reeds with an eagle perched on it. In the Crónica Mexicayotl the eagle is 'pecking at a cactus fruit'. The snake appears only in some versions and on the coat of arms. Script: 'According to legend, an eagle perched on a cactus.'",
+  "source": "https://www.mesoweb.com/features/aztecs/migration_text.html ; https://en.wikipedia.org/wiki/Tenochtitlan",
+  "confidence": "medium"
+ },
+ {
+  "id": 2,
+  "kind": "timeline",
+  "text": "Founding of Tenochtitlan: traditionally 1325. Sources disagree: NatGeo Education says 1325, while World History Encyclopedia calls 1345 the traditional date. Script: 'around 1325' / 'tradition says 1325'.",
+  "source": "https://education.nationalgeographic.org/resource/aztec-civilization/ ; https://www.worldhistory.org/Tenochtitlan/ ; https://en.wikipedia.org/wiki/Tenochtitlan",
+  "confidence": "medium"
+ },
+ {
+  "id": 3,
+  "kind": "sensory",
+  "text": "The city site was 'a small swampy island' in Lake Texcoco, land nobody wanted. It was later enlarged artificially with sand and earth.",
+  "source": "https://en.wikipedia.org/wiki/Tenochtitlan ; UT Austin exhibit 'Colonizing Tenochtitlán'",
+  "confidence": "high"
+ },
+ {
+  "id": 4,
+  "kind": "timeline",
+  "text": "Before founding the city, the Mexica were pushed from place to place for decades. They worked as mercenaries for Culhuacan, whose king let them settle on barren land at Tizaapan. Don't give years (they are disputed).",
+  "source": "https://en.wikipedia.org/wiki/History_of_the_Aztecs ; https://en.wikipedia.org/wiki/Colhuacan_(altepetl)",
+  "confidence": "medium"
+ },
+ {
+  "id": 5,
+  "kind": "timeline",
+  "text": "The Mexica themselves were tributaries of the Tepanecs of Azcapotzalco for generations. Their first three kings were vassals of Tezozomoc. Script: 'for generations'; the start year is disputed.",
+  "source": "https://en.wikipedia.org/wiki/History_of_the_Aztecs ; Smith 2009 p.44 via https://en.wikipedia.org/wiki/Aztec_Empire ; https://education.nationalgeographic.org/resource/aztec-civilization/",
+  "confidence": "high"
+ },
+ {
+  "id": 6,
+  "kind": "number",
+  "text": "The tribute owed to Azcapotzalco was due every full moon and was described as 'oppressive and capricious'. The Mexica also had to fight Azcapotzalco's wars before they could fight their own.",
+  "source": "https://en.wikipedia.org/wiki/Acamapichtli (citing Handbook of Middle American Indians vol.10–11, p.379)",
+  "confidence": "medium"
+ },
+ {
+  "id": 7,
+  "kind": "sensory",
+  "text": "LEGEND (Durán, chronicle c. 1580): Tezozomoc raised the tribute and demanded a raft on the water planted with maize, chili, beans, squash and amaranth. Must hedge: 'The story goes…'. Do NOT use the 'ducks/herons on their eggs' detail (no source found).",
+  "source": "Leicht, Anales del Instituto de Biología UNAM — https://anales.ib.unam.mx/index.php/anales/article/download/335/309",
+  "confidence": "medium"
+ },
+ {
+  "id": 8,
+  "kind": "timeline",
+  "text": "After Tezozomoc died (1426), Maxtla seized the throne of Azcapotzalco and raised Tenochtitlan's tribute as punishment. The young Mexica king Chimalpopoca died; how he died is disputed. Script: 'most sources blame Maxtla.'",
+  "source": "https://en.wikipedia.org/wiki/Chimalpopoca (Townsend 2019; Hicks 2008) ; https://en.wikipedia.org/wiki/Azcapotzalco_(altepetl)",
+  "confidence": "medium"
+ },
+ {
+  "id": 9,
+  "kind": "character",
+  "text": "Itzcoatl ('Obsidian Serpent'), 4th king, ruled 1427–1440 and was born c. 1380, so he was about 47–48 in 1428 (draw him middle-aged). His mother was reportedly an enslaved Tepanec woman from Azcapotzalco, the very city he went on to crush. The 'enslaved' detail is lightly disputed.",
+  "source": "https://en.wikipedia.org/wiki/Itzcoatl (Townsend 2019; Aguilar-Moreno 2007) ; https://www.ebsco.com/research-starters/biography/itzcoatl",
+  "confidence": "medium"
+ },
+ {
+  "id": 10,
+  "kind": "timeline",
+  "text": "1428: Tenochtitlan, Texcoco and Tlacopan (a Tepanec city that switched sides), with outside help such as Huexotzinco, took and sacked Azcapotzalco. The Triple Alliance treaty was formalized in 1430. Saying 1428 is enough for narration.",
+  "source": "https://en.wikipedia.org/wiki/Azcapotzalco_(altepetl) ; Smith 2009 p.47 via https://en.wikipedia.org/wiki/Aztec_Empire ; https://www.nationalgeographic.com/history/history-magazine/article/who-were-the-aztec",
+  "confidence": "high"
+ },
+ {
+  "id": 11,
+  "kind": "number",
+  "text": "The spoils of conquest were split, with Tlacopan getting the smallest cut. The well-known 2/5–2/5–1/5 ratio may have applied only to one region. Do NOT say 'every tribute everywhere was split 2-2-1'.",
+  "source": "https://en.wikipedia.org/wiki/History_of_the_Aztecs ; Cambridge Ancient Mesoamerica 1996 'Tribute distribution in the Triple Alliance'",
+  "confidence": "medium"
+ },
+ {
+  "id": 12,
+  "kind": "timeline",
+  "text": "Right after the victory, Itzcoatl conquered the freshwater chinampa towns in the south (Xochimilco, Mixquic, Cuitlahuac), the valley's 'vegetable basket'. Script: 'within a few years, the old tribute-payers were collecting tribute around the lake.'",
+  "source": "https://en.wikipedia.org/wiki/Itzcoatl (Hassig 1988)",
+  "confidence": "medium"
+ },
+ {
+  "id": 13,
+  "kind": "timeline",
+  "text": "According to Nahua accounts recorded after the conquest, under Itzcoatl the rulers burned the old history paintings because 'it was not wise that all the people should know the paintings.' Who gave the order (Itzcoatl or Tlacaelel) is disputed. They burned only local histories, not 'every book'. Do not give a year.",
+  "source": "Códice Matritense VIII fol. 192v via León-Portilla 1963 p.155 — https://en.wikipedia.org/wiki/Itzcoatl",
+  "confidence": "medium"
+ },
+ {
+  "id": 14,
+  "kind": "number",
+  "text": "The empire lasted from 1428 to 1521, about 93 years. Script: 'less than a century' / 'barely 90 years' (the start date varies: 1427/1428/1430). The US is 250 years old (1776→2026).",
+  "source": "https://www.nationalgeographic.com/history/history-magazine/article/who-were-the-aztec ; https://en.wikipedia.org/wiki/Aztec_Triple_Alliance",
+  "confidence": "high"
+ },
+ {
+  "id": 15,
+  "kind": "number",
+  "text": "The Valley of Mexico lakes sat at about 2,240 m (~7,350 ft), roughly 2,000 ft higher than Denver (our own calculation). The north was salty and the south fresh; Lake Texcoco was brackish.",
+  "source": "https://en.wikipedia.org/wiki/Lake_Texcoco ; https://en.wikipedia.org/wiki/Valley_of_Mexico",
+  "confidence": "high"
+ },
+ {
+  "id": 16,
+  "kind": "sensory",
+  "text": "Chinampas were not 'floating gardens'. Farmers fenced a plot in the shallow lake with stakes, piled up mud and plant matter, and planted ahuejote willows along the edges. They gave several harvests a year. The Mexica did not invent them; they expanded them on a huge scale.",
+  "source": "https://en.wikipedia.org/wiki/Chinampa ; https://hilo.hawaii.edu/nihopeku/2018/02/02/chinampa-an-ancient-agricultural-system/",
+  "confidence": "medium"
+ },
+ {
+  "id": 17,
+  "kind": "sensory",
+  "text": "There were three main causeways to the mainland (Tepeyac to the north, Iztapalapa to the south, Tlacopan to the west), with removable bridges for canoes and for defense. The Iztapalapa causeway was about 1 league (~3 miles). Streets were 'half land and half water' (Cortés).",
+  "source": "https://en.wikipedia.org/wiki/Tenochtitlan ; https://www.historians.org/resource/cortes-describes-tenochtitlan/",
+  "confidence": "high"
+ },
+ {
+  "id": 18,
+  "kind": "sensory",
+  "text": "Templo Mayor was rebuilt 7 times, each new layer wrapped over the old one like Russian dolls. Phase I was earth and wood; the version seen in 1519 stood about 60 m tall including the shrines (roughly an 18–20-story building, our own calculation).",
+  "source": "https://en.wikipedia.org/wiki/Templo_Mayor (Matos Moctezuma 1988) ; INAH https://lugares.inah.gob.mx/en/pagina-de-elemento/2777",
+  "confidence": "high"
+ },
+ {
+  "id": 19,
+  "kind": "number",
+  "text": "Tenochtitlan's population in 1519 is strongly DISPUTED: a 2022 study gives 75,000–95,000; NatGeo 150,000–300,000; Met 'perhaps as many as 200,000'; Britannica ~400,000. Script: 'maybe 200,000 people — historians still argue'. Do NOT say 'largest city in the world'.",
+  "source": "https://www.nationalgeographic.com/history/history-magazine/article/who-were-the-aztec ; https://seshat-db.com/core/polity/16 ; https://core.ac.uk/works/126868942 ; https://www.britannica.com/place/Tenochtitlan",
+  "confidence": "medium"
+ },
+ {
+  "id": 20,
+  "kind": "number",
+  "text": "Cortés himself wrote that the city was 'as large as Seville or Cordova' (2nd letter, 1520). This is an eyewitness impression, not a census.",
+  "source": "https://www.historians.org/resource/cortes-describes-tenochtitlan/",
+  "confidence": "high"
+ },
+ {
+  "id": 21,
+  "kind": "number",
+  "text": "Empire population: 'millions of people' (estimates range from 3–4 million to 6 million). Do NOT state '5–6 million' as fact.",
+  "source": "https://seshat-db.com/core/polity/16 ; https://users.pop.umn.edu/~rmccaa/vircatas/virtab3.htm ; https://en.wikipedia.org/wiki/Aztec_Empire",
+  "confidence": "medium"
+ },
+ {
+  "id": 22,
+  "kind": "number",
+  "text": "Area of ~220,000 km², about the size of Utah, comes from a single estimate (Taagepera). Seshat gives a very different figure. If used, say 'by one estimate'.",
+  "source": "https://en.wikipedia.org/wiki/Aztec_Triple_Alliance",
+  "confidence": "low"
+ },
+ {
+  "id": 23,
+  "kind": "number",
+  "text": "Tribute came from nearly 40 provinces (38 or 39 depending on how they are divided) and about 400 towns.",
+  "source": "https://uknowledge.uky.edu/world_mexico_codices/11 ; https://www.metmuseum.org/perspectives/golden-kingdoms-ancient-tributes ; https://en.wikipedia.org/wiki/Aztec_Empire",
+  "confidence": "medium"
+ },
+ {
+  "id": 24,
+  "kind": "character",
+  "text": "Indirect ('hegemonic') rule: local kings were kept and the empire did not reorganize conquered societies. Its power rested on 'perception of power' as much as on coercion (Hassig). Mostly no garrisons and no governors, though there were exceptions in rebellious and border areas. Script: 'mostly'.",
+  "source": "https://en.wikipedia.org/wiki/Aztec_Empire (Smith 2001) ; https://historicaltextarchive.org/sections/article/101-review-of-ross-hassig-aztec-warfare-imperial-expansion-political-control ; Berdan 2007 https://revistas.ucm.es/index.php/REAA/article/view/REAA0707220119A",
+  "confidence": "high"
+ },
+ {
+  "id": 25,
+  "kind": "character",
+  "text": "Calpixque were the tribute collectors. Under Moctezuma I there were two per tributary province.",
+  "source": "https://en.wikipedia.org/wiki/Aztec_Triple_Alliance ; https://nahuatl.wired-humanities.org/",
+  "confidence": "medium"
+ },
+ {
+  "id": 26,
+  "kind": "number",
+  "text": "About 80% of provincial tribute was cloth and clothing, 'perhaps millions' of decorated cotton cloaks.",
+  "source": "https://www.oerproject.com/blog/aztec-power-revealed-mexica-tribute-lists",
+  "confidence": "medium"
+ },
+ {
+  "id": 27,
+  "kind": "number",
+  "text": "Tochtepec province (22 towns, Gulf coast), Codex Mendoza fol. 46r. Every 6 months: 1,600 decorated cloaks, 800 striped cloaks and 400 sets of women's clothing. Every year: 16,000 rubber balls, 200 loads of cacao, 8,000 handfuls of feathers in each of three colors, 80 handfuls of quetzal feathers, plus gold items. Payments were semi-annual or annual; do NOT use 'every 80 days'.",
+  "source": "https://uknowledge.uky.edu/world_mexico_codices/11",
+  "confidence": "high"
+ },
+ {
+  "id": 28,
+  "kind": "sensory",
+  "text": "How numbers were written in the tribute books: a white flag = 20, a white-and-black feather = 400, a white bag = 8,000 (base-20 system).",
+  "source": "https://en.wikipedia.org/wiki/Matr%C3%ADcula_de_Tributos ; https://uknowledge.uky.edu/world_mexico_codices/11",
+  "confidence": "high"
+ },
+ {
+  "id": 29,
+  "kind": "timeline",
+  "text": "Codex Mendoza was painted c. 1541 by Native artists, about 20 years after the fall, for Charles V. The ship carrying it was seized by French pirates; the book passed through Thévet, Hakluyt, Purchas and Selden, and has been at the Bodleian in Oxford since 1659. Fol. 2r: crop off the bottom strip (warriors with weapons, burning temple).",
+  "source": "https://en.wikipedia.org/wiki/Codex_Mendoza ; https://publicdomainreview.org/collections/codex-mendoza-1542/ ; https://uknowledge.uky.edu/world_mexico_codices/10",
+  "confidence": "high"
+ },
+ {
+  "id": 30,
+  "kind": "sensory",
+  "text": "Moctezuma's tribute collectors (Díaz, Totonac lands, 1519) walked past 'with such reserve and so haughtily', hair combed up with 'sweet scented roses' tucked in, carrying hooked staffs, with slaves fanning flies away. Local lords 'turned quite pale with fear'. Díaz wrote about 50 years later.",
+  "source": "Bernal Díaz, trans. Lockhart, Project Gutenberg #32474 ch. XLVI — https://www.gutenberg.org/ebooks/32474",
+  "confidence": "high"
+ }
+]

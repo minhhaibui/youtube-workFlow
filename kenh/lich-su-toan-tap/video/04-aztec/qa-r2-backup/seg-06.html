@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root { position: absolute; inset: 0; overflow: hidden; background: #F6D78C; font-family: "Inter", sans-serif; }
+        #root .s6-scene { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+        #root #s6-sc1 { opacity: 1; }
+        #root .s6-cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+        #root .s6-cam svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+        #root #s6-sc6 { transform-origin: 74% 40%; }
+        #root .s6-card { position: absolute; left: 80px; top: 70px; padding: 16px 32px 18px 26px; background: #FBF3DC;
+          border: 5px solid #1E1612; border-left: 18px solid #0C7A52; border-radius: 8px; box-shadow: 8px 8px 0 #1E1612;
+          font: 700 46px/1.1 "Cinzel", serif; color: #1E1612; letter-spacing: 1px; white-space: nowrap; }
+        #root .s6-card small { display: block; font: 600 22px/1.3 "Inter", sans-serif; letter-spacing: 3px; color: #0C7A52; text-transform: uppercase; margin-bottom: 4px; }
+        #root .s6-count { font: 700 40px/1 "Cinzel", serif; }
+        #root .s6-count b { font-size: 92px; color: #0C7A52; display: inline-block; min-width: 110px; text-align: center; }
+        #root .s6-quote { position: absolute; left: 1330px; top: 560px; width: 520px; padding: 26px 30px; background: #FBF3DC;
+          border: 5px solid #1E1612; border-top: 14px solid #E8B423; border-radius: 8px; box-shadow: 8px 8px 0 #1E1612; color: #1E1612; }
+        #root .s6-quote p { font: italic 600 36px/1.25 "Playfair Display", serif; }
+        #root .s6-quote span { display: block; margin-top: 14px; font: 600 21px/1.35 "Inter", sans-serif; color: #5A4632; }
+        #root .s6-photo-bg { position: absolute; inset: -60px; width: 2040px; height: 1200px; object-fit: cover; filter: blur(34px) brightness(0.5) saturate(0.6); }
+        #root .s6-tint { position: absolute; inset: 0; background: rgba(40, 24, 10, 0.35); }
+        #root .s6-frame { position: absolute; left: 482px; top: 70px; width: 956px; height: 784px; padding: 22px; background: #F3E9D2;
+          border: 5px solid #1E1612; box-shadow: 14px 14px 0 rgba(0, 0, 0, 0.45); }
+        #root .s6-frame img { display: block; width: 912px; height: 740px; object-fit: contain; }
+        #root .s6-frame svg { position: absolute; left: 22px; top: 22px; width: 912px; height: 740px; overflow: visible; }
+        #root .s6-credit { position: absolute; right: 40px; top: 30px; max-width: 760px; text-align: right; font: 500 18px/1.35 "Inter", sans-serif;
+          color: #F3E9D2; background: rgba(20, 14, 8, 0.6); padding: 8px 14px; border-radius: 6px; }
+        #root .s6-tag { position: absolute; left: 150px; top: 420px; padding: 8px 18px; background: #E8B423; border: 4px solid #1E1612;
+          border-radius: 6px; font: 700 26px/1 "Inter", sans-serif; color: #1E1612; white-space: nowrap; }
+        #root .s6-label { font-family: "Playfair Display", serif; font-style: italic; font-weight: 600; }
+      </style>
+
+      <div id="root" data-composition-id="seg-06" data-width="1920" data-height="1080">
+
+        <!-- ───────── Beat 39 · Totonac plaza ───────── -->
+        <div class="s6-scene" id="s6-sc1">
+          <div class="s6-cam">
+            <svg viewBox="0 0 1920 1080" stroke-linejoin="round" stroke-linecap="round">
+              <rect width="1920" height="1080" fill="#F6D78C" />
+              <circle cx="1560" cy="160" r="86" fill="#FCEBB4" stroke="#1E1612" stroke-width="5" />
+              <g id="s6-cl1" stroke="#1E1612" stroke-width="5" fill="#FFF6DE">
+                <path d="M220 170 Q230 120 290 130 Q320 90 380 120 Q440 110 440 170 Z" />
+                <path d="M1080 120 Q1090 80 1140 88 Q1170 56 1220 84 Q1270 80 1270 120 Z" />
+              </g>
+              <path d="M0 520 L180 380 L330 470 L520 330 L720 460 L900 360 L1120 470 L1320 340 L1520 450 L1720 360 L1920 440 L1920 660 L0 660 Z" fill="#86BB86" stroke="#1E1612" stroke-width="5" />
+              <g fill="#629E6C">
+                <path d="M180 380 L330 470 L250 520 Z" /><path d="M520 330 L720 460 L600 500 Z" /><path d="M900 360 L1120 470 L980 520 Z" />
+                <path d="M1320 340 L1520 450 L1400 500 Z" /><path d="M1720 360 L1920 440 L1800 500 Z" />
+              </g>
+              <path d="M0 600 Q60 560 120 590 Q180 550 250 588 Q320 556 390 592 Q470 560 540 596 L1380 596 Q1450 556 1520 590 Q1600 552 1670 588 Q1740 556 1810 590 Q1870 566 1920 584 L1920 680 L0 680 Z" fill="#3F8F55" stroke="#1E1612" stroke-width="5" />
+              <!-- temple pyramid -->
+              <g stroke="#1E1612" stroke-width="5">
+                <path d="M620 660 L1300 660 L1246 572 L674 572 Z" fill="#EBDDB8" />
+                <path d="M1246 572 L1300 660 L1240 660 L1196 572 Z" fill="#CDBB8E" stroke="none" />
+                <path d="M690 572 L1230 572 L1184 488 L736 488 Z" fill="#EBDDB8" />
+                <path d="M1184 488 L1230 572 L1180 572 L1140 488 Z" fill="#CDBB8E" stroke="none" />
+                <path d="M752 488 L1168 488 L1124 404 L796 404 Z" fill="#EBDDB8" />
+                <path d="M1124 404 L1168 488 L1124 488 L1086 404 Z" fill="#CDBB8E" stroke="none" />
+                <path d="M808 404 L1112 404 L1072 330 L848 330 Z" fill="#EBDDB8" />
+                <path d="M900 660 L1020 660 L1000 330 L920 330 Z" fill="#DCCB9E" />
+                <g stroke-width="3"><path d="M902 630 H1018 M904 600 H1016 M906 570 H1014 M908 540 H1012 M910 510 H1010 M912 480 H1008 M914 450 H1006 M916 420 H1004 M918 390 H1002 M919 360 H1001" /></g>
+                <path d="M876 330 L1044 330 L1044 254 L876 254 Z" fill="#F4EEDF" />
+                <path d="M936 330 L984 330 L984 280 L936 280 Z" fill="#2E241E" />
+                <path d="M860 258 L1060 258 L1014 196 L906 196 Z" fill="#C8372D" />
+                <path d="M1014 196 L1060 258 L1030 258 L996 196 Z" fill="#9C2722" stroke="none" />
+              </g>
+              <!-- houses -->
+              <g stroke="#1E1612" stroke-width="5">
+                <path d="M60 540 L330 540 L330 700 L60 700 Z" fill="#F0E1BE" /><path d="M270 540 L330 540 L330 700 L270 700 Z" fill="#D8C397" />
+                <path d="M150 610 L210 610 L210 700 L150 700 Z" fill="#2E241E" />
+                <path d="M30 552 L195 440 L360 552 Z" fill="#C99A3D" /><path d="M195 440 L360 552 L280 552 Z" fill="#A87C2A" stroke="none" />
+                <path d="M1580 540 L1860 540 L1860 700 L1580 700 Z" fill="#F0E1BE" /><path d="M1800 540 L1860 540 L1860 700 L1800 700 Z" fill="#D8C397" />
+                <path d="M1650 610 L1710 610 L1710 700 L1650 700 Z" fill="#2E241E" />
+                <path d="M1550 552 L1720 440 L1890 552 Z" fill="#C99A3D" /><path d="M1720 440 L1890 552 L1810 552 Z" fill="#A87C2A" stroke="none" />
+              </g>
+              <!-- palms -->
+              <g id="s6-palms" stroke="#1E1612" stroke-width="5"></g>
+              <rect x="0" y="680" width="1920" height="400" fill="#E8C98C" />
+              <path d="M0 680 H1920" stroke="#1E1612" stroke-width="5" />
+              <g stroke="#D4B172" stroke-width="5"><path d="M0 740 H1920 M0 820 H1920 M0 930 H1920 M0 1050 H1920" /><path d="M300 680 L180 1080 M760 680 L700 1080 M1200 680 L1250 1080 M1640 680 L1780 1080" /></g>
+              <path d="M1920 0 L1240 0 L1680 1080 L1920 1080 Z" fill="#FFF3D0" opacity="0.18" />
+              <g id="s6-plaza-figs"></g>
+              <g id="s6-flies" fill="#1E1612"></g>
+              <g id="s6-agave1"></g>
+            </svg>
+          </div>
+          <div class="s6-card" id="s6-card1"><small>Quiahuiztlan</small>Totonac country, 1519</div>
+        </div>
+
+        <!-- ───────── Beat 40 · pale chiefs, arrest ───────── -->
+        <div class="s6-scene" id="s6-sc2">
+          <div class="s6-cam">
+            <svg id="s6-stage2" viewBox="0 0 2880 1080" style="width:2880px" stroke-linejoin="round" stroke-linecap="round">
+              <rect width="2880" height="1080" fill="#E9D7AE" />
+              <rect x="0" y="0" width="2880" height="90" fill="#C8372D" />
+              <path d="M0 90 H2880" stroke="#1E1612" stroke-width="5" />
+              <g id="s6-fret2" fill="#E8B423" stroke="#1E1612" stroke-width="3"></g>
+              <path d="M1560 860 L1560 300 Q1650 230 1740 300 L1740 860 Z" fill="#3A2C22" stroke="#1E1612" stroke-width="5" />
+              <path d="M1700 0 L1980 0 L2300 1080 L1900 1080 Z" fill="#FFF3D0" opacity="0.2" />
+              <rect x="0" y="860" width="2880" height="220" fill="#C99A5B" />
+              <path d="M0 860 H2880" stroke="#1E1612" stroke-width="5" />
+              <g stroke="#B0854A" stroke-width="5"><path d="M0 940 H2880 M0 1030 H2880" /></g>
+              <g id="s6-chiefs"></g>
+              <g id="s6-arrest"></g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- ───────── Beat 41 · map of the Totonac highlands ───────── -->
+        <div class="s6-scene" id="s6-sc3">
+          <div class="s6-cam">
+            <svg viewBox="0 0 1920 1080" stroke-linejoin="round" stroke-linecap="round">
+              <rect width="1920" height="1080" fill="#5BA7C9" />
+              <g id="s6-waves" stroke="#8CC6DE" stroke-width="5" fill="none"></g>
+              <path d="M-20 -20 L1280 -20 Q1240 120 1300 220 Q1360 320 1290 430 Q1250 540 1340 650 Q1400 760 1330 880 L1300 1100 L-20 1100 Z" fill="#9CCB80" stroke="#1E1612" stroke-width="6" />
+              <g id="s6-hills" stroke="#1E1612" stroke-width="4"></g>
+              <g fill="none" stroke="#4E9FC4" stroke-width="9">
+                <path d="M260 260 Q420 330 600 300 Q820 270 980 360 Q1120 440 1300 440" />
+                <path d="M340 760 Q520 700 700 740 Q900 790 1100 700 Q1220 650 1330 680" />
+              </g>
+              <text x="1600" y="300" text-anchor="middle" class="s6-label" font-size="44" fill="#1E4F66">Gulf of Mexico</text>
+              <g id="s6-dots"></g>
+              <g transform="translate(1196 616)" stroke="#1E1612" stroke-width="4">
+                <rect x="-14" y="-14" width="28" height="28" fill="#E8B423" />
+              </g>
+              <text x="1180" y="664" text-anchor="end" font-family="Inter" font-weight="800" font-size="26" fill="#1E1612">Cempoala</text>
+              <g transform="translate(70 822)">
+                <path d="M0 0 L36 -18 L36 -7 L96 -7 L96 7 L36 7 L36 18 Z" fill="#C8372D" stroke="#1E1612" stroke-width="4" />
+                <text x="112" y="10" font-family="Inter" font-weight="800" font-size="28" fill="#1E1612">to Tenochtitlan</text>
+              </g>
+              <g transform="translate(1790 110)" stroke="#1E1612" stroke-width="4">
+                <circle r="46" fill="#FBF3DC" />
+                <path d="M0 -40 L12 0 L0 40 L-12 0 Z" fill="#E8B423" />
+                <path d="M0 -40 L12 0 L-12 0 Z" fill="#C8372D" />
+              </g>
+            </svg>
+          </div>
+          <div class="s6-card s6-count" id="s6-card3">about <b id="s6-cnt">0</b> towns</div>
+          <div class="s6-quote" id="s6-quote">
+            <p>“almost out of their senses for excessive joy”</p>
+            <span>— Bernal Díaz (written decades later)</span>
+          </div>
+        </div>
+
+        <!-- ───────── Beat 42 · over the chief's shoulder at the gate ───────── -->
+        <div class="s6-scene" id="s6-sc4">
+          <div class="s6-cam">
+            <svg viewBox="0 0 1920 1080" stroke-linejoin="round" stroke-linecap="round">
+              <rect width="1920" height="1080" fill="#F6D78C" />
+              <path d="M600 560 L760 430 L900 520 L1060 400 L1240 520 L1400 420 L1600 540 L1920 470 L1920 700 L600 700 Z" fill="#86BB86" stroke="#1E1612" stroke-width="5" />
+              <path d="M1060 400 L1240 520 L1140 560 Z M1400 420 L1600 540 L1480 570 Z" fill="#629E6C" />
+              <rect x="600" y="640" width="1320" height="270" fill="#E8C98C" />
+              <path d="M600 640 H1920" stroke="#1E1612" stroke-width="5" />
+              <g id="s6-gatefigs"></g>
+              <path fill-rule="evenodd" d="M560 300 L640 300 L640 270 L700 270 L700 300 L800 300 L800 270 L860 270 L860 300 L1320 300 L1320 270 L1380 270 L1380 300 L1500 300 L1500 270 L1560 270 L1560 300 L1960 300 L1960 910 L560 910 Z M920 910 L920 420 Q1090 340 1260 420 L1260 910 Z" fill="#EEDDB6" stroke="#1E1612" stroke-width="6" />
+              <path d="M1260 420 L1260 910 L1300 910 L1300 440 Z" fill="#CDBB8E" stroke="#1E1612" stroke-width="5" />
+              <path d="M560 360 H1960" stroke="#C8372D" stroke-width="16" />
+              <path d="M1600 300 L1960 300 L1960 910 L1700 910 Z" fill="#D8C397" opacity="0.6" />
+              <rect x="0" y="900" width="1920" height="180" fill="#E2C084" />
+              <path d="M0 905 H1920" stroke="#1E1612" stroke-width="5" />
+              <g id="s6-chiefback"></g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- ───────── Beat 43 · Lienzo de Tlaxcala (real photo) ───────── -->
+        <div class="s6-scene" id="s6-sc5">
+          <img class="s6-photo-bg" src="../assets/photo-043.jpg" alt="" />
+          <div class="s6-tint"></div>
+          <div class="s6-cam">
+            <div class="s6-frame">
+              <img src="../assets/photo-043.jpg" alt="Lienzo de Tlaxcala scene" />
+              <svg viewBox="0 0 912 740">
+                <ellipse id="s6-hl" cx="370" cy="333" rx="150" ry="215" fill="none" stroke="#E8B423" stroke-width="9" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" />
+              </svg>
+            </div>
+            <div class="s6-tag" id="s6-tag">Cortés &amp; Malintzin</div>
+          </div>
+          <div class="s6-card" id="s6-card5"><small>Peace with Tlaxcala</small>September 1519</div>
+          <div class="s6-credit">Tlaxcalan painters, Lienzo de Tlaxcala – Cortés and Malintzin receive Tlaxcalan lords (16th-c. original, lost — later copy)</div>
+        </div>
+
+        <!-- ───────── Beat 44 · the southern causeway ───────── -->
+        <div class="s6-scene" id="s6-sc6">
+          <div class="s6-cam">
+            <svg viewBox="0 0 1920 1080" stroke-linejoin="round" stroke-linecap="round">
+              <rect width="1920" height="1080" fill="#F8DE9E" />
+              <rect width="1920" height="200" fill="#F3C97A" />
+              <path d="M0 200 H1920" stroke="#E9B860" stroke-width="6" />
+              <g stroke="#1E1612" stroke-width="5">
+                <path d="M60 452 L300 250 Q330 228 360 250 L560 452 Z" fill="#9B93C4" />
+                <path d="M300 250 Q330 228 360 250 L400 290 L370 300 L340 280 L320 300 L270 276 Z" fill="#F7F5FB" />
+                <path d="M420 452 L640 300 L700 290 L940 452 Z" fill="#8A82B6" />
+                <path d="M640 300 L700 290 L740 318 L700 334 L670 316 L620 330 Z" fill="#F7F5FB" />
+              </g>
+              <path d="M330 240 L560 452 L440 452 Z M700 290 L940 452 L820 452 Z" fill="#7C74A8" />
+              <g id="s6-city6" stroke="#1E1612" stroke-width="4"></g>
+              <rect x="0" y="452" width="1920" height="628" fill="#4E9FC4" />
+              <path d="M0 452 H1920" stroke="#1E1612" stroke-width="5" />
+              <g fill="#5BAED0"><rect x="0" y="560" width="1920" height="70" /><rect x="0" y="760" width="1920" height="110" /></g>
+              <g id="s6-shim6" stroke="#E8F6FB" stroke-width="5"></g>
+              <g id="s6-canoesFar"></g>
+              <path d="M-80 830 L1360 446 L1374 452 L-80 970 Z" fill="#D8C9A6" stroke="#1E1612" stroke-width="5" />
+              <path d="M-80 970 L1374 452 L1374 458 L-80 1000 Z" fill="#A9987A" stroke="#1E1612" stroke-width="4" />
+              <g id="s6-column"></g>
+              <g id="s6-canoesNear"></g>
+            </svg>
+          </div>
+          <div class="s6-card" id="s6-card6"><small>The southern causeway</small>8 November 1519</div>
+        </div>
+
+        <!-- ───────── Beat 45 · over Díaz's shoulder: the city ───────── -->
+        <div class="s6-scene" id="s6-sc7">
+          <div class="s6-cam">
+            <svg viewBox="0 0 1920 1080" stroke-linejoin="round" stroke-linecap="round">
+              <rect width="1920" height="1080" fill="#F8E3B0" />
+              <circle cx="720" cy="300" r="190" fill="#FCEFC6" />
+              <g stroke="#1E1612" stroke-width="5">
+                <path d="M0 600 L220 430 L400 540 L620 400 L860 560 L1100 420 L1380 560 L1620 440 L1920 560 L1920 640 L0 640 Z" fill="#A9A3CC" />
+              </g>
+              <path d="M620 400 L860 560 L740 600 Z M1100 420 L1380 560 L1240 600 Z" fill="#9790BF" />
+              <rect x="0" y="600" width="1920" height="480" fill="#6DB6D3" />
+              <path d="M0 600 H1920" stroke="#1E1612" stroke-width="5" />
+              <g id="s6-cityrefl" opacity="0.32"></g>
+              <g id="s6-city7" stroke="#1E1612" stroke-width="5"></g>
+              <rect id="s6-haze" x="0" y="560" width="1920" height="70" fill="#FFF6DE" opacity="0.45" />
+              <g id="s6-shim7" stroke="#E8F6FB" stroke-width="6"></g>
+              <g id="s6-diazback"></g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- ───────── Beat 46 · palace hall ───────── -->
+        <div class="s6-scene" id="s6-sc8">
+          <div class="s6-cam">
+            <svg viewBox="0 0 1920 1080" stroke-linejoin="round" stroke-linecap="round">
+              <rect width="1920" height="1080" fill="#EAD8AF" />
+              <rect x="0" y="230" width="1920" height="80" fill="#B8432F" />
+              <path d="M0 230 H1920 M0 310 H1920" stroke="#1E1612" stroke-width="5" />
+              <g id="s6-fret8" fill="#E8B423" stroke="#1E1612" stroke-width="3"></g>
+              <path d="M1180 900 L1180 470 L1400 470 L1400 900 Z" fill="#3A2C22" stroke="#1E1612" stroke-width="5" />
+              <path d="M1180 470 L1400 470 L1400 900 L1330 900 L1330 520 L1180 520 Z" fill="#2A1F18" />
+              <g stroke="#1E1612" stroke-width="5">
+                <path d="M200 900 L200 330 L290 330 L290 900 Z" fill="#C8372D" /><path d="M260 330 L290 330 L290 900 L260 900 Z" fill="#9C2722" stroke="none" />
+                <path d="M180 312 L310 312 L300 340 L190 340 Z" fill="#E8B423" />
+                <path d="M1630 900 L1630 330 L1720 330 L1720 900 Z" fill="#C8372D" /><path d="M1690 330 L1720 330 L1720 900 L1690 900 Z" fill="#9C2722" stroke="none" />
+                <path d="M1610 312 L1740 312 L1730 340 L1620 340 Z" fill="#E8B423" />
+              </g>
+              <g id="s6-banners" stroke="#1E1612" stroke-width="4"></g>
+              <rect x="0" y="880" width="1920" height="200" fill="#C99A5B" />
+              <path d="M0 880 H1920" stroke="#1E1612" stroke-width="5" />
+              <g stroke="#B0854A" stroke-width="4"><path d="M0 950 H1920 M0 1030 H1920 M240 880 L160 1080 M720 880 L690 1080 M1200 880 L1230 1080 M1680 880 L1760 1080" /></g>
+              <path d="M1240 0 L1520 0 L1900 1080 L1440 1080 Z" fill="#FFF3D0" opacity="0.16" />
+              <g id="s6-hall"></g>
+            </svg>
+          </div>
+          <div class="s6-card" id="s6-card8"><small>Moctezuma's father's palace</small>About 6 days later</div>
+        </div>
+
+        <!-- ───────── cutaway · the crier ───────── -->
+        <div class="s6-scene" id="s6-sc9">
+          <div class="s6-cam">
+            <svg viewBox="0 0 1920 1080" stroke-linejoin="round" stroke-linecap="round">
+              <rect width="1920" height="1080" fill="#F2A65A" />
+              <rect width="1920" height="300" fill="#6B4E8C" />
+              <rect y="300" width="1920" height="220" fill="#C8577A" />
+              <g id="s6-stars" fill="#FBEFC8"></g>
+              <circle id="s6-sun9" cx="960" cy="720" r="200" fill="#F8D36B" />
+              <path d="M0 800 L0 700 L80 700 L80 660 L160 660 L160 720 L260 720 L260 640 L330 600 L400 640 L400 720 L520 720 L520 690 L600 690 L600 800 Z M1320 800 L1320 690 L1420 690 L1420 640 L1480 610 L1540 640 L1540 710 L1660 710 L1660 650 L1760 650 L1760 700 L1920 700 L1920 800 Z" fill="#4A3566" />
+              <path d="M520 1080 L640 860 L700 860 L760 740 L820 740 L860 600 L1060 600 L1100 740 L1160 740 L1220 860 L1280 860 L1400 1080 Z" fill="#2C2140" />
+              <path d="M900 600 L900 520 L1020 520 L1020 600 Z" fill="#2C2140" />
+              <path d="M880 524 L1040 524 L1010 480 L910 480 Z" fill="#2C2140" />
+              <rect x="0" y="1000" width="1920" height="80" fill="#2C2140" />
+              <g id="s6-arcs" transform="translate(0 -118)" fill="none" stroke="#E8B423" stroke-width="10"></g>
+              <g id="s6-crier"></g>
+            </svg>
+          </div>
+          <div class="s6-card" id="s6-card9"><small>Florentine Codex · Nahua account</small>Our crier</div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const K = "#1E1612";
+          const $ = (id) => document.getElementById(id);
+          function rng(seed) {
+            return function () {
+              seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+              let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+              t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+              return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+          }
+          const P = (d, f, x) => `<path d="${d}" fill="${f}" ${x || ""}/>`;
+          const NS = 'stroke="none"';
+          const limb = (d, c, w) => {
+            w = w || 15;
+            return `<path d="${d}" fill="none" stroke="${K}" stroke-width="${w + 9}"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+          };
+          const HEAD = "M-20 -292 Q-30 -262 -16 -242 Q-4 -234 12 -236 Q22 -238 24 -246 L28 -250 L24 -256 Q30 -262 32 -268 L24 -272 Q26 -296 2 -300 Q-14 -300 -20 -292 Z";
+          const HEAD_SH = "M-20 -292 Q-30 -262 -16 -242 Q-8 -238 -4 -240 Q-14 -262 -8 -296 Q-14 -298 -20 -292 Z";
+          const place = (inner, x, y, s, flip, cls, id) =>
+            `<g ${id ? `id="${id}"` : ""} class="${cls || ""}" transform="translate(${x} ${y})"><g class="${cls ? cls + "-b" : ""}" transform="translate(0 0)"><g transform="scale(${flip ? -s : s} ${s})">${inner}</g></g></g>`;
+
+          /* ── Native figure (facing right, feet at 0,0) ── */
+          function person(o) {
+            const sk = o.skin || "#A8683A", ss = o.skinS || "#84502A";
+            let s = `<g stroke="${K}" stroke-width="4.5">`;
+            if (o.cloak) {
+              const c = o.cloak;
+              s += P("M18 -236 Q-10 -246 -32 -232 Q-50 -150 -64 -58 Q-34 -50 -8 -62 Q-4 -150 14 -214 Z", c.c);
+              s += P("M-32 -232 Q-50 -150 -64 -58 L-50 -57 Q-38 -150 -20 -230 Z", c.s, NS);
+              s += P("M-64 -58 Q-34 -50 -8 -62 L-9 -80 Q-34 -70 -61 -78 Z", c.hem);
+              s += `<path d="M-42 -150 Q-30 -190 -14 -224" fill="none" stroke="${c.hem}" stroke-width="5"/>`;
+            }
+            s += P("M-16 -112 L-22 -6 L-8 -6 L-2 -112 Z", ss) + P("M2 -112 L10 -6 L24 -6 L18 -112 Z", sk);
+            s += P("M-28 0 L-4 0 L-6 -8 L-26 -8 Z", "#6B4423") + P("M6 0 L34 0 L30 -8 L8 -8 Z", "#6B4423");
+            s += P("M-22 -238 Q2 -246 24 -236 L22 -126 L-20 -126 Z", sk);
+            s += P("M-22 -238 L-11 -240 L-9 -126 L-20 -126 Z", ss, NS);
+            s += P("M-22 -132 L22 -132 L18 -106 L6 -82 L0 -104 L-20 -108 Z", o.loin || "#F4EEDF");
+            if (o.loinEdge) s += `<path d="M-22 -126 L22 -126" stroke="${o.loinEdge}" stroke-width="7"/>`;
+            if (o.cloak) s += `<circle cx="16" cy="-228" r="8" fill="${o.cloak.hem}"/>`;
+            if (o.mantle) {
+              // QA r1: royal mantle worn over the body (Moctezuma), not bare-chested
+              const m = o.mantle;
+              s += P("M-24 -240 Q2 -250 28 -236 L34 -92 Q4 -84 -26 -94 Z", m.c);
+              s += P("M-26 -112 Q4 -104 33 -110 L34 -92 Q4 -84 -26 -94 Z", m.hem);
+              s += P("M20 -236 L28 -236 L34 -96 L26 -96 Z", m.hem, NS);
+              s += `<circle cx="18" cy="-232" r="9" fill="${m.hem}"/>`;
+            }
+            const arm = o.arm || "side";
+            if (arm === "staff") {
+              s += limb("M12 -222 Q30 -192 40 -170 L60 -174", sk);
+              s += limb("M64 -36 L64 -238 Q64 -262 44 -262 Q30 -262 32 -248", "#7A4E2A", 6);
+              s += `<circle cx="62" cy="-174" r="9" fill="${sk}"/>`;
+            } else if (arm === "side") {
+              s += limb("M8 -224 Q16 -186 14 -146", sk) + `<circle cx="14" cy="-144" r="8" fill="${sk}"/>`;
+            } else if (arm === "reach") {
+              s += limb("M10 -224 Q44 -214 80 -206", sk) + `<circle cx="82" cy="-206" r="10" fill="${sk}"/>`;
+            } else if (arm === "forearm") {
+              s += limb("M10 -224 Q20 -190 24 -180 L48 -172", sk) + `<circle cx="50" cy="-172" r="8" fill="${sk}"/>`;
+            } else if (arm === "fan") {
+              let fan = "";
+              const fc = ["#0C7A52", "#E8B423", "#2E9C6A", "#E8B423", "#0C7A52"];
+              for (let k = -2; k <= 2; k++) fan += `<ellipse cx="0" cy="-30" rx="10" ry="30" transform="rotate(${k * 24})" fill="${fc[k + 2]}"/>`;
+              s += `<g class="${o.fanCls}" transform="rotate(0 10 -222)">${limb("M10 -222 Q30 -250 40 -280", sk)}${limb("M40 -280 L56 -346", "#7A4E2A", 5)}<g transform="translate(58 -350)">${fan}<circle r="7" fill="#C8372D"/></g><circle cx="40" cy="-280" r="9" fill="${sk}"/></g>`;
+            } else if (arm === "shield") {
+              s += limb("M10 -224 Q28 -196 36 -178", sk);
+              let fr = "";
+              for (let k = 0; k < 7; k++) fr += `<ellipse cx="${40 + Math.cos((20 + k * 23) * Math.PI / 180) * 38}" cy="${-180 + Math.sin((20 + k * 23) * Math.PI / 180) * 38}" rx="6" ry="10" fill="${o.fringe || "#E8B423"}"/>`;
+              s += fr + `<circle cx="40" cy="-180" r="34" fill="${o.shield || "#C8372D"}"/><circle cx="40" cy="-180" r="16" fill="${o.shield2 || "#F4EEDF"}"/>`;
+            }
+            s += `<rect x="-8" y="-254" width="18" height="24" fill="${sk}"/>`;
+            s += `<g transform="rotate(${o.tilt || 0} 2 -262)">`;
+            s += P(HEAD, sk) + P(HEAD_SH, ss, NS);
+            if (o.tense) s += `<circle cx="14" cy="-277" r="3.4" fill="${K}" stroke="none"/><path d="M6 -284 L21 -292" fill="none"/><path d="M17 -248 Q22 -253 27 -248" fill="none" stroke-width="3"/><path d="M22 -271 L28 -268" fill="none" stroke-width="2.5"/>`;
+            else s += `<circle cx="14" cy="-277" r="3.4" fill="${K}" stroke="none"/><path d="M8 -287 L20 -285" fill="none"/><path d="M19 -251 L26 -250" fill="none" stroke-width="3"/>`;
+            if (o.hair === "top") {
+              s += P("M-22 -286 Q-28 -302 -10 -306 Q-16 -326 -8 -344 Q4 -356 14 -342 Q20 -326 10 -304 Q24 -300 26 -290 Q12 -298 0 -294 Q-14 -292 -18 -268 Q-26 -276 -22 -286 Z", "#15111A");
+              s += `<path d="M-6 -338 Q2 -347 8 -338 M-14 -298 Q-6 -303 4 -301" fill="none" stroke="#FFFFFF" stroke-width="3"/>`;
+            } else if (o.hair !== "none") {
+              s += P("M-22 -286 Q-20 -306 2 -306 Q24 -304 26 -284 L20 -280 Q8 -290 -6 -288 Q-14 -280 -14 -244 Q-30 -250 -28 -270 Q-28 -280 -22 -286 Z", "#15111A");
+              if (o.grey) s += `<path d="M-20 -270 Q-18 -290 -4 -298 M-24 -262 L-22 -276" fill="none" stroke="#9A948C" stroke-width="3"/>`;
+            }
+            s += `<circle cx="-6" cy="-264" r="8" fill="${o.ear || "#E8B423"}"/>`;
+            if (o.headband) s += P("M-24 -290 Q2 -300 26 -288 L26 -279 Q2 -291 -22 -281 Z", o.headband) + `<circle cx="24" cy="-284" r="6" fill="#E8B423"/>`;
+            if (o.diadem) s += P("M-22 -288 L-21 -300 Q2 -310 20 -302 L30 -336 L28 -288 Q4 -296 -22 -288 Z", "#1F9BA6") + `<circle cx="22" cy="-300" r="4" fill="#E8B423"/>`;
+            if (o.beard) s += P("M-2 -241 Q10 -230 22 -242 L22 -247 Q12 -240 2 -244 Z", "#15111A", NS);
+            if (o.rose) s += `<circle cx="16" cy="-324" r="11" fill="#D2302C"/><path d="M12 -323 Q16 -331 20 -323 Q16 -317 14 -321" fill="none" stroke="#7E1714" stroke-width="2.5"/><ellipse cx="27" cy="-314" rx="9" ry="4" transform="rotate(30 27 -314)" fill="#2E8B4F"/>`;
+            s += "</g></g>";
+            return s;
+          }
+
+          /* ── Spaniard (facing right, feet at 0,0) ── */
+          function spaniard(o) {
+            o = o || {};
+            const sk = "#EBB98E", ss = "#C9926A", d = o.doublet || "#C9A15A", h = o.hose || "#2E2A35";
+            let s = `<g stroke="${K}" stroke-width="4.5">`;
+            s += limb("M-12 -236 Q-20 -196 -16 -158", d, 16);
+            s += P("M-14 -128 L-18 -14 L-4 -14 L0 -128 Z", h) + P("M2 -128 L8 -14 L22 -14 L16 -128 Z", h);
+            s += P("M-22 0 L0 0 L0 -40 L-18 -40 Z", "#4A2E1C") + P("M6 0 L34 0 Q34 -10 24 -12 L22 -40 L6 -40 Z", "#4A2E1C");
+            s += P("M-26 -154 Q-34 -122 -18 -112 L22 -112 Q34 -122 28 -154 Z", o.trunk || "#7A2E2A");
+            s += `<path d="M-12 -152 L-10 -114 M4 -154 L4 -112 M18 -152 L16 -114" fill="none" stroke="#4E1B18" stroke-width="3"/>`;
+            s += P("M-26 -248 Q0 -258 28 -246 L28 -150 L-26 -150 Z", d);
+            s += P("M-16 -244 Q20 -252 30 -238 Q42 -198 28 -152 L-14 -152 Z", "#B9C2CA");
+            s += P("M-16 -244 L-6 -245 L-4 -152 L-14 -152 Z", "#8E98A2", NS);
+            s += P("M14 -238 L22 -236 Q30 -206 24 -176 L18 -180 Q22 -206 14 -238 Z", "#EEF2F5", NS);
+            s += P("M-26 -160 L30 -160 L30 -148 L-26 -148 Z", "#3A2618");
+            if (o.arm !== "none") s += limb("M14 -234 Q36 -200 20 -164", d, 16) + `<circle cx="20" cy="-162" r="8" fill="${sk}"/>`;
+            s += P("M-6 -252 L18 -252 L16 -243 L-4 -243 Z", "#F4EEDF");
+            s += `<rect x="-6" y="-266" width="16" height="18" fill="${sk}"/>`;
+            s += P(HEAD, sk) + P(HEAD_SH, ss, NS);
+            if (o.thinBeard) {
+              // QA r1: shared Cortés look — 34, thin black beard (jaw line + chin tuft + moustache)
+              s += P("M-13 -262 Q-10 -238 6 -232 Q18 -230 26 -244 L22 -249 Q14 -240 6 -242 Q-4 -246 -5 -262 Z", o.beard, NS);
+              s += P("M8 -242 Q15 -224 25 -245 Z", o.beard, 'stroke-width="2"');
+              s += `<path d="M14 -255 Q21 -259 27 -253" fill="none" stroke="${o.beard}" stroke-width="4"/>`;
+            } else {
+              s += P("M-12 -248 Q4 -230 22 -242 L25 -254 Q14 -246 4 -250 Q-6 -250 -12 -262 Z", o.beard || "#5A3A22");
+              s += `<path d="M14 -256 Q22 -259 27 -254" fill="none" stroke="${o.beard || "#5A3A22"}" stroke-width="4"/>`;
+            }
+            s += `<circle cx="14" cy="-277" r="3.4" fill="${K}" stroke="none"/><path d="M7 -287 L20 -287" fill="none"/>`;
+            s += `<ellipse cx="-6" cy="-266" rx="7" ry="10" fill="${sk}"/>`;
+            if (o.helmet === false) {
+              s += P("M-22 -284 Q-20 -306 2 -306 Q24 -304 26 -286 Q12 -294 0 -292 Q-12 -290 -14 -270 Q-26 -272 -22 -284 Z", o.hair || "#2A1A12");
+            } else {
+              s += P("M-22 -282 Q-28 -266 -16 -258 L-12 -282 Z", o.beard || "#5A3A22");
+              s += P("M-24 -282 Q-24 -320 2 -322 Q26 -320 28 -282 Z", "#B9C2CA");
+              s += P("M2 -322 Q-24 -320 -24 -282 L-10 -282 Q-12 -312 2 -322 Z", "#8E98A2", NS);
+              s += P("M10 -314 Q20 -306 22 -290 L17 -290 Q15 -304 8 -312 Z", "#F4F7FA", NS);
+              s += P("M-34 -284 Q0 -292 38 -284 Q34 -275 2 -273 Q-30 -275 -34 -284 Z", "#A7B1BA");
+              s += `<path d="M0 -322 Q2 -332 8 -334" fill="none" stroke-width="4"/>`;
+              if (o.glint) s += `<circle cx="16" cy="-306" r="5" fill="#FFF3B0" stroke="none"/>`;
+            }
+            s += "</g>";
+            return s;
+          }
+
+          /* ── Horse (facing right, feet at 0,0) ── */
+          function horse(o) {
+            o = o || {};
+            const c = o.c || "#8A5A33", sh = o.s || "#6A4224", m = o.m || "#2E1D14";
+            let s = `<g stroke="${K}" stroke-width="4.5">`;
+            s += P("M-108 -176 Q-146 -150 -134 -86 Q-118 -120 -102 -156 Z", m);
+            s += P("M-90 -130 L-96 -10 L-80 -10 L-72 -128 Z", sh) + P("M54 -128 L48 -10 L64 -10 L72 -128 Z", sh);
+            s += P("M-62 -128 L-66 -10 L-50 -10 L-44 -128 Z", c) + P("M78 -130 L82 -10 L98 -10 L96 -132 Z", c);
+            s += P("M-100 0 L-78 0 L-79 -12 L-97 -12 Z", "#2A1A12") + P("M44 0 L66 0 L65 -12 L47 -12 Z", "#2A1A12");
+            s += P("M-70 0 L-48 0 L-49 -12 L-67 -12 Z", "#2A1A12") + P("M80 0 L102 0 L100 -12 L82 -12 Z", "#2A1A12");
+            s += P("M-112 -170 Q-110 -212 -40 -214 L60 -214 Q118 -212 112 -160 Q108 -118 60 -116 L-70 -116 Q-114 -120 -112 -170 Z", c);
+            s += P("M-104 -140 Q-60 -118 60 -120 Q100 -124 108 -146 Q100 -122 60 -116 L-70 -116 Q-100 -120 -104 -140 Z", sh, NS);
+            s += P("M66 -206 L112 -296 Q124 -306 138 -294 L130 -230 Q118 -186 96 -170 Z", c);
+            s += P("M112 -300 Q128 -318 144 -304 L186 -244 Q194 -230 180 -224 L160 -222 Q148 -226 138 -240 Z", c);
+            s += P("M120 -306 L124 -328 L134 -308 Z", c);
+            s += P("M108 -296 Q86 -262 66 -210 L80 -208 Q96 -250 118 -292 Z", m);
+            s += `<circle cx="146" cy="-276" r="4" fill="${K}" stroke="none"/><circle cx="182" cy="-236" r="3" fill="${K}" stroke="none"/>`;
+            if (o.saddle !== false) {
+              s += P("M-44 -216 L42 -216 L38 -150 L-40 -150 Z", o.cloth || "#C8372D");
+              s += `<path d="M-38 -158 L36 -158" stroke="#E8B423" stroke-width="5"/>`;
+              s += P("M-32 -224 Q0 -236 32 -224 L28 -210 L-28 -210 Z", "#5A3A22");
+            }
+            s += `<path d="M140 -290 L178 -232 M150 -246 Q100 -200 30 -222" fill="none" stroke="#3A2618" stroke-width="4"/>`;
+            s += "</g>";
+            return s;
+          }
+
+          /* ── Totonac chief bust (head centre at 0,0) ── */
+          function bust(i) {
+            let s = `<g stroke="${K}" stroke-width="6">`;
+            const fc = ["#0C7A52", "#E8B423", "#2E9C6A", "#E8B423", "#0C7A52"];
+            for (let k = -2; k <= 2; k++) s += `<ellipse cx="${k * 34}" cy="-200" rx="22" ry="88" transform="rotate(${k * 14} ${k * 34} -120)" fill="${fc[k + 2]}"/>`;
+            s += P("M-280 640 Q-270 230 -90 160 L90 160 Q270 230 280 640 Z", "#F4EEDF");
+            s += P("M90 160 Q270 230 280 640 L190 640 Q200 300 60 170 Z", "#D9CFB8", NS);
+            s += P(`M-92 160 L-40 270 L0 312 L40 270 L92 160 L66 160 L32 240 L0 276 L-32 240 L-66 160 Z`, i ? "#0C7A52" : "#C8372D");
+            s += `<path class="s6-ck" d="M-46 90 L-50 176 Q0 206 50 176 L46 90 Z" fill="#A8683A"/>`;
+            s += `<circle class="s6-ck" cx="-112" cy="10" r="24" fill="#A8683A"/><circle class="s6-ck" cx="112" cy="10" r="24" fill="#A8683A"/>`;
+            s += `<path class="s6-ck" d="M0 -130 Q108 -130 108 0 Q108 130 0 132 Q-108 130 -108 0 Q-108 -130 0 -130 Z" fill="#A8683A"/>`;
+            s += `<path class="s6-cks" d="M40 -124 Q108 -110 108 0 Q108 120 20 130 Q70 60 62 -20 Q56 -90 40 -124 Z" fill="#84502A" stroke="none"/>`;
+            s += `<circle cx="-112" cy="10" r="13" fill="#E8B423"/><circle cx="112" cy="10" r="13" fill="#E8B423"/>`;
+            s += P("M-112 -10 Q-120 -140 0 -146 Q120 -140 112 -10 Q100 -80 60 -96 Q0 -110 -60 -96 Q-100 -80 -112 -10 Z", "#15111A");
+            s += P("M-110 -70 Q0 -112 110 -70 L108 -46 Q0 -88 -108 -46 Z", "#0C7A52") + `<circle cx="0" cy="-90" r="18" fill="#E8B423"/>`;
+            s += `<ellipse cx="-42" cy="-6" rx="27" ry="31" fill="#FFFFFF"/><ellipse cx="42" cy="-6" rx="27" ry="31" fill="#FFFFFF"/>`;
+            s += `<circle class="s6-pupil" cx="-38" cy="-4" r="9" fill="${K}" stroke="none"/><circle class="s6-pupil" cx="46" cy="-4" r="9" fill="${K}" stroke="none"/>`;
+            s += `<path d="M-72 -44 Q-48 -56 -18 -64 M18 -64 Q48 -56 72 -44" fill="none" stroke-width="8"/>`;
+            s += `<path d="M0 -6 Q-14 32 -2 42 Q8 44 14 38" fill="none"/>`;
+            s += `<ellipse cx="0" cy="80" rx="15" ry="21" fill="#5A1E1A"/>`;
+            s += `<path class="s6-sweat" opacity="0" d="M86 -60 Q74 -36 86 -28 Q98 -36 86 -60 Z" fill="#8FD3F0" stroke-width="4"/>`;
+            s += "</g>";
+            return s;
+          }
+
+          const R1 = rng(611);
+
+          /* ── Scene 1 · plaza ── */
+          let palms = "";
+          [[420, 690], [1490, 690]].forEach(([x, y], n) => {
+            palms += `<path d="M${x} ${y} Q${x + 14} ${y - 120} ${x + (n ? -10 : 20)} ${y - 250}" fill="none" stroke="${K}" stroke-width="22"/><path d="M${x} ${y} Q${x + 14} ${y - 120} ${x + (n ? -10 : 20)} ${y - 250}" fill="none" stroke="#8A5A33" stroke-width="12"/>`;
+            const tx = x + (n ? -10 : 20), ty = y - 250;
+            for (let k = 0; k < 6; k++) {
+              const a = -170 + k * 34;
+              palms += `<path d="M${tx} ${ty} Q${tx + Math.cos(a * Math.PI / 180) * 70} ${ty + Math.sin(a * Math.PI / 180) * 70 - 30} ${tx + Math.cos(a * Math.PI / 180) * 130} ${ty + Math.sin(a * Math.PI / 180) * 130 + 30} Q${tx + Math.cos(a * Math.PI / 180) * 60} ${ty + Math.sin(a * Math.PI / 180) * 60 + 10} ${tx} ${ty} Z" fill="${k % 2 ? "#2E8B4F" : "#3FA35E"}"/>`;
+            }
+          });
+          $("s6-palms").innerHTML = palms;
+
+          let figs = "";
+          const COL_X = [];
+          for (let i = 0; i < 5; i++) {
+            const x = 150 + i * 175;
+            COL_X.push(x);
+            figs += place(person({ hair: "top", rose: true, arm: "staff", tilt: -9, cloak: { c: "#F7F1E3", s: "#DCD3BF", hem: "#C8372D" } }), x, 870, 1.2, false, "s6-walk", "s6-col" + i);
+            if (i === 2) {
+              figs += place(person({ hair: "bob", arm: "fan", fanCls: "s6-fan", skin: "#9A5E34", skinS: "#7A4826", loin: "#EDE2C6" }), x + 70, 930, 1.02, false, "s6-walk", "s6-serv");
+            }
+          }
+          figs += place(spaniard({ doublet: "#C9A15A" }), 1650, 905, 1.32, true, "s6-diaz", "s6-diaz1");
+          $("s6-plaza-figs").innerHTML = figs;
+          $("s6-flies").innerHTML = [0, 1, 2].map((k) => `<circle class="s6-fly" r="4" cx="${610 + k * 34}" cy="${470 + (k % 2) * 30}"/>`).join("");
+          const agave = (x, y, s, f) => {
+            let a = `<g transform="translate(${x} ${y}) scale(${f ? -s : s} ${s})" stroke="${K}" stroke-width="5">`;
+            for (let k = 0; k < 7; k++) {
+              const ang = -160 + k * 23;
+              const ex = Math.cos(ang * Math.PI / 180) * 220, ey = Math.sin(ang * Math.PI / 180) * 220;
+              a += `<path d="M-18 0 Q${ex * 0.4 - 20} ${ey * 0.5} ${ex} ${ey} Q${ex * 0.4 + 20} ${ey * 0.5} 18 0 Z" fill="${k % 2 ? "#3F8F55" : "#2E7A45"}"/>`;
+            }
+            return a + "</g>";
+          };
+          $("s6-agave1").innerHTML = agave(40, 1100, 1, false) + agave(1890, 1110, 0.9, true);
+
+          /* ── Scene 2 · chiefs + arrest ── */
+          let fret = "";
+          for (let x = 20; x < 2880; x += 90) fret += `<path d="M${x} 70 h50 v-40 h-30 v20 h-10 v-30 h50 v50 h-60 Z"/>`;
+          $("s6-fret2").innerHTML = fret;
+          $("s6-chiefs").innerHTML = `<g transform="translate(560 470) scale(1.1)">${bust(0)}</g><g transform="translate(1200 500) scale(1.05)">${bust(1)}</g>`;
+          $("s6-arrest").innerHTML =
+            place(person({ hair: "bob", headband: "#0C7A52", arm: "reach", loinEdge: "#0C7A52", skin: "#9A5E34", skinS: "#7A4826" }), 2460, 1040, 1.95, true, "s6-g2", "s6-guardR") +
+            place(person({ hair: "top", rose: true, arm: "side", tilt: 4, cloak: { c: "#F7F1E3", s: "#DCD3BF", hem: "#C8372D" } }), 2300, 1040, 2.0, false, "s6-cap", "s6-captive") +
+            place(person({ hair: "bob", headband: "#0C7A52", arm: "reach", loinEdge: "#0C7A52" }), 2100, 1040, 1.95, false, "s6-g1", "s6-guardL");
+
+          /* ── Scene 3 · map ── */
+          const R3 = rng(4103);
+          let waves = "";
+          for (let k = 0; k < 16; k++) {
+            const x = 1360 + R3() * 520, y = 60 + R3() * 960;
+            if (y > 520 && y < 880 && x > 1300) continue;
+            waves += `<path d="M${x} ${y} q16 -12 32 0 q16 12 32 0"/>`;
+          }
+          $("s6-waves").innerHTML = waves;
+          const coastX = (y) => (y < 220 ? 1260 : y < 430 ? 1290 : y < 650 ? 1270 : 1320);
+          const hills = [];
+          for (let k = 0; k < 46; k++) {
+            const y = 120 + R3() * 900;
+            const x = 40 + R3() * (coastX(y) - 200);
+            const west = 1 - x / 1300;
+            hills.push({ x, y, w: 110 + R3() * 110, h: 50 + west * 90 + R3() * 30 });
+          }
+          hills.sort((a, b) => a.y - b.y);
+          $("s6-hills").innerHTML = hills.map((h) =>
+            `<path d="M${h.x - h.w / 2} ${h.y} Q${h.x - h.w / 4} ${h.y - h.h * 0.9} ${h.x} ${h.y - h.h} L${h.x} ${h.y} Z" fill="#7DBB6E"/><path d="M${h.x} ${h.y - h.h} Q${h.x + h.w / 4} ${h.y - h.h * 0.9} ${h.x + h.w / 2} ${h.y} L${h.x} ${h.y} Z" fill="#5A9A57"/>`
+          ).join("");
+          const dots = [];
+          let guard = 0;
+          while (dots.length < 30 && guard++ < 4000) {
+            const x = 220 + R3() * 1010, y = 240 + R3() * 560;
+            if (x > coastX(y) - 60) continue;
+            if (x < 560 && y < 250) continue;
+            if (Math.abs(x - 1196) < 70 && Math.abs(y - 630) < 60) continue;
+            if (dots.some((d) => Math.hypot(d.x - x, d.y - y) < 92)) continue;
+            dots.push({ x, y });
+          }
+          dots.sort((a, b) => b.x - a.x);
+          $("s6-dots").innerHTML = dots.map((d, i) => {
+            let sp = "";
+            for (let k = 0; k < 8; k++) {
+              const a = k * 45 * Math.PI / 180;
+              sp += `<path d="M${Math.cos(a) * 20} ${Math.sin(a) * 20} L${Math.cos(a) * 34} ${Math.sin(a) * 34}"/>`;
+            }
+            return `<g transform="translate(${d.x.toFixed(1)} ${d.y.toFixed(1)})"><g class="s6-spark" id="s6-sp${i}" opacity="0" stroke="#E8B423" stroke-width="5">${sp}</g><circle id="s6-dot${i}" r="14" fill="#C8372D" stroke="${K}" stroke-width="5"/></g>`;
+          }).join("");
+
+          /* ── Scene 4 · gate ── */
+          $("s6-gatefigs").innerHTML =
+            place(spaniard({ doublet: "#8C6A3A" }), 1180, 780, 0.34, true, "", "s6-gf0") +
+            place(horse({ c: "#EDE6D8", s: "#C9C1B0", m: "#8A7E6A", cloth: "#0C7A52" }), 1230, 770, 0.3, true, "", "s6-gf1") +
+            place(spaniard({ doublet: "#6B4E7A" }), 1250, 760, 0.3, true, "", "s6-gf2");
+          let cb = `<g stroke="${K}" stroke-width="6">`;
+          const fcol = ["#0C7A52", "#E8B423", "#2E9C6A", "#E8B423", "#0C7A52"];
+          cb += `<g id="s6-plumes">`;
+          for (let k = -2; k <= 2; k++) cb += `<ellipse cx="${360 + k * 46}" cy="300" rx="26" ry="110" transform="rotate(${k * 13} ${360 + k * 46} 420)" fill="${fcol[k + 2]}"/>`;
+          cb += `</g>`;
+          cb += P("M-60 1100 Q-40 760 160 690 Q360 640 560 690 Q760 760 780 1100 Z", "#F4EEDF");
+          cb += P("M-60 1100 Q-40 760 160 690 L200 702 Q40 800 40 1100 Z", "#D9CFB8", NS);
+          cb += P("M160 690 Q360 642 560 690 L548 718 Q360 672 172 718 Z", "#C8372D");
+          cb += `<path d="M120 780 Q100 900 110 1080 M610 780 Q640 900 640 1080" fill="none" stroke="#C8372D" stroke-width="10"/>`;
+          cb += P("M290 600 L284 690 Q360 710 436 690 L430 600 Z", "#84502A");
+          cb += `<circle cx="216" cy="520" r="26" fill="#A8683A"/><circle cx="504" cy="520" r="26" fill="#A8683A"/><circle cx="212" cy="526" r="13" fill="#E8B423"/><circle cx="508" cy="526" r="13" fill="#E8B423"/>`;
+          cb += P("M360 360 Q500 362 506 510 Q506 620 360 640 Q214 620 214 510 Q220 362 360 360 Z", "#15111A");
+          cb += `<path d="M300 420 Q330 400 360 404 M420 430 Q450 470 452 520" fill="none" stroke="#4A4250" stroke-width="5"/>`;
+          cb += P("M216 470 Q360 428 504 470 L502 502 Q360 462 218 502 Z", "#0C7A52");
+          cb += P("M340 470 L330 560 L352 560 Z M370 470 L384 560 L404 552 Z", "#0C7A52");
+          cb += "</g>";
+          $("s6-chiefback").innerHTML = cb;
+
+          /* ── Scene 6 · causeway ── */
+          const city = (sc, op) => {
+            let c = "";
+            const blocks = [[1380, 70, 30], [1450, 60, 46], [1640, 80, 36], [1720, 70, 26], [1780, 40, 40]];
+            blocks.forEach(([x, w, h]) => { c += `<path d="M${x} 452 L${x} ${452 - h} L${x + w} ${452 - h} L${x + w} 452 Z" fill="#F7F3E8"/><path d="M${x + w * 0.7} ${452 - h} L${x + w} ${452 - h} L${x + w} 452 L${x + w * 0.7} 452 Z" fill="#D8D4C8" stroke="none"/>`; });
+            c += `<path d="M1500 452 L1520 380 L1600 380 L1620 452 Z" fill="#F7F3E8"/><path d="M1590 380 L1600 380 L1620 452 L1604 452 Z" fill="#D8D4C8" stroke="none"/>`;
+            c += `<path d="M1524 380 L1524 356 L1554 356 L1554 380 Z" fill="#C8372D"/><path d="M1566 380 L1566 356 L1596 356 L1596 380 Z" fill="#2B6CB0"/>`;
+            return c;
+          };
+          $("s6-city6").innerHTML = city();
+          const R6 = rng(806);
+          let shim = "";
+          for (let k = 0; k < 26; k++) { const x = R6() * 1900, y = 480 + R6() * 560; shim += `<path d="M${x} ${y} h${30 + R6() * 40}"/>`; }
+          $("s6-shim6").innerHTML = shim;
+          const canoe = (x, y, s) => `<g class="s6-canoe" transform="translate(${x} ${y})"><g transform="scale(${s})" stroke="${K}" stroke-width="5"><circle cx="-14" cy="-26" r="10" fill="#8E5530"/><circle cx="16" cy="-24" r="10" fill="#8E5530"/><path d="M-20 -20 L-28 -2 M10 -18 L4 0" fill="none"/><path d="M-60 -12 L60 -12 Q50 6 30 8 L-34 8 Q-54 6 -60 -12 Z" fill="#7A4E2A"/></g></g>`;
+          let far = "", near = "";
+          for (let k = 0; k < 16; k++) {
+            const x = 60 + R6() * 1760, y = 480 + R6() * 200;
+            const cy = 830 + (1374 - 830) * 0; // unused guard
+            const lineY = 900 - (x + 80) / 1454 * 448;
+            if (y > lineY - 50) continue;
+            far += canoe(x.toFixed(0), y.toFixed(0), (0.3 + (y - 470) / 600).toFixed(2));
+          }
+          for (let k = 0; k < 12; k++) {
+            const x = 300 + R6() * 1580, y = 700 + R6() * 300;
+            const lineY = 970 - (x + 80) / 1454 * 518;
+            if (y < lineY + 60 || y > 1050) continue;
+            near += canoe(x.toFixed(0), y.toFixed(0), (0.5 + (y - 600) / 800).toFixed(2));
+          }
+          $("s6-canoesFar").innerHTML = far;
+          $("s6-canoesNear").innerHTML = near;
+          const column = [];
+          let col = "";
+          const allyCols = [["#C8372D", "#F4EEDF", "#E8B423"], ["#0C7A52", "#E8B423", "#C8372D"], ["#E8B423", "#C8372D", "#0C7A52"], ["#2B6CB0", "#F4EEDF", "#E8B423"]];
+          for (let k = 0; k < 14; k++) {
+            const v = 0.86 - k * 0.012;
+            const isHorse = k === 1 || k === 4 || k === 8 || k === 11;
+            column.push({ v, w: isHorse ? 1.15 : 1 });
+            col += `<g id="s6-cw${column.length - 1}">${isHorse ? horse({ c: k % 2 ? "#3C2A22" : "#8A5A33", s: k % 2 ? "#261A14" : "#6A4224" }) : spaniard({ glint: true, doublet: ["#C9A15A", "#8C6A3A", "#6B4E7A"][k % 3] })}</g>`;
+          }
+          for (let k = 0; k < 44; k++) {
+            const v = 0.68 - k * 0.0148;
+            const c = allyCols[k % 4];
+            column.push({ v, w: 1 });
+            col += `<g id="s6-cw${column.length - 1}">${person({ hair: "bob", arm: "shield", shield: c[0], shield2: c[1], fringe: c[2], headband: k % 3 ? "#C8372D" : "#0C7A52", skin: "#9A5E34", skinS: "#7A4826" })}</g>`;
+          }
+          $("s6-column").innerHTML = col;
+          const colEls = column.map((c, i) => $("s6-cw" + i));
+          const cw = { v: 0 };
+          function layColumn() {
+            for (let i = 0; i < column.length; i++) {
+              const v = Math.min(0.97, column[i].v + cw.v);
+              const u = 1 - (1 - v) * (1 - v);
+              const x = -80 + 1440 * u, y = 900 - 448 * u + (i % 2 ? 6 : -6) * (1 - u);
+              const s = (0.62 * (1 - u) + 0.035 * u) * column[i].w;
+              const bob = Math.abs(Math.sin((cw.v * 900 + i * 1.7))) * 6 * s;
+              colEls[i].setAttribute("transform", `translate(${x.toFixed(1)} ${(y - bob).toFixed(1)}) scale(${s.toFixed(3)})`);
+            }
+          }
+          layColumn();
+
+          /* ── Scene 7 · the dream city ── */
+          let c7 = "";
+          const tw = [[260, 90, 110], [360, 70, 170], [440, 120, 90], [580, 70, 140], [670, 110, 70], [800, 80, 120], [900, 70, 90], [990, 110, 60], [1110, 80, 100]];
+          tw.forEach(([x, w, h]) => {
+            c7 += `<path d="M${x} 600 L${x} ${600 - h} L${x + w} ${600 - h} L${x + w} 600 Z" fill="#FBF8F0"/><path d="M${x + w * 0.68} ${600 - h} L${x + w} ${600 - h} L${x + w} 600 L${x + w * 0.68} 600 Z" fill="#DAD5C8" stroke="none"/>`;
+            c7 += `<path d="M${x + 8} ${600 - h} L${x + 8} ${606 - h - 16} L${x + w - 8} ${606 - h - 16} L${x + w - 8} ${600 - h}" fill="#FBF8F0"/>`;
+          });
+          c7 += `<path d="M560 600 L620 410 L860 410 L920 600 Z" fill="#FBF8F0"/><path d="M820 410 L860 410 L920 600 L870 600 Z" fill="#DAD5C8" stroke="none"/>`;
+          c7 += `<path d="M700 600 L716 410 L764 410 L780 600 Z" fill="#E9E3D3"/>`;
+          c7 += `<path d="M640 410 L640 350 L720 350 L720 410 Z" fill="#C8372D"/><path d="M760 410 L760 350 L840 350 L840 410 Z" fill="#2B6CB0"/>`;
+          c7 += `<path d="M630 354 L680 318 L730 354 Z" fill="#9C2722"/><path d="M750 354 L800 318 L850 354 Z" fill="#1E4F86"/>`;
+          $("s6-city7").innerHTML = c7;
+          $("s6-cityrefl").innerHTML = `<g transform="translate(0 1200) scale(1 -1)">${c7.replace(/fill="#C8372D"/g, 'fill="#E7A7A0"').replace(/stroke="none"/g, 'stroke="none"')}</g>`;
+          const R7 = rng(745);
+          let sh7 = "";
+          for (let k = 0; k < 30; k++) { const x = R7() * 1500, y = 620 + R7() * 440; sh7 += `<path d="M${x.toFixed(0)} ${y.toFixed(0)} h${(40 + R7() * 70).toFixed(0)}"/>`; }
+          $("s6-shim7").innerHTML = sh7;
+          let db = `<g stroke="${K}" stroke-width="7">`;
+          db += P("M1060 1100 Q1080 840 1300 780 L1720 780 Q1920 830 1980 1100 Z", "#C9A15A");
+          db += P("M1180 1100 Q1200 880 1360 822 L1660 822 Q1820 880 1850 1100 Z", "#B9C2CA");
+          db += P("M1180 1100 Q1200 880 1360 822 L1400 822 Q1260 900 1250 1100 Z", "#8E98A2", NS);
+          db += P("M1560 830 Q1700 860 1760 1000 L1720 1000 Q1680 880 1560 846 Z", "#EEF2F5", NS);
+          db += P("M1440 700 L1430 800 Q1515 830 1600 800 L1590 700 Z", "#C9926A");
+          db += P("M1384 640 Q1376 728 1430 772 L1452 700 Z", "#5A3A22");
+          db += `<ellipse cx="1394" cy="640" rx="20" ry="30" fill="#EBB98E"/>`;
+          db += P("M1404 600 Q1392 720 1450 764 L1600 764 Q1650 720 1632 600 Z", "#5A3A22");
+          db += P("M1350 600 Q1350 420 1515 410 Q1680 420 1680 600 Z", "#B9C2CA");
+          db += P("M1515 410 Q1680 420 1680 600 L1600 600 Q1600 452 1515 410 Z", "#8E98A2", NS);
+          db += P("M1410 470 Q1440 432 1490 424 L1484 444 Q1446 452 1424 486 Z", "#F4F7FA", NS);
+          db += P("M1296 604 Q1515 570 1734 604 Q1704 642 1515 640 Q1326 642 1296 604 Z", "#A7B1BA");
+          db += `<path d="M1515 410 Q1520 380 1546 370" fill="none" stroke-width="8"/>`;
+          db += "</g>";
+          $("s6-diazback").innerHTML = `<g id="s6-diazb">${db}</g>`;
+
+          /* ── Scene 8 · palace hall ── */
+          let fret8 = "";
+          for (let x = 30; x < 1920; x += 100) fret8 += `<path d="M${x} 296 h56 v-46 h-34 v22 h-12 v-34 h58 v58 h-68 Z"/>`;
+          $("s6-fret8").innerHTML = fret8;
+          let ban = "";
+          [[480, "#0C7A52"], [1500, "#E8B423"]].forEach(([x, c]) => {
+            ban += `<path d="M${x} 330 L${x} 600" stroke-width="6"/><path d="M${x} 340 L${x + 70} 360 L${x + 60} 470 L${x} 480 Z" fill="${c}"/>`;
+            for (let k = 0; k < 4; k++) ban += `<ellipse cx="${x + 10 + k * 16}" cy="${490 + (k % 2) * 8}" rx="7" ry="20" fill="${k % 2 ? "#C8372D" : "#0C7A52"}"/>`;
+          });
+          $("s6-banners").innerHTML = ban;
+          let hall = "";
+          hall += place(spaniard({ doublet: "#8C6A3A", hose: "#2A2A30" }), 390, 870, 1.7, false, "s6-sp8", "s6-sp8a");
+          hall += place(spaniard({ doublet: "#6B4E7A" }), 560, 878, 1.72, false, "s6-sp8", "s6-sp8b");
+          hall += place(spaniard({ doublet: "#C9A15A" }), 710, 886, 1.74, false, "s6-sp8", "s6-sp8c");
+          hall += place(person({ hair: "bob", arm: "side", cloak: { c: "#F7F3E8", s: "#D6D9DC", hem: "#C8372D" }, tilt: 6 }), 1440, 890, 1.7, true, "s6-att", "s6-att0");
+          hall += place(person({ hair: "bob", arm: "side", cloak: { c: "#F7F3E8", s: "#D6D9DC", hem: "#0C7A52" }, tilt: 6, skin: "#9A5E34", skinS: "#7A4826" }), 1600, 880, 1.66, true, "s6-att", "s6-att1");
+          // QA r1: a seizure, not a handshake — Cortés grips Moctezuma's upper arm; Moctezuma (c. 53, thin beard, greying,
+          // blue-and-white mantle as in the 1502 scene) stands stiff with a tense face, arm down; attendants step back.
+          hall += place(person({ hair: "bob", grey: true, tense: true, tilt: -5, arm: "side", diadem: true, beard: true, ear: "#1F9BA6",
+            cloak: { c: "#3D86C6", s: "#2C679E", hem: "#F4F1E8" }, mantle: { c: "#3D86C6", hem: "#F4F1E8" } }), 1100, 900, 1.85, true, "s6-moc", "s6-moc");
+          hall += place(spaniard({ helmet: false, doublet: "#2C2630", hose: "#1E1A22", beard: "#191311", thinBeard: true, arm: "none", hair: "#191311" }), 880, 900, 1.85, false, "s6-cor", "s6-cor");
+          hall += `<g id="s6-corarm" transform="rotate(28 906 471)">${limb("M906 471 Q960 516 1012 528 L1056 526", "#2C2630", 26)}<circle cx="1064" cy="526" r="16" fill="#EBB98E" stroke="${K}" stroke-width="5"/><path d="M1052 516 L1074 518 M1052 534 L1074 534" fill="none" stroke="${K}" stroke-width="3"/></g>`;
+          $("s6-hall").innerHTML = hall;
+
+          /* ── Scene 9 · crier ── */
+          const R9 = rng(99);
+          let st = "";
+          for (let k = 0; k < 30; k++) st += `<circle cx="${(R9() * 1920).toFixed(0)}" cy="${(R9() * 280).toFixed(0)}" r="${(2 + R9() * 3).toFixed(1)}"/>`;
+          $("s6-stars").innerHTML = st;
+          $("s6-crier").innerHTML = `<g transform="translate(960 482) scale(1.25)" fill="#1A1426" stroke="#1A1426" stroke-width="4">
+            <path d="M-16 -112 L-22 -2 L-8 -2 L-2 -112 Z M2 -112 L10 -2 L24 -2 L18 -112 Z"/>
+            <path d="M18 -236 Q-10 -246 -32 -232 Q-50 -150 -64 -58 Q-34 -50 -8 -62 Q-4 -150 14 -214 Z"/>
+            <path d="M-22 -238 Q2 -246 24 -236 L22 -126 L-20 -126 Z"/>
+            <path d="M12 -226 Q34 -246 30 -262" fill="none" stroke-width="16"/>
+            <path d="M-12 -230 Q-40 -270 -36 -310" fill="none" stroke-width="16"/>
+            <rect x="-8" y="-254" width="18" height="24"/>
+            <g transform="rotate(-14 2 -262)"><path d="${HEAD}"/><path d="M-22 -286 Q-20 -306 2 -306 Q24 -304 26 -284 L20 -280 Q8 -290 -6 -288 Q-14 -280 -14 -244 Q-30 -250 -28 -270 Q-28 -280 -22 -286 Z"/></g>
+          </g>`;
+          let arcs = "";
+          for (let k = 0; k < 4; k++) arcs += `<path class="s6-arc" d="M${1012 + k * 40} ${236 - k * 34} Q${1050 + k * 56} ${290} ${1012 + k * 40} ${344 + k * 34}"/>`;
+          $("s6-arcs").innerHTML = arcs;
+
+          /* ═════════════ TIMELINE ═════════════ */
+          const tl = gsap.timeline({ paused: true });
+          const sc = (i) => $("s6-sc" + i);
+          const cam = (i) => sc(i).querySelector(".s6-cam");
+          const WIN = [[0, 17.4], [16.59, 23.1], [22.29, 33.4], [32.43, 37.2], [36.35, 47.9], [47.05, 54.2], [53.31, 60.2], [59.25, 66.3], [65.4, 70.44]];
+          const DRIFT_X = [-24, 0, 18, -20, 0, -16, 14, 18, -14];
+          WIN.forEach(([a, b], k) => {
+            tl.fromTo(cam(k + 1), { scale: 1, x: 0 }, { scale: 1.06, x: DRIFT_X[k], duration: b - a, ease: "none" }, a);
+          });
+          const hideAfter = (i, t) => tl.fromTo(sc(i), { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "sine.inOut", immediateRender: false }, t);
+          function dissolve(a, b, t) {
+            tl.fromTo(sc(b), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "sine.inOut" }, t);
+            hideAfter(a, t + 0.85);
+          }
+          function zoom(a, b, t) {
+            tl.fromTo(sc(a), { scale: 1 }, { scale: 1.18, duration: 0.85, ease: "power2.inOut" }, t);
+            tl.fromTo(sc(b), { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.85, ease: "power2.inOut" }, t);
+            hideAfter(a, t + 0.9);
+          }
+          function push(a, b, t, dir) {
+            tl.fromTo(sc(a), { xPercent: 0 }, { xPercent: -100 * dir, duration: 0.9, ease: "power2.inOut" }, t);
+            tl.fromTo(sc(b), { xPercent: 100 * dir, opacity: 1 }, { xPercent: 0, opacity: 1, duration: 0.9, ease: "power2.inOut" }, t);
+          }
+          function blurThrough(a, b, t) {
+            tl.fromTo(sc(a), { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.8, ease: "sine.inOut" }, t);
+            tl.fromTo(sc(b), { opacity: 0, filter: "blur(16px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.8, ease: "sine.inOut" }, t);
+            hideAfter(a, t + 0.85);
+          }
+          zoom(1, 2, 16.59);
+          dissolve(2, 3, 22.29);
+          push(3, 4, 32.43, 1);
+          blurThrough(4, 5, 36.35);
+          dissolve(5, 6, 47.05);
+          zoom(6, 7, 53.31);
+          push(7, 8, 59.25, -1);
+          dissolve(8, 9, 65.4);
+
+          const cardIn = (id, t) => tl.fromTo($(id), { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, t);
+
+          /* beat 39 */
+          cardIn("s6-card1", 0.9);
+          tl.fromTo("#s6-cl1", { attr: { transform: "translate(0 0)" } }, { attr: { transform: "translate(70 0)" }, duration: 17.4, ease: "none" }, 0);
+          ["s6-col0", "s6-col1", "s6-col2", "s6-serv", "s6-col3", "s6-col4"].forEach((id, k) => {
+            const el = $(id), tr = el.getAttribute("transform");
+            const m = tr.match(/translate\(([-\d.]+) ([-\d.]+)\)/);
+            const x0 = +m[1], y0 = +m[2];
+            tl.fromTo(el, { attr: { transform: `translate(${x0} ${y0})` } }, { attr: { transform: `translate(${x0 + 470} ${y0})` }, duration: 17.4, ease: "none" }, 0);
+            tl.fromTo(el.firstElementChild, { attr: { transform: "translate(0 0)" } }, { attr: { transform: "translate(0 -7)" }, duration: 0.46, ease: "sine.inOut", yoyo: true, repeat: 37 }, k * 0.11);
+          });
+          tl.fromTo(".s6-fan", { attr: { transform: "rotate(-14 10 -222)" } }, { attr: { transform: "rotate(18 10 -222)" }, duration: 0.52, ease: "sine.inOut", yoyo: true, repeat: 33 }, 0);
+          tl.fromTo("#s6-flies", { attr: { transform: "translate(0 0)" } }, { attr: { transform: "translate(470 0)" }, duration: 17.4, ease: "none" }, 0);
+          document.querySelectorAll(".s6-fly").forEach((f, k) => {
+            tl.fromTo(f, { attr: { transform: "translate(0 0)" } }, { attr: { transform: `translate(${k % 2 ? 22 : -18} ${k % 2 ? -14 : 16})` }, duration: 0.3 + k * 0.07, ease: "sine.inOut", yoyo: true, repeat: 51 }, 0);
+          });
+          tl.fromTo("#s6-diaz1 .s6-diaz-b", { attr: { transform: "translate(0 0)" } }, { attr: { transform: "translate(0 -4)" }, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 9 }, 0);
+
+          /* beat 40 */
+          tl.fromTo("#s6-sc2 .s6-ck", { fill: "#A8683A" }, { fill: "#D9C7A6", duration: 1.3, ease: "sine.inOut" }, 17.3);
+          tl.fromTo("#s6-sc2 .s6-cks", { fill: "#84502A" }, { fill: "#BBA582", duration: 1.3, ease: "sine.inOut" }, 17.3);
+          tl.fromTo("#s6-sc2 .s6-sweat", { opacity: 0, attr: { transform: "translate(0 -6)" } }, { opacity: 1, attr: { transform: "translate(0 16)" }, duration: 0.9, ease: "sine.inOut", stagger: 0.25 }, 17.9);
+          tl.fromTo("#s6-stage2", { x: 0 }, { x: -960, duration: 1.7, ease: "power2.inOut" }, 19.3);
+          tl.fromTo("#s6-guardL", { attr: { transform: "translate(1950 1040)" } }, { attr: { transform: "translate(2100 1040)" }, duration: 1.0, ease: "power2.out" }, 19.9);
+          tl.fromTo("#s6-guardR", { attr: { transform: "translate(2620 1040)" } }, { attr: { transform: "translate(2460 1040)" }, duration: 1.0, ease: "power2.out" }, 20.0);
+          tl.fromTo("#s6-captive", { attr: { transform: "translate(2300 1040)" } }, { attr: { transform: "translate(2300 1052)" }, duration: 0.8, ease: "sine.inOut" }, 20.7);
+
+          /* beat 41 */
+          cardIn("s6-card3", 22.7);
+          const cnt = $("s6-cnt");
+          const flipT = dots.map((d, i) => 23.2 + i * 0.18);
+          flipT.forEach((t, i) => {
+            tl.fromTo("#s6-dot" + i, { fill: "#C8372D" }, { fill: "#0C7A52", duration: 0.4, ease: "sine.inOut" }, t);
+            tl.fromTo("#s6-sp" + i, { opacity: 0, scale: 0.5, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1.25, duration: 0.3, ease: "power2.out" }, t);
+            tl.fromTo("#s6-sp" + i, { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "sine.in", immediateRender: false }, t + 0.3);
+          });
+          const cproxy = { t: 0 };
+          tl.fromTo(cproxy, { t: 22.0 }, {
+            t: 29.0, duration: 7.0, ease: "none",
+            onUpdate: () => { let n = 0; for (const ft of flipT) if (ft + 0.15 <= cproxy.t) n++; cnt.textContent = n; },
+          }, 22.0);
+          tl.fromTo("#s6-quote", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 25.9);
+          tl.fromTo("#s6-waves", { attr: { transform: "translate(0 0)" } }, { attr: { transform: "translate(-40 0)" }, duration: 11, ease: "none" }, 22.29);
+
+          /* beat 42 */
+          [["s6-gf0", 1180, 780, 0.34, 1010, 892, 0.58, 32.43], ["s6-gf1", 1230, 770, 0.3, 1130, 868, 0.48, 32.8], ["s6-gf2", 1250, 760, 0.3, 1210, 840, 0.42, 33.6]].forEach(([id, x0, y0, s0, x1, y1, s1, t]) => {
+            const g = $(id), inner = g.firstElementChild.firstElementChild;
+            tl.fromTo(g, { opacity: id === "s6-gf2" ? 0 : 1, attr: { transform: `translate(${x0} ${y0})` } }, { opacity: 1, attr: { transform: `translate(${x1} ${y1})` }, duration: 37.2 - t, ease: "sine.out" }, t);
+            tl.fromTo(inner, { attr: { transform: `scale(${-s0} ${s0})` } }, { attr: { transform: `scale(${-s1} ${s1})` }, duration: 37.2 - t, ease: "sine.out" }, t);
+          });
+          tl.fromTo("#s6-plumes", { attr: { transform: "rotate(-2 360 420)" } }, { attr: { transform: "rotate(2 360 420)" }, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 3 }, 32.43);
+
+          /* beat 43 */
+          cardIn("s6-card5", 37.0);
+          tl.fromTo(".s6-photo-bg", { scale: 1.04 }, { scale: 1.12, duration: 11.5, ease: "none" }, 36.35);
+          tl.fromTo("#s6-hl", { attr: { "stroke-dashoffset": 100 } }, { attr: { "stroke-dashoffset": 0 }, duration: 1.1, ease: "power2.inOut" }, 41.6);
+          tl.fromTo("#s6-tag", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 42.3);
+
+          /* beat 44 */
+          cardIn("s6-card6", 47.7);
+          tl.fromTo(cw, { v: 0 }, { v: 0.06, duration: 7.2, ease: "none", onUpdate: layColumn }, 47.05);
+          document.querySelectorAll(".s6-canoe").forEach((c, k) => {
+            const m = c.getAttribute("transform").match(/translate\(([-\d.]+) ([-\d.]+)\)/);
+            tl.fromTo(c, { attr: { transform: `translate(${m[1]} ${m[2]})` } }, { attr: { transform: `translate(${+m[1] + (k % 2 ? 10 : -10)} ${+m[2] - 5})` }, duration: 1.3 + (k % 3) * 0.3, ease: "sine.inOut", yoyo: true, repeat: 5 }, 47.05);
+          });
+          tl.fromTo("#s6-shim6", { attr: { transform: "translate(0 0)" } }, { attr: { transform: "translate(-60 0)" }, duration: 7.2, ease: "none" }, 47.05);
+
+          /* beat 45 */
+          tl.fromTo("#s6-city7", { opacity: 0.35, attr: { transform: "translate(0 110)" } }, { opacity: 1, attr: { transform: "translate(0 0)" }, duration: 4.6, ease: "sine.out" }, 53.5);
+          tl.fromTo("#s6-cityrefl", { opacity: 0 }, { opacity: 0.32, duration: 3.5, ease: "sine.inOut" }, 54.4);
+          tl.fromTo("#s6-shim7", { attr: { transform: "translate(0 0)" } }, { attr: { transform: "translate(70 0)" }, duration: 6.9, ease: "none" }, 53.31);
+          tl.fromTo("#s6-haze", { opacity: 0.55 }, { opacity: 0.25, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 4 }, 53.31);
+          tl.fromTo("#s6-diazb", { attr: { transform: "translate(0 0)" } }, { attr: { transform: "translate(-24 -6)" }, duration: 6.9, ease: "sine.inOut" }, 53.31);
+
+          /* beat 46 */
+          cardIn("s6-card8", 60.1);
+          tl.fromTo("#s6-corarm", { attr: { transform: "rotate(28 906 471)" } }, { attr: { transform: "rotate(0 906 471)" }, duration: 0.9, ease: "power2.inOut" }, 60.5);
+          tl.fromTo("#s6-att0", { attr: { transform: "translate(1440 890)" } }, { attr: { transform: "translate(1530 886)" }, duration: 1.4, ease: "power2.inOut" }, 60.9);
+          tl.fromTo("#s6-att1", { attr: { transform: "translate(1600 880)" } }, { attr: { transform: "translate(1700 876)" }, duration: 1.4, ease: "power2.inOut" }, 61.1);
+          tl.fromTo(".s6-sp8-b", { attr: { transform: "translate(0 0)" } }, { attr: { transform: "translate(0 -4)" }, duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: 4, stagger: 0.3 }, 59.25);
+
+          /* crier cutaway */
+          cardIn("s6-card9", 65.9);
+          tl.fromTo(".s6-arc", { opacity: 0.25, attr: { transform: "translate(0 0)" } }, { opacity: 1, attr: { transform: "translate(22 0)" }, duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: 7, stagger: 0.18 }, 65.4);
+          tl.fromTo("#s6-sun9", { attr: { cy: 720 } }, { attr: { cy: 750 }, duration: 5.1, ease: "none" }, 65.4);
+
+          window.__timelines["seg-06"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

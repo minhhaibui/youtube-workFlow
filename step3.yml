@@ -1,0 +1,156 @@
+- generic [ref=f101e4]:
+  - generic [ref=f101e10]:
+    - generic [ref=f101e12] [cursor=pointer]
+    - button "Hai Bui Minh" [ref=f101e23] [cursor=pointer]:
+      - generic [ref=f101e24]: HM
+  - main [ref=f101e30]:
+    - generic [ref=f101e32]:
+      - main [ref=f101e33]:
+        - region "Current step" [ref=f101e45]:
+          - generic [ref=f101e389]:
+            - generic [ref=f101e390]:
+              - heading "Next, fill out your profile" [level=1] [ref=f101e391]
+              - paragraph [ref=f101e392]: Highlight what you're good at and how you can help clients. What you share here will be visible to them.
+            - generic [ref=f101e394]:
+              - list [ref=f101e397]:
+                - listitem [ref=f101e398]:
+                  - button "About you" [ref=f101e399] [cursor=pointer]
+                - listitem [ref=f101e400]:
+                  - button "Hourly rate" [ref=f101e401] [cursor=pointer]
+                - listitem [ref=f101e402]:
+                  - button "Employment history" [ref=f101e403] [cursor=pointer]
+                - listitem [ref=f101e404]:
+                  - button "Education" [ref=f101e405] [cursor=pointer]
+                - listitem [ref=f101e406]:
+                  - button "Language" [ref=f101e407] [cursor=pointer]
+              - generic [ref=f101e408]:
+                - generic [ref=f101e410]:
+                  - heading "About you" [level=4] [ref=f101e415]
+                  - generic [ref=f101e418]:
+                    - generic [ref=f101e419]:
+                      - generic [ref=f101e422]:
+                        - button "Upload photo" [ref=f101e423] [cursor=pointer]:
+                          - generic [ref=f101e424]: HB
+                        - button [ref=f101e426] [cursor=pointer]
+                      - generic [ref=f101e431]:
+                        - generic [ref=f101e432]: Title *
+                        - generic [ref=f101e433]:
+                          - generic [ref=f101e435]:
+                            - textbox "Title *" [ref=f101e436]:
+                              - /placeholder: "Example: Web, Mobile & Software Dev"
+                              - text: Shopify App Developer | Node.js, React, GraphQL API
+                            - button "Clear Input" [ref=f101e556] [cursor=pointer]
+                          - generic [ref=f101e439]: 19 characters left
+                    - generic [ref=f101e441]:
+                      - generic [ref=f101e442]: Introduction *
+                      - generic [ref=f101e443]:
+                        - textbox "Introduction *" [active] [ref=f101e445]:
+                          - /placeholder: Enter your top skills, experiences, and interests. This is one of the first things clients will see on your profile.
+                          - text: "Shopify app developer with 2.5+ years building and maintaining public Shopify apps at two Shopify app companies: embedded admin apps, theme app extensions and storefront widgets. What I can help you with: - Custom Shopify apps (public or private) with Node.js, React and Polaris - Shopify Admin & Storefront GraphQL API, webhooks, metafields, app proxy - Theme app extensions, Liquid sections and storefront widgets - Fixing bugs and performance issues in existing apps or themes - Backend services and APIs with Node.js or Go, MongoDB or PostgreSQL I write clean, maintainable code, communicate clearly and send short progress updates so you always know where the project stands. Send me your project details and I'll reply with a clear plan and estimate."
+                        - generic [ref=f101e446]: 4242 characters left
+                - generic [ref=f101e449]:
+                  - generic [ref=f101e451]:
+                    - heading "Hourly rate" [level=4] [ref=f101e454]
+                    - paragraph [ref=f101e455]:
+                      - generic [ref=f101e456]:
+                        - text: Clients will see your rate on your profile and in search results. You can adjust it for each job.
+                        - button "Service fees" [ref=f101e457] [cursor=pointer]
+                        - text: vary and will always be shown before you accept a contract.
+                  - generic [ref=f101e459]:
+                    - generic [ref=f101e460]:
+                      - generic [ref=f101e461]: Hourly rate
+                      - generic "Hourly rate in $/hr" [ref=f101e462]:
+                        - textbox "Hourly rate" [ref=f101e466]:
+                          - /placeholder: $0.00
+                          - text: $20.00
+                      - generic [ref=f101e468]: $20.00/hr
+                    - generic [ref=f101e471]:
+                      - generic [ref=f101e472]: Upwork service fee
+                      - generic "Upwork service fee in $/hr" [ref=f101e473]:
+                        - textbox "$0.00" [disabled] [ref=f101e477]: $2.00
+                      - generic [ref=f101e479]: $2.00/hr
+                    - generic [ref=f101e483]:
+                      - generic [ref=f101e484]: Total earnings
+                      - generic "Total earnings in $/hr" [ref=f101e485]:
+                        - textbox "$0.00" [ref=f101e489]: $18.00
+                      - generic [ref=f101e491]: $18.00/hr
+                - generic [ref=f101e494]:
+                  - generic [ref=f101e496]:
+                    - generic [ref=f101e497]:
+                      - heading "Employment history" [level=4] [ref=f101e499]
+                      - button [ref=f101e501] [cursor=pointer]
+                    - paragraph [ref=f101e505]: Add any experience that shows your skills. Freelance projects, past jobs, internships, and volunteer work all count.
+                  - generic [ref=f101e562]:
+                    - generic [ref=f101e564]:
+                      - generic [ref=f101e565]:
+                        - generic [ref=f101e566]: Title
+                        - searchbox "Title" [ref=f101e571]
+                      - generic [ref=f101e574]:
+                        - generic [ref=f101e575]: Company
+                        - searchbox "Company" [ref=f101e580]
+                      - generic [ref=f101e583]:
+                        - generic [ref=f101e585]:
+                          - generic [ref=f101e586]: City
+                          - textbox "City" [ref=f101e589]:
+                            - /placeholder: "Ex: London"
+                        - generic [ref=f101e593]:
+                          - generic [ref=f101e594]: Country
+                          - combobox "Country" [ref=f101e596] [cursor=pointer]:
+                            - generic [ref=f101e597]: Vietnam
+                      - generic [ref=f101e602]:
+                        - generic [ref=f101e604] [cursor=pointer]:
+                          - checkbox "I currently work here" [ref=f101e605]
+                          - generic [ref=f101e607]: I currently work here
+                        - generic [ref=f101e608]:
+                          - generic [ref=f101e609]:
+                            - generic [ref=f101e610]: Start date
+                            - generic [ref=f101e611]:
+                              - generic [ref=f101e612]:
+                                - generic [ref=f101e613]: Month
+                                - combobox "Month" [ref=f101e615] [cursor=pointer]
+                              - generic [ref=f101e621]:
+                                - generic [ref=f101e622]: Year
+                                - combobox "Year" [ref=f101e624] [cursor=pointer]
+                          - generic [ref=f101e630]:
+                            - generic [ref=f101e631]: End date
+                            - generic [ref=f101e632]:
+                              - generic [ref=f101e633]:
+                                - generic [ref=f101e634]: Month
+                                - combobox "Month" [ref=f101e636] [cursor=pointer]
+                              - generic [ref=f101e642]:
+                                - generic [ref=f101e643]: Year
+                                - combobox "Year" [ref=f101e645] [cursor=pointer]
+                      - generic [ref=f101e651]:
+                        - generic [ref=f101e652]: Description (Optional)
+                        - generic [ref=f101e654]:
+                          - textbox "Description (Optional)" [ref=f101e656]:
+                            - /placeholder: ""
+                          - generic [ref=f101e657]:
+                            - paragraph [ref=f101e658]: 1000/1000
+                            - generic [ref=f101e659]: You can enter up to 1000 characters
+                            - generic [ref=f101e660]: 1000 remaining
+                    - button [ref=f101e662] [cursor=pointer]
+                - generic [ref=f101e510]:
+                  - generic [ref=f101e511]:
+                    - heading "Education" [level=4] [ref=f101e513]
+                    - button [ref=f101e515] [cursor=pointer]
+                  - paragraph [ref=f101e519]: This doesn't just have to be a degree. Adding any relevant education helps clients understand your expertise.
+                - generic [ref=f101e522]:
+                  - generic [ref=f101e524]:
+                    - generic [ref=f101e525]:
+                      - heading "Language" [level=4] [ref=f101e527]
+                      - button [ref=f101e529] [cursor=pointer]
+                    - paragraph [ref=f101e533]: Help clients connect with you more easily. English is required, but any level is welcome.
+                  - generic [ref=f101e538]:
+                    - generic [ref=f101e540]:
+                      - generic [ref=f101e541]: Language
+                      - textbox [disabled] [ref=f101e542]: English (required)
+                    - generic [ref=f101e544]:
+                      - generic [ref=f101e545]: Proficiency
+                      - generic [ref=f101e546]: Proficiency
+                      - combobox "Proficiency" [ref=f101e549] [cursor=pointer]:
+                        - generic [ref=f101e550]: My level is
+          - generic [ref=f101e65]: step 3 of 5
+      - generic [ref=f101e68]:
+        - button "Back" [ref=f101e69] [cursor=pointer]
+        - button "Next" [ref=f101e71] [cursor=pointer]

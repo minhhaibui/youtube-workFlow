@@ -1,0 +1,531 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root { position: absolute; inset: 0; overflow: hidden; background: #1b130d; }
+        #root .scene { position: absolute; inset: 0; overflow: hidden; }
+        #root .cam { position: absolute; inset: 0; }
+        #root .cam svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+        #root .ink { stroke: #1b130d; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+        #root .ink3 { stroke: #1b130d; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+        #root .nos { stroke: none; }
+        #s10-s2, #s10-s3, #s10-s5 { opacity: 0; }
+        #s10-card { position: absolute; left: 84px; top: 70px; padding: 16px 34px 14px; background: #F1DFB3;
+          border: 5px solid #1b130d; border-radius: 10px; box-shadow: 8px 8px 0 #1b130d; opacity: 0;
+          font: 700 46px/1 "Cinzel", serif; color: #1b130d; letter-spacing: 0.04em; }
+        #s10-s5 .bg { position: absolute; inset: 0; background: #121212; }
+        #s10-endtext { position: absolute; left: 0; right: 0; top: 196px; text-align: center; opacity: 0;
+          font: 600 42px/1.3 "Playfair Display", serif; color: #ECE5D4; letter-spacing: 0.02em; }
+      </style>
+
+      <div id="root" data-composition-id="seg-10" data-width="1920" data-height="1080">
+
+        <!-- ============ BEAT 72 · top-down map on a table ============ -->
+        <div class="scene" id="s10-s1">
+          <div class="cam" id="s10-cam1">
+            <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="1920" height="1080" fill="#7A4B2B" />
+              <g id="s10-planks"></g>
+              <g transform="rotate(-1.5 960 540)">
+                <rect x="244" y="124" width="1460" height="860" rx="12" fill="#1b130d" opacity="0.35" transform="translate(14 14)" />
+                <rect x="244" y="124" width="1460" height="860" rx="12" fill="#F1DFB3" class="ink" />
+                <path d="M1704 124 L1704 984 L1500 984 L1704 760 Z" fill="#E2C88F" class="nos" />
+                <rect x="274" y="154" width="1400" height="800" rx="6" fill="none" class="ink3" stroke-dasharray="14 10" />
+                <g id="s10-mountains"></g>
+                <!-- lake Texcoco -->
+                <path d="M600 330 C700 250 880 270 980 285 C1120 250 1290 300 1340 390 C1400 480 1360 600 1300 680 C1220 780 1060 790 960 770 C840 800 690 770 620 690 C540 600 520 420 600 330 Z" fill="#3E9BC0" class="ink" />
+                <path d="M1340 390 C1400 480 1360 600 1300 680 C1220 780 1060 790 960 770 C1080 740 1230 690 1280 600 C1320 520 1330 450 1340 390 Z" fill="#2F7FA0" class="nos" />
+                <path d="M690 380 q30 -12 60 0 M1150 360 q30 -12 60 0 M700 640 q30 -12 60 0 M1180 650 q30 -12 60 0" fill="none" stroke="#BFE3EE" stroke-width="4" stroke-linecap="round" />
+                <!-- causeways -->
+                <path d="M960 465 L960 290 M890 520 L610 500 M960 585 L965 768" fill="none" stroke="#1b130d" stroke-width="22" stroke-linecap="round" />
+                <path d="M960 465 L960 290 M890 520 L610 500 M960 585 L965 768" fill="none" stroke="#E9D4A0" stroke-width="12" stroke-linecap="round" />
+                <!-- island city -->
+                <ellipse cx="960" cy="522" rx="98" ry="70" fill="#E9D4A0" class="ink" />
+                <path d="M1058 522 A98 70 0 0 1 960 592 L960 522 Z" fill="#D6BC82" class="nos" />
+                <path d="M890 500 h140 M880 525 h160 M890 550 h140 M925 462 v120 M995 462 v120" fill="none" stroke="#B89A62" stroke-width="3" />
+                <rect x="938" y="496" width="44" height="44" fill="#C8553D" class="ink3" />
+                <rect x="948" y="506" width="24" height="24" fill="#E8B423" class="ink3" />
+                <!-- cartouches -->
+                <rect x="760" y="168" width="400" height="66" rx="8" fill="#0C7A52" class="ink" />
+                <text x="960" y="214" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="34" fill="#F1DFB3">Valley of Mexico</text>
+                <rect x="870" y="600" width="180" height="40" rx="6" fill="#F1DFB3" class="ink3" />
+                <text x="960" y="628" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="20" fill="#1b130d">Tenochtitlan</text>
+                <g id="s10-towns"></g>
+                <!-- compass -->
+                <g transform="translate(1560 860)">
+                  <circle r="46" fill="#F1DFB3" class="ink3" />
+                  <path d="M0 -40 L12 0 L0 40 L-12 0 Z" fill="#E8B423" class="ink3" />
+                  <path d="M0 -40 L12 0 L0 0 Z" fill="#C8553D" class="nos" />
+                </g>
+              </g>
+              <g id="s10-tokens"></g>
+              <g id="s10-spain"></g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- ============ BEAT 73 · sick house, allies on the causeway ============ -->
+        <div class="scene" id="s10-s2">
+          <div class="cam" id="s10-cam2">
+            <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <clipPath id="s10-doorclip"><rect x="1180" y="230" width="480" height="560" /></clipPath>
+              </defs>
+              <rect x="0" y="0" width="1920" height="1080" fill="#6B4630" />
+              <rect x="0" y="0" width="560" height="1080" fill="#5A3A28" />
+              <!-- ceiling beams -->
+              <rect x="0" y="0" width="1920" height="96" fill="#3E281B" class="ink" />
+              <g id="s10-vigas"></g>
+              <!-- doorway view -->
+              <g clip-path="url(#s10-doorclip)">
+                <rect x="1180" y="230" width="480" height="560" fill="#F4C58A" />
+                <path d="M1180 520 L1300 420 L1380 470 L1470 380 L1580 470 L1660 430 L1660 520 Z" fill="#C99A72" class="ink3" />
+                <path d="M1470 380 L1580 470 L1660 430 L1660 520 L1500 520 Z" fill="#B3856A" class="nos" />
+                <path d="M1450 397 L1470 380 L1492 398 L1480 410 L1462 404 Z" fill="#FFF6E6" class="nos" />
+                <rect x="1180" y="520" width="480" height="270" fill="#4FA3C4" />
+                <rect x="1180" y="690" width="480" height="100" fill="#3E8DAE" />
+                <path d="M1560 520 L1580 490 L1600 490 L1620 520 Z M1610 520 L1625 500 L1640 500 L1650 520 Z" fill="#C8553D" class="ink3" />
+                <polygon points="1180,632 1660,594 1660,616 1180,660" fill="#D8B98A" class="ink3" />
+                <g id="s10-march"></g>
+              </g>
+              <rect x="1180" y="230" width="480" height="560" fill="none" class="ink" stroke-width="10" />
+              <rect x="1150" y="196" width="540" height="40" fill="#4A2F20" class="ink" />
+              <!-- light on the floor -->
+              <rect x="0" y="790" width="1920" height="290" fill="#4E3324" />
+              <line x1="0" y1="790" x2="1920" y2="790" class="ink" />
+              <polygon points="1180,790 1660,790 1500,1080 640,1080" fill="#F4C58A" opacity="0.22" />
+              <!-- wall niche + pots -->
+              <rect x="150" y="300" width="230" height="170" rx="8" fill="#3E281B" class="ink" />
+              <ellipse cx="230" cy="430" rx="42" ry="38" fill="#B5603A" class="ink3" />
+              <ellipse cx="315" cy="440" rx="30" ry="28" fill="#C8553D" class="ink3" />
+              <!-- mats -->
+              <g id="s10-mats"></g>
+              <!-- sick figure 1 -->
+              <g transform="translate(240 770)">
+                <ellipse cx="0" cy="40" rx="60" ry="26" fill="#C9A15A" class="ink3" />
+                <circle cx="20" cy="0" r="40" fill="#B67A4B" class="ink" />
+                <path d="M-20 -10 C-10 -45 40 -48 60 -12 C40 -30 0 -30 -20 -10 Z" fill="#1b130d" />
+                <circle cx="8" cy="8" r="4" fill="#9C2F22" /><circle cx="30" cy="-6" r="4" fill="#9C2F22" /><circle cx="36" cy="16" r="4" fill="#9C2F22" />
+                <path d="M2 -6 q8 4 14 0" fill="none" class="ink3" />
+                <path d="M60 -10 C160 -40 420 -40 520 0 C540 40 520 70 470 76 L70 76 C40 60 40 20 60 -10 Z" fill="#0C7A52" class="ink" />
+                <path d="M70 40 C200 50 400 50 500 40 C520 60 510 72 470 76 L70 76 Z" fill="#095E3F" class="nos" />
+                <path d="M160 -24 C170 20 165 50 150 70 M330 -30 C340 10 340 50 330 72" fill="none" class="ink3" />
+              </g>
+              <!-- sick figure 2 -->
+              <g transform="translate(330 930)">
+                <ellipse cx="0" cy="40" rx="60" ry="26" fill="#C9A15A" class="ink3" />
+                <circle cx="20" cy="0" r="38" fill="#C98B5A" class="ink" />
+                <path d="M-18 -10 C-8 -44 40 -46 58 -12 C40 -28 0 -28 -18 -10 Z" fill="#1b130d" />
+                <circle cx="10" cy="10" r="4" fill="#9C2F22" /><circle cx="34" cy="-4" r="4" fill="#9C2F22" />
+                <path d="M4 -4 q8 4 14 0" fill="none" class="ink3" />
+                <path d="M58 -10 C150 -36 380 -36 470 0 C490 36 470 66 430 72 L70 72 C40 56 40 20 58 -10 Z" fill="#C8553D" class="ink" />
+                <path d="M70 38 C190 48 360 48 450 38 C470 58 460 68 430 72 L70 72 Z" fill="#A8432F" class="nos" />
+              </g>
+              <!-- kneeling woman -->
+              <g transform="translate(980 900)">
+                <path d="M-80 0 L-50 -100 L70 -100 L110 0 Z" fill="#2E5E9E" class="ink" />
+                <path d="M30 -100 L70 -100 L110 0 L50 0 Z" fill="#244C80" class="nos" />
+                <path d="M-50 -100 L-40 -220 L40 -220 L62 -100 Z" fill="#F3EDE0" class="ink" />
+                <path d="M-46 -150 L52 -150" stroke="#C8553D" stroke-width="12" />
+                <path d="M10 -220 L40 -220 L62 -100 L24 -100 Z" fill="#DCD3C0" class="nos" />
+                <path d="M-50 -100 L-40 -220 L40 -220 L62 -100 Z" fill="none" class="ink" />
+                <circle cx="-4" cy="-252" r="36" fill="#C98B5A" class="ink" />
+                <path d="M-40 -256 C-36 -300 30 -300 34 -250 C20 -272 -20 -272 -40 -256 Z" fill="#1b130d" />
+                <path d="M30 -250 C46 -220 44 -190 30 -170" fill="none" stroke="#1b130d" stroke-width="12" stroke-linecap="round" />
+                <circle cx="-20" cy="-250" r="4" fill="#1b130d" />
+                <g id="s10-warm">
+                  <path d="M-30 -200 C-80 -190 -120 -170 -150 -140" fill="none" stroke="#1b130d" stroke-width="26" stroke-linecap="round" />
+                  <path d="M-30 -200 C-80 -190 -120 -170 -150 -140" fill="none" stroke="#C98B5A" stroke-width="16" stroke-linecap="round" />
+                  <rect x="-196" y="-158" width="60" height="30" rx="8" fill="#F3EDE0" class="ink3" />
+                </g>
+                <ellipse cx="160" cy="-12" rx="54" ry="18" fill="#B5603A" class="ink3" />
+                <path d="M110 -12 L120 -40 L200 -40 L210 -12 Z" fill="#C8553D" class="ink3" />
+              </g>
+              <rect x="0" y="0" width="1920" height="1080" fill="#1b0f08" opacity="0.18" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- ============ BEAT 74 · gold pyramid on slipping tribute ============ -->
+        <div class="scene" id="s10-s3">
+          <div class="cam" id="s10-cam3">
+            <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="1920" height="1080" fill="#2E3B33" />
+              <rect x="0" y="0" width="560" height="1080" fill="#26322B" />
+              <rect x="1320" y="120" width="380" height="300" rx="10" fill="#3B4A40" class="ink" />
+              <path d="M1340 400 L1510 140 L1680 400 Z" fill="#46594C" class="nos" />
+              <rect x="0" y="560" width="1920" height="520" fill="#8A5A33" />
+              <rect x="0" y="560" width="1920" height="26" fill="#A06A3D" />
+              <line x1="0" y1="560" x2="1920" y2="560" class="ink" />
+              <ellipse cx="960" cy="830" rx="640" ry="150" fill="#A06A3D" />
+              <path d="M200 700 C500 690 700 720 900 712 M1100 960 C1300 950 1500 970 1800 958 M80 1000 C300 990 500 1010 700 1000" fill="none" stroke="#74492A" stroke-width="5" stroke-linecap="round" />
+              <!-- ink pot + quill -->
+              <g transform="translate(330 760)">
+                <ellipse cx="0" cy="40" rx="70" ry="18" fill="#5E3B22" />
+                <path d="M-50 40 L-40 -20 L40 -20 L50 40 Z" fill="#26322B" class="ink" />
+                <rect x="-30" y="-40" width="60" height="22" fill="#1b130d" />
+                <path d="M10 -40 C40 -120 100 -200 160 -240 C120 -170 70 -100 20 -40 Z" fill="#F3EDE0" class="ink3" />
+              </g>
+              <!-- rolled codex -->
+              <g transform="translate(1540 820)">
+                <rect x="-130" y="-30" width="260" height="60" rx="30" fill="#F1DFB3" class="ink" />
+                <ellipse cx="130" cy="0" rx="18" ry="30" fill="#E2C88F" class="ink3" />
+                <rect x="-20" y="-32" width="30" height="64" fill="#C8553D" class="ink3" />
+              </g>
+              <!-- tribute stacks -->
+              <ellipse cx="960" cy="828" rx="250" ry="22" fill="#5E3B22" />
+              <g id="s10-stacks"></g>
+              <g id="s10-slip1">
+                <rect x="1030" y="668" width="130" height="44" rx="16" fill="#C8553D" class="ink" />
+                <path d="M1095 668 v44 M1030 690 h130" fill="none" stroke="#F1DFB3" stroke-width="6" />
+                <rect x="1030" y="668" width="130" height="44" rx="16" fill="none" class="ink" />
+              </g>
+              <g id="s10-slip2">
+                <ellipse cx="900" cy="820" rx="48" ry="30" fill="#9C6B3A" class="ink" />
+                <path d="M880 792 q20 -16 40 0" fill="none" class="ink3" />
+              </g>
+              <!-- pyramid model carried by hands -->
+              <g id="s10-carry">
+                <g id="s10-pyr">
+                  <rect x="740" y="608" width="440" height="30" rx="4" fill="#E8B423" class="ink" />
+                  <g id="s10-tiers"></g>
+                  <rect x="935" y="350" width="50" height="258" fill="#F3CF62" class="ink3" />
+                  <g id="s10-steps"></g>
+                  <rect x="925" y="290" width="70" height="60" fill="#2BB5A8" class="ink" />
+                  <rect x="948" y="314" width="24" height="36" fill="#1b130d" />
+                  <path d="M912 290 L1008 290 L992 262 L928 262 Z" fill="#C8553D" class="ink" />
+                  <path id="s10-crack" d="M992 638 L1004 620 L988 598 L1010 566 L994 536 L1014 504 L1000 470 L1016 440" fill="none" stroke="#1b130d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+                </g>
+                <g id="s10-handL"></g>
+                <g id="s10-handR"></g>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- ============ BEAT 75 · the crier, November 1519 ============ -->
+        <div class="scene" id="s10-s4">
+          <div class="cam" id="s10-cam4">
+            <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="1920" height="640" fill="#F2C27E" />
+              <circle cx="1500" cy="210" r="110" fill="#F8DCA0" class="ink3" />
+              <path d="M680 640 L940 360 L1010 360 L1320 640 Z" fill="#B98A6A" class="ink" />
+              <path d="M975 360 L1010 360 L1320 640 L1080 640 Z" fill="#A2785C" class="nos" />
+              <path d="M915 388 L940 360 L1010 360 L1036 388 L1000 404 L975 390 L950 406 Z" fill="#FFF6E6" class="ink3" />
+              <!-- distant temple -->
+              <g>
+                <path d="M60 640 L130 420 L450 420 L520 640 Z" fill="#C8553D" class="ink" />
+                <path d="M290 420 L450 420 L520 640 L290 640 Z" fill="#A8432F" class="nos" />
+                <path d="M100 560 H480 M115 500 H465 M128 460 H452" fill="none" class="ink3" />
+                <rect x="250" y="420" width="80" height="220" fill="#E2C88F" class="ink3" />
+                <rect x="150" y="350" width="100" height="70" fill="#F1DFB3" class="ink" />
+                <rect x="330" y="350" width="100" height="70" fill="#F1DFB3" class="ink" />
+                <path d="M140 350 L260 350 L240 318 L160 318 Z" fill="#0C7A52" class="ink3" />
+                <path d="M320 350 L440 350 L420 318 L340 318 Z" fill="#E8B423" class="ink3" />
+                <path d="M60 640 L130 420 L450 420 L520 640" fill="none" class="ink" />
+              </g>
+              <!-- plaza -->
+              <rect x="0" y="620" width="1920" height="460" fill="#D9B47C" />
+              <rect x="0" y="900" width="1920" height="180" fill="#C9A066" />
+              <line x1="0" y1="620" x2="1920" y2="620" class="ink" />
+              <path d="M0 700 H1920 M0 800 H1920 M0 900 H1920" fill="none" stroke="#B88E58" stroke-width="4" />
+              <!-- palace wall -->
+              <g>
+                <rect x="1220" y="380" width="720" height="400" fill="#E6C792" class="ink" />
+                <rect x="1220" y="660" width="720" height="120" fill="#CFAE78" class="nos" />
+                <rect x="1220" y="380" width="720" height="44" fill="#B8432F" class="ink" />
+                <g id="s10-fret"></g>
+                <path d="M1220 500 H1920 M1220 580 H1920 M1220 660 H1920 M1330 424 V500 M1480 500 V580 M1620 424 V500 M1760 500 V580 M1400 580 V660 M1700 580 V660 M1840 424 V500" fill="none" stroke="#B89A62" stroke-width="4" />
+                <rect x="1220" y="380" width="720" height="400" fill="none" class="ink" />
+                <circle cx="1300" cy="560" r="12" fill="none" class="ink" />
+                <circle cx="1590" cy="566" r="12" fill="none" class="ink" />
+              </g>
+              <g id="s10-horses"></g>
+              <!-- platform -->
+              <rect x="510" y="700" width="400" height="90" fill="#A79A86" class="ink" />
+              <rect x="510" y="752" width="400" height="38" fill="#8E816D" class="nos" />
+              <path d="M610 700 V790 M710 700 V752 M810 700 V790 M510 752 H910" fill="none" class="ink3" />
+              <rect x="510" y="700" width="400" height="90" fill="none" class="ink" />
+              <!-- crier -->
+              <g transform="translate(705 702)">
+                <rect x="-36" y="-120" width="26" height="118" rx="10" fill="#C98B5A" class="ink" />
+                <rect x="10" y="-120" width="26" height="118" rx="10" fill="#B07443" class="ink" />
+                <path d="M-46 -2 h40 M8 -2 h40" stroke="#5E3B22" stroke-width="10" stroke-linecap="round" />
+                <path d="M-48 -150 L48 -150 L36 -96 L-36 -96 Z" fill="#F3EDE0" class="ink" />
+                <path d="M-16 -100 L16 -100 L10 -60 L-10 -60 Z" fill="#F3EDE0" class="ink3" />
+                <rect x="-46" y="-262" width="92" height="118" rx="20" fill="#C98B5A" class="ink" />
+                <rect x="6" y="-262" width="40" height="118" rx="16" fill="#B07443" class="nos" />
+                <path d="M-46 -262 C-90 -200 -96 -140 -80 -100 L-20 -112 C-30 -170 -20 -230 -10 -262 Z" fill="#E07A2E" class="ink" />
+                <path d="M-82 -104 L-20 -112 L-26 -140 L-86 -134 Z" fill="#C2621F" class="nos" />
+                <circle cx="44" cy="-254" r="14" fill="#E07A2E" class="ink3" />
+                <g id="s10-cryarm">
+                  <path d="M-36 -240 C-80 -230 -120 -214 -150 -198" fill="none" stroke="#1b130d" stroke-width="30" stroke-linecap="round" />
+                  <path d="M-36 -240 C-80 -230 -120 -214 -150 -198" fill="none" stroke="#C98B5A" stroke-width="19" stroke-linecap="round" />
+                  <circle cx="-160" cy="-194" r="16" fill="#C98B5A" class="ink3" />
+                </g>
+                <path d="M34 -240 C70 -220 74 -196 64 -186 C46 -206 30 -250 16 -274" fill="none" stroke="#1b130d" stroke-width="30" stroke-linecap="round" />
+                <path d="M34 -240 C70 -220 74 -196 64 -186 C46 -206 30 -250 16 -274" fill="none" stroke="#B07443" stroke-width="19" stroke-linecap="round" />
+                <circle cx="-2" cy="-304" r="42" fill="#C98B5A" class="ink" />
+                <path d="M-44 -306 C-44 -354 40 -354 40 -306 C24 -330 -28 -330 -44 -306 Z" fill="#1b130d" />
+                <rect x="-44" y="-322" width="86" height="14" fill="#E8B423" class="ink3" />
+                <path d="M30 -322 C50 -380 70 -400 90 -410 C80 -380 66 -350 40 -320 Z" fill="#0C7A52" class="ink3" />
+                <circle cx="-20" cy="-302" r="5" fill="#1b130d" />
+                <ellipse id="s10-mouth" cx="-22" cy="-278" rx="10" ry="9" fill="#5A1E14" class="ink3" />
+                <ellipse cx="12" cy="-276" rx="15" ry="14" fill="#B07443" class="ink3" />
+                <path id="s10-call" d="M-60 -300 q-14 22 0 44 M-80 -312 q-20 34 0 68" fill="none" stroke="#1b130d" stroke-width="5" stroke-linecap="round" />
+              </g>
+              <!-- goods: basket of tortillas, bowl of eggs, fodder -->
+              <g transform="translate(320 790)">
+                <ellipse cx="0" cy="0" rx="110" ry="16" fill="#B88E58" />
+                <path d="M-100 -70 L-80 0 L80 0 L100 -70 Z" fill="#C9A15A" class="ink" />
+                <path d="M-90 -46 H90 M-84 -22 H84 M-50 -70 L-40 0 M0 -70 V0 M50 -70 L40 0" fill="none" stroke="#9C7A3A" stroke-width="4" />
+                <ellipse cx="0" cy="-74" rx="92" ry="16" fill="#F3E3B5" class="ink3" />
+                <ellipse cx="0" cy="-86" rx="86" ry="15" fill="#F7EBC6" class="ink3" />
+                <ellipse cx="0" cy="-98" rx="80" ry="14" fill="#F3E3B5" class="ink3" />
+                <path d="M-100 -70 L-80 0 L80 0 L100 -70 Z" fill="none" class="ink" />
+              </g>
+              <g transform="translate(470 820)">
+                <ellipse cx="0" cy="0" rx="70" ry="12" fill="#B88E58" />
+                <ellipse cx="-24" cy="-50" rx="16" ry="20" fill="#FFF6E6" class="ink3" />
+                <ellipse cx="10" cy="-54" rx="16" ry="20" fill="#F3EDE0" class="ink3" />
+                <ellipse cx="34" cy="-46" rx="15" ry="19" fill="#FFF6E6" class="ink3" />
+                <path d="M-64 -40 C-60 0 60 0 64 -40 Z" fill="#B5603A" class="ink" />
+                <path d="M0 -40 L64 -40 C60 -16 40 -4 0 -2 Z" fill="#96492B" class="nos" />
+                <path d="M-64 -40 C-60 0 60 0 64 -40 Z" fill="none" class="ink" />
+              </g>
+              <g transform="translate(1010 790)">
+                <ellipse cx="0" cy="0" rx="100" ry="14" fill="#B88E58" />
+                <path d="M-80 0 C-90 -60 -60 -120 -20 -140 L20 -140 C60 -120 90 -60 80 0 Z" fill="#B8B04A" class="ink" />
+                <path d="M10 -140 L20 -140 C60 -120 90 -60 80 0 L20 0 Z" fill="#999232" class="nos" />
+                <path d="M-40 -130 L-50 -150 M-10 -138 L-14 -164 M20 -138 L28 -162 M46 -124 L62 -146" fill="none" class="ink3" />
+                <rect x="-82" y="-66" width="164" height="18" fill="#8B5A2B" class="ink3" />
+                <path d="M-80 0 C-90 -60 -60 -120 -20 -140 L20 -140 C60 -120 90 -60 80 0 Z" fill="none" class="ink" />
+              </g>
+              <g id="s10-dust"></g>
+            </svg>
+          </div>
+          <div id="s10-card">November 1519</div>
+        </div>
+
+        <!-- ============ BEAT 76 · end screen ============ -->
+        <div class="scene" id="s10-s5">
+          <div class="cam" id="s10-cam5">
+            <div class="bg"></div>
+            <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="s10-paper" x="0" y="0" width="100%" height="100%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="4" seed="7" />
+                  <feColorMatrix type="matrix" values="0 0 0 0 0.85  0 0 0 0 0.75  0 0 0 0 0.55  0 0 0 0.9 -0.25" />
+                </filter>
+              </defs>
+              <rect x="0" y="0" width="1920" height="1080" filter="url(#s10-paper)" opacity="0.07" />
+            </svg>
+          </div>
+          <div id="s10-endtext">Next: another empire that looked unbeatable</div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const NS = "http://www.w3.org/2000/svg";
+          const INK = "#1b130d";
+          function rng(seed) {
+            return function () {
+              seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+              let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+              t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+              return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+          }
+          const R = rng(1010);
+          const $ = (id) => document.getElementById(id);
+          function add(parentId, html) { $(parentId).insertAdjacentHTML("beforeend", html); }
+
+          // ---------- scene 1 ----------
+          for (let x = 180; x < 1920; x += 190) add("s10-planks", `<line x1="${x}" y1="0" x2="${x}" y2="1080" stroke="#5E3B22" stroke-width="6"/>`);
+          const mts = [[380, 240], [470, 220], [1450, 230], [1540, 250], [330, 820], [420, 850], [1400, 850]];
+          mts.forEach(([x, y]) => add("s10-mountains",
+            `<path d="M${x - 46} ${y + 30} L${x} ${y - 40} L${x + 46} ${y + 30} Z" fill="#B98A6A" class="ink3"/>` +
+            `<path d="M${x} ${y - 40} L${x + 46} ${y + 30} L${x + 6} ${y + 30} Z" fill="#9C7356" class="nos"/>`));
+          const towns = [[560, 300], [1380, 330], [520, 650], [1400, 700], [800, 820], [1160, 820], [1240, 250]];
+          towns.forEach(([x, y]) => add("s10-towns",
+            `<rect x="${x - 14}" y="${y - 6}" width="28" height="20" fill="#E8B423" class="ink3"/>` +
+            `<path d="M${x - 18} ${y - 6} L${x} ${y - 22} L${x + 18} ${y - 6} Z" fill="#C8553D" class="ink3"/>`));
+
+          const plumes = ["#0C7A52", "#C8553D", "#E8B423", "#2E5E9E", "#2BB5A8"];
+          const toks = [];
+          const N = 84;
+          for (let i = 0; i < N; i++) {
+            const a = (i / N) * Math.PI * 2 + (R() - 0.5) * 0.12;
+            const f = 1.0 + R() * 0.32;
+            let px = 960 + Math.cos(a) * 560 * f, py = 520 + Math.sin(a) * 340 * f;
+            px = Math.max(300, Math.min(1640, px)); py = Math.max(250, Math.min(930, py));
+            if (px < 640 && py < 400) continue;
+            const c = plumes[i % plumes.length];
+            const rot = (Math.atan2(520 - py, 960 - px) * 180) / Math.PI + 90;
+            add("s10-tokens",
+              `<g transform="translate(${px.toFixed(1)} ${py.toFixed(1)})"><g class="s10-tok"><g transform="rotate(${rot.toFixed(1)})">` +
+              `<circle r="21" fill="#A86B3C"/><path d="M-21 0 A21 21 0 0 0 21 0 Z" fill="#8A5530"/>` +
+              `<circle r="21" fill="none" class="ink3"/>` +
+              `<line x1="-14" y1="12" x2="-14" y2="-30" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>` +
+              `<circle cx="0" cy="0" r="9" fill="#6B3F22" class="ink3"/>` +
+              `<ellipse cx="0" cy="9" rx="6" ry="9" fill="${c}" class="ink3"/>` +
+              `<circle cx="12" cy="-6" r="8" fill="${c}" class="ink3"/></g></g></g>`);
+            toks.push({ dx: (960 - px) * 0.2, dy: (520 - py) * 0.2 });
+          }
+          const sp = [[380, 260], [430, 250], [405, 300], [455, 295], [360, 315], [480, 340], [420, 350]];
+          sp.forEach(([x, y], i) => add("s10-spain",
+            `<g transform="translate(${x} ${y})"><g class="s10-sp">` +
+            `<line x1="-6" y1="-6" x2="${i % 2 ? 36 : 30}" y2="${i % 2 ? 32 : 40}" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>` +
+            `<line x1="-6" y1="-6" x2="${i % 2 ? 36 : 30}" y2="${i % 2 ? 32 : 40}" stroke="#D5DADE" stroke-width="2.5" stroke-linecap="round"/>` +
+            `<circle r="19" fill="#A3ACB3"/><path d="M-19 0 A19 19 0 0 0 19 0 Z" fill="#7C858C"/><circle r="19" fill="none" class="ink3"/>` +
+            `<ellipse rx="13" ry="9" fill="#E3E7EA" class="ink3"/><line x1="-13" y1="0" x2="13" y2="0" stroke="${INK}" stroke-width="3"/></g></g>`));
+
+          // ---------- scene 2 ----------
+          for (let x = 60; x < 1920; x += 220) add("s10-vigas", `<circle cx="${x}" cy="96" r="24" fill="#5E3B22" class="ink3"/><circle cx="${x}" cy="96" r="10" fill="none" stroke="#3E281B" stroke-width="3"/>`);
+          add("s10-mats", `<rect x="150" y="790" width="760" height="60" rx="14" fill="#C9A15A" class="ink"/>` +
+            `<rect x="240" y="950" width="660" height="56" rx="14" fill="#C9A15A" class="ink"/>`);
+          const banners = ["#0C7A52", "#E8B423", "#C8553D", "#F3EDE0", "#2E5E9E"];
+          for (let i = 0; i < 18; i++) {
+            const x = 960 + i * 50, y = 646 - i * 2.4;
+            let s = `<g transform="translate(${x} ${y})"><rect x="-7" y="-28" width="14" height="24" fill="#8A5530" class="ink3" stroke-width="2"/>` +
+              `<circle cx="0" cy="-34" r="7" fill="#6B3F22" class="ink3" stroke-width="2"/>`;
+            if (i % 3 === 0) s += `<line x1="8" y1="-4" x2="8" y2="-72" stroke="${INK}" stroke-width="3"/><rect x="8" y="-72" width="24" height="18" fill="${banners[(i / 3) % 5]}" class="ink3" stroke-width="2"/>`;
+            else s += `<path d="M-8 -40 L0 -52 L8 -40" fill="${banners[i % 5]}" class="ink3" stroke-width="2"/>`;
+            add("s10-march", s + `</g>`);
+          }
+
+          // ---------- scene 3 ----------
+          const bundle = (x, y, w, h, fill, band) =>
+            `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="${fill}" class="ink"/>` +
+            `<path d="M${x + w / 2} ${y} v${h} M${x} ${y + h / 2} h${w}" fill="none" stroke="${band}" stroke-width="6"/>` +
+            `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="none" class="ink"/>`;
+          add("s10-stacks",
+            bundle(760, 770, 150, 50, "#F0E2C0", "#C8553D") + bundle(770, 720, 140, 50, "#0C7A52", "#E8B423") +
+            bundle(756, 668, 156, 52, "#E8B423", "#0C7A52") + bundle(1020, 755, 150, 65, "#9C6B3A", "#F0E2C0") +
+            bundle(1026, 712, 140, 43, "#F0E2C0", "#2E5E9E"));
+          const tiers = [[780, 1140, 528, 608], [820, 1100, 458, 528], [860, 1060, 398, 458], [895, 1025, 350, 398]];
+          tiers.forEach(([x1, x2, y1, y2]) => {
+            const w = x2 - x1, h = y2 - y1;
+            add("s10-tiers",
+              `<rect x="${x1}" y="${y1}" width="${w}" height="${h}" fill="#E8B423"/>` +
+              `<rect x="${x1 + w * 0.64}" y="${y1}" width="${w * 0.36}" height="${h}" fill="#C38F14"/>` +
+              `<rect x="${x1}" y="${y1}" width="${w}" height="12" fill="#2BB5A8"/>` +
+              `<rect x="${x1}" y="${y1}" width="${w}" height="${h}" fill="none" class="ink"/>`);
+          });
+          for (let y = 362; y < 608; y += 22) add("s10-steps", `<line x1="935" y1="${y}" x2="985" y2="${y}" stroke="${INK}" stroke-width="3"/>`);
+          const hand =
+            `<path d="M690 590 L760 600 L520 80 L430 120 Z" fill="#2B3A55" class="ink"/>` +
+            `<path d="M672 556 L760 596 L742 626 L654 586 Z" fill="#F3EDE0" class="ink3"/>` +
+            `<ellipse cx="748" cy="606" rx="46" ry="36" fill="#E2A374" class="ink"/>` +
+            `<path d="M770 580 C800 578 806 600 790 612 C808 616 806 636 786 638 C800 646 790 664 770 656" fill="#E2A374" class="ink3"/>` +
+            `<ellipse cx="736" cy="574" rx="20" ry="13" fill="#E2A374" class="ink3" transform="rotate(-25 736 574)"/>`;
+          add("s10-handL", `<g id="s10-handLi">${hand}</g>`);
+          add("s10-handR", `<g transform="translate(1920 0) scale(-1 1)"><g id="s10-handRi">${hand}</g></g>`);
+
+          // ---------- scene 4 ----------
+          for (let x = 1240; x < 1920; x += 40) add("s10-fret", `<rect x="${x}" y="394" width="18" height="16" fill="#E8B423" class="ink3" stroke-width="2"/>`);
+          function horse(ox, oy, body, shade, mane, ringX, ringY, k) {
+            return `<g transform="translate(${ox} ${oy})">` +
+              `<g id="s10-tail${k}"><path d="M150 -20 C190 -6 196 50 180 96 C166 66 156 30 140 4 Z" fill="${mane}" class="ink"/></g>` +
+              `<rect x="-60" y="20" width="18" height="104" rx="6" fill="${shade}" class="ink3"/>` +
+              `<rect x="96" y="20" width="18" height="104" rx="6" fill="${shade}" class="ink3"/>` +
+              `<rect x="-34" y="20" width="18" height="104" rx="6" fill="${body}" class="ink3"/>` +
+              `<rect x="122" y="20" width="18" height="104" rx="6" fill="${body}" class="ink3"/>` +
+              `<path d="M-38 116 h26 v10 h-26 Z M118 116 h26 v10 h-26 Z" fill="${INK}"/>` +
+              `<ellipse cx="44" cy="0" rx="118" ry="52" fill="${body}"/>` +
+              `<path d="M-74 10 C-40 52 120 56 160 14 C150 46 100 54 44 52 C-10 52 -60 40 -74 10 Z" fill="${shade}"/>` +
+              `<ellipse cx="44" cy="0" rx="118" ry="52" fill="none" class="ink"/>` +
+              `<rect x="0" y="-50" width="84" height="64" rx="8" fill="#B8432F" class="ink3"/>` +
+              `<rect x="0" y="-50" width="84" height="12" fill="#E8B423" class="nos"/>` +
+              `<g id="s10-head${k}">` +
+              `<path d="M-46 -26 L-96 -116 L-58 -132 L-8 -36 Z" fill="${body}" class="ink"/>` +
+              `<path d="M-58 -132 L-8 -36 L-24 -34 L-70 -120 Z" fill="${mane}" class="ink3"/>` +
+              `<path d="M-96 -116 L-156 -74 C-162 -62 -152 -52 -140 -56 L-78 -84 L-58 -132 Z" fill="${body}" class="ink"/>` +
+              `<path d="M-74 -132 L-66 -158 L-56 -130 Z" fill="${body}" class="ink3"/>` +
+              `<circle cx="-92" cy="-104" r="5" fill="${INK}"/>` +
+              `<path d="M-130 -82 L-96 -110 M-120 -64 L-84 -88" fill="none" stroke="#5E3B22" stroke-width="4"/>` +
+              `<path d="M-140 -60 Q${(ringX - ox - 140) / 2} ${ringY - oy + 40} ${ringX - ox} ${ringY - oy + 10}" fill="none" stroke="#7A5A2E" stroke-width="5" stroke-linecap="round"/>` +
+              `</g></g>`;
+          }
+          add("s10-horses", horse(1440, 664, "#8B5A2B", "#6E4520", "#3E281B", 1300, 560, 1) +
+            horse(1730, 676, "#E2DCCF", "#C2BBAC", "#7C858C", 1590, 566, 2));
+          const motes = [];
+          for (let i = 0; i < 34; i++) {
+            const x = R() * 1920, y = 120 + R() * 740, r = 2 + R() * 4;
+            add("s10-dust", `<circle class="s10-mote" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="#FFF1C9" opacity="${(0.35 + R() * 0.35).toFixed(2)}"/>`);
+            motes.push({ dx: 30 + R() * 50, dy: -20 - R() * 40 });
+          }
+
+          // ================= TIMELINE =================
+          const tl = gsap.timeline({ paused: true });
+
+          // beat 72 — map (fully drawn at t=0), tide closing in
+          tl.fromTo("#s10-cam1", { scale: 1.0 }, { scale: 1.06, duration: 7.5, ease: "none", transformOrigin: "50% 48%" }, 0);
+          gsap.utils.toArray("#s10-tokens .s10-tok").forEach((el, i) => {
+            const d = toks[i];
+            tl.fromTo(el, { x: 0, y: 0 }, { x: d.dx, y: d.dy, duration: 6.4 + (i % 5) * 0.12, ease: "sine.inOut" }, (i % 7) * 0.04);
+          });
+          gsap.utils.toArray("#s10-spain .s10-sp").forEach((el, i) => {
+            tl.fromTo(el, { x: 0, y: 0 }, { x: 18 + i * 2, y: 12 + i, duration: 6.6, ease: "sine.inOut" }, 0);
+          });
+
+          // T1 6.6 → depth zoom into the island → house interior
+          tl.to("#s10-s1", { scale: 1.7, opacity: 0, duration: 0.85, ease: "power2.inOut", transformOrigin: "960px 520px" }, 6.6);
+          tl.fromTo("#s10-s2", { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1, duration: 0.85, ease: "power2.inOut", transformOrigin: "50% 50%" }, 6.6);
+
+          // beat 73
+          tl.fromTo("#s10-cam2", { scale: 1.0, x: 0 }, { scale: 1.05, x: -30, duration: 8.6, ease: "none", transformOrigin: "40% 60%" }, 6.6);
+          tl.fromTo("#s10-march", { x: -260 }, { x: 160, duration: 8.6, ease: "none" }, 6.6);
+          tl.fromTo("#s10-warm", { rotation: 0 }, { rotation: -6, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 5, svgOrigin: "-30 -200" }, 7.0);
+
+          // T2 14.4 → blur-through dissolve to the desk
+          tl.to("#s10-s2", { opacity: 0, filter: "blur(10px)", duration: 0.8, ease: "sine.inOut" }, 14.4);
+          tl.fromTo("#s10-s3", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.8, ease: "sine.inOut" }, 14.4);
+
+          // beat 74
+          tl.fromTo("#s10-cam3", { scale: 1.0 }, { scale: 1.05, duration: 8.3, ease: "none", transformOrigin: "50% 60%" }, 14.4);
+          tl.fromTo("#s10-carry", { y: -270 }, { y: 30, duration: 2.6, ease: "power2.inOut" }, 14.5);
+          tl.fromTo("#s10-handLi", { x: 0, y: 0, opacity: 1 }, { x: -320, y: -260, opacity: 0, duration: 1.3, ease: "power2.inOut" }, 18.2);
+          tl.fromTo("#s10-handRi", { x: 0, y: 0, opacity: 1 }, { x: -320, y: -260, opacity: 0, duration: 1.3, ease: "power2.inOut" }, 18.2);
+          const crack = $("s10-crack");
+          const cl = crack.getTotalLength();
+          tl.fromTo(crack, { strokeDasharray: cl, strokeDashoffset: cl }, { strokeDashoffset: 0, duration: 1.3, ease: "power1.inOut" }, 19.2);
+          tl.fromTo("#s10-slip1", { x: 0, rotation: 0 }, { x: 46, rotation: 7, duration: 2.6, ease: "sine.inOut", svgOrigin: "1160 712" }, 19.6);
+          tl.fromTo("#s10-slip2", { x: 0, y: 0 }, { x: -70, y: 8, duration: 2.4, ease: "sine.inOut" }, 19.8);
+          tl.fromTo("#s10-pyr", { rotation: 0 }, { rotation: 2.4, duration: 2.4, ease: "sine.inOut", svgOrigin: "760 638" }, 20.0);
+
+          // T3 21.92 → eased push to the plaza
+          tl.fromTo("#s10-s3", { x: 0 }, { x: -1920, duration: 0.8, ease: "power2.inOut" }, 21.92);
+          tl.fromTo("#s10-s4", { x: 1920 }, { x: 0, duration: 0.8, ease: "power2.inOut" }, 21.92);
+
+          // beat 75 — callback, frame widens to reveal horses
+          tl.fromTo("#s10-cam4", { scale: 1.3 }, { scale: 1.0, duration: 4.6, ease: "power2.inOut", transformOrigin: "500px 600px" }, 22.7);
+          tl.to("#s10-cam4", { scale: 1.03, duration: 6.0, ease: "none", transformOrigin: "500px 600px" }, 27.3);
+          tl.fromTo("#s10-card", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 23.0);
+          tl.fromTo("#s10-cryarm", { rotation: -8 }, { rotation: 6, duration: 0.95, ease: "sine.inOut", yoyo: true, repeat: 9, svgOrigin: "-36 -240" }, 22.2);
+          tl.fromTo("#s10-call", { opacity: 0.2 }, { opacity: 1, duration: 0.95, ease: "sine.inOut", yoyo: true, repeat: 9 }, 22.2);
+          tl.fromTo("#s10-head1", { rotation: 0 }, { rotation: 4, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 5, svgOrigin: "-30 -30" }, 23.0);
+          tl.fromTo("#s10-head2", { rotation: 0 }, { rotation: -3, duration: 1.9, ease: "sine.inOut", yoyo: true, repeat: 4, svgOrigin: "-30 -30" }, 23.6);
+          tl.fromTo("#s10-tail1", { rotation: 0 }, { rotation: 8, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 7, svgOrigin: "150 -10" }, 22.8);
+          tl.fromTo("#s10-tail2", { rotation: 0 }, { rotation: -7, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 6, svgOrigin: "150 -10" }, 23.3);
+          gsap.utils.toArray("#s10-dust .s10-mote").forEach((el, i) => {
+            tl.fromTo(el, { x: 0, y: 0 }, { x: motes[i].dx, y: motes[i].dy, duration: 11.4, ease: "none" }, 21.92);
+          });
+
+          // T4 32.72 → soft dissolve to end screen
+          tl.fromTo("#s10-s5", { opacity: 0 }, { opacity: 1, duration: 0.85, ease: "sine.inOut" }, 32.72);
+          tl.fromTo("#s10-cam5", { scale: 1.0 }, { scale: 1.02, duration: 6.5, ease: "none", transformOrigin: "50% 50%" }, 33.0);
+          tl.fromTo("#s10-endtext", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "sine.inOut" }, 33.3);
+          tl.to("#s10-endtext", { opacity: 0.98, duration: 4.9, ease: "none" }, 34.6);
+
+          window.__timelines["seg-10"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

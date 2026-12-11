@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block main %}
+<p class="small"><a href="/videos/{{v.id}}">← {{v.title or v.topic}}</a></p>
+<h2>Ảnh của video #{{v.id}}</h2>
+<p class="muted small">{{refs|length}} ảnh gốc · {{scenes|length}} ảnh cảnh{% if missing %} · <span style="color:var(--bad)">{{missing|length}} cảnh còn thiếu: {{missing|join(", ")}}</span>{% endif %}
+  {% if v.draw and v.draw.total %} · 🎨 vẽ tự động {{v.draw.done}}/{{v.draw.total}} ({{v.draw.model}} · {{v.draw.size or "?"}}, ~{{(v.draw.cost * 26000)|round|int}}đ{% if v.draw.tokens %} · {{v.draw.tokens}} token{% endif %}){% endif %}</p>
+
+{% if thumb %}<div class="card"><h3 style="margin-top:0">Thumbnail</h3>
+  <a href="/files/{{v.id}}/thumbnail.jpg" target="_blank"><img src="/files/{{v.id}}/thumbnail.jpg" style="max-width:480px;width:100%;border-radius:8px"></a></div>{% endif %}
+
+{% if refs %}<div class="card"><h3 style="margin-top:0">Ảnh gốc — nhân vật & bối cảnh <span class="small muted">vẽ 1 lần, dùng lại mọi cảnh</span></h3>
+<div class="grid">{% for r in refs %}
+  <div><a href="/files/{{v.id}}/{{r.file}}" target="_blank"><img src="/files/{{v.id}}/{{r.file}}" loading="lazy"></a>
+    <div class="small"><b>{{r.name}}</b> · {{r.scenes}} cảnh<div class="muted">{{r.file}}</div></div></div>
+{% endfor %}</div></div>{% endif %}
+
+<div class="card"><h3 style="margin-top:0">Ảnh cảnh</h3>
+<div class="grid">{% for s in scenes %}
+  <div><a href="/files/{{v.id}}/{{s.file}}" target="_blank"><img src="/files/{{v.id}}/{{s.file}}" loading="lazy"></a>
+    <div class="small"><b>Cảnh {{s.n}}</b>{% if s.start is not none %} · {{(s.start // 60)|int}}:{{'%02d'|format((s.start % 60)|int)}}{% endif %} · {{s.kb}} KB
+      <div class="muted">{{s.text[:110]}}</div></div></div>
+{% else %}<p class="muted">Chưa có ảnh cảnh nào — vẽ ở ô ⑦.</p>{% endfor %}</div></div>
+{% endblock %}

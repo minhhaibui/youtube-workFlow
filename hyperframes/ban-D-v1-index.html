@@ -1,0 +1,1313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600;700&display=block"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --gold: #d4a64a;
+        --purple: #3b1f4a;
+        --parch: #efe3c8;
+        --ink: #1a1220;
+        --crimson: #a33a2a;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #1a1220; }
+      body { font-family: "Inter", sans-serif; color: var(--parch); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #1a1220; }
+      .clip { position: absolute; }
+      .scene { inset: 0; overflow: hidden; background: #1a1220; }
+      .cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      .stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+      .coin { position: absolute; }
+      .coin svg { display: block; width: 100%; height: 100%; overflow: visible; }
+      .dr { stroke-dasharray: 1; stroke-dashoffset: 1; }
+      .t { position: absolute; white-space: nowrap; }
+      .kicker { font: 600 24px/1 "Inter", sans-serif; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
+      .disp { font-family: "Cinzel", serif; font-weight: 700; color: var(--parch); }
+      .gold { color: var(--gold); }
+      .num { font-family: "Cinzel", serif; font-weight: 900; color: var(--gold); text-shadow: 0 4px 24px rgba(212, 166, 74, 0.35); font-variant-numeric: tabular-nums; }
+      .sub { font: 500 28px/1.3 "Inter", sans-serif; color: rgba(239, 227, 200, 0.85); }
+      .ctr { transform: translateX(-50%); text-align: center; }
+      .card { background: rgba(26, 18, 32, 0.82); border: 1px solid rgba(212, 166, 74, 0.45); border-radius: 10px; padding: 18px 28px; }
+
+      /* word morph (scene 1) */
+      .word { position: absolute; left: 1010px; display: flex; }
+      .slot { position: relative; width: 106px; height: 150px; perspective: 700px; }
+      .slot span { position: absolute; inset: 0; text-align: center; font: 700 128px/150px "Cinzel", serif; backface-visibility: hidden; }
+      .slot .a { color: var(--parch); }
+      .slot .b { color: var(--gold); text-shadow: 0 0 30px rgba(212, 166, 74, 0.45); }
+
+      /* static film look */
+      .vignette { position: absolute; inset: 0; z-index: 50; pointer-events: none;
+        background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 58%, rgba(14,6,20,0.55) 100%); }
+      .grain { position: absolute; inset: 0; z-index: 51; pointer-events: none; opacity: 0.06; mix-blend-mode: overlay; }
+
+      /* title hook */
+      .title-card { inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+        background: radial-gradient(ellipse at 50% 48%, rgba(20,10,28,0.8) 0%, rgba(20,10,28,0.55) 45%, rgba(20,10,28,0) 80%); }
+      .title-kicker { font: 600 26px/1 "Inter", sans-serif; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); margin-bottom: 26px; }
+      .title-main { font: 700 92px/1.08 "Cinzel", serif; color: var(--parch); text-shadow: 0 6px 30px rgba(0,0,0,0.6); }
+      .title-main em { font-style: normal; color: var(--gold); }
+      .title-rule { width: 520px; height: 3px; margin-top: 30px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+
+      /* captions */
+      .cap { z-index: 70; left: 160px; width: 1600px; bottom: 56px; text-align: center; }
+      .cap span { display: inline-block; max-width: 1600px; padding: 12px 28px 14px; border-radius: 10px; background: rgba(14, 8, 18, 0.7);
+        font: 600 40px/1.3 "Inter", sans-serif; color: #fbf6ea; text-shadow: 0 2px 6px rgba(0,0,0,0.5); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="92.12" data-width="1920" data-height="1080">
+      <audio id="voice" src="assets/voice.mp3" data-start="0" data-duration="92.12" data-volume="1" data-track-index="0"></audio>
+
+      <!-- Shared vector library (all art is drawn in code) -->
+      <svg id="lib" width="0" height="0" style="position: absolute; left: 0; top: 0" aria-hidden="true">
+        <defs>
+          <radialGradient id="gGold" cx="38%" cy="32%" r="75%">
+            <stop offset="0" stop-color="#fff1c2" /><stop offset=".25" stop-color="#f0cd72" /><stop offset=".6" stop-color="#d4a64a" /><stop offset=".85" stop-color="#a8741f" /><stop offset="1" stop-color="#7a4c10" />
+          </radialGradient>
+          <radialGradient id="gField" cx="40%" cy="35%" r="80%">
+            <stop offset="0" stop-color="#f3d27f" /><stop offset=".5" stop-color="#d9ae52" /><stop offset="1" stop-color="#b8862e" />
+          </radialGradient>
+          <linearGradient id="gRelief" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fbe39a" /><stop offset=".45" stop-color="#d4a64a" /><stop offset="1" stop-color="#9c6a1c" />
+          </linearGradient>
+          <linearGradient id="gShine" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset=".5" stop-color="#fff" stop-opacity=".8" /><stop offset="1" stop-color="#fff" stop-opacity="0" />
+          </linearGradient>
+          <radialGradient id="gNimbus" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#f6dc8c" /><stop offset=".7" stop-color="#d4a64a" /><stop offset="1" stop-color="#b8862e" />
+          </radialGradient>
+          <radialGradient id="gBgPurple" cx="50%" cy="45%" r="75%">
+            <stop offset="0" stop-color="#4c2a5e" /><stop offset=".55" stop-color="#2a1636" /><stop offset="1" stop-color="#140c1a" />
+          </radialGradient>
+          <radialGradient id="gBgWarm" cx="50%" cy="40%" r="80%">
+            <stop offset="0" stop-color="#5a3050" /><stop offset=".6" stop-color="#2a1636" /><stop offset="1" stop-color="#120a18" />
+          </radialGradient>
+          <linearGradient id="gSkyDusk" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#140c1c" /><stop offset=".45" stop-color="#3b1f4a" /><stop offset=".78" stop-color="#7a3f5c" /><stop offset="1" stop-color="#c9804a" />
+          </linearGradient>
+          <linearGradient id="gSkyFire" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1a0a12" /><stop offset=".5" stop-color="#5a1a22" /><stop offset=".82" stop-color="#b4472a" /><stop offset="1" stop-color="#e0883a" />
+          </linearGradient>
+          <linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#07050c" /><stop offset=".6" stop-color="#1a1030" /><stop offset="1" stop-color="#3b1f4a" />
+          </linearGradient>
+          <linearGradient id="gCamp" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1e0f22" /><stop offset=".55" stop-color="#5a2438" /><stop offset="1" stop-color="#b8603a" />
+          </linearGradient>
+          <linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2a1838" /><stop offset="1" stop-color="#0e0816" />
+          </linearGradient>
+          <linearGradient id="gBronze" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c79a55" /><stop offset=".45" stop-color="#8a6a3a" /><stop offset="1" stop-color="#4a3420" />
+          </linearGradient>
+          <linearGradient id="gGauge" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="#6d6258" /><stop offset=".5" stop-color="#a07a3c" /><stop offset="1" stop-color="#f0cd72" />
+          </linearGradient>
+          <filter id="fBlur20" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="20" /></filter>
+          <filter id="fBlur8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" /></filter>
+          <clipPath id="coinClip"><circle r="190" /></clipPath>
+          <clipPath id="fieldCircle"><circle r="156" /></clipPath>
+          <clipPath id="fieldCut"><rect x="-160" y="-170" width="320" height="295" /></clipPath>
+          <path id="coinTP" d="M -114.7 80.3 A 140 140 0 1 1 114.7 80.3" />
+
+          <!-- The hero: a gold solidus -->
+          <g id="coinArt">
+            <circle r="196" fill="#6e4510" />
+            <circle r="190" fill="url(#gGold)" />
+            <circle r="177" fill="none" stroke="#9c6a1c" stroke-width="2" opacity=".7" />
+            <circle r="168" fill="none" stroke="#fbe7a6" stroke-width="7" stroke-dasharray="0 15.08" stroke-linecap="round" opacity=".9" />
+            <circle r="158" fill="url(#gField)" />
+            <text font-family="Cinzel" font-weight="700" font-size="24" letter-spacing="3" fill="#fbe7a6" opacity=".55" transform="translate(1 1)"><textPath href="#coinTP" startOffset="50%" text-anchor="middle">D N CONSTANTINVS P F AVG</textPath></text>
+            <text font-family="Cinzel" font-weight="700" font-size="24" letter-spacing="3" fill="#7a4c10"><textPath href="#coinTP" startOffset="50%" text-anchor="middle">D N CONSTANTINVS P F AVG</textPath></text>
+            <g clip-path="url(#fieldCircle)">
+              <g clip-path="url(#fieldCut)">
+                <path d="M -105 118 C -100 80, -70 62, -48 55 C -44 40, -52 20, -60 0 C -72 -30, -66 -70, -40 -92 C -15 -112, 30 -110, 50 -88 C 60 -76, 62 -62, 60 -50 L 64 -40 C 66 -34, 64 -30, 72 -18 L 76 -10 C 72 -6, 66 -6, 62 -4 C 64 0, 66 4, 62 8 C 66 12, 64 16, 60 18 C 60 28, 58 36, 48 42 C 38 46, 28 46, 22 50 C 22 60, 30 66, 44 72 C 70 84, 96 98, 105 118 Z" fill="#8a5a14" transform="translate(3 3)" opacity=".6" />
+                <path d="M -105 118 C -100 80, -70 62, -48 55 C -44 40, -52 20, -60 0 C -72 -30, -66 -70, -40 -92 C -15 -112, 30 -110, 50 -88 C 60 -76, 62 -62, 60 -50 L 64 -40 C 66 -34, 64 -30, 72 -18 L 76 -10 C 72 -6, 66 -6, 62 -4 C 64 0, 66 4, 62 8 C 66 12, 64 16, 60 18 C 60 28, 58 36, 48 42 C 38 46, 28 46, 22 50 C 22 60, 30 66, 44 72 C 70 84, 96 98, 105 118 Z" fill="url(#gRelief)" stroke="#fbe7a6" stroke-width="1.5" stroke-opacity=".6" />
+                <path d="M -62 -52 C -30 -64, 20 -70, 56 -62" fill="none" stroke="#7a4c10" stroke-width="9" stroke-linecap="round" />
+                <path d="M -62 -52 C -30 -64, 20 -70, 56 -62" fill="none" stroke="#fbe7a6" stroke-width="7" stroke-dasharray="0 11" stroke-linecap="round" />
+                <path d="M -62 -52 C -80 -44, -86 -30, -92 -14 M -62 -50 C -74 -36, -76 -24, -80 -6" fill="none" stroke="#8a5a14" stroke-width="4" stroke-linecap="round" />
+                <path d="M 40 -38 q 6 -4 13 0" fill="none" stroke="#7a4c10" stroke-width="3" stroke-linecap="round" />
+                <path d="M -8 -32 c -10 0 -14 12 -6 20 c 4 4 9 2 9 -3" fill="none" stroke="#7a4c10" stroke-width="3" />
+                <path d="M -40 -80 c 8 -6 16 -6 22 0 M -52 -60 c 6 -6 14 -6 18 0 M -56 -30 c 5 -5 11 -5 15 0" fill="none" stroke="#9c6a1c" stroke-width="3" stroke-linecap="round" />
+                <path d="M -84 100 C -44 76, 10 76, 56 96 M -70 112 C -30 94, 20 94, 70 112" fill="none" stroke="#8a5a14" stroke-width="3" />
+                <circle cx="-38" cy="84" r="8" fill="#fbe7a6" stroke="#8a5a14" stroke-width="2" />
+              </g>
+            </g>
+            <path d="M -112 128 L 112 128" stroke="#8a5a14" stroke-width="3" />
+            <text y="157" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="22" letter-spacing="4" fill="#7a4c10">CONOB</text>
+          </g>
+
+          <!-- Constantinople skyline layers (1920 wide, ground at y=780) -->
+          <g id="cityFar" fill="#4a2a58">
+            <path d="M 0 700 C 200 640, 380 620, 560 650 C 760 690, 900 610, 1100 630 C 1300 650, 1500 600, 1700 630 C 1800 645, 1880 660, 1920 670 L 1920 790 L 0 790 Z" />
+            <path d="M 180 652 a 34 28 0 0 1 68 0 Z M 420 640 a 26 22 0 0 1 52 0 Z M 1260 628 a 30 26 0 0 1 60 0 Z M 1560 620 a 36 30 0 0 1 72 0 Z M 1760 640 a 24 20 0 0 1 48 0 Z" />
+          </g>
+          <g id="cityMid">
+            <g id="cityHouses"></g>
+            <g fill="#2a1736">
+              <rect x="700" y="650" width="70" height="130" /><rect x="1150" y="650" width="70" height="130" />
+              <rect x="770" y="590" width="380" height="190" />
+              <rect x="745" y="560" width="34" height="220" /><rect x="1141" y="560" width="34" height="220" />
+              <path d="M 745 560 L 762 536 L 779 560 Z M 1141 560 L 1158 536 L 1175 560 Z" />
+              <path d="M 780 592 A 72 56 0 0 1 924 592 Z M 996 592 A 72 56 0 0 1 1140 592 Z" />
+              <rect x="860" y="546" width="200" height="48" />
+              <path d="M 852 550 A 108 92 0 0 1 1068 550 Z" />
+              <rect x="957" y="436" width="6" height="24" /><rect x="949" y="444" width="22" height="5" />
+              <rect x="500" y="662" width="140" height="118" />
+              <path d="M 522 664 A 48 40 0 0 1 618 664 Z" />
+              <rect x="1318" y="480" width="24" height="300" /><rect x="1308" y="468" width="44" height="14" />
+              <path d="M 1322 468 L 1330 430 L 1338 468 Z" />
+              <ellipse cx="660" cy="700" rx="10" ry="46" /><ellipse cx="682" cy="712" rx="8" ry="36" /><ellipse cx="1250" cy="700" rx="10" ry="48" /><ellipse cx="1275" cy="715" rx="8" ry="34" />
+            </g>
+            <g id="hsWindows" fill="#f0cd72" opacity=".75"></g>
+          </g>
+        </defs>
+      </svg>
+
+      <!-- 1 · "soldier" comes from a coin -->
+      <div id="s1" class="clip scene" data-start="0" data-duration="7.367" data-track-index="1" style="z-index: 1">
+        <div class="cam">
+          <svg class="stage" viewBox="0 0 1920 1080">
+            <rect width="1920" height="1080" fill="url(#gBgPurple)" />
+            <g id="s1rose" fill="none" stroke="#d4a64a" stroke-width="1.5" opacity=".13"></g>
+            <g id="s1dust" fill="#f0cd72"></g>
+            <path id="s1link" class="dr" pathLength="1" d="M 850 560 C 900 640, 950 650, 1000 640" fill="none" stroke="#d4a64a" stroke-width="3" stroke-dasharray="1" />
+            <g id="s1arrow" opacity="0">
+              <path class="dr" pathLength="1" d="M 1346 548 L 1346 470" stroke="#d4a64a" stroke-width="5" stroke-linecap="round" fill="none" />
+              <path d="M 1331 486 L 1346 462 L 1361 486" stroke="#d4a64a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            </g>
+          </svg>
+          <div id="coin1" class="coin" style="left: 660px; top: 200px; width: 600px; height: 600px"></div>
+          <div id="s1lbl1" class="t kicker" style="left: 1016px; top: 196px">In English</div>
+          <div id="w1" class="word" style="top: 232px"></div>
+          <div id="s1gloss" class="t sub" style="left: 1016px; top: 392px; font-style: italic">via Old French <b>soudier</b> — “one paid in solidi”</div>
+          <div id="w2" class="word" style="top: 560px"></div>
+          <div id="s1lbl2" class="t kicker" style="left: 1016px; top: 728px">Latin · the gold coin</div>
+        </div>
+      </div>
+
+      <!-- 2 · A gold one -->
+      <div id="s2" class="clip scene" data-start="6.567" data-duration="1.866" data-track-index="2" style="z-index: 2">
+        <div class="cam">
+          <svg class="stage" viewBox="0 0 1920 1080">
+            <rect width="1920" height="1080" fill="url(#gBgWarm)" />
+            <circle cx="960" cy="470" r="420" fill="#d4a64a" opacity=".22" filter="url(#fBlur20)" />
+            <g id="s2rays" fill="#f0cd72" opacity=".16"></g>
+            <g id="s2spark" fill="#fff4cf"></g>
+          </svg>
+          <div id="coin2" class="coin" style="left: 660px; top: 200px; width: 600px; height: 600px"></div>
+          <div id="s2lbl" class="t kicker ctr" style="left: 960px; top: 90px; font-size: 30px">The solidus · 4.5 g of gold</div>
+        </div>
+      </div>
+
+      <!-- 3 · follow that coin -->
+      <div id="s3" class="clip scene" data-start="7.633" data-duration="10.067" data-track-index="1" style="z-index: 3">
+        <div class="cam">
+          <svg class="stage" viewBox="0 0 1920 1080">
+            <rect width="1920" height="1080" fill="url(#gSkyDusk)" />
+            <g id="s3stars" fill="#efe3c8"></g>
+            <circle cx="1480" cy="560" r="260" fill="#f0cd72" opacity=".25" filter="url(#fBlur20)" />
+            <circle id="s3sun" cx="1480" cy="560" r="115" fill="#f0cd72" opacity=".85" />
+            <g id="s3far"><use href="#cityFar" /></g>
+            <g id="s3mid"><use href="#cityMid" /></g>
+            <g id="s3walls"></g>
+            <rect x="0" y="785" width="1920" height="295" fill="url(#gSea)" />
+            <g id="s3waves" stroke="#d4a64a" stroke-width="2" opacity=".28" stroke-linecap="round"></g>
+            <path id="s3path" d="M 220 300 C 480 90, 760 110, 960 330" fill="none" stroke="none" />
+            <path id="s3trail" class="dr" pathLength="1" d="M 220 300 C 480 90, 760 110, 960 330" fill="none" stroke="#f0cd72" stroke-width="4" stroke-linecap="round" opacity=".8" />
+            <rect id="s3doom" width="1920" height="1080" fill="#3a0a14" opacity="0" style="mix-blend-mode: multiply" />
+          </svg>
+          <div id="coin3" class="coin" style="left: 660px; top: 200px; width: 600px; height: 600px"></div>
+          <div id="s3k1" class="t kicker" style="left: 120px; top: 96px">Follow the coin…</div>
+          <div id="s3k2" class="t disp" style="left: 120px; top: 136px; font-size: 54px">…to what brought it all down</div>
+        </div>
+      </div>
+
+      <!-- 4 · But first: rewind -->
+      <div id="s4" class="clip scene" data-start="16.9" data-duration="4.0" data-track-index="2" style="z-index: 4">
+        <div class="cam">
+          <svg class="stage" viewBox="0 0 1920 1080">
+            <rect width="1920" height="1080" fill="url(#gBgPurple)" />
+            <g id="rib"></g>
+            <path d="M 960 380 L 960 650" stroke="#f0cd72" stroke-width="4" />
+            <path d="M 940 372 L 980 372 L 960 402 Z" fill="#f0cd72" />
+            <circle cx="960" cy="340" r="26" fill="url(#gGold)" stroke="#7a4c10" stroke-width="3" />
+          </svg>
+          <div id="s4k" class="t kicker ctr" style="left: 960px; top: 150px">◀◀ Rewind</div>
+          <div id="s4h" class="t disp ctr" style="left: 960px; top: 196px; font-size: 64px">But first — how good was it?</div>
+          <div id="s4yr" class="t num ctr" style="left: 960px; top: 690px; font-size: 76px">AD <span id="s4n">1453</span></div>
+        </div>
+      </div>
+
+      <!-- 5 · 312, Constantine, 72 to the pound -->
+      <div id="s5" class="clip scene" data-start="20.1" data-duration="9.3" data-track-index="1" style="z-index: 5">
+        <div class="cam">
+          <svg class="stage" viewBox="0 0 1920 1080">
+            <rect width="1920" height="1080" fill="url(#gBgWarm)" />
+            <g id="s5A">
+              <g id="s5fig"></g>
+              <circle id="s5flash" cx="1180" cy="676" r="160" fill="#fff4cf" opacity="0" filter="url(#fBlur8)" />
+              <path d="M 1040 690 L 1320 690 L 1300 720 L 1230 730 L 1250 820 L 1110 820 L 1130 730 L 1060 720 Z" fill="#2a2230" stroke="#d4a64a" stroke-width="2" stroke-opacity=".6" />
+              <ellipse id="s5blank" cx="1180" cy="682" rx="70" ry="13" fill="url(#gGold)" stroke="#7a4c10" stroke-width="2" />
+              <g id="s5ham">
+                <rect x="1200" y="592" width="310" height="18" rx="8" fill="#6b4a2a" stroke="#1a1220" stroke-width="2" />
+                <rect x="1140" y="560" width="90" height="82" rx="8" fill="#4a4250" stroke="#1a1220" stroke-width="3" />
+                <rect x="1140" y="560" width="90" height="16" rx="6" fill="#6d6572" />
+              </g>
+            </g>
+            <g id="s5B" opacity="0">
+              <path d="M 300 470 L 560 470 L 600 520 L 260 520 Z" fill="#f3d27f" stroke="#7a4c10" stroke-width="2" />
+              <path d="M 260 520 L 600 520 L 600 610 L 260 610 Z" fill="url(#gRelief)" stroke="#7a4c10" stroke-width="2" />
+              <text x="430" y="578" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="34" fill="#7a4c10" letter-spacing="6">LIBRA</text>
+              <text x="780" y="560" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="120" fill="#d4a64a">=</text>
+              <g id="s5grid"></g>
+            </g>
+          </svg>
+          <div id="s5date" class="t" style="left: 120px; top: 96px">
+            <div class="kicker">Around</div>
+            <div class="num" style="font-size: 120px; line-height: 1.05">AD <span id="s5n">250</span></div>
+            <div class="sub">Constantine the Great</div>
+          </div>
+          <div id="s5lbl" class="t kicker ctr" style="left: 1180px; top: 572px">The gold solidus</div>
+          <div id="coin5" class="coin" style="left: 1010px; top: 200px; width: 340px; height: 340px"></div>
+          <div id="s5cnt" class="t ctr" style="left: 1350px; top: 110px; text-align: center">
+            <span class="num" style="font-size: 130px"><span id="s5n72">0</span></span>
+            <span class="disp" style="font-size: 48px"> coins</span>
+          </div>
+          <div id="s5ing" class="t ctr" style="left: 430px; top: 650px">
+            <div class="disp" style="font-size: 44px">1 Roman pound</div>
+            <div class="sub">≈ 327 g of gold · about 0.72 lb</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 · it holds ~700 years -->
+      <div id="s6" class="clip scene" data-start="28.6" data-duration="4.767" data-track-index="2" style="z-index: 6">
+        <div class="cam">
+          <svg class="stage" viewBox="0 0 1920 1080">
+            <rect width="1920" height="1080" fill="url(#gBgPurple)" />
+            <g class="chart" id="s6chart"></g>
+            <rect id="s6bar" x="260" y="222" width="1243.6" height="22" rx="11" fill="#d4a64a" />
+            <path id="s6line" class="dr" pathLength="1" d="M 260 337.6 L 1526.7 337.6" stroke="#f0cd72" stroke-width="7" stroke-linecap="round" fill="none" />
+            <path id="s6path" d="M 260 304 L 1526.7 304" fill="none" stroke="none" />
+            <g id="s6coin"><use href="#coinArt" transform="scale(.17)" /></g>
+          </svg>
+          <div id="s6k" class="t kicker" style="left: 120px; top: 70px">Gold content of the solidus</div>
+          <div id="s6cnt" class="t ctr" style="left: 882px; top: 104px"><span class="num" style="font-size: 84px">~<span id="s6n">0</span></span><span class="disp" style="font-size: 48px"> years</span></div>
+        </div>
+      </div>
+
+      <!-- 7 · the real superpower: map + trade -->
+      <div id="s7" class="clip scene" data-start="32.567" data-duration="5.733" data-track-index="1" style="z-index: 7">
+        <div class="cam" style="transform-origin: 1075px 360px">
+          <svg class="stage" viewBox="0 0 1920 1080">
+            <rect width="1920" height="1080" fill="#d9c9a6" />
+            <g transform="translate(96 20) scale(.9)">
+              <g id="m7"></g>
+              <g id="s7routes" fill="none" stroke="#d4a64a" stroke-width="4" stroke-linecap="round"></g>
+              <g id="s7coins"></g>
+              <g id="s7cities"></g>
+            </g>
+          </svg>
+          <div id="s7card" class="t card" style="left: 110px; top: 740px">
+            <div class="kicker">The empire's superpower</div>
+            <div class="disp" style="font-size: 50px; margin-top: 10px">The dollar of the Middle Ages</div>
+          </div>
+          <div id="s7yr" class="t card" style="left: 1450px; top: 690px; text-align: center; width: 360px">
+            <div class="kicker" style="font-size: 18px">Imperial territory</div>
+            <div class="num" style="font-size: 64px">AD <span id="s7n">867</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 · Basil II, ~90 tonnes -->
+      <div id="s8" class="clip scene" data-start="37.5" data-duration="6.3" data-track-index="2" style="z-index: 8">
+        <div class="cam">
+          <svg class="stage" viewBox="0 0 1920 1080">
+            <rect width="1920" height="1080" fill="url(#gBgWarm)" />
+            <path id="s8arch" class="dr" pathLength="1" d="M 900 800 L 900 400 A 350 330 0 0 1 1600 400 L 1600 800" fill="none" stroke="#d4a64a" stroke-width="5" />
+            <path id="s8arch2" class="dr" pathLength="1" d="M 930 800 L 930 405 A 320 300 0 0 1 1570 405 L 1570 800" fill="none" stroke="#d4a64a" stroke-width="2" opacity=".5" />
+            <g id="s8fig"></g>
+            <path id="s8mound" d="M 880 800 C 990 720, 1110 480, 1250 470 C 1390 480, 1510 720, 1620 800 Z" fill="url(#gRelief)" />
+            <g id="s8pile"></g>
+            <rect x="0" y="800" width="1920" height="280" fill="#140c1a" opacity=".6" />
+          </svg>
+          <div id="s8lbl" class="t ctr" style="left: 430px; top: 820px; text-align: center">
+            <div class="disp" style="font-size: 44px">Basil II</div>
+            <div class="kicker" style="font-size: 20px; margin-top: 6px">Emperor · died 1025</div>
+          </div>
+          <div id="s8cnt" class="t ctr" style="left: 1250px; top: 150px; text-align: center">
+            <div class="kicker">AD 1025 · the treasury</div>
+            <div><span class="num" style="font-size: 120px">~<span id="s8n">0</span></span><span class="disp" style="font-size: 56px"> tonnes</span></div>
+            <div class="sub">of gold · about 200,000 lb</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9 · then it slips -->
+      <div id="s9" class="clip scene" data-start="43.0" data-duration="3.033" data-track-index="1" style="z-index: 9">
+        <div class="cam">
+          <svg class="stage" viewBox="0 0 1920 1080">
+            <rect width="1920" height="1080" fill="url(#gBgPurple)" />
+            <g class="chart" id="s9chart"></g>
+            <rect x="260" y="222" width="1243.6" height="22" rx="11" fill="#d4a64a" opacity=".45" />
+            <path d="M 260 337.6 L 1526.7 337.6" stroke="#f0cd72" stroke-width="7" stroke-linecap="round" fill="none" />
+            <path id="s9line" class="dr" pathLength="1" d="M 1526.7 337.6 C 1560 337.6, 1580 350, 1600 420 C 1620 500, 1640 620, 1660 700" stroke="#c0503a" stroke-width="7" stroke-linecap="round" fill="none" />
+            <path id="s9path" d="M 1526.7 304 C 1570 304, 1600 330, 1628 410 C 1648 490, 1664 610, 1690 700" fill="none" stroke="none" />
+            <g id="s9coin"><use href="#coinArt" transform="scale(.17)" /></g>
+          </svg>
+          <div id="s9k" class="t disp" style="left: 120px; top: 110px; font-size: 64px">Then… it slips.</div>
+        </div>
+      </div>
+
+      <!-- 10 · purity 87.5% -> 33% -->
+      <div id="s10" class="clip scene" data-start="45.233" data-duration="8.634" data-track-index="2" style="z-index: 10">
+        <div class="cam">
+          <svg class="stage" viewBox="0 0 1920 1080">
+            <rect width="1920" height="1080" fill="url(#gBgPurple)" />
+            <circle cx="520" cy="440" r="300" fill="#d4a64a" opacity=".15" filter="url(#fBlur20)" id="s10glow" />
+            <path d="M 1080 600 A 300 300 0 0 1 1680 600" fill="none" stroke="url(#gGauge)" stroke-width="38" />
+            <g id="s10ticks" stroke="#efe3c8" stroke-width="3" opacity=".7"></g>
+            <g id="s10tlabels" font-family="Inter" font-weight="600" font-size="22" fill="#efe3c8" text-anchor="middle" opacity=".8"></g>
+            <path id="s10mark" d="M 0 -352 L -12 -374 L 12 -374 Z" fill="#f0cd72" opacity="0" />
+            <g id="s10needle">
+              <path d="M -11 0 L 0 -272 L 11 0 Z" fill="#efe3c8" />
+              <circle r="26" fill="#d4a64a" stroke="#1a1220" stroke-width="4" />
+            </g>
+            <rect x="310" y="730" width="420" height="26" rx="6" fill="#7c756a" />
+            <rect id="s10fill" x="310" y="730" width="420" height="26" rx="6" fill="#d4a64a" />
+          </svg>
+          <div id="coin10" class="coin" style="left: 300px; top: 220px; width: 440px; height: 440px"></div>
+          <div class="t" style="left: 310px; top: 768px; width: 420px">
+            <span class="kicker" style="font-size: 18px">■ gold</span>
+            <span class="kicker" style="font-size: 18px; color: #a39a8c; float: right">silver &amp; copper ■</span>
+          </div>
+          <div id="s10k" class="t kicker ctr" style="left: 1380px; top: 120px">Gold content of the coin</div>
+          <div id="s10yr" class="t disp ctr" style="left: 1380px; top: 160px; font-size: 40px">11th century · AD <span id="s10y">1030</span></div>
+          <div id="s10pct" class="t num ctr" style="left: 1380px; top: 640px; font-size: 120px"><span id="s10n">0</span>%</div>
+        </div>
+      </div>
+
+      <!-- 11 · 1092, Alexios scraps it -->
+      <div id="s11" class="clip scene" data-start="53.067" data-duration="5.333" data-track-index="1" style="z-index: 11">
+        <div class="cam">
+          <svg class="stage" viewBox="0 0 1920 1080">
+            <rect width="1920" height="1080" fill="url(#gBgWarm)" />
+            <g id="s11crown" transform="translate(150 150) scale(.5)"></g>
+          </svg>
+          <div id="s11date" class="t" style="left: 230px; top: 90px">
+            <div class="num" style="font-size: 104px; line-height: 1">AD 1092</div>
+            <div class="sub">Alexios I Komnenos</div>
+          </div>
+          <div id="c11L" class="coin" style="left: 740px; top: 250px; width: 440px; height: 440px"></div>
+          <div id="c11R" class="coin" style="left: 740px; top: 250px; width: 440px; height: 440px"></div>
+          <div id="s11stamp" class="t ctr" style="left: 960px; top: 400px; font: 900 110px/1 Cinzel, serif; color: #c0503a; border: 10px solid #c0503a; border-radius: 16px; padding: 14px 40px 6px; letter-spacing: 0.08em; background: rgba(26, 18, 32, 0.35)">SCRAPPED</div>
+          <div id="coin11n" class="coin" style="left: 1420px; top: 330px; width: 250px; height: 250px"></div>
+          <div id="s11new" class="t ctr" style="left: 1545px; top: 600px; text-align: center">
+            <div class="kicker" style="font-size: 20px">The new coin</div>
+            <div class="disp" style="font-size: 44px">Hyperpyron</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12 · 1204 sack -->
+      <div id="s12" class="clip scene" data-start="57.6" data-duration="3.9" data-track-index="2" style="z-index: 12">
+        <div class="cam">
+          <svg class="stage" viewBox="0 0 1920 1080">
+            <rect width="1920" height="1080" fill="url(#gSkyFire)" />
+            <g id="s12smoke" fill="#2a1a22" filter="url(#fBlur8)"></g>
+            <g transform="translate(0 0)"><use href="#cityFar" /></g>
+            <g id="s12fire" fill="#ff8a3a"></g>
+            <use href="#cityMid" />
+            <g id="s12walls"></g>
+            <rect x="0" y="785" width="1920" height="295" fill="url(#gSea)" />
+            <rect x="0" y="785" width="1920" height="60" fill="#e0883a" opacity=".18" />
+            <g id="s12ships"></g>
+          </svg>
+          <div id="s12date" class="t" style="left: 110px; top: 80px">
+            <div class="kicker">The Fourth Crusade</div>
+            <div class="num" style="font-size: 150px; line-height: 1.05; color: #f0cd72">1204</div>
+            <div class="sub">Constantinople is sacked</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 13 · 1348, 13% of Bosporus customs -->
+      <div id="s13" class="clip scene" data-start="60.7" data-duration="8.233" data-track-index="1" style="z-index: 13">
+        <div class="cam">
+          <svg id="s13map" class="stage" viewBox="0 0 1920 1080">
+            <rect x="-2000" y="-2000" width="6000" height="6000" fill="#d9c9a6" />
+            <g transform="translate(96 20) scale(.9)"><g id="m13"></g><g id="s13cities"></g></g>
+          </svg>
+          <div id="s13card" class="t card" style="left: 110px; top: 740px">
+            <div class="kicker">After 1204</div>
+            <div class="disp" style="font-size: 50px; margin-top: 10px">A shrinking empire</div>
+          </div>
+          <div id="s13yr" class="t card" style="left: 1450px; top: 690px; text-align: center; width: 360px">
+            <div class="kicker" style="font-size: 18px">Imperial territory</div>
+            <div class="num" style="font-size: 64px">AD <span id="s13n">1204</span></div>
+          </div>
+          <svg id="s13bos" class="stage" viewBox="0 0 1920 1080" style="opacity: 0">
+            <rect width="1920" height="1080" fill="#d9c9a6" />
+            <path d="M 180 385 C 330 445, 560 500, 806 590 C 830 640, 820 680, 800 700 C 620 708, 420 740, 205 770 Z" fill="#6b3a7e" opacity=".16" />
+            <g fill="#26314f">
+              <path d="M 0 790 C 220 760, 430 720, 620 705 C 740 696, 800 700, 850 690 C 950 680, 1080 700, 1260 720 L 1260 1080 L 0 1080 Z" />
+              <path d="M 800 698 C 815 620, 770 540, 800 450 C 830 360, 900 270, 925 180 C 945 110, 960 50, 975 0 L 1080 0 C 1060 70, 1040 130, 1015 200 C 985 290, 935 370, 905 450 C 880 520, 915 610, 900 698 Z" />
+              <path d="M 812 520 C 700 490, 560 455, 420 420 C 330 398, 250 392, 170 372 C 240 412, 330 440, 420 462 C 560 500, 700 540, 806 585 Z" />
+            </g>
+            <path d="M 175 380 C 180 500, 190 620, 205 770" fill="none" stroke="#3b1f4a" stroke-width="10" />
+            <path d="M 175 380 C 180 500, 190 620, 205 770" fill="none" stroke="#d4a64a" stroke-width="10" stroke-dasharray="4 40" />
+            <path d="M 560 440 L 590 330 L 690 290 L 790 350 L 800 505 Z" fill="#c9b98f" stroke="#7c756a" stroke-width="6" stroke-linejoin="round" />
+            <rect x="664" y="190" width="32" height="110" fill="#7c756a" /><path d="M 656 192 L 680 138 L 704 192 Z" fill="#4a3a4a" />
+            <path d="M 680 138 L 680 104" stroke="#4a3a4a" stroke-width="3" /><rect x="680" y="104" width="34" height="22" fill="#fff" /><rect x="694" y="104" width="6" height="22" fill="#c0303a" /><rect x="680" y="112" width="34" height="6" fill="#c0303a" />
+            <g transform="translate(690 640)" fill="#3b1f4a"><rect x="-50" y="-30" width="100" height="40" /><path d="M -34 -30 A 34 30 0 0 1 34 -30 Z" /><rect x="-2" y="-78" width="4" height="18" /></g>
+            <text x="470" y="665" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="40" fill="#1a1220">CONSTANTINOPLE</text>
+            <text x="470" y="698" text-anchor="middle" font-family="Inter" font-weight="600" font-size="22" fill="#3b1f4a">Byzantine · keeps ~13%</text>
+            <text x="545" y="330" text-anchor="end" font-family="Cinzel" font-weight="700" font-size="38" fill="#1a1220">GALATA</text>
+            <text x="545" y="362" text-anchor="end" font-family="Inter" font-weight="600" font-size="22" fill="#5a4e62">Genoese colony · ~87%</text>
+            <text transform="translate(975 250) rotate(-70)" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="28" letter-spacing="6" fill="#efe3c8">BOSPORUS</text>
+            <text x="1120" y="560" text-anchor="middle" font-family="Inter" font-weight="600" font-size="22" fill="#5a4e62">ASIA · Ottoman</text>
+            <path id="s13ship" d="M 1028 -40 C 1005 110, 960 260, 900 400 C 860 490, 850 600, 855 740" fill="none" stroke="#efe3c8" stroke-width="2" stroke-dasharray="6 10" opacity=".35" />
+            <g id="s13boats"></g>
+            <g id="s13tolls"></g>
+            <rect x="1250" y="120" width="580" height="680" rx="14" fill="#1a1220" opacity=".9" stroke="#d4a64a" stroke-opacity=".5" />
+            <text x="1540" y="190" text-anchor="middle" font-family="Inter" font-weight="600" font-size="24" letter-spacing="5" fill="#d4a64a">BOSPORUS CUSTOMS · 1348</text>
+            <circle cx="1540" cy="440" r="160" fill="none" stroke="#6d6258" stroke-width="54" />
+            <circle id="s13arc" cx="1540" cy="440" r="160" fill="none" stroke="#d4a64a" stroke-width="54" pathLength="1" stroke-dasharray="0 1" transform="rotate(-90 1540 440)" />
+            <text x="1540" y="475" text-anchor="middle" font-family="Cinzel" font-weight="900" font-size="96" fill="#f0cd72"><tspan id="s13pct">0</tspan>%</text>
+            <circle cx="1330" cy="680" r="12" fill="#d4a64a" /><text x="1356" y="688" font-family="Inter" font-weight="600" font-size="26" fill="#efe3c8">Byzantine Empire · ~13%</text>
+            <circle cx="1330" cy="730" r="12" fill="#6d6258" /><text x="1356" y="738" font-family="Inter" font-weight="600" font-size="26" fill="#efe3c8">Genoese Galata · ~87%</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 14 · now, the part that gets me (1453) -->
+      <div id="s14" class="clip scene" data-start="68.133" data-duration="3.6" data-track-index="2" style="z-index: 14">
+        <div class="cam">
+          <svg class="stage" viewBox="0 0 1920 1080">
+            <defs>
+              <mask id="moonMask"><circle cx="1560" cy="210" r="70" fill="#fff" /><circle cx="1592" cy="190" r="62" fill="#000" /></mask>
+            </defs>
+            <rect width="1920" height="1080" fill="url(#gNight)" />
+            <g id="s14stars" fill="#efe3c8"></g>
+            <circle cx="1560" cy="210" r="150" fill="#efe3c8" opacity=".12" filter="url(#fBlur20)" />
+            <circle cx="1560" cy="210" r="70" fill="#efe3c8" mask="url(#moonMask)" />
+            <text id="s14yr" x="960" y="380" text-anchor="middle" font-family="Cinzel" font-weight="900" font-size="230" fill="#d4a64a" fill-opacity="0" stroke="#f0cd72" stroke-width="3" stroke-dasharray="900" stroke-dashoffset="900">1453</text>
+            <g id="s14walls"></g>
+            <rect x="0" y="835" width="1920" height="245" fill="#0e0816" />
+            <rect x="1470" y="850" width="180" height="4" fill="#efe3c8" opacity=".3" /><rect x="1500" y="872" width="120" height="3" fill="#efe3c8" opacity=".2" />
+          </svg>
+          <div id="s14k" class="t kicker ctr" style="left: 960px; top: 120px">Constantinople · the final siege</div>
+        </div>
+      </div>
+
+      <!-- 15 · Orban offers his services; Constantine XI can't pay -->
+      <div id="s15" class="clip scene" data-start="70.933" data-duration="8.934" data-track-index="1" style="z-index: 15">
+        <div class="cam">
+          <svg class="stage" viewBox="0 0 1920 1080">
+            <defs>
+              <pattern id="mosaic" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#2a1736" /><rect x="3" y="3" width="11" height="11" fill="#d4a64a" opacity=".22" /></pattern>
+            </defs>
+            <rect width="1920" height="1080" fill="url(#mosaic)" />
+            <rect width="1920" height="1080" fill="#1a1220" opacity=".45" />
+            <g id="s15arches" fill="#140c1a" stroke="#d4a64a" stroke-opacity=".35" stroke-width="3"></g>
+            <rect x="0" y="800" width="1920" height="280" fill="#140c1a" />
+            <path d="M 1330 800 L 1330 400 C 1330 300, 1630 300, 1630 400 L 1630 800 Z" fill="#3b1f4a" stroke="#d4a64a" stroke-width="5" />
+            <path d="M 1360 800 L 1360 410 C 1360 335, 1600 335, 1600 410 L 1600 800" fill="none" stroke="#d4a64a" stroke-width="2" stroke-dasharray="2 12" stroke-linecap="round" />
+            <g id="s15orban"></g>
+            <g id="s15const"></g>
+            <g id="s15scroll">
+              <rect id="s15paper" x="690" y="235" width="540" height="300" fill="#efe3c8" stroke="#b8a888" stroke-width="3" />
+              <g id="s15bp" fill="none" stroke="#3b1f4a" stroke-width="3"></g>
+              <text id="s15bpt" x="960" y="282" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="28" fill="#3b1f4a" opacity="0">PLANS FOR A GREAT GUN</text>
+              <rect id="s15rl" x="668" y="222" width="26" height="326" rx="12" fill="#d9c9a6" stroke="#8a7a5a" stroke-width="3" />
+              <rect id="s15rr" x="1226" y="222" width="26" height="326" rx="12" fill="#d9c9a6" stroke="#8a7a5a" stroke-width="3" />
+            </g>
+            <g id="s15chest">
+              <rect x="1392" y="706" width="176" height="94" rx="6" fill="#4a2f1f" stroke="#d4a64a" stroke-width="3" />
+              <rect x="1402" y="716" width="156" height="30" fill="#0a060c" id="s15hole" opacity="0" />
+              <rect x="1392" y="740" width="176" height="10" fill="#d4a64a" opacity=".7" />
+              <g id="s15lid"><path d="M 1388 706 L 1572 706 L 1572 690 C 1572 668, 1388 668, 1388 690 Z" fill="#5a3a26" stroke="#d4a64a" stroke-width="3" /></g>
+            </g>
+            <path id="s15pay" d="M 1400 690 C 1200 560, 800 560, 600 620" fill="none" stroke="none" />
+            <path id="s15payd" class="dr" pathLength="1" d="M 1400 690 C 1200 560, 800 560, 600 620" fill="none" stroke="#d4a64a" stroke-width="3" opacity=".6" />
+            <g id="s15coin"><use href="#coinArt" transform="scale(.12)" /></g>
+            <g id="s15x" opacity="0" stroke="#c0503a" stroke-width="16" stroke-linecap="round"><path d="M 920 560 L 1000 640 M 1000 560 L 920 640" /></g>
+          </svg>
+          <div id="s15lo" class="t ctr" style="left: 440px; top: 816px; text-align: center">
+            <div class="disp" style="font-size: 40px">Orban</div>
+            <div class="kicker" style="font-size: 18px; margin-top: 6px">Gun-founder</div>
+          </div>
+          <div id="s15lc" class="t ctr" style="left: 1480px; top: 816px; text-align: center">
+            <div class="disp" style="font-size: 40px">Constantine XI</div>
+            <div class="kicker" style="font-size: 18px; margin-top: 6px">The last emperor</div>
+          </div>
+          <div id="s15empty" class="t kicker ctr" style="left: 960px; top: 668px; color: #e07a5f">No gold to pay him</div>
+        </div>
+      </div>
+
+      <!-- 16 · cannon for Mehmed II -->
+      <div id="s16" class="clip scene" data-start="79.067" data-duration="5.933" data-track-index="2" style="z-index: 16">
+        <div class="cam">
+          <svg class="stage" viewBox="0 0 1920 1080">
+            <rect width="1920" height="1080" fill="url(#gCamp)" />
+            <g id="s16tents"></g>
+            <g id="s16wall"></g>
+            <rect x="0" y="770" width="1920" height="310" fill="#24132f" />
+            <g id="s16mehmed"></g>
+            <g id="s16orban"></g>
+            <g id="s16gun">
+              <rect x="470" y="712" width="800" height="30" fill="#4a2f1f" stroke="#1a1220" stroke-width="3" />
+              <rect x="520" y="742" width="40" height="30" fill="#3a2418" /><rect x="880" y="742" width="40" height="30" fill="#3a2418" /><rect x="1200" y="742" width="40" height="30" fill="#3a2418" />
+              <g transform="translate(1180 650) scale(-.85 .85)">
+                <path id="s16body" d="M 0 -70 L 260 -70 L 280 -60 L 800 -52 L 800 52 L 280 60 L 260 70 L 0 70 C -40 70, -60 40, -60 0 C -60 -40, -40 -70, 0 -70 Z" fill="url(#gBronze)" fill-opacity="0" />
+                <path class="dr gunline" pathLength="1" d="M 0 -70 L 260 -70 L 280 -60 L 800 -52 L 800 52 L 280 60 L 260 70 L 0 70 C -40 70, -60 40, -60 0 C -60 -40, -40 -70, 0 -70 Z" fill="none" stroke="#f0cd72" stroke-width="4" />
+                <path class="dr gunline" pathLength="1" d="M 120 -70 L 120 70 M 260 -70 L 260 70 M 420 -57 L 420 57 M 560 -55 L 560 55 M 700 -53 L 700 53 M 780 -52 L 780 52" fill="none" stroke="#f0cd72" stroke-width="4" />
+                <ellipse id="s16muzzle" cx="800" cy="0" rx="14" ry="52" fill="#1a1220" stroke="#f0cd72" stroke-width="3" />
+              </g>
+            </g>
+            <g id="s16flash" opacity="0"><circle cx="470" cy="650" r="110" fill="#fff0c0" filter="url(#fBlur8)" /><path d="M 470 560 L 490 630 L 560 650 L 490 670 L 470 740 L 450 670 L 330 650 L 450 630 Z" fill="#ffd27a" /></g>
+            <g id="s16smoke" fill="#8a7a80"></g>
+            <circle id="s16ball" cx="460" cy="650" r="16" fill="#2a2230" opacity="0" />
+            <g id="s16coins"></g>
+          </svg>
+          <div id="s16lbl" class="t ctr" style="left: 860px; top: 470px; text-align: center">
+            <div class="kicker">Orban's great bombard</div>
+            <div class="disp" style="font-size: 40px">~27 ft of bronze</div>
+          </div>
+          <div id="s16lm" class="t ctr" style="left: 1690px; top: 816px; text-align: center">
+            <div class="disp" style="font-size: 40px">Mehmed II</div>
+            <div class="kicker" style="font-size: 18px; margin-top: 6px">Ottoman sultan</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 17 · an empire that lost control of its money -->
+      <div id="s17" class="clip scene" data-start="84.2" data-duration="7.92" data-track-index="1" style="z-index: 17">
+        <div class="cam">
+          <svg class="stage" viewBox="0 0 1920 1080">
+            <rect width="1920" height="1080" fill="url(#gBgPurple)" />
+            <g opacity=".3"><use href="#cityFar" /><use href="#cityMid" /></g>
+            <rect x="0" y="780" width="1920" height="300" fill="#120a18" />
+            <circle id="s17glow" cx="960" cy="420" r="320" fill="#d4a64a" opacity=".2" filter="url(#fBlur20)" />
+          </svg>
+          <div id="coin17" class="coin" style="left: 700px; top: 160px; width: 520px; height: 520px"></div>
+          <div id="s17shards"></div>
+          <div id="s17txt" class="t ctr" style="left: 960px; top: 300px; text-align: center">
+            <div class="disp" style="font-size: 84px; line-height: 1.15">An empire that lost<br /><span class="gold">control of its money.</span></div>
+          </div>
+          <div id="s17end" class="t ctr" style="left: 960px; top: 560px; text-align: center">
+            <div style="width: 420px; height: 3px; margin: 0 auto 22px; background: linear-gradient(90deg, transparent, #d4a64a, transparent)"></div>
+            <div class="kicker">Byzantium · 330 – 1453</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vignette"></div>
+      <svg class="grain" viewBox="0 0 1920 1080" aria-hidden="true">
+        <filter id="fGrain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" /><feColorMatrix values="0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.4 -0.2" /></filter>
+        <rect width="1920" height="1080" filter="url(#fGrain)" />
+      </svg>
+
+      <!-- Opening hook (over beat 1) -->
+      <div id="title" class="clip title-card" data-start="0" data-duration="2.7" data-track-index="3">
+        <div class="title-kicker">Byzantium · 330 – 1453</div>
+        <div class="title-main">The coin that built <em>—</em><br />and broke <em>—</em> an empire</div>
+        <div class="title-rule"></div>
+      </div>
+
+      <!-- Captions (exact voice.srt cue timings) -->
+      <div id="cap1" class="clip cap" data-start="0" data-duration="2.03" data-track-index="4"><span>Here's something odd.</span></div>
+      <div id="cap2" class="clip cap" data-start="2.03" data-duration="4.736" data-track-index="4"><span>The word 'soldier'... actually comes from a coin.</span></div>
+      <div id="cap3" class="clip cap" data-start="6.766" data-duration="1.064" data-track-index="4"><span>A gold one.</span></div>
+      <div id="cap4" class="clip cap" data-start="7.83" data-duration="9.279" data-track-index="4"><span>And honestly... follow that coin, and you'll find what really brought the Byzantine Empire down.</span></div>
+      <div id="cap5" class="clip cap" data-start="17.109" data-duration="3.19" data-track-index="4"><span>But first... see how good it was.</span></div>
+      <div id="cap6" class="clip cap" data-start="20.299" data-duration="5.51" data-track-index="4"><span>So, around 312, Constantine brings back the gold solidus.</span></div>
+      <div id="cap7" class="clip cap" data-start="25.809" data-duration="2.997" data-track-index="4"><span>Seventy-two to the Roman pound.</span></div>
+      <div id="cap8" class="clip cap" data-start="28.806" data-duration="3.963" data-track-index="4"><span>And it just holds... for about 700 years.</span></div>
+      <div id="cap9" class="clip cap" data-start="32.769" data-duration="4.93" data-track-index="4"><span>That's the empire's real superpower, if you ask me.</span></div>
+      <div id="cap10" class="clip cap" data-start="37.699" data-duration="5.509" data-track-index="4"><span>By 1025, Basil the Second leaves about 90 tonnes of gold.</span></div>
+      <div id="cap11" class="clip cap" data-start="43.208" data-duration="2.224" data-track-index="4"><span>Then, well... it slips.</span></div>
+      <div id="cap12" class="clip cap" data-start="45.432" data-duration="7.829" data-track-index="4"><span>In the 11th century, the coin falls... from about 87.5 percent gold, to about 33.</span></div>
+      <div id="cap13" class="clip cap" data-start="53.261" data-duration="4.544" data-track-index="4"><span>By 1092, Alexios the First basically scraps it.</span></div>
+      <div id="cap14" class="clip cap" data-start="57.805" data-duration="3.093" data-track-index="4"><span>Crusaders sack the city in 1204.</span></div>
+      <div id="cap15" class="clip cap" data-start="60.898" data-duration="7.443" data-track-index="4"><span>And by 1348... the empire gets only about 13 percent of the Bosporus customs.</span></div>
+      <div id="cap16" class="clip cap" data-start="68.341" data-duration="2.803" data-track-index="4"><span>Now... the part that gets me.</span></div>
+      <div id="cap17" class="clip cap" data-start="71.144" data-duration="6.38" data-track-index="4"><span>A man named Orban offers his services to Constantine the Eleventh.</span></div>
+      <div id="cap18" class="clip cap" data-start="77.524" data-duration="1.74" data-track-index="4"><span>Who can't pay him.</span></div>
+      <div id="cap19" class="clip cap" data-start="79.264" data-duration="5.123" data-track-index="4"><span>So Orban builds cannon for Mehmed the Second instead.</span></div>
+      <div id="cap20" class="clip cap" data-start="84.387" data-duration="7.733" data-track-index="4"><span>To me, that's the fall in one scene... an empire that lost control of its money.</span></div>
+    </div>
+
+    <script>
+      // ================= helpers =================
+      const q = (s) => document.querySelector(s);
+      const qa = (s) => Array.from(document.querySelectorAll(s));
+      function rng(seed) {
+        return function () {
+          seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+          let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const f1 = (n) => n.toFixed(1);
+
+      // ---------- coin (HTML wrapper around inline SVG) ----------
+      const CRACKS = `<g class="cracks" clip-path="url(#coinClip)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path class="dr" pathLength="1" d="M -20 -200 L -8 -120 L -34 -60 L 6 -10 L -12 50 L 20 110 L 4 200" stroke="#2a1a10" stroke-width="7"/>
+        <path class="dr" pathLength="1" d="M -34 -60 L -110 -40 L -160 -95" stroke="#2a1a10" stroke-width="5"/>
+        <path class="dr" pathLength="1" d="M 6 -10 L 90 20 L 170 -12" stroke="#2a1a10" stroke-width="5"/>
+        <path class="dr" pathLength="1" d="M 20 110 L 96 146" stroke="#2a1a10" stroke-width="4"/></g>`;
+      function coinSVG(extra = "") {
+        return `<svg viewBox="-200 -200 400 400"><use href="#coinArt"/>
+          <g clip-path="url(#coinClip)"><g transform="rotate(22)"><rect class="shine" x="-460" y="-320" width="120" height="640" fill="url(#gShine)"/></g></g>${extra}</svg>`;
+      }
+      ["#coin1", "#coin2", "#coin5", "#coin11n"].forEach((s) => (q(s).innerHTML = coinSVG()));
+      ["#coin3", "#coin10", "#coin17", "#c11L", "#c11R"].forEach((s) => (q(s).innerHTML = coinSVG(CRACKS)));
+
+      // ---------- skyline houses + Hagia Sophia windows ----------
+      (function () {
+        const r = rng(11); let h = ""; let x = -20;
+        while (x < 1940) {
+          const w = 40 + r() * 55, hh = 28 + r() * 60, top = 780 - hh;
+          h += `<rect x="${f1(x)}" y="${f1(top)}" width="${f1(w)}" height="${f1(hh)}" fill="#24132f"/>`;
+          const k = r();
+          if (k < 0.35) h += `<path d="M ${f1(x - 3)} ${f1(top)} L ${f1(x + w / 2)} ${f1(top - 18)} L ${f1(x + w + 3)} ${f1(top)} Z" fill="#24132f"/>`;
+          else if (k < 0.5) h += `<path d="M ${f1(x + w * 0.2)} ${f1(top)} A ${f1(w * 0.3)} ${f1(w * 0.26)} 0 0 1 ${f1(x + w * 0.8)} ${f1(top)} Z" fill="#24132f"/>`;
+          const nw = Math.floor(r() * 3);
+          for (let i = 0; i < nw; i++) h += `<rect x="${f1(x + 8 + r() * (w - 16))}" y="${f1(top + 10 + r() * (hh - 22))}" width="4" height="6" fill="#f0cd72" opacity=".7"/>`;
+          x += w + r() * 8;
+        }
+        q("#cityHouses").innerHTML = h;
+        let wnd = "";
+        for (let i = 0; i < 14; i++) wnd += `<rect x="${868 + i * 13.5}" y="558" width="6" height="18" rx="3"/>`;
+        q("#hsWindows").innerHTML = wnd;
+      })();
+
+      // ---------- sea walls with towers ----------
+      function walls(p) {
+        let s = `<rect x="0" y="735" width="1920" height="52" fill="#1a1220"/>`;
+        for (let x = 0; x < 1920; x += 26) s += `<rect x="${x}" y="723" width="14" height="13" fill="#1a1220"/>`;
+        for (let i = 0; i < 12; i++) {
+          const tx = 40 + i * 164;
+          s += `<g id="${p}t${i}"><rect x="${tx}" y="672" width="62" height="115" fill="#1a1220"/>`;
+          for (let c = 0; c < 4; c++) s += `<rect x="${tx + c * 17}" y="660" width="11" height="13" fill="#1a1220"/>`;
+          s += `<rect x="${tx + 27}" y="700" width="8" height="18" rx="4" fill="#f0cd72" opacity=".55"/></g>`;
+        }
+        return s;
+      }
+      q("#s3walls").innerHTML = walls("s3");
+      q("#s12walls").innerHTML = walls("s12");
+
+      // ---------- figures ----------
+      function figure(o) {
+        const s = o.s || 1, robe = o.robe || "#3b1f4a", ink = "#1a1220", rim = "#d4a64a";
+        let h = `<g transform="translate(${o.x} ${o.y}) scale(${s})">`;
+        if (o.nimbus) h += `<circle cx="0" cy="-420" r="96" fill="url(#gNimbus)" stroke="#fbe39a" stroke-width="3"/>`;
+        if (o.spear) h += `<line x1="118" y1="-560" x2="118" y2="0" stroke="#8a6a3a" stroke-width="7"/><path d="M 118 -612 L 132 -560 L 104 -560 Z" fill="#d4a64a"/>`;
+        h += `<path d="M -96 0 C -94 -120, -86 -240, -74 -318 C -70 -338, -52 -350, -26 -356 L 26 -356 C 52 -350, 70 -338, 74 -318 C 86 -240, 94 -120, 96 0 Z" fill="${robe}" stroke="${rim}" stroke-width="2.5" stroke-opacity=".7"/>`;
+        if (o.trim) h += `<path d="M -6 -350 L -10 0 M 6 -350 L 10 0" stroke="#d4a64a" stroke-width="5"/>`;
+        if (o.loros) {
+          h += `<path d="M -20 -304 L 20 -304 L 26 0 L -26 0 Z" fill="url(#gRelief)"/>`;
+          for (let y = -280; y < 0; y += 36) h += `<circle cx="0" cy="${y}" r="6" fill="#9e2a3a"/><rect x="-4" y="${y + 14}" width="8" height="8" fill="#2a6a7a"/>`;
+          h += `<path d="M -66 -344 C -30 -312, 30 -312, 66 -344 L 60 -322 C 30 -290, -30 -290, -60 -322 Z" fill="url(#gRelief)"/>`;
+        }
+        if (o.apron) h += `<path d="M -50 -300 L 50 -300 L 64 -20 L -64 -20 Z" fill="#5a3a22" stroke="#8a6a3a" stroke-width="2"/><rect x="-80" y="-250" width="160" height="14" fill="#2a1a10"/>`;
+        if (o.arm) h += `<path d="M 60 -340 C 96 -320, 112 -290, 116 -262 L 100 -252 C 94 -280, 82 -300, 58 -310 Z" fill="${robe}" stroke="${rim}" stroke-width="2" stroke-opacity=".7"/><circle cx="112" cy="-258" r="15" fill="${ink}" stroke="${rim}" stroke-width="1.5"/>`;
+        if (o.scroll) h += `<rect x="96" y="-330" width="26" height="120" rx="10" fill="#efe3c8" stroke="#8a7a5a" stroke-width="2" transform="rotate(-18 109 -270)"/>`;
+        h += `<path d="M -17 -382 L 17 -382 L 21 -350 L -21 -350 Z" fill="${ink}"/>`;
+        h += `<ellipse cx="0" cy="-418" rx="38" ry="46" fill="${ink}" stroke="${rim}" stroke-width="2" stroke-opacity=".8"/>`;
+        if (o.beard) h += `<path d="M -34 -412 C -36 -362, -14 -340, 0 -336 C 14 -340, 36 -362, 34 -412 C 20 -392, -20 -392, -34 -412 Z" fill="#2e2030" stroke="${rim}" stroke-width="1.5" stroke-opacity=".6"/>`;
+        if (o.head === "crown") h += `<path d="M -42 -446 L -44 -492 C -30 -512, 30 -512, 44 -492 L 42 -446 Z" fill="url(#gRelief)" stroke="#7a4c10" stroke-width="2"/><path d="M -44 -470 L 44 -470" stroke="#7a4c10" stroke-width="3"/><circle cx="-24" cy="-485" r="5" fill="#9e2a3a"/><circle cx="0" cy="-490" r="6" fill="#2a6a7a"/><circle cx="24" cy="-485" r="5" fill="#9e2a3a"/><rect x="-3" y="-540" width="6" height="32" fill="#d4a64a"/><rect x="-12" y="-530" width="24" height="6" fill="#d4a64a"/><path d="M -44 -452 L -48 -390 M 44 -452 L 48 -390" stroke="#f0cd72" stroke-width="4" stroke-dasharray="1 7" stroke-linecap="round"/>`;
+        if (o.head === "turban") h += `<path d="M -60 -438 C -84 -478, -66 -540, 0 -548 C 66 -540, 84 -478, 60 -438 C 30 -450, -30 -450, -60 -438 Z" fill="#efe3c8" stroke="#b8a888" stroke-width="2"/><path d="M -62 -470 C -20 -500, 30 -505, 66 -480 M -56 -502 C -20 -526, 30 -528, 58 -506" stroke="#c9bb9c" stroke-width="3" fill="none"/><path d="M -18 -546 C -16 -574, 16 -574, 18 -546 Z" fill="#9e2a3a"/><circle cx="0" cy="-470" r="8" fill="#d4a64a"/><path d="M 0 -476 C -6 -510, 6 -530, 16 -552 C 8 -520, 6 -500, 4 -476 Z" fill="#1a1220"/>`;
+        if (o.head === "cap") h += `<path d="M -44 -438 C -48 -488, -20 -502, 0 -502 C 20 -502, 48 -488, 44 -438 C 20 -446, -20 -446, -44 -438 Z" fill="#4a3526" stroke="#8a6a3a" stroke-width="2"/><path d="M -50 -440 C -20 -450, 20 -450, 50 -440" stroke="#8a6a3a" stroke-width="6" fill="none"/>`;
+        return h + "</g>";
+      }
+      q("#s5fig").innerHTML = figure({ x: 360, y: 850, s: 0.95, head: "crown", loros: true, nimbus: true, arm: true, spear: true });
+      q("#s8fig").innerHTML = figure({ x: 430, y: 800, s: 0.95, head: "crown", loros: true, nimbus: true, arm: true, spear: true, beard: true });
+      q("#s15orban").innerHTML = figure({ x: 440, y: 800, s: 0.95, head: "cap", robe: "#3a2a2e", apron: true, beard: true, arm: true, scroll: true });
+      q("#s15const").innerHTML = figure({ x: 1480, y: 800, s: 0.95, head: "crown", loros: true, nimbus: true });
+      q("#s16mehmed").innerHTML = figure({ x: 1690, y: 800, s: 0.95, head: "turban", robe: "#7a2230", trim: true, beard: true, arm: true });
+      q("#s16orban").innerHTML = figure({ x: 1380, y: 800, s: 0.78, head: "cap", robe: "#3a2a2e", apron: true, beard: true });
+      q("#s11crown").innerHTML = `<path d="M -84 30 L -88 -62 C -60 -102, 60 -102, 88 -62 L 84 30 Z" fill="url(#gRelief)" stroke="#7a4c10" stroke-width="4"/><path d="M -88 -14 L 88 -14" stroke="#7a4c10" stroke-width="6"/><circle cx="-46" cy="-44" r="10" fill="#9e2a3a"/><circle cx="0" cy="-54" r="12" fill="#2a6a7a"/><circle cx="46" cy="-44" r="10" fill="#9e2a3a"/><rect x="-6" y="-150" width="12" height="60" fill="#d4a64a"/><rect x="-24" y="-132" width="48" height="12" fill="#d4a64a"/><path d="M -88 20 L -96 110 M 88 20 L 96 110" stroke="#f0cd72" stroke-width="7" stroke-dasharray="1 14" stroke-linecap="round"/>`;
+
+      // ---------- map of the Eastern Mediterranean ----------
+      const P = (lo, la) => [(lo - 8) * 51.89, (48 - la) * 54];
+      const ring = (a) => "M " + a.map(([lo, la]) => P(lo, la).map(f1).join(" ")).join(" L ") + " Z";
+      const MED = [[4,43.4],[6.5,43.1],[8,43.9],[8.9,44.4],[9.8,44.1],[10.3,43.7],[10.5,43],[11.1,42.4],[12.2,41.8],[13,41.2],[14,40.9],[14.4,40.6],[15,40.4],[15.7,40],[15.7,39],[16,38.3],[15.65,37.95],[16.1,37.93],[16.6,38.4],[17.1,38.9],[17.2,39.4],[16.5,39.7],[16.8,40.4],[17.3,40.5],[18,40.2],[18.5,40.1],[18.5,40.4],[17.9,40.7],[16.9,41.2],[16,41.4],[16.2,41.9],[15.2,41.95],[14.2,42.4],[13.6,43.3],[12.6,44.1],[12.3,44.8],[12.4,45.4],[13.1,45.7],[13.7,45.6],[13.6,45.1],[14.3,45.3],[14.9,44.7],[15.4,44],[16.4,43.5],[17.5,43],[18.6,42.4],[19.4,41.8],[19.5,41],[19.4,40.4],[20.1,39.6],[20.7,39],[21.1,38.4],[21.5,38.3],[21.1,37.8],[21.7,36.9],[21.9,36.75],[22.4,36.45],[22.7,36.8],[23.1,36.45],[23.2,36.9],[22.8,37.6],[23.2,37.6],[23.5,38],[24,37.7],[24.05,38.2],[23.5,38.5],[22.9,38.9],[22.9,39.4],[22.6,40],[22.9,40.6],[23.7,40.3],[24.1,40.7],[24.9,40.9],[25.9,40.85],[26.3,40.6],[26.7,40.62],[26.5,40.4],[26.2,40.05],[26.2,39.95],[26.1,39.5],[26.8,39.2],[26.9,38.4],[27.2,37.8],[27.3,37],[28,36.8],[28.6,36.7],[29.6,36.2],[30.5,36.5],[30.6,36.9],[31.5,36.7],[32.5,36.1],[33.5,36.2],[34.6,36.8],[35.6,36.6],[36.1,36.6],[35.8,36.3],[35.9,35.4],[35.9,34.6],[35.5,33.9],[35.2,33.1],[34.9,32.4],[34.5,31.6],[34.2,31.3],[33,31.1],[32.3,31.3],[31.9,31.5],[31,31.6],[30.3,31.5],[29.9,31.2],[29,30.9],[28,31.1],[27,31.4],[25.2,31.6],[24,32],[23.1,32.6],[22.4,32.9],[21,32.8],[20.1,32.3],[19.9,31.3],[19,30.3],[18.2,30.8],[16,31.3],[15.2,32.3],[13.2,32.9],[11.6,33.1],[10.9,33.8],[10.1,34.4],[10.8,35.5],[11.1,36.8],[10.2,37.2],[9.8,37.3],[8,36.9],[4,36.8]];
+      const BLACK = [[29.1,41.25],[28.1,41.6],[27.9,42.1],[27.9,42.8],[28.6,43.8],[28.7,44.4],[29.7,45.1],[30.3,45.9],[30.8,46.5],[31.7,46.6],[32.6,46.1],[33.4,45.9],[32.5,45.4],[33.4,44.6],[34.4,44.5],[35.4,45],[36.4,45.2],[37.3,44.9],[38.1,44.3],[39.3,43.8],[40.2,43.3],[41.4,42.6],[41.7,41.6],[40.3,41],[39.5,41.1],[38.2,40.95],[37.1,41.2],[36.2,41.7],[35.1,42.1],[34,41.98],[33,42],[32.2,41.7],[31.3,41.2],[30.2,41.2]];
+      const MARMARA = [[26.65,40.4],[27,40.62],[27.5,40.97],[28.6,40.98],[29,41.02],[29.3,40.85],[29.9,40.73],[29.3,40.65],[28.9,40.38],[28,40.38],[27.4,40.35],[26.9,40.25]];
+      const ISLANDS = [
+        [[12.4,38.1],[13.3,38.2],[15.6,38.3],[15.1,37.3],[15.1,36.7],[14.4,36.8],[12.4,37.6]],
+        [[8.4,39],[9.6,39.1],[9.8,40.5],[9.3,41.2],[8.2,40.9],[8.4,40]],
+        [[8.6,41.4],[9.4,41.4],[9.5,42.9],[9.2,43],[8.6,42.3]],
+        [[23.5,35.3],[24,35.6],[25,35.4],[26.3,35.3],[26.1,35],[25,35],[24,35.2]],
+        [[32.3,35.1],[33,35.4],[34.6,35.7],[34,35],[33,34.6],[32.4,34.7]],
+        [[27.7,36.1],[28.2,36.45],[28.25,36.1],[27.8,35.9]],
+        [[25.9,39.3],[26.6,39.4],[26.4,39],[25.9,39.1]],
+      ];
+      const T867 = [[19.6,41],[20.5,40.6],[22,40.8],[23.5,41.1],[26,41.6],[27.7,42.2],[28.2,42.4],[30,41.8],[35,42.3],[38.5,41.3],[39.5,40.4],[39,39.2],[37.8,38.5],[36.6,37.8],[35.5,37.2],[34.6,36.6],[33.5,35.9],[27.5,36],[24.5,36.1],[20.5,37.3],[17,37.8],[16.1,38.5],[15.5,39.6],[16,40.2],[16.8,40.6],[17.6,41],[19,41.2]];
+      const T1025 = [[19.4,42],[19.2,44],[20.5,44.9],[22.7,44.6],[25.5,43.7],[28,44.1],[29.7,45.2],[31,43.5],[35,42.3],[41.6,41.6],[43.6,41],[44.6,39.7],[43.2,38.3],[40.2,37.3],[38.2,36.7],[36.6,35.6],[35.6,35],[30,33.8],[22,34.8],[19.5,37],[16.6,37.6],[15.9,38.6],[15.5,39.6],[15.3,40.6],[15.2,41.5],[15.8,42.1],[18.5,42.3]];
+      const T1282 = [[20,40.2],[21,40.8],[22.8,41.3],[24.5,41.6],[26.5,42],[27.9,42.4],[28.3,42.5],[29.5,41.8],[31,41.5],[31.5,41.2],[31,40.6],[30.2,39.8],[29.3,39.3],[28.3,39],[27.3,38.8],[26.8,38.7],[26,38.5],[25,38.3],[24.2,37.2],[23.4,36.2],[22.3,36.3],[21.4,36.9],[21.7,37.6],[22.3,37.9],[22.9,38.6],[21.8,39.3],[20.3,39.6]];
+      const T1348 = [[22.6,40.4],[22.8,40.9],[24,41.2],[25.5,41.2],[26.6,41.5],[27.8,42],[28.2,41.9],[28.9,41.4],[29.3,41.25],[29.1,41.1],[29.05,40.95],[28.6,40.9],[27.8,40.85],[27.3,40.8],[26.9,40.55],[26.5,40.3],[26.1,40.4],[25.6,40.7],[24.8,40.75],[24,40.6],[23.8,40.3],[23.4,40.1],[23,40.2],[22.9,40.4],[22.7,40.5],[22.6,40.5],[22.5,40.45]];
+      const MOREA = [[21.9,37.9],[23.2,37.7],[23.3,36.4],[22.4,36.3],[21.6,36.9]];
+      const lineD = (a) => "M " + a.map(([lo, la]) => P(lo, la).map(f1).join(" ")).join(" L ");
+      function mapSVG(p, terr) {
+        let s = `<rect x="-400" y="-400" width="2800" height="1900" fill="#d9c9a6"/>`;
+        s += `<path id="${p}terr" d="${ring(terr)}" fill="#6b3a7e" stroke="#d4a64a" stroke-width="5" stroke-linejoin="round"/>`;
+        s += `<path id="${p}morea" d="${ring(MOREA)}" fill="#6b3a7e" stroke="#d4a64a" stroke-width="5" stroke-linejoin="round" opacity="0"/>`;
+        const seas = ring(MED) + " " + ring(BLACK) + " " + ring(MARMARA) + " " + ISLANDS.map(ring).join(" ");
+        s += `<path d="${seas}" fill="#26314f" fill-rule="evenodd" stroke="#8c7a5a" stroke-width="2.5" stroke-linejoin="round"/>`;
+        s += `<path d="${lineD([[26.2,40.02],[26.45,40.2],[26.7,40.42]])} M ${P(29,41.02).map(f1).join(" ")} L ${P(29.06,41.12).map(f1).join(" ")} L ${P(29.12,41.25).map(f1).join(" ")}" stroke="#26314f" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+        let g = "";
+        for (let lo = 10; lo <= 45; lo += 5) g += `<line x1="${f1(P(lo, 0)[0])}" y1="-100" x2="${f1(P(lo, 0)[0])}" y2="1200"/>`;
+        for (let la = 30; la <= 48; la += 5) g += `<line x1="-200" y1="${f1(P(0, la)[1])}" x2="2200" y2="${f1(P(0, la)[1])}"/>`;
+        s += `<g stroke="#efe3c8" stroke-width="1" opacity=".1">${g}</g>`;
+        return s;
+      }
+      q("#m7").innerHTML = mapSVG("m7", T867);
+      q("#m13").innerHTML = mapSVG("m13", T1025);
+      const CITIES = { Constantinople: [28.97, 41.01], Venice: [12.3, 45.4], Rome: [12.5, 41.9], Carthage: [10.3, 36.85], Alexandria: [29.9, 31.2], Antioch: [36.2, 36.2], Cherson: [33.5, 44.6], Trebizond: [39.7, 41.0] };
+      function cityMarks(list, big) {
+        let s = "";
+        list.forEach((n) => {
+          const [x, y] = P(...CITIES[n]); const main = n === "Constantinople";
+          s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${main ? 13 : 8}" fill="${main ? "#f0cd72" : "#efe3c8"}" stroke="#1a1220" stroke-width="3"/>`;
+          const dy = main ? -24 : n === "Alexandria" ? -18 : 32;
+          s += `<text x="${f1(x)}" y="${f1(y + dy)}" text-anchor="middle" font-family="${main ? "Cinzel" : "Inter"}" font-weight="700" font-size="${main ? 34 : 24}" fill="${main ? "#1a1220" : "#efe3c8"}" paint-order="stroke" stroke="${main ? "#efe3c8" : "#1a1220"}" stroke-width="${main ? 6 : 5}">${n}</text>`;
+        });
+        return s;
+      }
+      q("#s7cities").innerHTML = cityMarks(Object.keys(CITIES));
+      q("#s13cities").innerHTML = cityMarks(["Constantinople"]);
+      const CPL = P(...CITIES.Constantinople);
+      let routes = "", rcoins = "";
+      Object.keys(CITIES).filter((n) => n !== "Constantinople").forEach((n, i) => {
+        const [x, y] = P(...CITIES[n]); const mx = (CPL[0] + x) / 2, my = (CPL[1] + y) / 2;
+        const nx = -(y - CPL[1]), ny = x - CPL[0], L = Math.hypot(nx, ny), bend = 0.18 * (i % 2 ? 1 : -1);
+        const cx = mx + nx * bend, cy = my + ny * bend;
+        routes += `<path id="rt${i}" class="dr" pathLength="1" d="M ${f1(CPL[0])} ${f1(CPL[1])} Q ${f1(cx)} ${f1(cy)} ${f1(x)} ${f1(y)}" stroke-dasharray="1"/>`;
+        rcoins += `<circle id="rc${i}a" r="11" fill="url(#gGold)" stroke="#7a4c10" stroke-width="2" opacity="0"/><circle id="rc${i}b" r="11" fill="url(#gGold)" stroke="#7a4c10" stroke-width="2" opacity="0"/>`;
+      });
+      q("#s7routes").innerHTML = routes;
+      q("#s7coins").innerHTML = rcoins;
+
+      // ---------- ornaments, particles, charts ----------
+      (function () {
+        let s = "";
+        for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; s += `<circle cx="${f1(960 + Math.cos(a) * 250)}" cy="${f1(500 + Math.sin(a) * 250)}" r="250"/>`; }
+        s += `<circle cx="960" cy="500" r="500"/><circle cx="960" cy="500" r="520" stroke-dasharray="2 10"/>`;
+        q("#s1rose").innerHTML = s;
+        const r = rng(3); let d = "";
+        for (let i = 0; i < 46; i++) d += `<circle class="mote" cx="${f1(r() * 1920)}" cy="${f1(r() * 1080)}" r="${f1(1 + r() * 2.6)}" opacity="${f1(0.2 + r() * 0.5)}"/>`;
+        q("#s1dust").innerHTML = d;
+        let rays = "";
+        for (let i = 0; i < 24; i++) { const a = (i / 24) * 360; rays += `<path d="M 0 0 L -40 -1100 L 40 -1100 Z" transform="rotate(${a})"/>`; }
+        q("#s2rays").innerHTML = `<g transform="translate(960 470)"><g id="s2rot">${rays}</g></g>`;
+        let sp = "";
+        [[640, 250], [1290, 300], [700, 700], [1250, 690], [960, 150], [1380, 520]].forEach(([x, y], i) => {
+          sp += `<g transform="translate(${x} ${y})"><path class="spk" d="M 0 -34 L 7 -7 L 34 0 L 7 7 L 0 34 L -7 7 L -34 0 L -7 -7 Z"/></g>`;
+        });
+        q("#s2spark").innerHTML = sp;
+        const stars = (sel, n, maxY, seed) => { const r2 = rng(seed); let h = ""; for (let i = 0; i < n; i++) h += `<circle class="star" cx="${f1(r2() * 1920)}" cy="${f1(r2() * maxY)}" r="${f1(0.8 + r2() * 1.8)}" opacity="${f1(0.3 + r2() * 0.6)}"/>`; q(sel).innerHTML = h; };
+        stars("#s3stars", 60, 420, 5);
+        stars("#s14stars", 110, 560, 9);
+        let w = ""; const r3 = rng(21);
+        for (let i = 0; i < 40; i++) { const x = r3() * 2100 - 100, y = 800 + r3() * 260, l = 30 + r3() * 90; w += `<line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(x + l)}" y2="${f1(y)}"/>`; }
+        q("#s3waves").innerHTML = w;
+
+        // timeline ribbon (3 px / year, year 300 at x=0)
+        let rb = `<rect x="-600" y="500" width="4800" height="110" fill="#2a1838" stroke="#d4a64a" stroke-width="3"/>`;
+        for (let y = 300; y <= 1500; y += 10) {
+          const x = (y - 300) * 3, major = y % 100 === 0, mid = y % 50 === 0;
+          rb += `<line x1="${x}" y1="500" x2="${x}" y2="${major ? 542 : mid ? 528 : 516}" stroke="#d4a64a" stroke-opacity="${major ? 0.9 : 0.45}" stroke-width="${major ? 3 : 1.5}"/>`;
+          if (major) rb += `<text x="${x}" y="588" text-anchor="middle" font-family="Inter" font-weight="600" font-size="26" fill="#efe3c8" opacity=".7">${y}</text>`;
+        }
+        [[312, "Constantine"], [537, "Hagia Sophia"], [1025, "Basil II"], [1204, "Sack of the city"], [1453, "The Fall"]].forEach(([y, l]) => {
+          const x = (y - 300) * 3;
+          rb += `<line x1="${x}" y1="500" x2="${x}" y2="446" stroke="#f0cd72" stroke-width="3"/><circle cx="${x}" cy="438" r="10" fill="#f0cd72"/>`;
+          rb += `<text x="${x}" y="412" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="40" fill="#f0cd72">${y}</text><text x="${x}" y="372" text-anchor="middle" font-family="Inter" font-weight="600" font-size="22" letter-spacing="2" fill="#efe3c8" opacity=".8">${l.toUpperCase()}</text>`;
+        });
+        q("#rib").innerHTML = rb;
+
+        // 72 coins grid
+        let gr = "";
+        for (let i = 0; i < 72; i++) { const c = i % 12, rr = Math.floor(i / 12); gr += `<g transform="translate(${966 + c * 70} ${330 + rr * 68})"><g class="gc"><use href="#coinArt" transform="scale(.16)"/></g></g>`; }
+        q("#s5grid").innerHTML = gr;
+
+        // purity chart (x: 312..1100, y: 0..100 %)
+        const X = (yr) => 260 + (yr - 312) * 1.7766, Y = (p) => 760 - p * 4.4;
+        let ch = "";
+        [0, 25, 50, 75, 100].forEach((p) => { ch += `<line x1="260" y1="${Y(p)}" x2="1680" y2="${Y(p)}" stroke="#efe3c8" stroke-opacity="${p ? 0.12 : 0.5}" stroke-width="2"/><text x="236" y="${Y(p) + 8}" text-anchor="end" font-family="Inter" font-weight="600" font-size="22" fill="#efe3c8" opacity=".7">${p}%</text>`; });
+        [312, 500, 700, 900, 1025].forEach((yr) => { ch += `<line x1="${f1(X(yr))}" y1="760" x2="${f1(X(yr))}" y2="772" stroke="#efe3c8" stroke-width="2"/><text x="${f1(X(yr))}" y="806" text-anchor="middle" font-family="Inter" font-weight="600" font-size="26" fill="#efe3c8" opacity=".8">${yr}</text>`; });
+        q("#s6chart").innerHTML = ch;
+        q("#s9chart").innerHTML = ch + `<text x="1660" y="806" text-anchor="middle" font-family="Inter" font-weight="600" font-size="26" fill="#e07a5f">1090s</text>`;
+
+        // treasury pile
+        const r4 = rng(17); const coins = [];
+        for (let i = 0; i < 150; i++) { const dx = r4() * 2 - 1, x = 1250 + dx * 330, top = 800 - 320 * (1 - dx * dx); coins.push([x, top + r4() * (800 - top) * 0.85, r4() * 40 - 20]); }
+        coins.sort((a, b) => a[1] - b[1]);
+        q("#s8pile").innerHTML = coins.map(([x, y, a], i) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})"><g class="tc" data-o="${i}"><ellipse rx="26" ry="9" fill="url(#gGold)" stroke="#7a4c10" stroke-width="2"/><ellipse rx="17" ry="5" fill="none" stroke="#fbe7a6" stroke-width="1.5" opacity=".7"/></g></g>`).join("");
+
+        // gauge ticks
+        let tk = "", tlb = "";
+        for (let p = 0; p <= 100; p += 10) {
+          const a = Math.PI - (p / 100) * Math.PI, c = Math.cos(a), s2 = Math.sin(a);
+          tk += `<line x1="${f1(1380 + c * 322)}" y1="${f1(600 - s2 * 322)}" x2="${f1(1380 + c * (p % 50 ? 336 : 346))}" y2="${f1(600 - s2 * (p % 50 ? 336 : 346))}"/>`;
+          if (p % 25 === 0 || p === 100) tlb += `<text x="${f1(1380 + c * 378)}" y="${f1(608 - s2 * 378)}">${p}</text>`;
+        }
+        [25, 75].forEach((p) => { const a = Math.PI - (p / 100) * Math.PI; tlb += `<text x="${f1(1380 + Math.cos(a) * 378)}" y="${f1(608 - Math.sin(a) * 378)}">${p}</text>`; });
+        q("#s10ticks").innerHTML = tk;
+        q("#s10tlabels").innerHTML = tlb;
+
+        // scene 12: fires, smoke, crusader ships
+        let fi = "";
+        [[330, 700], [620, 690], [880, 640], [1060, 650], [1420, 690], [1700, 700]].forEach(([x, y], i) => { fi += `<ellipse class="fire" cx="${x}" cy="${y}" rx="${90 + (i % 3) * 30}" ry="70" filter="url(#fBlur20)" opacity=".7"/>`; });
+        q("#s12fire").innerHTML = fi;
+        let sm = ""; const r5 = rng(31);
+        for (let i = 0; i < 18; i++) sm += `<circle class="puff" cx="${f1([330, 620, 880, 1060, 1420, 1700][i % 6] + r5() * 60 - 30)}" cy="640" r="${f1(40 + r5() * 30)}" opacity="0"/>`;
+        q("#s12smoke").innerHTML = sm;
+        const ship = (i) => `<g class="ship" id="ship${i}"><path d="M -120 0 L 120 0 L 88 38 L -88 38 Z" fill="#2a1a14" stroke="#d4a64a" stroke-width="2" stroke-opacity=".5"/><line x1="0" y1="0" x2="0" y2="-170" stroke="#2a1a14" stroke-width="6"/><path d="M -70 -160 L 70 -160 C 80 -110, 80 -60, 70 -20 L -70 -20 C -60 -60, -60 -110, -70 -160 Z" fill="#efe3c8"/><path d="M -10 -150 L 10 -150 L 10 -104 L 50 -104 L 50 -84 L 10 -84 L 10 -30 L -10 -30 L -10 -84 L -50 -84 L -50 -104 L -10 -104 Z" fill="#b8282e"/></g>`;
+        q("#s12ships").innerHTML = [0, 1, 2].map(ship).join("");
+
+        // scene 13 boats + toll coins
+        let bt = "";
+        for (let i = 0; i < 4; i++) bt += `<g id="bt${i}" opacity="0"><path d="M -26 0 L 26 0 L 17 12 L -17 12 Z" fill="#1a1220"/><path d="M 0 0 L 0 -36 L 20 -6 Z" fill="#efe3c8"/></g>`;
+        q("#s13boats").innerHTML = bt;
+        let tc = "";
+        for (let i = 0; i < 8; i++) tc += `<circle id="tl${i}" r="13" fill="url(#gGold)" stroke="#7a4c10" stroke-width="2" opacity="0"/>`;
+        q("#s13tolls").innerHTML = tc;
+
+        // scene 14 land walls
+        let lw = `<rect x="0" y="700" width="1920" height="135" fill="#120a18"/>`;
+        for (let x = 0; x < 1920; x += 30) lw += `<rect x="${x}" y="686" width="16" height="16" fill="#120a18"/>`;
+        [60, 460, 860, 1260, 1660].forEach((x, i) => {
+          lw += `<rect x="${x}" y="${470 + (i % 2) * 30}" width="200" height="370" fill="#140c1c" stroke="#5a4a6a" stroke-width="3"/>`;
+          for (let c = 0; c < 6; c++) lw += `<rect x="${x + c * 36}" y="${448 + (i % 2) * 30}" width="22" height="24" fill="#140c1c" stroke="#5a4a6a" stroke-width="2"/>`;
+          lw += `<rect class="slit" x="${x + 92}" y="${560 + (i % 2) * 30}" width="16" height="44" rx="8" fill="#f0a24a" opacity=".6"/>`;
+        });
+        q("#s14walls").innerHTML = lw;
+
+        // scene 15 arcade
+        let ar = "";
+        for (let i = 0; i < 6; i++) { const x = -60 + i * 360; ar += `<path d="M ${x} 800 L ${x} 330 A 130 130 0 0 1 ${x + 260} 330 L ${x + 260} 800 Z"/>`; }
+        q("#s15arches").innerHTML = ar;
+        q("#s15bp").innerHTML = `<g transform="translate(735 390) scale(.55)"><path class="dr" pathLength="1" d="M 0 -70 L 260 -70 L 280 -60 L 800 -52 L 800 52 L 280 60 L 260 70 L 0 70 C -40 70, -60 40, -60 0 C -60 -40, -40 -70, 0 -70 Z" stroke-width="5"/><path class="dr" pathLength="1" d="M 120 -70 L 120 70 M 260 -70 L 260 70 M 420 -57 L 420 57 M 560 -55 L 560 55 M 700 -53 L 700 53" stroke-width="4"/></g><path class="dr" pathLength="1" d="M 702 470 L 1175 470 M 702 458 L 702 482 M 1175 458 L 1175 482" stroke-width="2"/><text x="938" y="508" text-anchor="middle" font-family="Inter" font-weight="700" font-size="24" fill="#3b1f4a" stroke="none" class="bplbl" opacity="0">≈ 27 ft</text>`;
+
+        // scene 16 tents + distant walls + smoke
+        let te = "";
+        [[520, 1.0], [760, 0.8], [1000, 1.1], [1240, 0.9], [1460, 1.0], [1820, 0.85]].forEach(([x, s2], i) => {
+          te += `<g transform="translate(${x} 770) scale(${s2})"><path d="M -110 0 L 0 -150 L 110 0 Z" fill="${i % 2 ? "#5b2f6e" : "#7a2230"}" opacity=".85"/><path d="M -36 0 L 0 -150 L 36 0 Z" fill="#efe3c8" opacity=".25"/><line x1="0" y1="-150" x2="0" y2="-200" stroke="#1a1220" stroke-width="4"/><path d="M 0 -200 L 40 -190 L 0 -178 Z" fill="#9e2a3a"/></g>`;
+        });
+        q("#s16tents").innerHTML = te;
+        let w16 = `<rect x="0" y="560" width="280" height="210" fill="#1a1220"/>`;
+        [[10, 470], [180, 490]].forEach(([x, y], i) => { w16 += `<g id="w16t${i}"><rect x="${x}" y="${y}" width="90" height="300" fill="#1a1220"/>`; for (let c = 0; c < 3; c++) w16 += `<rect x="${x + c * 34}" y="${y - 16}" width="22" height="18" fill="#1a1220"/>`; w16 += `</g>`; });
+        q("#s16wall").innerHTML = w16;
+        let sm16 = "";
+        for (let i = 0; i < 9; i++) sm16 += `<circle class="sm16" cx="440" cy="650" r="${34 + (i % 3) * 14}" opacity="0"/>`;
+        q("#s16smoke").innerHTML = sm16;
+        let pc = "";
+        for (let i = 0; i < 10; i++) pc += `<circle class="pc16" r="12" fill="url(#gGold)" stroke="#7a4c10" stroke-width="2" opacity="0"/>`;
+        q("#s16coins").innerHTML = pc + `<path id="s16pay" d="M 1600 560 Q 1520 380 1450 540" fill="none" stroke="none"/>`;
+      })();
+
+      // ---------- word morph slots ----------
+      (function () {
+        const A = "SOLDIER", B = "SOLIDUS";
+        const W = { I: 58, O: 120, D: 112, U: 112, S: 88, L: 94, E: 94, R: 106 };
+        q("#w1").innerHTML = [...A].map((c) => `<div class="slot" style="width:${W[c]}px"><span class="a">${c}</span></div>`).join("");
+        q("#w2").innerHTML = [...A].map((c, i) => `<div class="slot" style="width:${W[B[i]]}px"><span class="a">${c}</span><span class="b">${B[i]}</span></div>`).join("");
+      })();
+
+      // ---------- shards for the finale ----------
+      (function () {
+        const r = rng(44), N = 7, angs = [], cr = [];
+        for (let i = 0; i < N; i++) angs.push(((i + 0.2 + r() * 0.5) / N) * Math.PI * 2 - Math.PI / 2);
+        const pt = (a, rad) => [Math.cos(a) * rad, Math.sin(a) * rad];
+        const cracks = angs.map((a) => [[0, 0], pt(a + 0.18, 70), pt(a - 0.12, 140), pt(a, 290)]);
+        const pc = ([x, y]) => `${f1((x + 200) / 4)}% ${f1((y + 200) / 4)}%`;
+        let crackSVG = `<g class="cracks17" clip-path="url(#coinClip)" fill="none" stroke="#2a1a10" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">`;
+        cracks.forEach((c) => (crackSVG += `<path class="dr" pathLength="1" d="M ${c.map((p) => p.map(f1).join(" ")).join(" L ")}"/>`));
+        crackSVG += "</g>";
+        q("#coin17").innerHTML = coinSVG(crackSVG);
+        let html = "";
+        for (let i = 0; i < N; i++) {
+          const a0 = angs[i], a1 = angs[(i + 1) % N] + (i === N - 1 ? Math.PI * 2 : 0);
+          const poly = [...cracks[i]];
+          for (let a = a0 + 0.5; a < a1 - 0.1; a += 0.5) poly.push(pt(a, 300));
+          poly.push(...[...cracks[(i + 1) % N]].reverse());
+          const mid = (a0 + a1) / 2;
+          html += `<div class="coin shard" data-a="${f1((mid * 180) / Math.PI)}" style="left:700px;top:160px;width:520px;height:520px;clip-path:polygon(${poly.map(pc).join(",")})">${coinSVG(crackSVG.replace(/class="dr"/g, ""))}</div>`;
+        }
+        q("#s17shards").innerHTML = html;
+      })();
+
+      // ================= timeline =================
+      const tl = gsap.timeline({ paused: true });
+      const E = "power2.inOut";
+      function draw(sel, t, d, ease = E) { tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease }, t); }
+      function fin(sel, t, d = 0.5, y = 24) { tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t); }
+      function fout(sel, t, d = 0.4) { tl.to(sel, { opacity: 0, duration: d, ease: "power1.in" }, t); }
+      function counter(sel, from, to, t, d, fmt, ease = "power2.out") {
+        const el = q(sel), f = fmt || ((v) => String(Math.round(v))), o = { v: from };
+        el.textContent = f(from);
+        tl.fromTo(o, { v: from }, { v: to, duration: d, ease, immediateRender: false, onUpdate: () => (el.textContent = f(o.v)) }, t);
+      }
+      // move an element along an SVG path (SVG groups: attr transform; HTML coins: x/y offsets)
+      function follow(el, path, t, d, ease, opt = {}) {
+        el = typeof el === "string" ? q(el) : el; path = typeof path === "string" ? q(path) : path;
+        const L = path.getTotalLength(), o = { p: 0 }, spin = opt.spin || 0, s = opt.scale || 1;
+        const apply = () => {
+          const pt = path.getPointAtLength(o.p * L);
+          if (opt.html) gsap.set(el, { x: pt.x - opt.ox, y: pt.y - opt.oy, rotation: spin * o.p });
+          else if (el.tagName === "circle") { el.setAttribute("cx", pt.x); el.setAttribute("cy", pt.y); }
+          else el.setAttribute("transform", `translate(${f1(pt.x)} ${f1(pt.y)}) rotate(${f1(spin * o.p)}) scale(${s})`);
+        };
+        tl.fromTo(o, { p: 0 }, { p: 1, duration: d, ease, immediateRender: false, onUpdate: apply }, t);
+        if (!opt.html) { o.p = 0; apply(); }
+      }
+      function shine(sel, t, d = 0.9) { tl.fromTo(q(sel).querySelector(".shine"), { attr: { x: -460 } }, { attr: { x: 340 }, duration: d, ease: "power1.inOut", immediateRender: false }, t); }
+      tl.set(".shine", { attr: { x: -460 } }, 0);
+      function enter(id, type, t, o = {}) {
+        const el = q("#" + id), d = o.d || 0.6;
+        const m = {
+          fade: [{ opacity: 0 }, { opacity: 1, ease: "none" }],
+          iris: [{ clipPath: `circle(0px at ${o.x}px ${o.y}px)` }, { clipPath: `circle(2300px at ${o.x}px ${o.y}px)`, ease: "power2.in" }],
+          wipeL: [{ clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "power3.inOut" }],
+          wipeR: [{ clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "power3.inOut" }],
+          wipeUp: [{ clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "power3.inOut" }],
+          diag: [{ clipPath: "polygon(0% 0%, 0% 0%, 0% 0%)" }, { clipPath: "polygon(0% 0%, 220% 0%, 0% 220%)", ease: "power2.inOut" }],
+          slide: [{ xPercent: 100 }, { xPercent: 0, ease: "power3.inOut" }],
+          slideUp: [{ yPercent: 100 }, { yPercent: 0, ease: "power3.inOut" }],
+          zoom: [{ opacity: 0, scale: 1.18 }, { opacity: 1, scale: 1, ease: "power2.out" }],
+        }[type];
+        tl.fromTo(el, m[0], { ...m[1], duration: d }, t);
+      }
+      // gentle camera drift on every scene
+      qa(".scene").forEach((s, i) => {
+        const st = parseFloat(s.dataset.start), du = parseFloat(s.dataset.duration);
+        const cam = s.querySelector(".cam");
+        tl.fromTo(cam, { scale: i % 3 === 2 ? 1.06 : 1 }, { scale: i % 3 === 2 ? 1 : 1.06, duration: du, ease: "none" }, st);
+      });
+
+      // ---------- title ----------
+      tl.fromTo("#title", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 0);
+      fin(".title-kicker", 0.1, 0.5, 14);
+      tl.fromTo(".title-main", { opacity: 0, y: 26, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out" }, 0.15);
+      tl.fromTo(".title-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: E }, 0.35);
+      fout("#title", 2.25, 0.45);
+
+      // ---------- 1 · soldier <- solidus ----------
+      tl.fromTo("#s1rose", { rotation: 0, svgOrigin: "960 500" }, { rotation: 30, svgOrigin: "960 500", duration: 7.4, ease: "none" }, 0);
+      tl.fromTo(".mote", { y: 0 }, { y: -90, duration: 7.4, ease: "none" }, 0);
+      tl.fromTo("#coin1", { opacity: 0, scale: 0.5, rotationY: -80 }, { opacity: 0.6, scale: 0.9, rotationY: 0, duration: 1.4, ease: "power3.out" }, 0.1);
+      tl.to("#coin1", { x: -400, y: -20, opacity: 1, duration: 0.9, ease: E }, 2.3);
+      shine("#coin1", 2.9);
+      fin("#s1lbl1", 2.5, 0.4, 12);
+      tl.fromTo("#w1 .slot span", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)", stagger: 0.06 }, 2.55);
+      tl.fromTo("#w2 .slot .a", { opacity: 0, y: -330 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out", stagger: 0.03 }, 4.2);
+      tl.set("#w2 .slot .b", { opacity: 0 }, 0);
+      qa("#w2 .slot").forEach((sl, i) => {
+        const a = sl.querySelector(".a"), b = sl.querySelector(".b");
+        if (i < 3) {
+          tl.to(a, { opacity: 0, duration: 0.3 }, 4.9 + i * 0.05);
+          tl.fromTo(b, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.9 + i * 0.05);
+        } else {
+          tl.to(a, { rotationX: 90, opacity: 0, duration: 0.25, ease: "power2.in" }, 5.05 + i * 0.09);
+          tl.fromTo(b, { rotationX: -90, opacity: 0 }, { rotationX: 0, opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, 5.2 + i * 0.09);
+        }
+      });
+      draw("#s1link", 5.0, 0.6);
+      tl.set("#s1arrow", { opacity: 1 }, 5.5);
+      draw("#s1arrow .dr", 5.5, 0.4);
+      tl.fromTo("#s1arrow path:last-child", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 5.8);
+      fin("#s1lbl2", 5.7, 0.4, 12);
+      fin("#s1gloss", 5.9, 0.5, 12);
+      shine("#coin1", 5.4);
+
+      // ---------- 2 · a gold one ----------
+      enter("s2", "fade", 6.567, { d: 0.35 });
+      tl.fromTo("#coin2", { x: -400, y: -20, scale: 0.9 }, { x: 0, y: -30, scale: 1.15, duration: 0.7, ease: "power3.out" }, 6.6);
+      tl.fromTo("#s2rot", { rotation: 0, svgOrigin: "0 0" }, { rotation: 25, svgOrigin: "0 0", duration: 1.9, ease: "none" }, 6.567);
+      tl.fromTo("#s2rays", { opacity: 0 }, { opacity: 0.16, duration: 0.5 }, 6.6);
+      shine("#coin2", 7.0, 0.7);
+      tl.fromTo(".spk", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.25, ease: "back.out(3)", stagger: 0.08, yoyo: true, repeat: 1 }, 6.9);
+      fin("#s2lbl", 6.9, 0.4, 12);
+
+      // ---------- 3 · follow that coin ----------
+      enter("s3", "fade", 7.633, { d: 0.35 });
+      tl.fromTo("#coin3", { x: 0, y: -30, scale: 1.15 }, { x: 220 - 960, y: 300 - 500, scale: 0.233, duration: 1.3, ease: "power3.inOut" }, 7.8);
+      follow("#coin3", "#s3path", 9.2, 4.0, "power1.inOut", { html: true, ox: 960, oy: 500, spin: 900 });
+      draw("#s3trail", 9.2, 4.0, "power1.inOut");
+      tl.fromTo("#s3far", { x: 0 }, { x: -30, duration: 10, ease: "none" }, 7.633);
+      tl.fromTo("#s3mid", { x: 0 }, { x: -60, duration: 10, ease: "none" }, 7.633);
+      tl.fromTo("#s3walls", { x: 0 }, { x: -100, duration: 10, ease: "none" }, 7.633);
+      tl.fromTo("#s3waves", { x: 0 }, { x: -180, duration: 10, ease: "none" }, 7.633);
+      tl.fromTo("#s3sun", { attr: { cy: 560 } }, { attr: { cy: 640 }, duration: 10, ease: "none" }, 7.633);
+      fin("#s3k1", 9.0, 0.5, 12);
+      fin("#s3k2", 14.5, 0.6, 16);
+      shine("#coin3", 13.1, 0.6);
+      draw("#coin3 .cracks .dr", 14.6, 0.6, "power4.out");
+      tl.to("#coin3", { filter: "saturate(0.35) brightness(0.75)", duration: 1.2, ease: "none" }, 14.7);
+      tl.fromTo("#s3doom", { opacity: 0 }, { opacity: 0.55, duration: 1.6, ease: "none" }, 14.7);
+      [2, 5, 9].forEach((i, k) => tl.to(`#s3t${i}`, { rotation: k % 2 ? 9 : -8, y: 16, transformOrigin: "50% 100%", duration: 1.4, ease: "power2.in" }, 15.0 + k * 0.25));
+      tl.to("#coin3", { y: "+=40", duration: 1.6, ease: "power2.in" }, 15.2);
+
+      // ---------- 4 · rewind ----------
+      enter("s4", "wipeL", 16.9);
+      tl.fromTo("#rib", { x: 960 - (1453 - 300) * 3 }, { x: 960 - (312 - 300) * 3, duration: 2.6, ease: "power3.inOut" }, 17.3);
+      counter("#s4n", 1453, 312, 17.3, 2.6, null, "power3.inOut");
+      fin("#s4k", 17.1, 0.4, 10);
+      fin("#s4h", 17.25, 0.5, 16);
+
+      // ---------- 5 · 312 / 72 to the pound ----------
+      enter("s5", "iris", 20.1, { x: 960, y: 560, d: 0.7 });
+      fin("#s5date", 20.4, 0.5);
+      counter("#s5n", 250, 312, 20.5, 1.1);
+      tl.fromTo("#s5fig", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 20.6);
+      tl.set("#s5ham", { attr: { transform: "rotate(35 1500 600)" } }, 0);
+      tl.fromTo("#s5ham", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 21.8);
+      tl.fromTo("#s5blank", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 21.8);
+      [23.0, 23.7].forEach((ts) => {
+        tl.to("#s5ham", { attr: { transform: "rotate(0 1500 600)" }, duration: 0.14, ease: "power4.in" }, ts - 0.14);
+        tl.fromTo("#s5flash", { opacity: 0.9 }, { opacity: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, ts);
+        tl.to("#s5ham", { attr: { transform: "rotate(35 1500 600)" }, duration: 0.35, ease: "power2.out" }, ts + 0.05);
+      });
+      tl.set("#s5blank", { opacity: 0 }, 23.9);
+      tl.fromTo("#coin5", { opacity: 0, x: 0, y: 310, scale: 0.2 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "back.out(1.4)" }, 23.85);
+      shine("#coin5", 24.5, 0.7);
+      fin("#s5lbl", 24.5, 0.4, 12);
+      fout("#s5A", 25.6, 0.4);
+      fout("#s5lbl", 25.6, 0.3);
+      fout("#s5date", 25.6, 0.3);
+      tl.to("#coin5", { x: 966 - 1180, y: 330 - 370, scale: 0.19, duration: 0.5, ease: "power3.in" }, 25.7);
+      tl.set("#coin5", { opacity: 0 }, 26.2);
+      tl.to("#s5B", { opacity: 1, duration: 0.3 }, 25.9);
+      tl.fromTo("#s5grid .gc", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.02 }, 26.1);
+      fin("#s5cnt", 26.0, 0.4, 12);
+      counter("#s5n72", 0, 72, 26.1, 1.7, null, "none");
+      fin("#s5ing", 26.6, 0.5, 16);
+
+      // ---------- 6 · holds ~700 years ----------
+      enter("s6", "slide", 28.6);
+      fin("#s6k", 28.9, 0.4, 10);
+      draw("#s6line", 29.1, 3.3, "power1.inOut");
+      follow("#s6coin", "#s6path", 29.1, 3.3, "power1.inOut", { spin: 2200 });
+      tl.fromTo("#s6bar", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 3.1, ease: "power1.inOut" }, 29.1);
+      fin("#s6cnt", 29.0, 0.4, 10);
+      counter("#s6n", 0, 700, 29.1, 3.1, null, "power1.inOut");
+
+      // ---------- 7 · superpower: map + trade routes ----------
+      enter("s7", "iris", 32.567, { x: 1075, y: 360, d: 0.7 });
+      fin("#s7card", 33.0, 0.5, 14);
+      fin("#s7yr", 33.3, 0.5, 14);
+      draw("#s7routes .dr", 33.2, 1.2, "power2.out");
+      tl.fromTo("#m7terr", { attr: { d: ring(T867) } }, { attr: { d: ring(T1025) }, duration: 3.6, ease: E }, 33.8);
+      counter("#s7n", 867, 1025, 33.8, 3.6, null, E);
+      for (let i = 0; i < 7; i++) {
+        ["a", "b"].forEach((k, j) => {
+          const t0 = 34.2 + i * 0.12 + j * 1.5;
+          const c = q(`#rc${i}${k}`);
+          tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, t0);
+          follow(c, `#rt${i}`, t0, 1.6, "power1.inOut");
+          tl.to(c, { opacity: 0, duration: 0.2 }, t0 + 1.45);
+        });
+      }
+
+      // ---------- 8 · Basil II + 90 tonnes ----------
+      enter("s8", "wipeUp", 37.5);
+      tl.fromTo("#s8fig", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.8, ease: "power3.out" }, 37.8);
+      fin("#s8lbl", 38.2, 0.5, 12);
+      draw("#s8arch", 38.4, 1.2);
+      draw("#s8arch2", 38.6, 1.2);
+      fin("#s8cnt", 39.8, 0.5, 14);
+      counter("#s8n", 0, 90, 40.2, 2.0, null, "power2.out");
+      tl.fromTo("#s8mound", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 2.6, ease: "power1.out" }, 40.0);
+      const pile = qa("#s8pile .tc").reverse();
+      tl.fromTo(pile, { y: -700, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.in", stagger: 0.016 }, 39.7);
+
+      // ---------- 9 · then it slips ----------
+      enter("s9", "fade", 43.0, { d: 0.45 });
+      tl.set("#s9coin", { attr: { transform: "translate(1526.7 304) rotate(0) scale(1)" } }, 0);
+      fin("#s9k", 43.3, 0.5, 14);
+      draw("#s9line", 43.5, 1.3, "power2.in");
+      follow("#s9coin", "#s9path", 43.6, 1.4, "power2.in", { spin: 540 });
+      tl.fromTo("#s9 .cam", { rotation: 0 }, { rotation: -2.5, duration: 2.4, ease: "power2.in" }, 43.2);
+
+      // ---------- 10 · 87.5% -> 33% ----------
+      enter("s10", "diag", 45.233, { d: 0.7 });
+      tl.set("#s10needle", { attr: { transform: "translate(1380 600) rotate(-90)" } }, 0);
+      tl.to("#s10needle", { attr: { transform: "translate(1380 600) rotate(67.5)" }, duration: 1.3, ease: "power3.out" }, 45.8);
+      counter("#s10n", 0, 87.5, 45.8, 1.3, (v) => (v >= 87.45 ? "87.5" : String(Math.round(v))), "power3.out");
+      tl.set("#s10mark", { attr: { transform: "translate(1380 600) rotate(67.5)" } }, 0);
+      tl.to("#s10mark", { opacity: 1, duration: 0.3 }, 47.1);
+      tl.fromTo("#s10fill", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 0.875, duration: 1.3, ease: "power3.out" }, 45.8);
+      fin("#s10k", 45.6, 0.4, 10);
+      fin("#s10yr", 45.8, 0.4, 10);
+      fin("#s10pct", 45.8, 0.4, 10);
+      tl.fromTo("#coin10", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.4)" }, 45.6);
+      shine("#coin10", 46.6, 0.8);
+      counter("#s10y", 1030, 1090, 46.4, 6.2, null, "none");
+      tl.to("#s10needle", { attr: { transform: "translate(1380 600) rotate(-30.6)" }, duration: 2.4, ease: "power2.inOut" }, 50.2);
+      counter("#s10n", 87.5, 33, 50.2, 2.4, (v) => (v >= 87.45 ? "87.5" : String(Math.round(v))), "power2.inOut");
+      tl.to("#s10fill", { scaleX: 0.33, duration: 2.4, ease: "power2.inOut" }, 50.2);
+      tl.to("#coin10", { filter: "saturate(0.2) brightness(0.68) sepia(0.3)", duration: 2.4, ease: "none" }, 50.2);
+      tl.to("#s10glow", { opacity: 0.03, duration: 2.4 }, 50.2);
+      draw("#coin10 .cracks .dr", 51.4, 1.2, "power3.out");
+      tl.fromTo("#coin10", { rotation: 0 }, { rotation: -6, duration: 0.12, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 51.6);
+
+      // ---------- 11 · 1092: scrapped ----------
+      enter("s11", "slideUp", 53.067);
+      const dull = "saturate(0.2) brightness(0.68) sepia(0.3)";
+      tl.set(["#c11L", "#c11R"], { filter: dull }, 0);
+      tl.set("#c11L .dr, #c11R .dr", { strokeDashoffset: 0 }, 0);
+      tl.set("#c11L", { clipPath: "polygon(0% 0%, 45% 0%, 45% 0%, 48% 20%, 41.5% 35%, 51.5% 47.5%, 47% 62.5%, 55% 77.5%, 51% 100%, 0% 100%)" }, 0);
+      tl.set("#c11R", { clipPath: "polygon(100% 0%, 45% 0%, 45% 0%, 48% 20%, 41.5% 35%, 51.5% 47.5%, 47% 62.5%, 55% 77.5%, 51% 100%, 100% 100%)" }, 0);
+      tl.fromTo("#s11crown", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(2)" }, 53.4);
+      fin("#s11date", 53.5, 0.5);
+      tl.to("#c11L", { x: -300, y: 420, rotation: -38, opacity: 0.2, duration: 1.3, ease: "power2.in" }, 55.0);
+      tl.to("#c11R", { x: 280, y: 440, rotation: 32, opacity: 0.2, duration: 1.3, ease: "power2.in" }, 55.05);
+      tl.fromTo("#s11stamp", { opacity: 0, scale: 2.4, rotation: -12 }, { opacity: 1, scale: 1, rotation: -12, duration: 0.3, ease: "power4.in" }, 55.25);
+      tl.fromTo("#s11 .cam", { x: 0 }, { x: 10, duration: 0.05, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, 55.55);
+      tl.fromTo("#coin11n", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, 56.3);
+      shine("#coin11n", 56.8, 0.7);
+      fin("#s11new", 56.5, 0.5, 12);
+
+      // ---------- 12 · 1204 ----------
+      enter("s12", "wipeR", 57.6);
+      fin("#s12date", 57.9, 0.5);
+      tl.fromTo("#s12date .num", { scale: 1.3, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.6, ease: "power3.out" }, 57.9);
+      [["#ship0", 180, 0], ["#ship1", 520, 0.25], ["#ship2", 860, 0.5]].forEach(([s, x, d], i) => {
+        tl.set(s, { attr: { transform: `translate(${x - 900} ${860 + (i % 2) * 18}) scale(${0.8 + i * 0.1})` } }, 0);
+        tl.to(s, { attr: { transform: `translate(${x} ${860 + (i % 2) * 18}) scale(${0.8 + i * 0.1})` }, duration: 2.8, ease: "power2.out" }, 57.6 + d);
+      });
+      tl.fromTo(".fire", { opacity: 0.45 }, { opacity: 0.95, duration: 0.3, yoyo: true, repeat: 11, ease: "sine.inOut", stagger: 0.07 }, 57.6);
+      qa(".puff").forEach((p, i) => {
+        const t0 = 57.6 + (i % 6) * 0.18 + Math.floor(i / 6) * 0.9;
+        tl.fromTo(p, { opacity: 0.7, y: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 0, y: -380, scale: 2.2, duration: 2.2, ease: "none", immediateRender: false }, t0);
+      });
+      [3, 7].forEach((i, k) => tl.to(`#s12t${i}`, { rotation: k ? 10 : -9, y: 18, transformOrigin: "50% 100%", duration: 1.2, ease: "power2.in" }, 59.2 + k * 0.3));
+
+      // ---------- 13 · shrinking empire -> Bosporus customs ----------
+      enter("s13", "fade", 60.7);
+      fin("#s13card", 61.0, 0.5, 14);
+      fin("#s13yr", 61.1, 0.5, 14);
+      tl.fromTo("#m13terr", { attr: { d: ring(T1025) } }, { attr: { d: ring(T1282) }, duration: 1.5, ease: E }, 61.2);
+      tl.to("#m13terr", { attr: { d: ring(T1348) }, duration: 1.5, ease: E }, 62.7);
+      tl.to("#m13morea", { opacity: 1, duration: 0.5 }, 63.4);
+      counter("#s13n", 1204, 1348, 61.2, 3.0, null, E);
+      tl.fromTo("#s13map", { attr: { viewBox: "0 0 1920 1080" } }, { attr: { viewBox: "835 225 480 270" }, duration: 1.1, ease: "power2.in" }, 64.2);
+      fout(["#s13card", "#s13yr"], 64.2, 0.3);
+      tl.to("#s13bos", { opacity: 1, duration: 0.5, ease: "none" }, 64.9);
+      for (let i = 0; i < 4; i++) {
+        const t0 = 65.0 + i * 0.7;
+        tl.fromTo(`#bt${i}`, { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, t0);
+        follow(`#bt${i}`, "#s13ship", t0, 2.6, "none", { scale: 1.3 });
+      }
+      const tollFrom = [905, 395];
+      for (let i = 0; i < 8; i++) {
+        const t0 = 65.6 + i * 0.28, toC = i === 3;
+        const tx = toC ? 600 : 690 + (i % 3) * 20, ty = toC ? 620 : 390 + (i % 2) * 16;
+        tl.fromTo(`#tl${i}`, { attr: { cx: tollFrom[0], cy: tollFrom[1] }, opacity: 0 }, { opacity: 1, duration: 0.1, immediateRender: false }, t0);
+        tl.to(`#tl${i}`, { attr: { cx: tx, cy: ty }, duration: 0.6, ease: "power2.out" }, t0 + 0.05);
+      }
+      tl.fromTo("#s13arc", { attr: { "stroke-dasharray": "0 1" } }, { attr: { "stroke-dasharray": "0.13 0.87" }, duration: 1.2, ease: "power2.out" }, 65.9);
+      counter("#s13pct", 0, 13, 65.9, 1.2);
+
+      // ---------- 14 · 1453 ----------
+      enter("s14", "fade", 68.133);
+      fin("#s14k", 68.5, 0.5, 10);
+      tl.to("#s14yr", { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" }, 68.5);
+      tl.to("#s14yr", { attr: { "fill-opacity": 1 }, duration: 0.8 }, 69.8);
+      tl.fromTo("#s14walls", { y: 60 }, { y: 0, duration: 3.4, ease: "power2.out" }, 68.133);
+      tl.fromTo(".slit", { opacity: 0.3 }, { opacity: 0.8, duration: 0.4, yoyo: true, repeat: 7, stagger: 0.1, ease: "sine.inOut" }, 68.2);
+      tl.fromTo("#s14stars .star:nth-child(3n)", { opacity: 0.9 }, { opacity: 0.2, duration: 0.5, yoyo: true, repeat: 5, ease: "sine.inOut" }, 68.2);
+
+      // ---------- 15 · Orban & Constantine XI ----------
+      enter("s15", "zoom", 70.933);
+      tl.fromTo("#s15orban", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.8, ease: "power3.out" }, 71.2);
+      fin("#s15lo", 71.6, 0.5, 12);
+      tl.fromTo("#s15paper", { scaleX: 0, transformOrigin: "50% 50%" }, { scaleX: 1, duration: 1.0, ease: E }, 72.4);
+      tl.fromTo("#s15rl", { x: 262 }, { x: 0, duration: 1.0, ease: E }, 72.4);
+      tl.fromTo("#s15rr", { x: -262 }, { x: 0, duration: 1.0, ease: E }, 72.4);
+      tl.fromTo("#s15scroll", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 72.3);
+      tl.to("#s15bpt", { opacity: 1, duration: 0.4 }, 73.3);
+      draw("#s15bp .dr", 73.4, 1.8);
+      tl.to("#s15bp .bplbl", { opacity: 1, duration: 0.4 }, 75.0);
+      tl.fromTo("#s15const", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.8, ease: "power3.out" }, 74.4);
+      fin("#s15lc", 74.8, 0.5, 12);
+      tl.to("#s15lid", { y: -58, rotation: -16, transformOrigin: "0% 100%", duration: 0.5, ease: "back.out(1.5)" }, 77.3);
+      tl.to("#s15hole", { opacity: 1, duration: 0.2 }, 77.3);
+      draw("#s15payd", 77.5, 0.9, "power1.out");
+      tl.set("#s15coin", { attr: { transform: "translate(1400 690) rotate(0) scale(1)" }, opacity: 0 }, 0);
+      tl.to("#s15coin", { opacity: 1, duration: 0.15 }, 77.5);
+      const payPath = q("#s15pay"), payHalf = payPath.getTotalLength() * 0.5;
+      (function () {
+        const o = { p: 0 }, c = q("#s15coin");
+        tl.fromTo(o, { p: 0 }, { p: 1, duration: 0.9, ease: "power1.out", immediateRender: false, onUpdate: () => { const pt = payPath.getPointAtLength(o.p * payHalf); c.setAttribute("transform", `translate(${f1(pt.x)} ${f1(pt.y)}) rotate(${f1(o.p * 360)}) scale(1)`); } }, 77.5);
+      })();
+      tl.to("#s15coin", { opacity: 0, duration: 0.25 }, 78.35);
+      tl.fromTo("#s15x", { opacity: 0, scale: 1.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, 78.4);
+      fin("#s15empty", 78.5, 0.4, 10);
+
+      // ---------- 16 · cannon for Mehmed II ----------
+      enter("s16", "wipeL", 79.067);
+      tl.fromTo("#s16mehmed", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 79.3);
+      fin("#s16lm", 79.6, 0.5, 12);
+      tl.fromTo("#s16orban", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 79.5);
+      qa(".pc16").forEach((c, i) => {
+        const t0 = 79.9 + i * 0.13;
+        tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.1, immediateRender: false }, t0);
+        follow(c, "#s16pay", t0, 0.6, "power1.in");
+        tl.to(c, { opacity: 0, duration: 0.1 }, t0 + 0.55);
+      });
+      draw("#s16gun .gunline", 80.4, 1.8);
+      tl.to("#s16body", { attr: { "fill-opacity": 1 }, duration: 0.8 }, 81.8);
+      tl.fromTo("#s16muzzle", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 81.9);
+      fin("#s16lbl", 81.9, 0.5, 12);
+      tl.to("#s16flash", { opacity: 1, duration: 0.05 }, 83.4);
+      tl.to("#s16flash", { opacity: 0, duration: 0.5, ease: "power2.out" }, 83.5);
+      tl.fromTo("#s16gun", { x: 0 }, { x: 40, duration: 0.1, ease: "power4.out", immediateRender: false }, 83.4);
+      tl.to("#s16gun", { x: 0, duration: 0.8, ease: "power2.inOut" }, 83.55);
+      qa(".sm16").forEach((s, i) => tl.fromTo(s, { opacity: 0.8, x: 0, y: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 0, x: -140 - i * 30, y: -60 - (i % 3) * 40, scale: 2.4, duration: 1.4, ease: "power2.out", immediateRender: false }, 83.45 + i * 0.03));
+      tl.fromTo("#s16ball", { opacity: 1, attr: { cx: 460, cy: 650 } }, { attr: { cx: 140, cy: 560 }, duration: 0.35, ease: "none", immediateRender: false }, 83.45);
+      tl.to("#s16ball", { opacity: 0, duration: 0.05 }, 83.8);
+      tl.to("#w16t1", { rotation: -14, y: 40, transformOrigin: "0% 100%", duration: 0.6, ease: "power2.in" }, 83.8);
+      tl.fromTo("#s16 .cam", { y: 0 }, { y: 8, duration: 0.05, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, 83.45);
+
+      // ---------- 17 · the fall in one scene ----------
+      enter("s17", "iris", 84.2, { x: 960, y: 420, d: 0.8 });
+      tl.set("#s17shards .shard", { opacity: 0 }, 0);
+      tl.set("#s17txt, #s17end", { opacity: 0 }, 0);
+      tl.fromTo("#coin17", { scale: 0.9 }, { scale: 1.02, duration: 3.2, ease: "none" }, 84.2);
+      shine("#coin17", 84.8, 0.8);
+      tl.to(["#coin17", "#s17shards .shard"], { filter: "saturate(0.2) brightness(0.65) sepia(0.3)", duration: 2.0, ease: "none" }, 85.2);
+      draw("#coin17 .cracks17 .dr", 85.8, 1.4, "power3.out");
+      tl.fromTo("#coin17", { rotation: 0 }, { rotation: 4, duration: 0.08, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, 87.0);
+      tl.set("#coin17", { opacity: 0 }, 87.6);
+      tl.set("#s17shards .shard", { opacity: 1, scale: 1.02 }, 87.6);
+      qa("#s17shards .shard").forEach((s, i) => {
+        const a = (parseFloat(s.dataset.a) * Math.PI) / 180;
+        tl.to(s, { x: Math.cos(a) * 520, y: Math.sin(a) * 420 + 380, rotation: (i % 2 ? 1 : -1) * (40 + i * 12), opacity: 0, duration: 1.2, ease: "power2.in" }, 87.6);
+      });
+      tl.to("#s17glow", { opacity: 0.05, duration: 1.5 }, 87.6);
+      fin("#s17txt", 88.6, 0.9, 30);
+      fin("#s17end", 89.8, 0.8, 16);
+
+      tl.set({}, {}, 92.12);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

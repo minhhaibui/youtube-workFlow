@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% from "_cards.html" import video_cards with context %}
+{% block main %}
+<h2>Thư viện video</h2>
+<p class="muted small">{{items|length}} video · {{items|selectattr("done")|list|length}} đã xong · {{items|selectattr("mp4")|list|length}} có MP4</p>
+{{ video_cards(items, show_channel=True) }}
+{% endblock %}

@@ -1,0 +1,731 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        [data-composition-id="seg-01"]#root { position: absolute; inset: 0; overflow: hidden; background: #4aa3e6; }
+        #root .s01-scene { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+        #root #s01-s1 { opacity: 1; }
+        #root .s01-cam { position: absolute; inset: 0; }
+        #root .s01-layer { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+        #root .s01-card { position: absolute; padding: 12px 26px 12px 22px; background: #fff8e6;
+          border: 5px solid #1d1218; border-left: 16px solid #1f9a63; border-radius: 6px; box-shadow: 7px 7px 0 #1d1218;
+          font: 700 31px/1.2 "Cinzel", serif; color: #1d1218; letter-spacing: 0.04em; white-space: nowrap; opacity: 0; }
+        #root .s01-tag { position: absolute; padding: 10px 24px 10px 20px; background: #fff8e6;
+          border: 5px solid #1d1218; border-left: 14px solid #ffd21f; border-radius: 6px; box-shadow: 6px 6px 0 #1d1218;
+          font: italic 600 33px/1.2 "Playfair Display", serif; color: #1d1218; white-space: nowrap; opacity: 0; }
+        #root #s01-q { position: absolute; left: 150px; right: 150px; top: 676px; padding: 22px 48px;
+          background: rgba(29, 18, 24, 0.82); border-top: 6px solid #ffd21f; border-bottom: 6px solid #ffd21f;
+          font: 800 54px/1.22 "Playfair Display", serif; color: #FFFFFF; text-align: center; text-wrap: balance; opacity: 0; }
+        #root #s01-inset { position: absolute; left: 90px; top: 170px; width: 480px; height: 440px; background: #fff8e6;
+          border: 5px solid #1d1218; border-radius: 8px; box-shadow: 8px 8px 0 #1d1218; opacity: 0; }
+        #root #s01-inset .s01-ititle { position: absolute; left: 26px; top: 16px; font: 700 26px/1.2 "Cinzel", serif; color: #1d1218; letter-spacing: 0.05em; }
+        #root #s01-inset .s01-icall { position: absolute; left: 26px; top: 62px; width: 210px; font: 700 25px/1.18 "Playfair Display", serif; color: #c0392b; }
+        #root #s01-inset .s01-base { position: absolute; left: 30px; width: 420px; top: 366px; height: 5px; background: #1d1218; }
+        #root #s01-inset .s01-bar { position: absolute; bottom: 74px; width: 112px; border: 5px solid #1d1218; border-bottom: none; }
+        #root #s01-inset .s01-bden { left: 66px; height: 196px; background: #2a6fb0; }
+        #root #s01-inset .s01-btex { left: 262px; height: 270px; background: #1f9a63; }
+        #root #s01-inset .s01-bgold { position: absolute; left: 0; right: 0; top: 0; height: 74px; background: #ffd21f; border-bottom: 3px dashed #1d1218; }
+        #root #s01-inset .s01-ilab { position: absolute; top: 378px; width: 190px; text-align: center; font: 600 22px/1.2 "Inter", sans-serif; color: #1d1218; }
+        #root #s01-inset .s01-dash { position: absolute; left: 66px; width: 308px; top: 166px; border-top: 3px dashed #1d1218; }
+        #root .s01-pfill { position: absolute; left: -60px; top: -60px; width: 2040px; height: 1200px; object-fit: cover;
+          filter: blur(28px) brightness(0.5) saturate(0.85); }
+        #root .s01-pframe { position: absolute; left: 300px; top: 64px; width: 700px; height: 803px; padding: 14px; background: #fff8e6;
+          border: 5px solid #1d1218; box-shadow: 10px 10px 0 rgba(10, 6, 4, 0.75); }
+        #root .s01-photo { display: block; width: 664px; height: 767px; object-fit: contain; }
+        #root .s01-hl { position: absolute; left: 14px; top: 14px; width: 664px; height: 767px; }
+        #root .s01-pcard { position: absolute; left: 1110px; top: 250px; width: 640px; padding: 30px 36px; background: #fff8e6;
+          border: 5px solid #1d1218; border-left: 16px solid #1f9a63; border-radius: 8px; box-shadow: 8px 8px 0 rgba(10, 6, 4, 0.75); opacity: 0; }
+        #root .s01-pcard .s01-pc1 { font: 700 44px/1.15 "Cinzel", serif; color: #1d1218; letter-spacing: 0.04em; }
+        #root .s01-pcard .s01-pc2 { margin-top: 10px; font: 600 26px/1.3 "Inter", sans-serif; color: #1f9a63; }
+        #root .s01-pcard .s01-pc3 { margin-top: 18px; font: 600 32px/1.3 "Playfair Display", serif; color: #1d1218; }
+        #root .s01-credit { position: absolute; right: 34px; top: 26px; width: 860px; text-align: right;
+          font: 400 17px/1.4 "Inter", sans-serif; color: rgba(251, 243, 223, 0.92); opacity: 0; }
+      </style>
+
+      <div id="root" data-composition-id="seg-01" data-width="1920" data-height="1080">
+        <div class="s01-scene" id="s01-s1">
+          <div class="s01-cam" id="s01-c1"><svg class="s01-layer" id="s01-l1b" viewBox="0 0 1920 1080"></svg><svg class="s01-layer" id="s01-l1f" viewBox="0 0 1920 1080"></svg></div>
+          <div class="s01-card" id="s01-card1" style="left: 70px; top: 790px;">Tenochtitlan, November 1519</div>
+        </div>
+        <div class="s01-scene" id="s01-s2">
+          <div class="s01-cam" id="s01-c2"><svg class="s01-layer" id="s01-l2b" viewBox="0 0 1920 1080"></svg><svg class="s01-layer" id="s01-l2f" viewBox="0 0 1920 1080"></svg></div>
+          <div class="s01-card" id="s01-card2" style="left: 70px; top: 64px;">Palace of Axayacatl, 1519</div>
+          <div id="s01-q">How did an empire of millions fall to a few hundred Spaniards?</div>
+        </div>
+        <div class="s01-scene" id="s01-s3">
+          <div class="s01-cam" id="s01-c3"><svg class="s01-layer" id="s01-l3b" viewBox="0 0 1920 1080"></svg></div>
+        </div>
+        <div class="s01-scene" id="s01-s4">
+          <div class="s01-cam" id="s01-c4"><svg class="s01-layer" id="s01-l4b" viewBox="0 0 1920 1080"></svg></div>
+        </div>
+        <div class="s01-scene" id="s01-s5">
+          <div class="s01-cam" id="s01-c5"><svg class="s01-layer" id="s01-l5b" viewBox="0 0 1920 1080"></svg><svg class="s01-layer" id="s01-l5f" viewBox="0 0 1920 1080"></svg></div>
+          <div class="s01-tag" id="s01-tag5" style="left: 70px; top: 64px;">According to legend</div>
+        </div>
+        <div class="s01-scene" id="s01-s6">
+          <div class="s01-cam" id="s01-c6"><svg class="s01-layer" id="s01-l6b" viewBox="0 0 1920 1080"></svg></div>
+          <div class="s01-tag" id="s01-tag6" style="left: 70px; top: 64px;">around 1325 (by tradition)</div>
+          <div id="s01-inset">
+            <div class="s01-ititle">Elevation</div>
+            <div class="s01-icall">about 2,000 ft higher than Denver</div>
+            <div class="s01-dash" id="s01-dash"></div>
+            <div class="s01-bar s01-bden" id="s01-bden"></div>
+            <div class="s01-bar s01-btex" id="s01-btex"><div class="s01-bgold"></div></div>
+            <div class="s01-base"></div>
+            <div class="s01-ilab" style="left: 27px;">Denver</div>
+            <div class="s01-ilab" style="left: 223px;">Lake Texcoco</div>
+          </div>
+        </div>
+        <div class="s01-scene" id="s01-s7">
+          <div class="s01-cam" id="s01-c7">
+            <div class="s01-pfill" style="background: url('assets/photo-006.jpg') center / cover no-repeat;"></div>
+            <div class="s01-pframe" id="s01-pframe">
+              <img class="s01-photo" src="assets/photo-006.jpg" alt="Codex Mendoza folio 2r, founding of Tenochtitlan" />
+              <svg class="s01-hl" viewBox="0 0 1890 2168"><circle id="s01-hlc" cx="850" cy="760" r="330" fill="none" stroke="#ffd21f" stroke-width="18" /></svg>
+            </div>
+          </div>
+          <div class="s01-pcard" id="s01-pcard">
+            <div class="s01-pc1">Codex Mendoza</div>
+            <div class="s01-pc2">fol. 2r · painted c. 1541</div>
+            <div class="s01-pc3">The founding of Tenochtitlan: the eagle on the cactus</div>
+          </div>
+          <div class="s01-credit" id="s01-credit">Unknown Nahua painter, Codex Mendoza fol. 2r – founding of Tenochtitlan (c. 1541). Bodleian Library via Wikimedia Commons / Public domain</div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const ROOT = document.querySelector('#root[data-composition-id="seg-01"]') || document.querySelector('[data-composition-id="seg-01"]');
+          const $ = (id) => ROOT.querySelector("#s01-" + id);
+          const $$ = (sel) => ROOT.querySelectorAll(sel);
+
+          // ---------- seeded helpers ----------
+          function rng(seed) {
+            return function () {
+              seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+              let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+              t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+              return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+          }
+          const f = (n) => +n.toFixed(1);
+          let ink = "#1d1218";
+          const P = (d, fill, sw = 6, ex = "") => `<path d="${d}" fill="${fill}" stroke="${sw ? ink : "none"}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" ${ex}/>`;
+          const L = (d, col, sw, ex = "") => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" ${ex}/>`;
+          const rc = (x, y, w, h, fill, sw = 6, ex = "") => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="${fill}" stroke="${sw ? ink : "none"}" stroke-width="${sw}" stroke-linejoin="round" ${ex}/>`;
+          const C = (cx, cy, r, fill, sw = 6, ex = "") => `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="${fill}" stroke="${sw ? ink : "none"}" stroke-width="${sw}" ${ex}/>`;
+          const E = (cx, cy, rx, ry, fill, sw = 6, ex = "") => `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(rx)}" ry="${f(ry)}" fill="${fill}" stroke="${sw ? ink : "none"}" stroke-width="${sw}" ${ex}/>`;
+          const limb = (d, w, fill, sw = 6) => L(d, ink, w + sw * 2) + L(d, fill, w);
+          // fill, flat cel-shade, then outline on top
+          const shaded = (d, fill, sd, sfill, sw = 5, clipId) =>
+            P(d, fill, 0) + (sd ? `<path d="${sd}" fill="${sfill}"${clipId ? ` clip-path="url(#${clipId})"` : ""}/>` : "") + P(d, "none", sw);
+          function puffs(list, fill, shade, sw) {
+            let o = list.map(([x, y, r]) => C(x, y, r, ink, 0)).join("");
+            o = list.map(([x, y, r]) => C(x, y, r + sw, ink, 0)).join("");
+            o += list.map(([x, y, r]) => C(x, y, r, fill, 0)).join("");
+            if (shade) o += list.filter((_, i) => i % 2 === 0).map(([x, y, r]) => E(x + r * 0.12, y + r * 0.45, r * 0.72, r * 0.38, shade, 0)).join("");
+            return o;
+          }
+          function blobPts(cx, cy, rx, ry, n, jit, rnd) {
+            const pts = [];
+            for (let i = 0; i < n; i++) {
+              const a = (i / n) * Math.PI * 2, k = 1 + (rnd() * 2 - 1) * jit;
+              pts.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]);
+            }
+            return pts;
+          }
+          function smooth(pts) {
+            const n = pts.length;
+            let d = `M${f(pts[0][0])},${f(pts[0][1])}`;
+            for (let i = 0; i < n; i++) {
+              const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+              d += `C${f(p1[0] + (p2[0] - p0[0]) / 6)},${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)},${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])},${f(p2[1])}`;
+            }
+            return d + "Z";
+          }
+          const scalePts = (pts, cx, cy, k) => pts.map(([x, y]) => [cx + (x - cx) * k, cy + (y - cy) * k]);
+          // ---- cartoon face parts (big eye whites, thick brows, sweat drops) ----
+          const EYE = (x, y, rx, ry, px, py, pr, sw) => E(x, y, rx, ry, "#fffaf0", sw == null ? Math.max(2, rx * 0.28) : sw) + C(x + px, y + py, pr, ink, 0);
+          const BROW = (d, w) => L(d, ink, w);
+          const DROP = (x, y, k) => `<path d="M${f(x)},${f(y)} c${f(-8 * k)},${f(13 * k)} ${f(-11 * k)},${f(22 * k)} 0,${f(26 * k)} c${f(11 * k)},${f(-4 * k)} ${f(8 * k)},${f(-13 * k)} 0,${f(-26 * k)}Z" fill="#8fd6ff" stroke="${ink}" stroke-width="${f(Math.max(1.6, 2.6 * k))}" stroke-linejoin="round"/>`;
+          const SKYG = (id, top, bot) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient></defs>`;
+
+          const SK = "#c47843", SKD = "#94522b", CL = "#f7efdc", CLD = "#dccdb0", HAIR = "#17121a";
+
+          // =============== SCENE 1 — Tenochtitlan morning ===============
+          (function () {
+            const rnd = rng(11);
+            let b = "";
+            b += SKYG("s01-sky1", "#2f8fe0", "#bfe6fb") + rc(0, 0, 1920, 1080, "url(#s01-sky1)", 0);
+            b += C(1680, 236, 78, "#ffd21f", 7) + C(1668, 222, 48, "#ffe976", 0);
+            b += `<g id="s01-cloudA">` + puffs([[300, 150, 40], [350, 135, 50], [410, 152, 38], [255, 162, 28]], "#ffffff", "#d6ebf8", 6) + `</g>`;
+            b += `<g id="s01-cloudB">` + puffs([[1290, 112, 30], [1335, 100, 40], [1385, 116, 30]], "#ffffff", "#d6ebf8", 6) + `</g>`;
+            b += P("M-10,612 L150,500 L280,566 L460,436 L630,560 L760,520 L900,612 Z", "#7fa6d6", 5);
+            b += P("M460,436 L520,480 L500,520 L560,512 L630,560 L460,560Z", "#6189bd", 0);
+            b += P("M1470,612 L1630,478 L1760,548 L1930,486 L1930,612Z", "#7fa6d6", 5);
+            // smoke puff (cannon)
+            b += `<g id="s01-smoke"><g transform="translate(780,205)">` +
+              puffs([[0, 0, 46], [52, -14, 40], [-48, 10, 36], [18, 30, 38], [-14, -36, 34], [80, 18, 28]], "#ffffff", "#d9dde6", 6) + `</g></g>`;
+            // Great Temple
+            const cx = 1250, st = "#f6ecd2", sd = "#d6c39a";
+            const tiers = [[612, 552, 290], [552, 492, 248], [492, 432, 206], [432, 372, 166]];
+            tiers.forEach(([yb, yt, hw]) => {
+              const d = `M${cx - hw},${yb} L${cx + hw},${yb} L${cx + hw - 14},${yt} L${cx - hw + 14},${yt} Z`;
+              const s = `M${cx + hw * 0.42},${yb} L${cx + hw},${yb} L${cx + hw - 14},${yt} L${cx + hw * 0.42 - 6},${yt} Z`;
+              b += shaded(d, st, s, sd, 5);
+            });
+            b += P(`M${cx - 78},612 L${cx - 62},372 L${cx + 62},372 L${cx + 78},612 Z`, "#e8d7ae", 6);
+            for (let y = 384; y < 612; y += 14) b += L(`M${cx - 76 + (612 - y) * 0.066},${y} L${cx + 76 - (612 - y) * 0.066},${y}`, "#b39a68", 2.5);
+            b += P(`M${cx - 8},612 L${cx - 6},372 L${cx + 6},372 L${cx + 8},612Z`, "#B9A47C", 4);
+            // twin shrines
+            b += shaded(`M${cx - 150},372 L${cx - 30},372 L${cx - 30},282 L${cx - 150},282Z`, "#F7F4EC", `M${cx - 62},372 L${cx - 30},372 L${cx - 30},282 L${cx - 62},282Z`, "#D9D5CB", 5);
+            b += P(`M${cx - 158},284 L${cx - 22},284 L${cx - 34},216 L${cx - 146},216 Z`, "#F7F4EC", 5);
+            for (let i = 0; i < 6; i++) b += rc(cx - 146 + 8 + i * 20, 222, 10, 58, "#2a6fb0", 0);
+            b += P(`M${cx - 158},284 L${cx - 22},284 L${cx - 34},216 L${cx - 146},216 Z`, "none", 5);
+            b += rc(cx - 110, 318, 40, 54, "#3A2A20", 4);
+            b += shaded(`M${cx + 30},372 L${cx + 150},372 L${cx + 150},282 L${cx + 30},282Z`, "#d7362b", `M${cx + 118},372 L${cx + 150},372 L${cx + 150},282 L${cx + 118},282Z`, "#a8261d", 6);
+            b += P(`M${cx + 22},284 L${cx + 158},284 L${cx + 146},216 L${cx + 34},216 Z`, "#d7362b", 6);
+            for (let i = 0; i < 5; i++) b += C(cx + 50 + i * 22, 250, 6, "#F7F4EC", 3);
+            b += rc(cx + 70, 318, 40, 54, "#3A2A20", 4);
+            // houses
+            function house(x, base, w, h) {
+              let o = rc(x, base - h, w, h, "#fffaf0", 0);
+              o += rc(x + w * 0.72, base - h, w * 0.28, h, "#e6dac0", 0);
+              o += rc(x, base - h, w, 11, "#e8892a", 0);
+              if (rnd() < 0.75) o += rc(x + w * 0.24, base - h * 0.52, w * 0.2, h * 0.52, "#4A3426", 4);
+              if (rnd() < 0.35) o += rc(x + w * 0.5, base - h * 0.7, w * 0.12, h * 0.14, "#4A3426", 3);
+              o += rc(x, base - h, w, h, "none", 5);
+              if (rnd() < 0.3) o += puffs([[x + w * 0.3, base - h - 10, 12], [x + w * 0.42, base - h - 16, 14]], "#2bb877", "#1f9a63", 5);
+              return o;
+            }
+            for (let x = -30; x < 1940;) { const w = 100 + rnd() * 70, h = 52 + rnd() * 44; b += house(x, 646, w, h); x += w + 4 + rnd() * 10; }
+            for (let x = -60; x < 1940;) { const w = 130 + rnd() * 80, h = 72 + rnd() * 48; b += house(x, 700, w, h); x += w + 6 + rnd() * 14; }
+            // canal
+            b += rc(0, 700, 1920, 104, "#1fb8c9", 0) + rc(0, 704, 1920, 20, "#1597a8", 0);
+            b += `<g id="s01-rip1">`;
+            for (let i = 0; i < 46; i++) { const x = rnd() * 2000 - 40, y = 734 + rnd() * 58; b += L(`M${f(x)},${f(y)} q16,-7 32,0`, "#c6f3f6", 4); }
+            b += `</g>`;
+            b += rc(-10, 692, 1940, 14, "#e2c98f", 6) + rc(-10, 798, 1940, 16, "#d4b97c", 6);
+            // small Spanish falconet on a wooden carriage (1519), firing up over the city
+            b += `<g id="s01-cannon">` + P("M196,694 L292,694 L280,664 L214,664Z", "#7A4E2A", 5);
+            b += `<g transform="rotate(-18 236 662)">` + P("M200,650 L316,654 L318,672 L200,676 Q188,663 200,650Z", "#B5873A", 5) + rc(310, 650, 14, 26, "#9C6F2A", 4) + L("M228,652 L228,674 M262,653 L262,673", "#7C5A22", 4) + C(194, 663, 7, "#9C6F2A", 4) + `</g>`;
+            b += C(232, 690, 20, "#8B5A2B", 5) + C(232, 690, 6, "#5E3B1A", 3) + L("M232,672 L232,708 M214,690 L250,690", "#5E3B1A", 3) + `</g>`;
+            // muzzle flash (muzzle ~ 330,624)
+            b += `<g id="s01-mflash" opacity="0">` + P("M330,624 L392,586 L366,620 L430,612 L368,636 L404,672 L350,644 L338,694 L326,646 L282,660 L318,630Z", "#FFD34A", 4) + P("M332,626 L370,606 L356,624 L392,622 L356,634 L374,654 L342,640Z", "#FFF6C8", 0) + `</g>`;
+            // big white powder smoke, billows up-right from the muzzle
+            b += `<g id="s01-csmoke" opacity="0">` + puffs([[352, 606, 44], [404, 578, 58], [462, 540, 66], [520, 500, 60], [446, 600, 46], [392, 540, 44], [512, 440, 50], [574, 470, 46], [470, 480, 52]], "#ffffff", "#d9dde6", 6) + `</g>`;
+            const canoe = (paddler) =>
+              (paddler ? limb("M10,-30 L-30,24", 6, "#7A4A2A", 4) + E(-34, 26, 8, 14, "#7A4A2A", 4) +
+                P("M-6,-8 Q4,-46 22,-44 Q36,-40 30,-6Z", CL, 4) + C(12, -60, 16, SK, 4) + P("M-3,-62 Q-2,-80 12,-78 Q28,-78 28,-62 L24,-68 L0,-68Z", HAIR, 3) + EYE(6, -58, 4.2, 5, 1, 0.5, 2, 1.6) + EYE(18, -58, 4.2, 5, 1, 0.5, 2, 1.6) + BROW("M1,-65 L10,-66 M14,-66 L23,-65", 3) + L("M7,-49 Q12,-46 17,-49", ink, 2.2) : "") +
+              P("M-136,-10 Q-126,16 -96,20 L98,20 Q128,16 138,-10 Z", "#8B5A2B", 5) + L("M-120,-4 L122,-4", "#5E3B1A", 4) + PN("M-110,12 L110,12", "#6B421E");
+            function PN(d, col) { return L(d, col, 6); }
+            b += `<g id="s01-canoe1"><g transform="translate(470,758)">${canoe(false)}</g></g>`;
+            b += `<g id="s01-canoe2"><g transform="translate(1420,772)">${canoe(true)}</g></g>`;
+            // plaza
+            b += rc(0, 814, 1920, 270, "#f1cf86", 0);
+            for (let y = 850; y < 1090; y += 46) b += L(`M0,${y} L1920,${y}`, "#d7ab5c", 3);
+            for (let i = 0; i < 70; i++) { const y = 814 + Math.floor(rnd() * 6) * 46, x = rnd() * 1920; b += L(`M${f(x)},${y + 4} l0,38`, "#d7ab5c", 3); }
+            $("l1b").innerHTML = b;
+
+            // foreground
+            let g = `<g transform="translate(250,70)">`;
+            const FX = 1430;
+            g += `<g id="s01-fodder">`;
+            // fodder bundle
+            for (let i = 0; i < 15; i++) {
+              const a = -0.75 + (i / 14) * 1.5, len = 120 + (i % 3) * 18;
+              g += L(`M${FX},888 Q${f(FX + Math.sin(a) * 40)},830 ${f(FX + Math.sin(a) * 78)},${f(888 - len)}`, ink, 12);
+            }
+            for (let i = 0; i < 15; i++) {
+              const a = -0.75 + (i / 14) * 1.5, len = 120 + (i % 3) * 18;
+              g += L(`M${FX},888 Q${f(FX + Math.sin(a) * 40)},830 ${f(FX + Math.sin(a) * 78)},${f(888 - len)}`, i % 2 ? "#2bb877" : "#1f9a63", 6);
+            }
+            g += rc(FX - 28, 842, 56, 16, "#8A5A2E", 4) + `</g>`;
+            // platform
+            g += P("M372,768 L788,768 L806,792 L354,792 Z", "#efe2c2", 6);
+            g += shaded("M354,792 L806,792 L806,906 L354,906 Z", "#d9c49a", "M712,792 L806,792 L806,906 L712,906Z", "#bda477", 6);
+            g += L("M354,846 L806,846", ink, 4) + L("M470,792 L470,846 M610,792 L610,846 M540,846 L540,906 M690,846 L690,906", ink, 4);
+            // crier
+            g += `<g transform="translate(580,768) scale(1.14) translate(-580,-768)">`;
+            g += `<g id="s01-crier">`;
+            g += shaded("M526,494 Q500,600 492,724 L668,724 Q660,600 634,494 Z", CL, "M616,494 Q632,600 640,724 L668,724 Q660,600 634,494Z", CLD, 5);
+            g += limb("M560,640 L554,762", 22, SK) + limb("M600,640 L606,762", 22, SK);
+            g += E(550, 768, 22, 8, "#7A4A2A", 4) + E(612, 768, 22, 8, "#7A4A2A", 4);
+            g += P("M532,628 L628,628 L624,656 L536,656 Z", CL, 4) + P("M566,654 L596,654 L592,712 L570,712 Z", CL, 4);
+            g += shaded("M528,484 Q580,470 632,484 L622,636 L538,636 Z", SK, "M600,478 L632,484 L622,636 L600,636Z", SKD, 5);
+            g += shaded("M526,482 L550,484 L652,694 L644,726 L494,726 L506,560 Z", CL, "M560,520 L652,694 L644,726 L600,726 Z", CLD, 5);
+            g += L("M530,540 Q560,620 570,720", "#B9B3A6", 3) + L("M512,600 Q530,660 528,722", "#B9B3A6", 3);
+            g += E(536, 400, 9, 14, SK, 4) + E(624, 400, 9, 14, SK, 4);
+            g += shaded("M536,392 Q536,338 580,338 Q624,338 624,392 Q624,444 580,446 Q536,444 536,392Z", SK, "M600,340 Q624,350 624,392 Q624,444 590,446 Q612,400 600,340Z", SKD, 5);
+            g += P("M532,412 Q524,330 580,326 Q636,330 628,412 L620,412 L618,345 L542,345 L540,412 Z", HAIR, 6);
+            g += EYE(560, 389, 13, 15, 0, 0, 5.4, 3.5) + EYE(600, 389, 13, 15, 0, 0, 5.4, 3.5);
+            g += BROW("M544,370 Q555,357 572,362 M588,362 Q605,357 616,370", 7);
+            g += limb("M534,494 L492,462 L556,428", 24, SK) + limb("M626,494 L668,462 L604,428", 24, SK);
+            g += P("M546,412 Q562,402 580,414 Q580,440 560,444 Q542,438 546,412Z", SK, 4);
+            g += P("M614,412 Q598,402 580,414 Q580,440 600,444 Q618,438 614,412Z", SK, 4);
+            g += C(530, 488, 12, CL, 4) + P("M524,496 L508,528 L528,516 L536,532 L538,500Z", CL, 4);
+            g += `</g>`;
+            g += `<g id="s01-shout">` + ["M662,396 Q678,420 662,444", "M688,382 Q712,420 688,458", "M714,366 Q746,420 714,474"].map((d) => `<g class="s01-arc">${L(d, ink, 7)}</g>`).join("") + `</g>`;
+            g += `</g>`;
+            // basket of tortillas
+            g += `<g id="s01-basket">` + P("M830,834 L970,834 L954,896 L846,896Z", "#C8933F", 5);
+            for (let x = 852; x < 960; x += 18) g += L(`M${x},838 L${x + 4},892`, "#9C6E2A", 3);
+            g += L("M836,862 L962,862", "#9C6E2A", 3);
+            [834, 820, 806].forEach((y, i) => (g += E(900, y, 66 - i * 4, 15, i === 2 ? "#FFF8E6" : "#F1E6C8", 4)));
+            g += `</g>`;
+            // bowl of eggs
+            g += `<g id="s01-eggs">` + E(1010, 842, 15, 19, "#F6EEDC", 4) + E(1040, 834, 15, 19, "#EFE2C8", 4) + E(1068, 844, 15, 19, "#F6EEDC", 4);
+            g += shaded("M984,848 L1098,848 Q1094,900 1041,902 Q988,900 984,848Z", "#B8622F", "M1060,848 L1098,848 Q1094,900 1041,902 Q1072,880 1060,848Z", "#934A22", 5);
+            g += L("M984,858 L1098,858", "#7E3E1C", 3) + `</g></g>`;
+            g += `<rect id="s01-bflash" x="-200" y="-200" width="2320" height="1480" fill="#FFF3D0" opacity="0"/>`;
+            $("l1f").innerHTML = g;
+          })();
+
+          // =============== SCENE 2 — Palace of Axayacatl ===============
+          (function () {
+            const rnd = rng(22);
+            let b = "";
+            b += rc(0, 0, 1920, 1080, "#7a4a35", 0);
+            b += rc(0, 0, 1920, 70, "#4a2c22", 0) + rc(0, 70, 1920, 10, "#33201a", 0);
+            b += rc(0, 220, 1920, 46, "#c38f2c", 0) + rc(0, 274, 1920, 10, "#b0322a", 0);
+            b += rc(0, 640, 1920, 64, "#b0322a", 0) + rc(0, 714, 1920, 12, "#c38f2c", 0);
+            for (let i = 0; i < 30; i++) { const x = rnd() * 1900, y = 300 + rnd() * 320; b += E(x, y, 30 + rnd() * 60, 8 + rnd() * 10, "#6b4030", 0, 'opacity="0.6"'); }
+            b += rc(0, 790, 1920, 290, "#5a3826", 0) + L("M0,790 L1920,790", "#1d1218", 6);
+            for (let y = 840; y < 1080; y += 60) b += L(`M0,${y} L1920,${y}`, "#45291c", 4);
+            b += E(760, 600, 380, 300, "#FFB347", 0, 'opacity="0.12"');
+            // flat torchlight rings on wall around door
+            b += `<g id="s01-glow">` + E(1510, 520, 620, 460, "#FFB347", 0, 'opacity="0.08"') + E(1510, 520, 440, 360, "#FFB347", 0, 'opacity="0.08"') + E(1510, 520, 300, 300, "#FFC061", 0, 'opacity="0.08"') + `</g>`;
+            // doorway
+            b += rc(1364, 250, 296, 540, "#F4A43C", 0);
+            b += rc(1364, 250, 296, 70, "#E08A2E", 0) + P("M1364,790 L1660,790 L1610,640 L1414,640Z", "#D07F2E", 0) + rc(1414, 320, 196, 320, "#F8BA58", 0);
+            b += rc(1330, 222, 364, 30, "#5A4232", 5) + rc(1330, 250, 34, 542, "#5A4232", 5) + rc(1660, 250, 34, 542, "#5A4232", 5);
+            b += P("M1364,792 L1660,792 L1880,1080 L1150,1080Z", "#F0A040", 0, 'opacity="0.18"');
+            // guards silhouettes
+            function guard(gx, side) {
+              const D = "#1C120D";
+              const px = gx + side * 46;
+              let o = rc(px - 4, 110, 8, 680, D, 0) + P(`M${px},62 L${px + 11},118 L${px},134 L${px - 11},118Z`, "#2A1C15", 3);
+              o += limb(`M${gx - 12},600 L${gx - 18},784`, 22, D, 3) + limb(`M${gx + 12},600 L${gx + 18},784`, 22, D, 3);
+              o += P(`M${gx - 40},500 L${gx + 40},500 L${gx + 48},612 L${gx - 48},612Z`, D, 3);
+              o += limb(`M${gx - side * 34},430 L${gx - side * 44},520 L${gx - side * 40},590`, 20, D, 3);
+              o += limb(`M${gx + side * 34},430 L${gx + side * 48},498 L${px},478`, 20, D, 3);
+              o += P(`M${gx - 38},420 Q${gx},406 ${gx + 38},420 L${gx + 36},506 Q${gx},532 ${gx - 36},506 Z`, "#2A1C15", 3);
+              o += L(`M${gx},416 L${gx},522`, "#7A4E2C", 3);
+              o += E(gx, 388, 22, 27, D, 0) + rc(gx - 10, 408, 20, 18, D, 0);
+              // stern eyes glinting out of the backlit silhouette
+              o += E(gx - 8, 391, 6, 5, "#fffaf0", 0) + E(gx + 8, 391, 6, 5, "#fffaf0", 0) + C(gx - 10, 392, 2.4, D, 0) + C(gx + 6, 392, 2.4, D, 0);
+              o += L(`M${gx - 16},382 L${gx - 3},389 M${gx + 3},389 L${gx + 16},382`, D, 4.5);
+              o += E(gx, 366, 42, 9, "#2A1C15", 3);
+              o += P(`M${gx - 28},366 Q${gx - 30},322 ${gx},316 Q${gx + 30},322 ${gx + 28},366 Z`, "#2A1C15", 3);
+              o += P(`M${gx - 3},318 L${gx},304 L${gx + 3},318Z`, "#2A1C15", 2);
+              return o;
+            }
+            b += guard(1450, 1) + guard(1580, -1);
+            // wall torch
+            b += rc(1182, 400, 16, 86, "#3A2A20", 4) + P("M1170,398 L1210,398 L1202,418 L1178,418Z", "#5A4232", 4);
+            b += `<g id="s01-flame">` + P("M1190,318 Q1214,360 1208,398 L1172,398 Q1166,360 1190,318Z", "#F7A531", 4) + P("M1190,350 Q1202,372 1198,396 L1182,396 Q1178,372 1190,350Z", "#FFE07A", 0) + `</g>`;
+            $("l2b").innerHTML = b;
+
+            // Moctezuma on reed seat
+            let g = `<g transform="translate(760,812) scale(1.12) translate(-760,-812)">`;
+            g += P("M500,768 L1080,768 L1110,812 L470,812 Z", "#d4a64a", 6);
+            for (let x = 520; x < 1090; x += 26) g += L(`M${x},770 L${x - 14},810`, "#a87c2c", 3);
+            g += L("M486,790 L1094,790", "#a87c2c", 3);
+            g += shaded("M630,460 L890,460 L890,650 L630,650Z", "#cf9a3e", "M846,460 L890,460 L890,650 L846,650Z", "#a5772a", 6);
+            for (let x = 646; x < 890; x += 18) g += L(`M${x},466 L${x},646`, "#a5772a", 3);
+            // body
+            g += shaded("M684,482 Q660,600 652,700 L868,700 Q860,600 836,482 Z", CL, "M800,482 L836,482 Q860,600 868,700 L820,700Z", CLD, 5);
+            g += rc(644, 640, 232, 140, "#e0ad4c", 6);
+            for (let x = 660; x < 876; x += 16) g += L(`M${x},644 L${x},776`, "#b07f2e", 3);
+            g += rc(636, 628, 248, 18, "#ffd21f", 6);
+            g += limb("M730,690 L724,786", 20, SK) + limb("M792,690 L798,786", 20, SK);
+            g += E(716, 790, 22, 8, "#6E4428", 4) + E(806, 790, 22, 8, "#6E4428", 4);
+            g += shaded("M700,640 Q760,622 822,640 L832,700 L690,700 Z", CL, "M790,630 L822,640 L832,700 L800,700Z", CLD, 5);
+            g += shaded("M716,486 Q760,474 804,486 L798,636 L722,636 Z", SK, "M716,486 L740,480 L742,636 L722,636Z", SKD, 5);
+            g += shaded("M712,488 L742,490 L846,560 L852,694 L668,700 L676,580 Z", CL, "M690,560 L742,600 L760,700 L668,700 L676,580Z", CLD, 5);
+            g += L("M742,490 L846,560 L852,694", "#2a6fb0", 11) + L("M742,490 L846,560 L852,694", ink, 3, 'transform="translate(-7,4)"');
+            for (let i = 0; i < 5; i++) g += rc(770 + i * 14, 590 + i * 16, 10, 10, "#2a6fb0", 0);
+            g += L("M740,560 Q760,620 760,690", "#B9B3A6", 3);
+            g += limb("M716,498 L690,590 L726,676", 20, SK) + E(732, 680, 14, 11, SK, 4);
+            g += E(814, 680, 14, 11, SK, 4);
+            g += C(712, 490, 12, CL, 4) + P("M706,498 L694,526 L712,514 L720,528 L720,500Z", CL, 4);
+            g += rc(746, 452, 28, 34, SK, 4);
+            g += E(716, 424, 8, 13, SK, 4) + E(804, 424, 8, 13, SK, 4);
+            g += shaded("M720,418 Q720,370 760,370 Q800,370 800,418 Q800,462 760,466 Q720,462 720,418Z", "#b8743f", "M720,418 Q720,372 750,370 Q734,420 752,466 Q720,460 720,418Z", "#8f5530", 6);
+            g += P("M714,444 Q706,364 760,362 Q814,364 806,444 L798,444 Q798,400 784,392 Q760,384 736,392 Q722,400 722,444 Z", HAIR, 5);
+            [744, 776].forEach((x) => (g += EYE(x, 427, 12.5, 13, 0, 5, 5, 3) + `<path d="M${x - 13.5},426 A13.5,14 0 0 1 ${x + 13.5},426 Z" fill="#b8743f"/>` + L(`M${x - 13},426 L${x + 13},426`, ink, 3.5)));
+            g += BROW("M727,411 Q741,409 754,397 M766,397 Q779,409 793,411", 7);
+            g += L("M756,398 L755,404 M764,398 L765,404", ink, 2.5);
+            g += L("M745,452 Q760,441 775,452", ink, 4.5);
+            g += DROP(793, 398, 0.85);
+            g += L("M744,452 L742,462 M752,456 L751,466 M760,457 L760,468 M768,456 L769,466 M776,452 L778,462", HAIR, 2.5);
+            // turquoise diadem on mat
+            g += `<g id="s01-diadem">` + shaded("M924,770 L1010,770 L1002,738 L968,698 L934,738 Z", "#22c3b0", "M968,698 L1002,738 L1010,770 L976,770Z", "#1F8E82", 5);
+            for (let i = 0; i < 9; i++) g += C(944 + (i % 3) * 22, 750 - Math.floor(i / 3) * 14 + (i % 3 === 1 ? -4 : 0), 3.5, "#E6F6F2", 0);
+            g += P("M1010,764 Q1040,770 1050,790", "none", 0) + L("M1008,764 Q1040,768 1052,792", "#d7362b", 6) + `</g>`;
+            g += `</g>`;
+            $("l2f").innerHTML = g;
+          })();
+
+          // =============== SCENE 3 — top-down swampy island ===============
+          (function () {
+            const rnd = rng(33);
+            let b = rc(0, 0, 1920, 1080, "#1fb5c6", 0);
+            b += `<g id="s01-rip3">`;
+            for (let i = 0; i < 140; i++) { const x = rnd() * 2000 - 40, y = rnd() * 1080; b += L(`M${f(x)},${f(y)} q14,-8 28,0`, "#9cecf2", 4); }
+            b += `</g>`;
+            // distant shore
+            b += P("M1150,-20 Q1380,110 1560,176 Q1760,250 1940,430 L1940,-20Z", "#eccd7c", 6);
+            b += P("M1250,-20 Q1440,82 1600,136 Q1790,206 1940,330 L1940,-20Z", "#4cbb5a", 0);
+            for (let i = 0; i < 9; i++) { const x = 1480 + (i % 3) * 120 + i * 14, y = 20 + Math.floor(i / 3) * 52; b += rc(x, y, 92, 36, i % 2 ? "#8ad86e" : "#3fae55", 4); }
+            b += puffs([[1860, 220, 22], [1890, 250, 26], [1800, 120, 20], [1740, 40, 22]], "#1f9a63", "#167a4c", 5);
+            // island
+            const pts = blobPts(820, 580, 330, 210, 14, 0.16, rnd);
+            b += P(smooth(scalePts(pts, 820, 580, 1.13)), "#c99a5c", 6);
+            b += P(smooth(pts), "#52c463", 6);
+            b += P(smooth(blobPts(780, 556, 160, 90, 10, 0.2, rnd)), "#3aa851", 0);
+            b += P(smooth(blobPts(900, 650, 90, 46, 8, 0.2, rnd)), "#d6ab69", 0);
+            // reed ring
+            const tufts = [];
+            for (let i = 0; i < 72; i++) {
+              const a = (i / 72) * Math.PI * 2, k = 1.15 + rnd() * 0.12;
+              const x = 820 + Math.cos(a) * 330 * k, y = 580 + Math.sin(a) * 210 * k;
+              for (let j = -1; j <= 1; j++) {
+                const aa = a + j * 0.35 + (rnd() - 0.5) * 0.2, len = 18 + rnd() * 16;
+                tufts.push(`M${f(x)},${f(y)} L${f(x + Math.cos(aa) * len)},${f(y + Math.sin(aa) * len)}`);
+              }
+            }
+            b += L(tufts.join(" "), ink, 10) + L(tufts.join(" "), "#dbe96a", 4);
+            // huts
+            [[720, 500], [810, 466], [900, 520], [750, 610], [930, 606]].forEach(([x, y]) => {
+              b += C(x + 9, y + 9, 36, "#2c8a45", 0) + C(x, y, 34, "#f2c45e", 6);
+              for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2; b += L(`M${x},${y} L${f(x + Math.cos(a) * 30)},${f(y + Math.sin(a) * 30)}`, "#c2902f", 3); }
+              b += C(x, y, 6, "#a8762a", 3);
+            });
+            const person = (x, y) => E(x, y, 17, 11, CL, 4) + C(x, y, 9, HAIR, 3);
+            const basket = (x, y) => C(x, y, 15, "#eaae52", 5) + E(x - 3, y - 2, 8, 3, "#9fc4d4", 0) + E(x + 3, y + 4, 8, 3, "#9fc4d4", 0);
+            b += person(1040, 650) + person(1086, 694) + basket(1010, 676) + basket(1062, 720) + basket(1030, 708);
+            b += `<g id="s01-loader"><g transform="translate(1110,640)">${person(0, 0)}${basket(22, -14)}</g></g>`;
+            function canoe3(x, y, ang, cargo) {
+              let o = `<g transform="translate(${x},${y}) rotate(${ang})">`;
+              o += L("M-122,0 L-176,-22 M-122,0 L-176,22", "#e2fdff", 5);
+              o += P("M-122,0 Q-70,-27 0,-29 Q70,-27 122,0 Q70,27 0,29 Q-70,27 -122,0Z", "#8B5A2B", 5);
+              o += P("M-100,0 Q-60,-17 0,-18 Q60,-17 100,0 Q60,17 0,18 Q-60,17 -100,0Z", "#62401F", 0);
+              if (cargo) o += basket(24, 0) + basket(60, -2) + rc(-28, -11, 34, 22, "#dbe96a", 4);
+              o += limb("M-66,6 L-86,44", 5, "#7A4A2A", 3) + E(-90, 50, 6, 12, "#7A4A2A", 3);
+              o += E(-70, 0, 11, 17, CL, 4) + C(-70, 0, 8, HAIR, 3);
+              return o + `</g>`;
+            }
+            b += `<g transform="translate(1186,742)">` + `<g transform="rotate(-20)">` + P("M-122,0 Q-70,-27 0,-29 Q70,-27 122,0 Q70,27 0,29 Q-70,27 -122,0Z", "#8B5A2B", 5) + P("M-100,0 Q-60,-17 0,-18 Q60,-17 100,0 Q60,17 0,18 Q-60,17 -100,0Z", "#62401F", 0) + basket(-20, 0) + basket(20, 0) + `</g></g>`;
+            b += `<g id="s01-cn1">${canoe3(1150, 440, -32, true)}</g>`;
+            b += `<g id="s01-cn2">${canoe3(1300, 560, -26, true)}</g>`;
+            b += `<g id="s01-cn3">${canoe3(1000, 300, -38, true)}</g>`;
+            $("l3b").innerHTML = b;
+          })();
+
+          // =============== SCENE 4 — map on the desk ===============
+          (function () {
+            const rnd = rng(44);
+            let b = rc(0, 0, 1920, 1080, "#8a4c24", 0);
+            for (let y = 0; y < 1100; y += 180) b += L(`M0,${y} L1920,${y}`, "#5c2f14", 6);
+            for (let i = 0; i < 60; i++) { const x = rnd() * 1920, y = rnd() * 1080; b += L(`M${f(x)},${f(y)} q60,-6 120,0`, "#a3612f", 3); }
+            b += E(860, 470, 1040, 680, "#FFD27A", 0, 'opacity="0.13"') + E(860, 470, 720, 470, "#FFE2A0", 0, 'opacity="0.12"');
+            // map
+            let edge = [];
+            const add = (x0, y0, x1, y1, n) => { for (let i = 0; i < n; i++) { const t = i / n; edge.push([x0 + (x1 - x0) * t + (rnd() - 0.5) * 10, y0 + (y1 - y0) * t + (rnd() - 0.5) * 10]); } };
+            add(380, 110, 1540, 110, 24); add(1540, 110, 1540, 930, 16); add(1540, 930, 380, 930, 24); add(380, 930, 380, 110, 16);
+            const ed = "M" + edge.map(([x, y]) => `${f(x)},${f(y)}`).join(" L") + "Z";
+            b += `<g transform="rotate(-2 960 520)">`;
+            b += P(ed, "#3A2010", 0, 'transform="translate(14,16)" opacity="0.45"');
+            b += P(ed, "#f8e6b6", 7);
+            b += E(560, 780, 120, 70, "#f0d79c", 0) + E(1400, 250, 90, 60, "#f0d79c", 0) + E(1320, 820, 70, 40, "#f2dba4", 0);
+            b += rc(420, 150, 1080, 740, "none", 0, 'stroke="#b0844a" stroke-width="4"');
+            // mountains glyphs
+            for (let i = 0; i < 26; i++) {
+              const a = (i / 26) * Math.PI * 2, x = 960 + Math.cos(a) * 520, y = 520 + Math.sin(a) * 330;
+              if (x < 450 || x > 1470 || y < 180 || y > 860) continue;
+              b += L(`M${f(x - 22)},${f(y + 12)} L${f(x)},${f(y - 18)} L${f(x + 22)},${f(y + 12)} M${f(x + 2)},${f(y - 14)} L${f(x + 10)},${f(y + 10)}`, "#6b4220", 4);
+            }
+            b += P(smooth(blobPts(960, 520, 240, 170, 12, 0.14, rnd)), "#4fcfd8", 5);
+            for (let i = 0; i < 14; i++) { const x = 820 + rnd() * 280, y = 420 + rnd() * 200; b += L(`M${f(x)},${f(y)} q10,-5 20,0`, "#c4f6f8", 3); }
+            b += P(smooth(blobPts(960, 520, 30, 22, 8, 0.15, rnd)), "#f2cf7e", 4);
+            // compass
+            b += P("M1420,190 L1430,222 L1462,232 L1430,242 L1420,274 L1410,242 L1378,232 L1410,222Z", "#ffd21f", 4);
+            b += `</g>`;
+            // towns + radiating lines (unrotated group for easy anim)
+            const angs = [-158, -122, -92, -60, -28, 4, 36, 70, 108, 140, 172];
+            const towns = angs.map((d, i) => { const a = (d * Math.PI) / 180; return [960 + Math.cos(a) * (400 + (i % 3) * 30), 520 + Math.sin(a) * (285 + (i % 2) * 30)]; });
+            b += `<g>`;
+            towns.forEach(([x, y]) => {
+              const len = Math.hypot(x - 960, y - 520);
+              b += `<path class="s01-tline" d="M960,520 L${f(x)},${f(y)}" fill="none" stroke="#1d1218" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="${f(len)}" stroke-dashoffset="${f(len)}"/>`;
+            });
+            towns.forEach(([x, y]) => {
+              b += P(`M${f(x - 18)},${f(y + 12)} L${f(x + 18)},${f(y + 12)} L${f(x + 13)},${f(y + 2)} L${f(x - 13)},${f(y + 2)}Z M${f(x - 12)},${f(y + 2)} L${f(x + 12)},${f(y + 2)} L${f(x + 8)},${f(y - 8)} L${f(x - 8)},${f(y - 8)}Z`, "#f6c445", 4);
+              b += rc(x - 5, y - 16, 10, 8, "#d7362b", 3);
+            });
+            [1, 3, 4, 6, 8, 10].forEach((i) => {
+              const [x, y] = towns[i], c = 2 * Math.PI * 30;
+              b += `<circle class="s01-ring" cx="${f(x)}" cy="${f(y - 2)}" r="30" fill="none" stroke="#d7362b" stroke-width="6.5" stroke-dasharray="${f(c)}" stroke-dashoffset="${f(c)}" transform="rotate(-90 ${f(x)} ${f(y - 2)})"/>`;
+            });
+            b += `</g>`;
+            b += `<g id="s01-sshadow" opacity="0">` + E(966, 538, 40, 12, "#2A1608", 0, 'opacity="0.45"') + `</g>`;
+            b += `<g id="s01-stone"><g transform="translate(960,520)">` + P("M-32,-4 L-16,-28 L18,-26 L34,-2 L22,20 L-18,22Z", "#17161E", 4) + P("M-16,-28 L18,-26 L6,-6 L-12,-8Z", "#4B5068", 0) + L("M-8,-18 L4,-18", "#B9C0D8", 3) + `</g></g>`;
+            b += `<g id="s01-hand"><g transform="translate(960,520)">`;
+            b += limb("M560,-520 L132,-112", 116, "#1f9a63", 6) + limb("M150,-130 L118,-98", 120, "#ffd21f", 6);
+            b += P("M160,-150 Q90,-138 58,-92 Q40,-60 22,-40 Q8,-34 6,-24 Q12,-12 30,-18 Q56,-34 80,-46 Q70,-20 52,-6 Q44,6 56,10 Q86,0 118,-36 Q150,-70 176,-96 Z", "#ebb07c", 6);
+            b += L("M58,-92 Q70,-74 86,-70", "#9a5a30", 3);
+            b += `</g></g>`;
+            $("l4b").innerHTML = b;
+          })();
+
+          // =============== legend style helpers ===============
+          const LG = { ink: "#1d1218", water: "#36c2cf", rip: "#b4f1f5", skin: "#c47843", skinD: "#94522b", cloak: "#f7efdc", cloakD: "#dccdb0", hair: "#17121a", reed: "#2bb877" };
+          // bright storybook sky (replaces the old parchment). The rnd() calls are still consumed so every later seeded layout stays identical.
+          function parchment(rnd, id) {
+            for (let i = 0; i < 240; i++) { rnd(); rnd(); rnd(); }
+            let o = SKYG(id, "#2f8fe0", "#c4e8fb") + rc(0, 0, 1920, 1080, `url(#${id})`, 0);
+            o += puffs([[1540, 150, 34], [1590, 132, 44], [1646, 152, 32]], "#ffffff", "#d6ebf8", 5) + puffs([[640, 210, 26], [676, 196, 34], [716, 212, 24]], "#ffffff", "#d6ebf8", 5);
+            return o;
+          }
+          function frameEdges() {
+            return rc(0, 0, 1920, 26, "#f4ead2", 0) + rc(0, 1054, 1920, 26, "#f4ead2", 0) + rc(0, 0, 26, 1080, "#f4ead2", 0) + rc(1894, 0, 26, 1080, "#f4ead2", 0) + rc(36, 36, 1848, 1008, "none", 0, `stroke="${LG.ink}" stroke-width="4"`);
+          }
+          function walker(x, y, s, priest, tired) {
+            const sk = priest ? "#5a4f58" : LG.skin, sw = 4;
+            let o = `<g transform="translate(${x},${y}) scale(${s})">`;
+            o += `<g class="s01-legA">${limb("M-4,-112 L-8,-6", 14, sk, sw)}${E(-2, -3, 13, 5, "#8b5a2b", sw)}</g>`;
+            o += P("M-20,-198 L8,-200 L-2,-150 L-30,-96 L-38,-102Z", LG.cloak, sw);
+            o += P("M-16,-196 Q2,-202 18,-194 L16,-120 L-16,-120Z", sk, sw);
+            o += P("M-17,-126 L18,-126 L16,-104 L-15,-104Z", LG.cloak, sw) + P("M2,-106 L14,-106 L12,-84 L4,-84Z", LG.cloak, sw);
+            o += `<g class="s01-legB">${limb("M4,-112 L10,-6", 14, sk, sw)}${E(14, -3, 13, 5, "#8b5a2b", sw)}</g>`;
+            o += limb("M8,-188 L18,-150 L32,-140", 12, sk, sw);
+            if (priest) {
+              o += P("M-66,-244 Q-76,-164 -56,-112 L-12,-120 Q-6,-186 -20,-246Z", "#fffaf0", sw);
+              o += L("M-70,-210 L-16,-216 M-66,-170 L-12,-174 M-60,-136 L-10,-140", "#d7362b", 5) + L("M-68,-190 L-14,-194", "#2a6fb0", 5);
+              o += P("M-58,-246 Q-70,-286 -44,-300 Q-48,-268 -38,-248Z", "#2bb877", sw) + P("M-38,-248 Q-30,-290 -6,-296 Q-18,-268 -22,-246Z", "#1f9a63", sw);
+              o += L("M-14,-206 L14,-164", LG.ink, 3);
+              o += `<g transform="rotate(-16 2 -206)">` + C(4, -226, 20, sk, sw) + P("M22,-230 L30,-224 L22,-220Z", sk, 2.5);
+              o += P("M-16,-226 Q-16,-250 4,-250 Q22,-250 24,-236 L12,-238 Q0,-236 -10,-222 Q-14,-214 -12,-206 Q-20,-212 -16,-226Z", LG.hair, sw);
+              // priest: stern, set jaw, brows pressed down toward the front
+              o += EYE(13, -224, 6.8, 7.4, 2, 0.5, 3, 2) + BROW("M5,-235 L24,-230", 5) + L("M15,-211 L23,-213", LG.ink, 2.6);
+              o += P("M-14,-222 Q-36,-210 -40,-168 Q-30,-190 -12,-208Z", LG.hair, sw) + rc(-22, -216, 8, 8, "#d7362b", 2.5) + `</g>`;
+            } else {
+              o += P("M-54,-212 Q-60,-152 -46,-116 L-14,-120 Q-10,-170 -18,-214 Z", "#e6ab4e", sw);
+              o += L("M-56,-180 L-14,-182 M-52,-146 L-12,-148", "#a8762a", 3) + L("M-14,-204 L12,-162", LG.ink, 3.5);
+              o += C(4, -222, 20, sk, sw) + P("M22,-226 L30,-220 L22,-216Z", sk, 2.5);
+              o += P("M-16,-222 Q-16,-246 4,-246 Q22,-246 24,-232 L10,-234 Q0,-232 -8,-218 L-12,-206 Q-20,-210 -16,-222Z", LG.hair, sw);
+              if (tired) {
+                // the long road: heavy lid, sagging mouth corner, sweat drop
+                o += EYE(13, -221, 5.8, 6.4, 1.5, 2, 2.8, 2) + `<path d="M7,-221 A6,6.6 0 0 1 19,-221 Z" fill="${sk}" stroke="${LG.ink}" stroke-width="2"/>` + BROW("M6,-229 L22,-232", 5) + L("M14,-209 Q18,-211 22,-207", LG.ink, 2.6) + DROP(-6, -214, 0.55);
+              } else {
+                // determined: brows pressed down toward the front, firm mouth
+                o += EYE(13, -221, 5.8, 6.4, 2, 0.5, 2.8, 2) + BROW("M7,-230 L24,-226", 5) + L("M15,-209 L22,-210", LG.ink, 2.6);
+              }
+            }
+            return o + `</g>`;
+          }
+          function kneeler(x, y, s, flip) {
+            const sk = LG.skin, sw = 4;
+            let o = `<g transform="translate(${x},${y}) scale(${flip ? -s : s},${s})">`;
+            o += P("M-46,0 L12,0 L10,-16 L-42,-16Z", sk, sw) + limb("M-30,-64 L6,-18", 18, sk, sw);
+            o += P("M-44,-134 L-8,-138 L-2,-60 L-48,-50Z", LG.cloak, sw);
+            o += limb("M-14,-126 L16,-104 L30,-140", 11, sk, sw);
+            o += C(-22, -156, 19, sk, sw) + P("M-4,-160 L4,-154 L-4,-150Z", sk, 2.5);
+            o += P("M-42,-156 Q-42,-180 -22,-180 Q-4,-180 -1,-173 L-14,-175 Q-26,-173 -34,-150 L-38,-138 Q-46,-144 -42,-156Z", LG.hair, sw);
+            // awe: round eye looking up at the eagle, brow arched high, mouth a small "O"
+            o += EYE(-11, -158, 6, 7.4, 1.6, -2.6, 2.7, 2) + BROW("M-19,-168 Q-11,-176 -2,-169", 4.4) + E(-5, -143, 3.4, 4.4, "#4a0e14", 2);
+            return o + `</g>`;
+          }
+          function reeds(x0, x1, yb, n, rnd, h) {
+            const ds = [];
+            for (let i = 0; i < n; i++) { const x = x0 + rnd() * (x1 - x0), len = h * (0.6 + rnd() * 0.5), lean = (rnd() - 0.5) * 40; ds.push(`M${f(x)},${yb} Q${f(x + lean * 0.3)},${f(yb - len * 0.5)} ${f(x + lean)},${f(yb - len)}`); }
+            return L(ds.join(" "), LG.ink, 9) + L(ds.join(" "), LG.reed, 4);
+          }
+
+          // =============== SCENE 5 — leaving Aztlan (legend) ===============
+          (function () {
+            const rnd = rng(55);
+            ink = LG.ink;
+            let b = parchment(rnd, "s01-sky5");
+            b += P("M-10,520 Q300,470 620,500 Q900,480 1200,505 Q1560,470 1930,500 L1930,540 L-10,540Z", "#8fd07a", 4);
+            b += rc(0, 528, 1920, 560, LG.water, 0) + L("M0,528 L1920,528", LG.ink, 4);
+            for (let i = 0; i < 40; i++) { const x = rnd() * 1000, y = 560 + rnd() * 460; b += L(`M${f(x)},${f(y)} q14,-6 28,0`, LG.rip, 3.5); }
+            // island Aztlan
+            b += P(smooth(blobPts(330, 590, 250, 66, 10, 0.12, rnd)), "#8fd07a", 4);
+            [[220, 566], [320, 552], [420, 570]].forEach(([x, y]) => {
+              b += rc(x - 30, y - 34, 60, 40, "#fffaf0", 4) + P(`M${x - 40},${y - 32} L${x},${y - 80} L${x + 40},${y - 32}Z`, "#e3b04a", 4) + rc(x - 8, y - 18, 16, 24, "#5a3826", 3);
+            });
+            b += reeds(90, 590, 612, 40, rnd, 50);
+            b += `<g id="s01-mist">` + E(260, 548, 340, 30, "#FFFFFF", 0, 'opacity="0.72"') + E(430, 590, 300, 24, "#FFFFFF", 0, 'opacity="0.66"') + E(160, 610, 240, 20, "#FFFFFF", 0, 'opacity="0.6"') + E(360, 500, 260, 22, "#FFFFFF", 0, 'opacity="0.55"') + `</g>`;
+            // shore path on right
+            b += P("M620,1090 Q660,800 860,760 Q1100,730 1930,726 L1930,1090Z", "#f4d888", 4);
+            b += P("M700,1090 Q760,900 920,850 Q1200,820 1930,824 L1930,1090Z", "#e9c46c", 0);
+            b += reeds(600, 780, 900, 30, rnd, 90);
+            $("l5b").innerHTML = b + frameEdges();
+            let g = `<g id="s01-walkers">`;
+            [880, 1010, 1140, 1270, 1400].forEach((x, i) => (g += walker(x, 818, 1.3, false, i === 0)));
+            g += walker(1560, 818, 1.38, true);
+            g += `</g>`;
+            g += reeds(1700, 1900, 980, 30, rnd, 120);
+            $("l5f").innerHTML = g;
+          })();
+
+          // =============== SCENE 6 — eagle on the cactus (legend) ===============
+          (function () {
+            const rnd = rng(66);
+            ink = LG.ink;
+            let b = parchment(rnd, "s01-sky6");
+            // Iztaccihuatl (left) and Popocatepetl (right)
+            b += P("M300,540 Q420,420 540,400 Q620,380 690,398 Q780,368 860,414 Q960,450 1040,540Z", "#8fb0d8", 4);
+            b += P("M500,414 Q560,396 610,392 Q650,386 690,400 Q740,380 790,384 Q760,410 720,412 Q680,420 640,410 Q600,420 560,416 Q530,426 500,414Z", "#FFFFFF", 3);
+            b += P("M1180,540 L1400,300 Q1420,288 1440,300 L1680,540Z", "#7fa3cf", 4);
+            b += P("M1356,348 L1400,300 Q1420,288 1440,300 L1484,348 Q1460,362 1440,350 Q1420,366 1400,352 Q1376,364 1356,348Z", "#FFFFFF", 3);
+            b += rc(0, 536, 1920, 560, LG.water, 0) + P("M-10,528 Q400,516 960,522 Q1500,516 1930,528 L1930,540 L-10,540Z", "#8fd07a", 4);
+            b += `<g id="s01-rip6">`;
+            for (let i = 0; i < 60; i++) { const x = rnd() * 2000 - 40, y = 570 + rnd() * 480; b += L(`M${f(x)},${f(y)} q14,-6 28,0`, LG.rip, 3.5); }
+            b += `</g>`;
+            // islet
+            b += P("M700,820 Q720,730 820,712 Q900,690 960,696 Q1060,690 1130,724 Q1220,760 1230,830 Q1100,860 960,858 Q800,860 700,820Z", "#d6a46a", 4);
+            b += P("M960,696 Q1060,690 1130,724 Q1220,760 1230,830 Q1100,860 1010,856 Q1080,780 960,696Z", "#b5824a", 0);
+            b += L("M780,760 L840,744 M1060,760 L1120,780 M900,812 L960,806", LG.ink, 3.5);
+            // cactus
+            const pad = (cx, cy, rx, ry, rot, c) => `<g transform="rotate(${rot} ${cx} ${cy})">` + E(cx, cy, rx, ry, c, 4) + E(cx + rx * 0.35, cy + ry * 0.1, rx * 0.5, ry * 0.75, "#2f9a48", 0) + E(cx, cy, rx, ry, "none", 4.5) + `</g>`;
+            b += pad(960, 640, 50, 72, 0, "#4cbb5a") + pad(892, 590, 42, 60, -32, "#4cbb5a") + pad(1030, 586, 42, 60, 30, "#4cbb5a") + pad(930, 520, 34, 50, -14, "#4cbb5a") + pad(1012, 506, 36, 52, 24, "#4cbb5a");
+            [[866, 538], [1060, 540], [906, 476], [1052, 460], [960, 566], [850, 600]].forEach(([x, y]) => (b += E(x, y, 10, 12, "#d7362b", 3.5)));
+            for (let i = 0; i < 26; i++) { const x = 860 + rnd() * 210, y = 480 + rnd() * 220; b += L(`M${f(x)},${f(y)} l4,-3`, LG.ink, 2.2); }
+            // eagle
+            const BR = "#a8642c", BL = "#ecbd78", BD = "#6b3a1c";
+            b += `<g id="s01-eagle">`;
+            b += `<g id="s01-wingL">` + P("M938,384 Q850,300 752,246 Q772,296 782,318 Q748,318 738,340 Q782,350 792,366 Q770,380 772,398 Q850,404 932,424Z", BR, 4) + L("M790,300 L880,370 M770,334 L870,388 M790,370 L880,404", BD, 2.5) + `</g>`;
+            b += `<g id="s01-wingR">` + P("M992,372 Q1066,288 1172,246 Q1156,298 1140,314 Q1176,320 1182,342 Q1140,352 1128,364 Q1150,382 1144,398 Q1074,404 1002,422Z", BR, 4) + L("M1140,290 L1040,372 M1160,334 L1050,392 M1140,374 L1040,406", BD, 2.5) + `</g>`;
+            b += P("M928,442 L900,506 L962,500 L958,456Z", BD, 4);
+            b += P("M928,350 Q962,318 1002,344 Q1022,402 992,452 Q962,474 936,444 Q914,402 928,350Z", BR, 4);
+            b += P("M950,372 Q976,360 994,380 Q1000,420 980,446 Q962,450 954,430Z", BL, 0);
+            b += L("M952,460 L948,478 M976,456 L982,478", "#ffc21f", 6) + L("M938,480 L960,478 M968,480 L994,478", "#ffc21f", 5);
+            b += `<g id="s01-ehead">` + P("M990,350 Q1016,360 1030,384 L1010,402 Q994,384 982,366Z", BR, 4) + C(1030, 404, 22, BR, 4) + P("M1040,416 Q1062,424 1054,450 Q1046,440 1034,428Z", "#ffd21f", 3.5) + EYE(1036, 400, 6.4, 5.8, 1.6, 0.6, 3, 2) + BROW("M1023,390 L1046,397", 5) + `</g>`;
+            b += `</g>`;
+            // reeds + kneeling settlers
+            b += reeds(40, 640, 900, 70, rnd, 110);
+            b += kneeler(400, 900, 1.32, false) + kneeler(540, 906, 1.32, false) + kneeler(1500, 904, 1.32, true);
+            b += reeds(20, 680, 980, 70, rnd, 120) + reeds(1280, 1900, 980, 80, rnd, 130);
+            $("l6b").innerHTML = b + frameEdges();
+          })();
+
+          // ======================= TIMELINE =======================
+          const tl = gsap.timeline({ paused: true });
+          const S = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => (i ? $("s" + i) : null));
+          const CM = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => (i ? $("c" + i) : null));
+          const cardIn = (el, t) => tl.fromTo(el, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, t);
+
+          // camera drift under every beat
+          // scene 1: slow push into the crier, then ease toward the goods as they are named
+          tl.fromTo(CM[1], { scale: 1, x: 0, transformOrigin: "830px 620px" }, { scale: 1.05, x: 0, duration: 6.4, ease: "none" }, 0);
+          tl.to(CM[1], { scale: 1.09, x: -50, duration: 4.9, ease: "sine.inOut" }, 6.4);
+          // scene 2: slow push into Moctezuma
+          tl.fromTo(CM[2], { scale: 1, x: 0, transformOrigin: "760px 560px" }, { scale: 1.08, x: 0, duration: 9.0, ease: "sine.inOut" }, 10.3);
+          tl.fromTo(CM[3], { scale: 1, x: 0, y: 0 }, { scale: 1.08, x: -30, y: 14, duration: 8.2, ease: "none" }, 19.2);
+          tl.fromTo(CM[4], { scale: 1, x: 0 }, { scale: 1.06, x: 16, duration: 11.4, ease: "none" }, 26.3);
+          tl.fromTo(CM[5], { scale: 1, x: 0 }, { scale: 1.05, x: -20, duration: 10.3, ease: "none" }, 36.7);
+          tl.fromTo(CM[6], { scale: 1, x: 0 }, { scale: 1.06, x: 18, duration: 8.6, ease: "none" }, 46.1);
+          tl.fromTo(CM[7], { scale: 1 }, { scale: 1.05, duration: 4.7, ease: "none" }, 53.7);
+
+          // ---- beat 1
+          tl.fromTo($("smoke"), { scale: 0.35, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 1.4, ease: "power2.out" }, 0.15);
+          tl.fromTo($("smoke"), { x: 0, y: 0 }, { x: 120, y: -18, duration: 9.5, ease: "none", immediateRender: false }, 1.55);
+          tl.fromTo([$("cloudA"), $("cloudB")], { x: 0 }, { x: 50, duration: 11, ease: "none" }, 0);
+          tl.fromTo($("canoe1"), { x: 0 }, { x: 70, duration: 11, ease: "none" }, 0);
+          tl.fromTo($("canoe2"), { x: 0 }, { x: -60, duration: 11, ease: "none" }, 0);
+          tl.fromTo($("rip1"), { x: 0 }, { x: -40, duration: 11, ease: "none" }, 0);
+          cardIn($("card1"), 0.6);
+          tl.fromTo($$("#s01-shout .s01-arc"), { opacity: 0, x: -6 }, { opacity: 1, x: 8, duration: 0.55, stagger: 0.14, ease: "sine.inOut", yoyo: true, repeat: 7 }, 2.4);
+          tl.fromTo($("crier"), { y: 0 }, { y: -5, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 7 }, 2.4);
+          // goods pop in exactly when named (voice: Tortillas 6.52, Eggs 7.78, Fodder 8.96)
+          [["basket", 6.52], ["eggs", 7.78], ["fodder", 8.96]].forEach(([id, t]) => tl.fromTo($(id), { scale: 0.3, opacity: 0, transformOrigin: "50% 100%" }, { scale: 1, opacity: 1, duration: 0.35, ease: "power2.out" }, t));
+          // cannon: one flash + white smoke billowing (no frame shake)
+          tl.set($("mflash"), { opacity: 1, scale: 0.6, svgOrigin: "330 624" }, 0.42);
+          tl.to($("mflash"), { scale: 1.15, duration: 0.12, ease: "power2.out" }, 0.42);
+          tl.to($("mflash"), { opacity: 0, duration: 0.35, ease: "power1.in" }, 0.62);
+          tl.fromTo($("bflash"), { opacity: 0 }, { opacity: 0.28, duration: 0.06, ease: "none" }, 0.42);
+          tl.to($("bflash"), { opacity: 0, duration: 0.45, ease: "power2.out" }, 0.48);
+          tl.fromTo($("csmoke"), { opacity: 0, scale: 0.12, svgOrigin: "340 620" }, { opacity: 1, scale: 1, duration: 1.9, ease: "power2.out" }, 0.45);
+          tl.to($("csmoke"), { scale: 1.18, x: 60, y: -30, duration: 7.9, ease: "none" }, 2.35);
+
+          // ---- 1 -> 2 : blur-through dissolve
+          tl.fromTo(S[2], { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.75, ease: "sine.inOut" }, 10.31);
+          tl.fromTo(S[1], { filter: "blur(0px)" }, { filter: "blur(8px)", duration: 0.75, ease: "sine.inOut", immediateRender: false }, 10.31);
+          tl.set(S[1], { opacity: 0 }, 11.2);
+          // ---- beat 2
+          tl.fromTo($("flame"), { scaleY: 1, scaleX: 1, transformOrigin: "50% 100%" }, { scaleY: 1.12, scaleX: 0.93, duration: 0.34, ease: "sine.inOut", yoyo: true, repeat: 27 }, 10.3);
+          tl.fromTo($("glow"), { opacity: 1 }, { opacity: 0.75, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 19 }, 10.3);
+          cardIn($("card2"), 11.0);
+          tl.fromTo($("l2f"), { y: 0 }, { y: -6, duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: 3 }, 10.6);
+          tl.fromTo($("q"), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, 14.5);
+
+          // ---- 2 -> 3 : depth zoom
+          tl.fromTo(S[2], { scale: 1 }, { scale: 1.18, duration: 0.8, ease: "power2.inOut", immediateRender: false }, 19.19);
+          tl.fromTo(S[3], { opacity: 0, scale: 1.18 }, { opacity: 1, scale: 1, duration: 0.8, ease: "power2.inOut" }, 19.19);
+          tl.set(S[2], { opacity: 0 }, 20.1);
+          // ---- beat 3
+          tl.fromTo($("rip3"), { x: 0 }, { x: -50, duration: 8, ease: "none" }, 19.2);
+          [["cn1", -32], ["cn2", -26], ["cn3", -38]].forEach(([id, a], i) => {
+            const r = (a * Math.PI) / 180, d = 210 + i * 30;
+            tl.fromTo($(id), { x: 0, y: 0 }, { x: Math.cos(r) * d, y: Math.sin(r) * d, duration: 8, ease: "none" }, 19.2);
+          });
+          tl.fromTo($("loader"), { x: 0, y: 0 }, { x: 30, y: 46, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 3 }, 20.2);
+
+          // ---- 3 -> 4 : eased push
+          tl.fromTo(S[4], { opacity: 1, x: 1920 }, { x: 0, duration: 0.85, ease: "power2.inOut" }, 26.29);
+          tl.fromTo(S[3], { x: 0 }, { x: -1920, duration: 0.85, ease: "power2.inOut", immediateRender: false }, 26.29);
+          // ---- beat 4
+          tl.fromTo([$("stone"), $("hand")], { x: 460, y: -480 }, { x: 0, y: 0, duration: 1.4, ease: "power2.out" }, 27.2);
+          tl.fromTo($("sshadow"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.out" }, 28.4);
+          tl.to($("hand"), { x: 520, y: -560, duration: 1.1, ease: "power2.inOut" }, 29.0);
+          tl.to($$("#s01-s4 .s01-tline"), { strokeDashoffset: 0, duration: 0.7, stagger: 0.13, ease: "power1.inOut" }, 29.9);
+          tl.to($$("#s01-s4 .s01-ring"), { strokeDashoffset: 0, duration: 0.6, stagger: 0.2, ease: "power1.inOut" }, 32.6);
+
+          // ---- 4 -> 5 : cross-dissolve
+          tl.fromTo(S[5], { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "sine.inOut" }, 36.73);
+          tl.set(S[4], { opacity: 0 }, 37.6);
+          // ---- beat 5
+          cardIn($("tag5"), 37.6);
+          tl.fromTo($("walkers"), { x: 0 }, { x: 150, duration: 10.2, ease: "none" }, 36.7);
+          tl.fromTo($$("#s01-s5 .s01-legA"), { rotation: -13, transformOrigin: "50% 0%" }, { rotation: 13, duration: 0.55, ease: "sine.inOut", yoyo: true, repeat: 17 }, 36.7);
+          tl.fromTo($$("#s01-s5 .s01-legB"), { rotation: 13, transformOrigin: "50% 0%" }, { rotation: -13, duration: 0.55, ease: "sine.inOut", yoyo: true, repeat: 17 }, 36.7);
+          tl.fromTo($("mist"), { x: -30 }, { x: 70, duration: 10, ease: "none" }, 36.7);
+
+          // ---- 5 -> 6 : vertical push (tilt up to the sky)
+          tl.fromTo(S[6], { opacity: 1, y: 1080 }, { y: 0, duration: 0.85, ease: "power2.inOut" }, 46.09);
+          tl.fromTo(S[5], { y: 0 }, { y: -1080, duration: 0.85, ease: "power2.inOut", immediateRender: false }, 46.09);
+          // ---- beat 6
+          cardIn($("tag6"), 46.9);
+          tl.fromTo($("ehead"), { rotation: -6, svgOrigin: "992 360" }, { rotation: 7, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 11 }, 46.6);
+          tl.fromTo($("wingL"), { rotation: 0, svgOrigin: "936 400" }, { rotation: 3, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 5 }, 46.2);
+          tl.fromTo($("wingR"), { rotation: 0, svgOrigin: "996 400" }, { rotation: -3, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 5 }, 46.2);
+          tl.fromTo($("rip6"), { x: 0 }, { x: -40, duration: 8.5, ease: "none" }, 46.1);
+          tl.fromTo($("inset"), { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.8, ease: "power2.out" }, 50.9);
+          tl.fromTo([$("bden"), $("btex")], { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.8, stagger: 0.25, ease: "power2.out" }, 51.3);
+          tl.fromTo($("dash"), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 52.2);
+          tl.fromTo(ROOT.querySelector(".s01-icall"), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 52.3);
+
+          // ---- 6 -> photo : light blur-through with depth
+          tl.fromTo(S[7], { opacity: 0, filter: "blur(10px)", scale: 1.04 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.8, ease: "sine.inOut" }, 53.75);
+          tl.set(S[6], { opacity: 0 }, 54.7);
+          // ---- photo beat (runs through the cross-fade tail)
+          tl.fromTo($("pframe"), { x: 0, y: 0 }, { x: 20, y: -8, duration: 4.7, ease: "none" }, 53.7);
+          cardIn($("pcard"), 54.3);
+          tl.fromTo($("credit"), { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 54.4);
+          const hlc = $("hlc"), circ = 2 * Math.PI * 330;
+          tl.fromTo(hlc, { strokeDasharray: circ, strokeDashoffset: circ }, { strokeDashoffset: 0, duration: 1.1, ease: "power1.inOut" }, 55.2);
+          tl.set({}, {}, 58.4);
+
+          window.__timelines["seg-01"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

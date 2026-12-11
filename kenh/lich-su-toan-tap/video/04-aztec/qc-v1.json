@@ -1,0 +1,99 @@
+{
+ "parallel_count": 2,
+ "maxim_count": 5,
+ "opinion_count": 7,
+ "hook_ok": true,
+ "facts_outside_table": [
+  "'his son Maxtla': bảng không nói Maxtla là con của Tezozomoc",
+  "'Ross' Hassig: bảng chỉ ghi họ Hassig, không có tên Ross",
+  "'Hernán' Cortés: bảng không ghi tên Hernán",
+  "'Bernal' Díaz: bảng không ghi tên Bernal",
+  "'Tlaxcala, just east of the valley': bảng chỉ nói Tlaxcala bị bao quanh bởi vùng đất Aztec kiểm soát, không nói vị trí",
+  "'the Purépecha, out west': bảng không nói vị trí",
+  "'the goddess Coyolxauhqui': bảng chỉ ghi 'Coyolxauhqui stone', không nói đây là nữ thần",
+  "'at Tlatelolco, where the last fighting happened': bảng không nói trận cuối diễn ra ở Tlatelolco",
+  "'the most feared power in Mexico': bảng không có nguồn cho câu so sánh nhất này",
+  "'Cortés had the collectors arrested': theo bảng, Cortés bảo người Totonac bắt các quan thu thuế, không phải ông tự cho bắt",
+  "'A Nahua lament from those years': bảng ghi Anales de Tlatelolco viết sớm nhất có lẽ năm 1528, tức vài năm sau, không phải 'cùng những năm đó'",
+  "Câu 'Florentine Codex, a Nahua account of Tenochtitlan in November 1519' dễ khiến người xem hiểu bộ sách được viết vào năm 1519"
+ ],
+ "promise_kept": true,
+ "score_40": 33,
+ "fixes": [
+  {
+   "old": "That list comes from the Florentine Codex, a Nahua account of Tenochtitlan in November 1519.",
+   "new": "That list comes from the Florentine Codex, a Nahua account of what happened in Tenochtitlan in November 1519."
+  },
+  {
+   "old": "So how does the most feared power in Mexico end up feeding its own captors?",
+   "new": "So how does an empire end up feeding its own captors?"
+  },
+  {
+   "old": "Tezozomoc died in 1426, and his son Maxtla seized the throne",
+   "new": "Tezozomoc died in 1426, and Maxtla seized the throne"
+  },
+  {
+   "old": "No garrisons, mostly. No governors.",
+   "new": "Mostly, no garrisons and no governors."
+  },
+  {
+   "old": "Historian Ross Hassig argues",
+   "new": "Historian Hassig argues"
+  },
+  {
+   "old": "Tlaxcala, just east of the valley, was never conquered.",
+   "new": "Tlaxcala, surrounded by Aztec-dominated lands, was never conquered."
+  },
+  {
+   "old": "And in the late 1470s the Purépecha, out west, handed the Aztecs their worst defeat.",
+   "new": "And in the late 1470s the Purépecha handed the Aztecs their worst defeat."
+  },
+  {
+   "old": "Britannica says Moctezuma inherited an empire weakened by 'the resentment of the subject tribes to the increasing demands for tribute.'",
+   "new": "Britannica says Moctezuma inherited an empire weakened by 'the resentment of the subject tribes to the increasing demands for tribute…'"
+  },
+  {
+   "old": "In February 1519, Hernán Cortés sailed from Cuba",
+   "new": "In February 1519, Cortés sailed from Cuba"
+  },
+  {
+   "old": "In Totonac country, Bernal Díaz watched five of Moctezuma's collectors",
+   "new": "In Totonac country, the eyewitness Díaz watched five of Moctezuma's collectors"
+  },
+  {
+   "old": "Cortés had the collectors arrested, then secretly freed two of them",
+   "new": "Cortés had the Totonacs arrest the collectors, then secretly freed two of them"
+  },
+  {
+   "old": "A Nahua lament from those years says it plainly:",
+   "new": "A Nahua lament written a few years later says it plainly:"
+  },
+  {
+   "old": "electric company workers struck a giant carved stone of the goddess Coyolxauhqui",
+   "new": "electric company workers struck the giant carved Coyolxauhqui stone"
+  },
+  {
+   "old": "And at Tlatelolco, where the last fighting happened, a plaque says",
+   "new": "And at Tlatelolco, a plaque says"
+  }
+ ],
+ "notes": "Câu song song 3 vế: (1) 'They kept their own kings, their own identity and, well, their own memories.' (2) 'Three causeways tied the city to the shore, the Great Temple towered over everything, and maybe 200,000 people lived there.'\n\nChâm ngôn: câu điệp 'Everyone paid. And everyone remembered.' xuất hiện 3 lần, cộng thêm 'But disease doesn't build a siege army. People do.' và 'New collectors, same ledger.' Như vậy là dày. Nên bỏ câu điệp ở cuối đoạn Moctezuma/Britannica, chỉ giữ ở mở bài và kết bài.\n\nMâu thuẫn logic: câu điệp nói 'Everyone paid', nhưng chính kịch bản lại có đoạn 'Page three: the people who never paid at all' về Tlaxcala. Đạo diễn cân nhắc giữ nguyên chủ ý, hoặc sửa thành 'Almost everyone paid', hoặc thêm một câu nối giải thích rằng Tlaxcala trả giá bằng phong toả.\n\nCâu 'Its armies weren't really the problem' hơi lệch với đoạn thất bại trước Purépecha ('most of the army never came home'), nhưng vẫn chấp nhận được vì đây là quan điểm.\n\nHook mở vòng tò mò rõ ('how does… end up feeding its own captors?') và vòng này được khép lại ở câu 'Which brings us right back to that crier'.\n\nLời hứa tiêu đề: kịch bản đi đủ từ khởi nguồn, các bước ngoặt (1428, Purépecha, Moctezuma II), sự sụp đổ, cho đến hôm nay. Kịch bản bỏ qua Moctezuma I, Axayacatl và Tizoc. Với lời hứa 'ENTIRE' thì đây là nén hợp lý, nhưng có thể bị khán giả bắt bẻ.\n\nCác con số và hedge nhạy cảm đều tuân thủ bảng: dân số 'maybe 200,000', 'a few hundred Spaniards', 'killed a huge share', 'nearly three months', 'barely 90 years'. Kịch bản không dùng 'largest city', không dùng '80 days', không dùng tỉ lệ 2-2-1.\n\nĐiểm /40: Hook 9, Độ chính xác 7 (nhiều tên/chi tiết ngoài bảng, sai chủ thể vụ bắt quan thu thuế), Mạch/cấu trúc 9, Giọng 8.",
+ "narrative_arc_ok": true,
+ "insight_lines": [
+  "The Mexica knew exactly what it felt like to be squeezed. Page one of the ledger, and their name's in the wrong column.",
+  "But I think it's the most revealing moment in the whole story. The Mexica didn't tear down the system that had crushed them. They took it over, and they kind of edited the past while they were at it.",
+  "That's cheap to run. It's also, in my view, the fatal flaw. Nobody in those 400 towns became Mexica. They kept their own kings, their own identity and, well, their own memories.",
+  "Historians debate how tight that blockade really was, but the grudge was real.",
+  "But the joy of not paying anymore? That rings true to me.",
+  "This is the moment I keep coming back to.",
+  "Tlaxcala could've handed them over. It took them in.",
+  "Look, I don't want to oversell my own thread here. Without smallpox and Spanish guns, this probably ends very differently. But disease doesn't build a siege army. People do.",
+  "So picture all those old tribute arrows flowing across the water toward the island, and just flip them around. The towns that once sent cloaks and cacao were now sending canoes and soldiers.",
+  "New collectors, same ledger.",
+  "Its armies weren't really the problem. The problem, I'd argue, is that it never gave the people around the lake any reason to want it to survive. It made them payers and nothing more."
+ ],
+ "reads_like_reference": false,
+ "shock_without_story": false,
+ "advice_on_sensitive": false,
+ "policy_notes": "Có mạch nhân quả xuyên suốt theo sợi chỉ 'tribute', với kết luận và quan điểm riêng rõ ràng, nên không đọc như bài bách khoa. Bạo lực được giữ ở mức tối thiểu: vụ Toxcatl chỉ một câu, không con số; Cholula bị lược bỏ; đậu mùa không tả vết loét hay xác; nạn đói khi bị vây phục vụ mạch kể; không nhắc hiến tế. Kịch bản không có lời khuyên chuyên môn. Câu về tấm bia Tlatelolco là trích dẫn, không phải lập trường chính trị."
+}

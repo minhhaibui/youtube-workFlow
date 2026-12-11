@@ -1,0 +1,846 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        /* Cinzel is loaded by the host page; this PUA-only face just declares the family */
+        @font-face { font-family: "Cinzel"; src: local("Cinzel"); unicode-range: U+E000; }
+        #root { position: absolute; inset: 0; overflow: hidden; background: #1b130e; font-family: "Inter", sans-serif; }
+        #root .s2-scene { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+        #root .s2-cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+        #root .s2-cam > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+        #root .s2-card { position: absolute; left: 80px; top: 70px; padding: 18px 40px 20px; background: #f3ead4;
+          border: 5px solid #1b130e; border-radius: 10px; box-shadow: 8px 8px 0 #1b130e; }
+        #root .s2-card-t { font-family: "Cinzel", serif; font-weight: 700; font-size: 60px; letter-spacing: 3px; color: #1b130e; line-height: 1.1; }
+        #root .s2-card-r { height: 6px; background: #E8B423; border: 2px solid #1b130e; margin-top: 10px; transform-origin: 0 50%; }
+        #root .s2-lab { position: absolute; padding: 8px 22px; background: #f3ead4; border: 4px solid #1b130e; border-radius: 30px;
+          font-weight: 800; font-size: 30px; color: #1b130e; box-shadow: 5px 5px 0 #1b130e; opacity: 0; }
+        #root .s2-name { position: absolute; right: 110px; top: 150px; padding: 22px 44px 26px; background: rgba(20, 12, 10, 0.78);
+          border: 4px solid #E8B423; border-radius: 10px; text-align: right; opacity: 0; }
+        #root .s2-name-t { font-family: "Cinzel", serif; font-weight: 700; font-size: 86px; letter-spacing: 6px; color: #E8B423; line-height: 1; }
+        #root .s2-name-s { font-family: "Playfair Display", serif; font-weight: 600; font-style: italic; font-size: 40px; color: #f3ead4; margin-top: 12px; }
+        #root .s2-tag { position: absolute; left: 60px; top: 60px; padding: 16px 30px 18px; background: #f3ead4; border: 5px solid #1b130e;
+          border-radius: 10px; box-shadow: 7px 7px 0 #1b130e; opacity: 0; }
+        #root .s2-tag-t { font-family: "Playfair Display", serif; font-weight: 800; font-size: 40px; color: #1b130e; line-height: 1.15; }
+        #root .s2-tag-s { font-family: "Playfair Display", serif; font-weight: 600; font-style: italic; font-size: 30px; color: #0C7A52; margin-top: 4px; }
+      </style>
+
+      <div id="root" data-composition-id="seg-02" data-width="1920" data-height="1080">
+        <!-- shared toon parts -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <defs>
+            <!-- standing figure, facing right, feet at 0,0 -->
+            <g id="s2-stand">
+              <g stroke="#1b130e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+                <line x1="-58" y1="-370" x2="-58" y2="-8" stroke-width="10" />
+                <line x1="-58" y1="-370" x2="-58" y2="-8" stroke="#8a5a2b" stroke-width="4" />
+                <path d="M-58,-410 L-45,-368 L-71,-368 Z" fill="#2b2b36" />
+                <path d="M-34,-112 L-48,-4 L-20,-4 L-8,-104 Z" style="fill:var(--skin)" />
+                <path d="M8,-112 L28,-4 L56,-4 L34,-112 Z" style="fill:var(--skin)" />
+                <path d="M-54,-4 L-16,-4 L-16,5 L-56,5 Z" fill="#6b3f22" />
+                <path d="M24,-4 L62,-4 L64,5 L24,5 Z" fill="#6b3f22" />
+                <path d="M-52,-108 L-42,-214 C-20,-232 24,-232 42,-214 L56,-108 Z" style="fill:var(--cloth)" />
+                <path d="M-52,-108 L-42,-214 C-34,-221 -26,-225 -16,-228 L-22,-108 Z" stroke="none" style="fill:var(--clothSh)" />
+                <path d="M-47,-176 L50,-176 M-50,-142 L53,-142" fill="none" stroke-width="3" />
+                <path d="M-30,-205 C-50,-180 -60,-160 -62,-140 L-50,-136 C-46,-160 -36,-180 -18,-200 Z" style="fill:var(--cloth)" />
+                <circle cx="-57" cy="-134" r="10" style="fill:var(--skin)" />
+                <path d="M-20,-226 C-36,-258 -22,-300 14,-302 C44,-302 56,-282 52,-262 L62,-250 L50,-245 C50,-234 38,-226 20,-228 Z" style="fill:var(--skin)" />
+                <path d="M-18,-228 C-34,-258 -22,-298 0,-301 C-10,-280 -12,-252 -4,-228 Z" stroke="none" style="fill:var(--skinSh)" />
+                <path d="M-24,-236 C-42,-276 -16,-310 20,-308 C46,-307 58,-294 56,-276 C36,-284 14,-278 2,-262 L-6,-234 Z" fill="#1f1a17" />
+                <circle cx="38" cy="-266" r="4.5" fill="#1b130e" stroke="none" />
+                <path d="M27,-280 L48,-273" fill="none" stroke-width="5" />
+                <path d="M37,-240 L50,-243" fill="none" stroke-width="3" />
+                <circle cx="50" cy="-160" r="50" style="fill:var(--shield)" />
+                <path d="M50,-210 A50,50 0 0 0 50,-110 Z" stroke="none" style="fill:var(--shieldSh)" />
+                <circle cx="50" cy="-160" r="50" fill="none" />
+                <circle cx="50" cy="-160" r="22" fill="none" stroke-width="4" />
+                <path d="M18,-122 L8,-86 L32,-114 Z M42,-111 L44,-74 L58,-110 Z M74,-117 L88,-86 L86,-124 Z" style="fill:var(--feather)" />
+              </g>
+            </g>
+            <!-- feather back-standard -->
+            <g id="s2-banner">
+              <g stroke="#1b130e" stroke-width="5" stroke-linejoin="round">
+                <line x1="-26" y1="-190" x2="-26" y2="-455" stroke-width="10" />
+                <line x1="-26" y1="-190" x2="-26" y2="-455" stroke="#8a5a2b" stroke-width="4" />
+                <ellipse cx="-26" cy="-520" rx="15" ry="62" transform="rotate(-66 -26 -455)" style="fill:var(--f1)" />
+                <ellipse cx="-26" cy="-520" rx="15" ry="62" transform="rotate(-44 -26 -455)" style="fill:var(--f2)" />
+                <ellipse cx="-26" cy="-520" rx="15" ry="62" transform="rotate(-22 -26 -455)" style="fill:var(--f1)" />
+                <ellipse cx="-26" cy="-520" rx="15" ry="62" transform="rotate(0 -26 -455)" style="fill:var(--f2)" />
+                <ellipse cx="-26" cy="-520" rx="15" ry="62" transform="rotate(22 -26 -455)" style="fill:var(--f1)" />
+                <ellipse cx="-26" cy="-520" rx="15" ry="62" transform="rotate(44 -26 -455)" style="fill:var(--f2)" />
+                <ellipse cx="-26" cy="-520" rx="15" ry="62" transform="rotate(66 -26 -455)" style="fill:var(--f1)" />
+                <circle cx="-26" cy="-455" r="24" style="fill:var(--disc)" />
+                <circle cx="-26" cy="-455" r="9" fill="#1b130e" stroke="none" />
+              </g>
+            </g>
+            <!-- kneeling figure, facing right, knees at 0,0 -->
+            <g id="s2-kneel">
+              <g stroke="#1b130e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M-85,0 C-95,-70 -75,-140 -20,-165 L25,-160 C50,-120 56,-60 62,0 Z" style="fill:var(--cloth)" />
+                <path d="M-82,-4 C-92,-70 -74,-138 -22,-162 L-32,-148 C-58,-110 -62,-50 -52,-4 Z" stroke="none" style="fill:var(--clothSh)" />
+                <path d="M-85,0 L62,0" fill="none" />
+                <path d="M8,-142 C38,-112 60,-84 80,-58 L96,-66 C80,-98 60,-132 30,-156 Z" style="fill:var(--cloth)" />
+                <circle cx="92" cy="-58" r="11" style="fill:var(--skin)" />
+                <path d="M-10,-168 C-25,-198 -10,-234 25,-236 C55,-236 68,-212 62,-190 L72,-180 L60,-175 C58,-164 45,-157 30,-159 Z" style="fill:var(--skin)" />
+                <path d="M-14,-178 C-30,-212 -10,-245 30,-243 C55,-242 67,-228 65,-212 C45,-218 25,-214 10,-200 L5,-175 Z" fill="#1f1a17" />
+                <circle cx="47" cy="-204" r="4" fill="#1b130e" stroke="none" />
+                <path d="M38,-216 L56,-212" fill="none" stroke-width="4" />
+              </g>
+            </g>
+            <!-- flame, base at 0,0 -->
+            <g id="s2-flame">
+              <g stroke="#1b130e" stroke-width="5" stroke-linejoin="round">
+                <path d="M0,0 C-42,0 -52,-40 -34,-78 C-24,-100 -12,-112 -6,-150 C12,-120 40,-96 44,-56 C48,-20 32,0 0,0 Z" fill="#e8862a" />
+                <path d="M0,-6 C-20,-6 -26,-28 -16,-50 C-10,-62 -4,-70 0,-92 C10,-72 24,-58 24,-36 C24,-16 16,-6 0,-6 Z" fill="#f6d34a" stroke-width="3" />
+              </g>
+            </g>
+            <pattern id="s2-fret" width="80" height="60" patternUnits="userSpaceOnUse">
+              <path d="M8,52 L8,8 L56,8 L56,40 L28,40 L28,24 L40,24" fill="none" stroke="#f0c46a" stroke-width="7" stroke-linejoin="miter" />
+            </pattern>
+            <pattern id="s2-fret-dark" width="80" height="60" patternUnits="userSpaceOnUse">
+              <path d="M8,52 L8,8 L56,8 L56,40 L28,40 L28,24 L40,24" fill="none" stroke="#7a4128" stroke-width="7" />
+            </pattern>
+            <clipPath id="s2-lineclip"><rect id="s2-lineclip-r" x="1130" y="200" width="0" height="560" /></clipPath>
+          </defs>
+        </svg>
+
+        <!-- ============ BEAT 7 · Azcapotzalco palace hall ============ -->
+        <div class="s2-scene" id="s2-b7">
+          <div class="s2-cam">
+            <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+              <g stroke="#1b130e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+                <rect x="-20" y="-20" width="1960" height="820" fill="#e9b86a" stroke="none" />
+                <path d="M1480,-20 L1940,-20 L1940,800 L1700,800 Z" fill="#d39a4c" stroke="none" />
+                <!-- window to lake -->
+                <rect x="360" y="290" width="360" height="330" fill="#86cbd6" />
+                <path d="M360,520 L470,430 L540,470 L620,380 L720,470 L720,540 L360,540 Z" fill="#6f9f8a" stroke-width="4" />
+                <path d="M590,410 L620,380 L650,410 Z" fill="#f3ead4" stroke-width="3" />
+                <rect x="360" y="540" width="360" height="80" fill="#4f9fb8" stroke-width="4" />
+                <path d="M400,575 L470,575 M540,595 L640,595" stroke="#a8dbe4" stroke-width="5" fill="none" />
+                <rect x="360" y="290" width="360" height="330" fill="none" />
+                <path d="M360,290 L720,290 L720,310 L360,310 Z" fill="#a8452a" />
+                <!-- frieze -->
+                <rect x="-20" y="150" width="1960" height="80" fill="#c4572e" />
+                <rect x="-20" y="150" width="1960" height="80" fill="url(#s2-fret)" stroke="none" />
+                <rect x="-20" y="60" width="1960" height="90" fill="#a8452a" />
+                <!-- columns -->
+                <g>
+                  <rect x="170" y="230" width="110" height="570" fill="#d8783e" />
+                  <rect x="170" y="230" width="34" height="570" fill="#b45f2c" stroke="none" />
+                  <rect x="155" y="230" width="140" height="40" fill="#c4572e" />
+                  <rect x="155" y="760" width="140" height="40" fill="#c4572e" />
+                  <rect x="810" y="230" width="100" height="570" fill="#d8783e" />
+                  <rect x="810" y="230" width="30" height="570" fill="#b45f2c" stroke="none" />
+                  <rect x="795" y="230" width="130" height="40" fill="#c4572e" />
+                  <rect x="795" y="760" width="130" height="40" fill="#c4572e" />
+                  <rect x="1700" y="230" width="110" height="570" fill="#c86a34" />
+                  <rect x="1700" y="230" width="34" height="570" fill="#a8542a" stroke="none" />
+                  <rect x="1685" y="230" width="140" height="40" fill="#b04e2a" />
+                  <rect x="1685" y="760" width="140" height="40" fill="#b04e2a" />
+                </g>
+                <!-- floor with woven mat -->
+                <rect x="-20" y="800" width="1960" height="300" fill="#b8733a" />
+                <path d="M200,1100 L520,820 L1500,820 L1820,1100 Z" fill="#d9b25a" stroke-width="5" />
+                <g id="s2-mat" stroke="#b8913e" stroke-width="3" fill="none"></g>
+                <!-- light shaft -->
+                <path id="s2-shaft" d="M360,290 L720,290 L1060,1080 L520,1080 Z" fill="#fff6cf" opacity="0.18" stroke="none" />
+                <!-- dais + throne -->
+                <rect x="1000" y="790" width="580" height="44" fill="#a8452a" />
+                <rect x="1040" y="722" width="500" height="72" fill="#c4572e" />
+                <rect x="1040" y="722" width="500" height="72" fill="url(#s2-fret)" stroke="none" opacity="0.6" />
+                <rect x="1140" y="290" width="300" height="440" rx="60" fill="#d9b25a" />
+                <g id="s2-reeds7" stroke="#a8843a" stroke-width="3"></g>
+                <path d="M1380,300 C1420,320 1440,360 1440,400 L1440,728 L1400,728 L1400,330 Z" fill="#b8913e" stroke="none" />
+                <rect x="1140" y="290" width="300" height="440" rx="60" fill="none" />
+                <rect x="1146" y="370" width="288" height="18" fill="#8a5a2b" />
+                <rect x="1142" y="560" width="296" height="18" fill="#8a5a2b" />
+                <rect x="1120" y="650" width="340" height="80" rx="16" fill="#c79a45" />
+                <!-- Tezozomoc -->
+                <g id="s2-tezo">
+                  <path d="M1165,735 C1172,610 1196,505 1240,478 L1340,478 C1384,505 1408,610 1415,735 Z" fill="#f3ead4" />
+                  <path d="M1168,732 C1175,610 1198,508 1240,481 L1256,482 C1228,545 1216,640 1220,732 Z" fill="#d6c8a6" stroke="none" />
+                  <path d="M1262,481 L1252,735 L1276,735 L1280,481 Z" fill="#2d5fa3" stroke-width="4" />
+                  <path d="M1300,481 L1304,735 L1328,735 L1318,481 Z" fill="#2d5fa3" stroke-width="4" />
+                  <path d="M1167,700 L1413,700 L1415,735 L1165,735 Z" fill="#2d5fa3" stroke-width="4" />
+                  <g fill="#f3ead4" stroke="none">
+                    <rect x="1185" y="710" width="14" height="14" /><rect x="1220" y="710" width="14" height="14" />
+                    <rect x="1340" y="710" width="14" height="14" /><rect x="1375" y="710" width="14" height="14" />
+                  </g>
+                  <g fill="#2d5fa3" stroke="none">
+                    <rect x="1200" y="600" width="16" height="16" /><rect x="1225" y="540" width="14" height="14" />
+                    <rect x="1350" y="560" width="16" height="16" /><rect x="1370" y="630" width="16" height="16" />
+                    <rect x="1215" y="660" width="14" height="14" />
+                  </g>
+                  <path d="M1165,735 C1172,610 1196,505 1240,478 L1340,478 C1384,505 1408,610 1415,735 Z" fill="none" />
+                  <circle cx="1290" cy="500" r="14" fill="#2d5fa3" stroke-width="4" />
+                  <path d="M1336,640 C1356,628 1384,638 1388,656 C1370,670 1346,666 1336,652 Z" fill="#b07040" stroke-width="4" />
+                  <rect x="1268" y="440" width="44" height="46" fill="#9a5f34" />
+                  <ellipse cx="1290" cy="402" rx="54" ry="64" fill="#b07040" />
+                  <path d="M1252,356 C1232,390 1234,432 1262,462 C1250,430 1248,392 1264,354 Z" fill="#8e5530" stroke="none" />
+                  <path d="M1236,392 C1226,430 1230,470 1244,488 L1256,470 C1246,440 1244,410 1248,386 Z" fill="#f4f1ea" stroke-width="4" />
+                  <path d="M1344,392 C1354,430 1350,470 1336,488 L1324,470 C1334,440 1336,410 1332,386 Z" fill="#f4f1ea" stroke-width="4" />
+                  <path d="M1236,392 C1230,350 1256,328 1290,328 C1324,328 1350,350 1344,392 C1330,366 1310,358 1290,358 C1270,358 1250,366 1236,392 Z" fill="#f4f1ea" stroke-width="4" />
+                  <path d="M1256,336 C1270,344 1280,346 1290,344 M1300,342 C1314,346 1326,342 1332,338" fill="none" stroke="#c9c2b4" stroke-width="3" />
+                  <circle cx="1236" cy="412" r="10" fill="#E8B423" stroke-width="4" />
+                  <circle cx="1344" cy="412" r="10" fill="#E8B423" stroke-width="4" />
+                  <g fill="none" stroke-width="2.5">
+                    <path d="M1266,370 Q1290,364 1314,370" /><path d="M1270,379 Q1290,374 1310,379" />
+                    <path d="M1262,412 Q1272,418 1282,412" /><path d="M1298,412 Q1308,418 1318,412" />
+                    <path d="M1268,422 Q1262,440 1272,454" /><path d="M1312,422 Q1318,440 1308,454" />
+                    <path d="M1252,420 L1258,436" /><path d="M1328,420 L1322,436" />
+                  </g>
+                  <path d="M1256,389 L1284,393 M1296,393 L1324,389" stroke-width="11" />
+                  <path d="M1256,389 L1284,393 M1296,393 L1324,389" stroke="#f4f1ea" stroke-width="5" />
+                  <path d="M1262,403 Q1272,397 1282,403 M1298,403 Q1308,397 1318,403" fill="none" stroke-width="4" />
+                  <circle cx="1272" cy="406" r="3.5" fill="#1b130e" stroke="none" />
+                  <circle cx="1308" cy="406" r="3.5" fill="#1b130e" stroke="none" />
+                  <path d="M1291,404 L1284,428 L1297,430" fill="none" stroke-width="4" />
+                  <path d="M1276,444 Q1290,448 1304,444" fill="none" stroke-width="4" />
+                  <circle cx="1290" cy="457" r="8" fill="#E8B423" stroke-width="4" />
+                </g>
+                <!-- guards -->
+                <use href="#s2-stand" transform="translate(340,880) scale(1.2)" style="--cloth:#e8d9b8;--clothSh:#c9b48c;--skin:#a86a38;--skinSh:#8a5530;--shield:#2d5fa3;--shieldSh:#22487c;--feather:#E8B423" />
+                <use href="#s2-stand" transform="translate(1640,880) scale(-1.2,1.2)" style="--cloth:#e8d9b8;--clothSh:#c9b48c;--skin:#a86a38;--skinSh:#8a5530;--shield:#2d5fa3;--shieldSh:#22487c;--feather:#E8B423" />
+                <!-- bearers + tribute -->
+                <g id="s2-bear7">
+                  <g class="s2-bow" transform="translate(560,850)"><use href="#s2-kneel" transform="scale(1.05)" style="--cloth:#f6f0e0;--clothSh:#d6c8a6;--skin:#a86a38" /></g>
+                  <g class="s2-bow" transform="translate(770,850)"><use href="#s2-kneel" transform="scale(1.05)" style="--cloth:#f6f0e0;--clothSh:#d6c8a6;--skin:#9c6234" /></g>
+                  <g class="s2-bow" transform="translate(980,850)"><use href="#s2-kneel" transform="scale(1.05)" style="--cloth:#f6f0e0;--clothSh:#d6c8a6;--skin:#a86a38" /></g>
+                </g>
+                <!-- basket of fish -->
+                <g transform="translate(680,860)">
+                  <path d="M-12,-52 C-4,-74 30,-80 52,-62 L66,-72 L64,-48 L50,-44 C30,-30 0,-34 -12,-52 Z" fill="#8fa9b8" stroke-width="4" />
+                  <path d="M-30,-48 C-20,-68 14,-72 34,-56 L46,-66 L46,-42 L34,-40 C14,-26 -18,-30 -30,-48 Z" fill="#a9c1cc" stroke-width="4" />
+                  <path d="M-55,0 L55,0 L66,-50 L-66,-50 Z" fill="#c79a45" />
+                  <path d="M-58,-16 L58,-16 M-62,-33 L62,-33" fill="none" stroke-width="3" />
+                </g>
+                <!-- rolled reed mats -->
+                <g transform="translate(888,862)">
+                  <rect x="-60" y="-34" width="120" height="34" rx="17" fill="#d9b25a" />
+                  <ellipse cx="60" cy="-17" rx="12" ry="17" fill="#b8913e" stroke-width="4" />
+                  <rect x="-48" y="-68" width="104" height="34" rx="17" fill="#e2c271" />
+                  <ellipse cx="56" cy="-51" rx="12" ry="17" fill="#b8913e" stroke-width="4" />
+                  <path d="M-20,-68 L-20,-34 M20,-68 L20,-34 M-30,-34 L-30,0 M30,-34 L30,0" stroke="#8a5a2b" stroke-width="4" />
+                </g>
+                <!-- waterfowl -->
+                <g transform="translate(1098,866)">
+                  <ellipse cx="0" cy="-28" rx="50" ry="28" fill="#8a6a4a" />
+                  <path d="M-40,-30 C-20,-50 20,-48 34,-30 C10,-38 -16,-38 -40,-30 Z" fill="#6b4f36" stroke-width="3" />
+                  <path d="M34,-38 C40,-60 46,-74 58,-74 C70,-74 74,-62 70,-56 L84,-54 L70,-48 C64,-46 56,-46 52,-40 Z" fill="#1f7a52" />
+                  <circle cx="62" cy="-64" r="3.5" fill="#1b130e" stroke="none" />
+                  <path d="M38,-36 L52,-42" stroke="#f3ead4" stroke-width="5" />
+                </g>
+                <!-- dust motes -->
+                <g id="s2-dust" fill="#fff6cf" stroke="none" opacity="0.7"></g>
+              </g>
+            </svg>
+          </div>
+          <div class="s2-card" id="s2-card7"><div class="s2-card-t">Azcapotzalco</div><div class="s2-card-r" id="s2-card7r"></div></div>
+        </div>
+
+        <!-- ============ BEAT 8 · full moon march ============ -->
+        <div class="s2-scene" id="s2-b8">
+          <div class="s2-cam">
+            <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+              <g stroke="#1b130e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+                <rect x="-20" y="-20" width="1960" height="700" fill="#1d2c55" stroke="none" />
+                <rect x="-20" y="-20" width="1960" height="220" fill="#17234a" stroke="none" />
+                <g id="s2-stars" fill="#f6e7b0" stroke="none"></g>
+                <g id="s2-halo" stroke="none">
+                  <circle cx="1380" cy="250" r="240" fill="#f6e7b0" opacity="0.06" />
+                  <circle cx="1380" cy="250" r="185" fill="#f6e7b0" opacity="0.09" />
+                </g>
+                <circle cx="1380" cy="250" r="125" fill="#f6e7b0" />
+                <path d="M1380,125 A125,125 0 0 0 1380,375 A90,125 0 0 1 1380,125 Z" fill="#e3cc86" stroke="none" />
+                <circle cx="1420" cy="210" r="20" fill="#e3cc86" stroke-width="4" />
+                <circle cx="1350" cy="300" r="14" fill="#e3cc86" stroke-width="4" />
+                <circle cx="1440" cy="300" r="10" fill="#e3cc86" stroke-width="4" />
+                <circle cx="1380" cy="250" r="125" fill="none" />
+                <!-- far volcanoes -->
+                <path d="M-20,640 L180,520 L300,560 L520,380 L700,560 L900,600 L1100,520 L1250,580 L1600,470 L1800,560 L1940,520 L1940,680 L-20,680 Z" fill="#2a3a68" />
+                <path d="M465,425 L520,380 L575,425 L548,418 L520,432 L492,418 Z" fill="#c9d2ea" stroke-width="4" />
+                <path d="M1550,492 L1600,470 L1650,492 L1620,490 L1600,500 L1578,490 Z" fill="#c9d2ea" stroke-width="4" />
+                <!-- lake -->
+                <rect x="-20" y="640" width="1960" height="460" fill="#1a2a55" />
+                <g id="s2-refl" fill="#f6e7b0" stroke="none">
+                  <rect x="1300" y="670" width="160" height="10" rx="5" /><rect x="1320" y="695" width="120" height="9" rx="4" />
+                  <rect x="1280" y="720" width="200" height="10" rx="5" /><rect x="1335" y="745" width="90" height="8" rx="4" />
+                  <rect x="1300" y="770" width="150" height="9" rx="4" />
+                </g>
+                <path d="M120,700 L300,700 M520,730 L700,730 M860,690 L1000,690 M1600,710 L1780,710" stroke="#2c4278" stroke-width="5" fill="none" />
+                <!-- shore -->
+                <path d="M-20,800 C300,780 700,812 1100,800 C1400,790 1700,812 1940,800 L1940,1100 L-20,1100 Z" fill="#121a33" />
+                <g id="s2-col"></g>
+                <!-- foreground reeds -->
+                <g id="s2-fgreeds" stroke="#05080f" stroke-width="10" fill="none"></g>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- ============ BEAT 9 · the planted raft ============ -->
+        <div class="s2-scene" id="s2-b9">
+          <div class="s2-cam">
+            <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+              <g stroke="#1b130e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+                <rect x="-20" y="-20" width="1960" height="1120" fill="#13324a" stroke="none" />
+                <rect x="-20" y="-20" width="1960" height="300" fill="#0f283c" stroke="none" />
+                <g id="s2-rip" fill="none" stroke="#2a5675" stroke-width="5">
+                  <ellipse cx="300" cy="400" rx="140" ry="22" /><ellipse cx="1650" cy="330" rx="170" ry="24" />
+                  <ellipse cx="220" cy="930" rx="180" ry="26" /><ellipse cx="1700" cy="960" rx="200" ry="28" />
+                  <ellipse cx="960" cy="980" rx="260" ry="30" />
+                </g>
+                <g id="s2-raft">
+                  <path d="M300,800 L1620,800 L1610,860 L310,860 Z" fill="#a8843a" />
+                  <path d="M380,700 L1540,700 L1620,800 L300,800 Z" fill="#d9b45a" />
+                  <path d="M360,725 L1560,725 M340,750 L1580,750 M320,775 L1600,775" stroke="#b8913e" stroke-width="5" fill="none" />
+                  <path d="M520,700 L500,860 M820,700 L815,860 M1110,700 L1115,860 M1400,700 L1420,860" stroke="#6b3f22" stroke-width="12" fill="none" />
+                  <path d="M380,700 L1540,700 L1620,800 L300,800 Z" fill="none" />
+                  <path d="M420,714 Q520,650 620,706 Q720,640 840,702 Q960,632 1080,702 Q1200,642 1320,704 Q1420,656 1500,714 Z" fill="#5a3a22" />
+                  <!-- squash leaf left -->
+                  <path d="M380,740 C360,680 420,640 470,660 C520,630 570,680 540,730 C520,770 420,780 380,740 Z" fill="#3f9a3a" />
+                  <path d="M460,665 L455,740 M455,700 L400,690 M455,710 L520,690" stroke-width="4" fill="none" />
+                  <!-- chili -->
+                  <g>
+                    <line x1="560" y1="700" x2="560" y2="560" stroke-width="10" />
+                    <line x1="560" y1="700" x2="560" y2="560" stroke="#2e7d32" stroke-width="4" />
+                    <ellipse cx="510" cy="590" rx="44" ry="26" fill="#2e7d32" transform="rotate(-20 510 590)" />
+                    <ellipse cx="610" cy="585" rx="44" ry="26" fill="#2e7d32" transform="rotate(20 610 585)" />
+                    <ellipse cx="560" cy="540" rx="38" ry="40" fill="#3a9440" />
+                    <ellipse cx="500" cy="640" rx="40" ry="22" fill="#2e7d32" transform="rotate(10 500 640)" />
+                    <ellipse cx="620" cy="645" rx="40" ry="22" fill="#2e7d32" transform="rotate(-10 620 645)" />
+                    <path d="M530,600 C520,620 522,650 534,664 C540,640 542,620 540,604 Z" fill="#d8342a" stroke-width="4" />
+                    <path d="M585,598 C600,620 602,648 592,662 C584,640 580,620 578,604 Z" fill="#d8342a" stroke-width="4" />
+                    <path d="M552,560 C546,580 548,600 556,612 C562,592 562,576 560,562 Z" fill="#e8442e" stroke-width="4" />
+                    <path d="M480,612 C470,630 474,650 484,660 C490,640 490,626 488,614 Z" fill="#d8342a" stroke-width="4" />
+                  </g>
+                  <!-- maize -->
+                  <g id="s2-maize">
+                    <path d="M700,692 L692,170" stroke-width="20" fill="none" />
+                    <path d="M700,692 L692,170" stroke="#3f9a3a" stroke-width="10" fill="none" />
+                    <path d="M820,692 L828,220" stroke-width="20" fill="none" />
+                    <path d="M820,692 L828,220" stroke="#3f9a3a" stroke-width="10" fill="none" />
+                    <path d="M698,580 C640,540 580,540 520,590 C590,560 640,570 698,600 Z" fill="#3f9a3a" />
+                    <path d="M696,460 C750,410 820,420 860,470 C800,440 750,450 697,482 Z" fill="#2c7a2e" />
+                    <path d="M694,340 C640,290 580,300 548,340 C600,320 640,330 695,362 Z" fill="#3f9a3a" />
+                    <path d="M822,600 C880,560 930,570 960,620 C910,592 870,600 822,624 Z" fill="#3f9a3a" />
+                    <path d="M825,400 C770,350 720,360 690,400 C740,382 780,392 826,422 Z" fill="#2c7a2e" />
+                    <path d="M827,300 C880,260 930,270 950,310 C900,292 870,300 828,322 Z" fill="#3f9a3a" />
+                    <g transform="rotate(14 720 430)"><ellipse cx="720" cy="430" rx="20" ry="50" fill="#f0c43a" /><path d="M706,470 C696,430 700,390 716,370 C712,410 716,440 724,478 Z" fill="#3f9a3a" stroke-width="4" /></g>
+                    <g transform="rotate(-14 805 360)"><ellipse cx="805" cy="360" rx="18" ry="46" fill="#f0c43a" /><path d="M818,398 C826,360 822,324 808,306 C812,344 810,370 802,404 Z" fill="#3f9a3a" stroke-width="4" /></g>
+                    <path d="M692,170 L670,120 M692,170 L694,110 M692,170 L716,124 M828,220 L808,172 M828,220 L832,162 M828,220 L852,178" stroke="#d9a62a" stroke-width="7" fill="none" />
+                  </g>
+                  <!-- beans on stake -->
+                  <g>
+                    <path d="M1000,700 L990,270" stroke-width="16" fill="none" />
+                    <path d="M1000,700 L990,270" stroke="#8a5a2b" stroke-width="8" fill="none" />
+                    <path d="M998,690 C960,640 1040,600 996,550 C960,500 1036,460 994,410 C960,370 1030,330 992,290" stroke="#2c7a2e" stroke-width="6" fill="none" />
+                    <path d="M1010,620 C1040,600 1066,620 1056,646 C1040,660 1016,646 1010,620 Z" fill="#4caa44" stroke-width="4" />
+                    <path d="M980,520 C950,500 926,520 934,546 C952,560 974,546 980,520 Z" fill="#4caa44" stroke-width="4" />
+                    <path d="M1006,440 C1036,420 1062,440 1052,466 C1036,480 1012,466 1006,440 Z" fill="#3f9a3a" stroke-width="4" />
+                    <path d="M978,340 C948,320 924,340 932,366 C950,380 972,366 978,340 Z" fill="#4caa44" stroke-width="4" />
+                    <path d="M1030,560 C1040,590 1036,620 1026,636" stroke="#2c7a2e" stroke-width="10" fill="none" />
+                    <path d="M960,420 C952,450 956,476 966,492" stroke="#2c7a2e" stroke-width="10" fill="none" />
+                  </g>
+                  <!-- amaranth -->
+                  <g>
+                    <path d="M1200,700 L1206,340" stroke-width="14" fill="none" /><path d="M1200,700 L1206,340" stroke="#7a2a3a" stroke-width="6" fill="none" />
+                    <path d="M1290,700 L1300,300" stroke-width="14" fill="none" /><path d="M1290,700 L1300,300" stroke="#7a2a3a" stroke-width="6" fill="none" />
+                    <path d="M1202,560 C1160,540 1140,560 1150,590 C1170,590 1190,580 1202,560 Z" fill="#3a8a3a" stroke-width="4" />
+                    <path d="M1294,520 C1336,500 1356,520 1346,550 C1326,550 1306,540 1294,520 Z" fill="#3a8a3a" stroke-width="4" />
+                    <path d="M1206,340 C1236,306 1276,326 1284,386 C1290,430 1274,470 1258,480 C1262,438 1252,388 1222,356 Z" fill="#b3204a" />
+                    <path d="M1222,356 C1240,370 1250,410 1250,450 C1240,420 1236,390 1218,366 Z" fill="#861636" stroke="none" />
+                    <path d="M1300,300 C1336,262 1380,286 1388,350 C1394,396 1378,438 1360,450 C1364,404 1352,350 1318,318 Z" fill="#c42a54" />
+                    <path d="M1318,318 C1340,336 1352,380 1352,420 C1340,386 1334,350 1314,326 Z" fill="#861636" stroke="none" />
+                  </g>
+                  <!-- squash -->
+                  <g>
+                    <path d="M1360,700 C1330,640 1390,590 1440,610 C1500,580 1550,640 1520,690 C1500,730 1400,740 1360,700 Z" fill="#3f9a3a" />
+                    <path d="M1440,615 L1436,700 M1436,660 L1380,646 M1436,668 L1504,646" stroke-width="4" fill="none" />
+                    <path d="M1480,740 C1470,690 1530,660 1570,680 C1610,672 1640,720 1610,756 C1580,790 1500,786 1480,740 Z" fill="#2c7a2e" />
+                    <ellipse cx="1440" cy="750" rx="64" ry="44" fill="#e8862a" />
+                    <path d="M1440,706 C1420,730 1420,770 1440,794 M1440,706 C1462,730 1462,770 1440,794" fill="none" stroke-width="4" />
+                    <path d="M1440,710 C1430,760 1416,770 1400,760" fill="none" stroke="#c96a1a" stroke-width="10" />
+                    <path d="M1434,706 L1440,686 L1448,706" fill="#3f9a3a" stroke-width="4" />
+                    <path d="M1320,650 L1340,620 L1360,650 L1350,668 L1330,668 Z" fill="#f6d34a" stroke-width="4" />
+                  </g>
+                  <!-- droplets -->
+                  <g id="s2-drops" stroke-width="3"></g>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="s2-lab" style="left:500px;top:120px">maize</div>
+          <div class="s2-lab" style="left:320px;top:450px">chili</div>
+          <div class="s2-lab" style="left:1040px;top:250px">beans</div>
+          <div class="s2-lab" style="left:1580px;top:600px">squash</div>
+          <div class="s2-lab" style="left:1400px;top:200px">amaranth</div>
+        </div>
+
+        <!-- ============ BEAT 10 · canoe leaves for Azcapotzalco ============ -->
+        <div class="s2-scene" id="s2-b10">
+          <div class="s2-cam">
+            <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+              <g stroke="#1b130e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+                <rect x="-20" y="-20" width="1960" height="500" fill="#d5e2dc" stroke="none" />
+                <rect x="-20" y="250" width="1960" height="230" fill="#c6d7d0" stroke="none" />
+                <path d="M-20,470 L200,440 L420,456 L700,430 L1000,452 L1300,436 L1700,448 L1940,438 L1940,480 L-20,480 Z" fill="#9fb5ad" stroke-width="4" />
+                <path d="M1440,456 L1450,430 L1470,430 L1476,412 L1504,412 L1510,430 L1530,430 L1540,456 Z" fill="#7f978f" stroke-width="4" />
+                <rect x="1480" y="398" width="20" height="14" fill="#7f978f" stroke-width="3" />
+                <rect x="-20" y="470" width="1960" height="640" fill="#6f9f9a" />
+                <path d="M100,540 L500,540 M700,580 L1100,580 M1300,530 L1800,530 M200,680 L600,680 M1200,700 L1700,700" stroke="#86b5ae" stroke-width="8" fill="none" />
+                <g id="s2-mist1" fill="#eef3ef" opacity="0.6" stroke="none">
+                  <rect x="-200" y="450" width="900" height="38" rx="19" /><rect x="900" y="470" width="1100" height="30" rx="15" />
+                </g>
+                <!-- canoe -->
+                <g id="s2-canoe">
+                  <path d="M1000,652 L1310,652" stroke="#5a8a85" stroke-width="10" fill="none" />
+                  <path d="M960,660 L1040,660 M1250,668 L1330,668" stroke="#a8d0c8" stroke-width="5" fill="none" />
+                  <ellipse cx="1120" cy="598" rx="44" ry="24" fill="#d9b25a" stroke-width="5" />
+                  <ellipse cx="1190" cy="602" rx="40" ry="22" fill="#c79a45" stroke-width="5" />
+                  <ellipse cx="1240" cy="606" rx="30" ry="16" fill="#3f9a3a" stroke-width="5" />
+                  <ellipse cx="1155" cy="580" rx="30" ry="18" fill="#e2c271" stroke-width="5" />
+                  <path d="M990,612 L1320,612 C1310,640 1270,650 1160,650 C1060,650 1010,640 990,612 Z" fill="#6b3f22" />
+                  <path d="M1000,620 L1310,620" stroke="#8a5a2b" stroke-width="5" fill="none" />
+                  <!-- paddler -->
+                  <path d="M1030,612 L1034,560 C1040,548 1066,548 1072,560 L1074,612 Z" fill="#f3ead4" stroke-width="5" />
+                  <circle cx="1054" cy="536" r="17" fill="#9a5f34" stroke-width="5" />
+                  <path d="M1037,532 C1040,514 1068,512 1071,530 Z" fill="#1f1a17" stroke-width="4" />
+                  <g id="s2-paddle" transform="rotate(-10 1060 560)"><path d="M1060,560 L1000,660" stroke-width="9" fill="none" /><path d="M1060,560 L1000,660" stroke="#c79a45" stroke-width="4" fill="none" /><path d="M1004,648 L988,676 L1000,684 L1014,656 Z" fill="#c79a45" stroke-width="4" /></g>
+                </g>
+                <g id="s2-mist2" fill="#eef3ef" opacity="0.5" stroke="none">
+                  <rect x="200" y="620" width="1000" height="34" rx="17" /><rect x="1300" y="660" width="900" height="40" rx="20" />
+                </g>
+                <!-- island shore -->
+                <path d="M-20,790 C300,770 700,800 1150,860 C1300,880 1500,900 1940,880 L1940,1100 L-20,1100 Z" fill="#7a8a48" />
+                <path d="M-20,830 C300,810 700,840 1150,900 L1150,1100 L-20,1100 Z" fill="#66763a" stroke="none" />
+                <g id="s2-reeds10" stroke-width="9" fill="none"></g>
+                <!-- bearer from behind -->
+                <g id="s2-back">
+                  <path d="M60,1100 C70,880 190,770 350,748 L530,748 C690,770 800,880 810,1100 Z" fill="#f3ead4" />
+                  <path d="M64,1096 C74,880 190,774 350,752 L380,752 C270,800 200,900 196,1096 Z" fill="#d6c8a6" stroke="none" />
+                  <path d="M60,1100 C70,880 190,770 350,748 L530,748 C690,770 800,880 810,1100 Z" fill="none" />
+                  <path d="M620,770 C660,800 680,840 660,880 C630,860 610,820 600,780 Z" fill="#e8dcc0" stroke-width="5" />
+                  <circle cx="640" cy="790" r="20" fill="#e8dcc0" stroke-width="5" />
+                  <path d="M375,640 L375,760 L505,760 L505,640 Z" fill="#8a5530" />
+                  <ellipse cx="567" cy="585" rx="22" ry="34" fill="#9a5f34" />
+                  <ellipse cx="440" cy="560" rx="128" ry="142" fill="#1f1a17" />
+                  <path d="M350,470 C380,440 430,430 470,440" stroke="#3a332e" stroke-width="14" fill="none" />
+                  <path d="M318,612 C380,640 500,640 562,612" stroke="#c4572e" stroke-width="10" fill="none" />
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- ============ BEAT 11 · the new Tepanec ruler ============ -->
+        <div class="s2-scene" id="s2-b11">
+          <div class="s2-cam">
+            <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+              <g stroke="#1b130e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+                <rect x="-20" y="-20" width="1960" height="800" fill="#5b2f22" stroke="none" />
+                <g id="s2-glow11" stroke="none">
+                  <circle cx="260" cy="320" r="300" fill="#6e3a26" /><circle cx="260" cy="320" r="170" fill="#86472b" />
+                  <circle cx="1680" cy="320" r="300" fill="#6e3a26" /><circle cx="1680" cy="320" r="170" fill="#86472b" />
+                </g>
+                <rect x="-20" y="100" width="1960" height="80" fill="#3d1f17" />
+                <rect x="-20" y="100" width="1960" height="80" fill="url(#s2-fret-dark)" stroke="none" />
+                <rect x="-20" y="780" width="1960" height="320" fill="#3a2018" />
+                <path d="M-20,850 L1940,850 M-20,930 L1940,930" stroke="#4e2c20" stroke-width="5" fill="none" />
+                <!-- torches -->
+                <g><path d="M240,330 L280,330 L272,420 L248,420 Z" fill="#6b3f22" /><g class="s2-fl"><use href="#s2-flame" transform="translate(260,332) scale(0.8)" /></g></g>
+                <g><path d="M1660,330 L1700,330 L1692,420 L1668,420 Z" fill="#6b3f22" /><g class="s2-fl"><use href="#s2-flame" transform="translate(1680,332) scale(0.8)" /></g></g>
+                <!-- pyre + funeral bundle -->
+                <g id="s2-smoke" fill="#8a7a72" opacity="0.5" stroke="none">
+                  <ellipse cx="430" cy="380" rx="40" ry="26" /><ellipse cx="460" cy="320" rx="34" ry="22" /><ellipse cx="440" cy="260" rx="28" ry="18" />
+                </g>
+                <rect x="270" y="760" width="320" height="34" rx="10" fill="#6b3f22" />
+                <rect x="290" y="726" width="280" height="34" rx="10" fill="#8a5a2b" />
+                <rect x="270" y="692" width="320" height="34" rx="10" fill="#6b3f22" />
+                <circle cx="300" cy="743" r="13" fill="#b8865a" stroke-width="4" /><circle cx="560" cy="743" r="13" fill="#b8865a" stroke-width="4" />
+                <path d="M360,694 C350,560 390,474 430,454 C470,474 510,560 500,694 Z" fill="#e8dcc0" />
+                <path d="M364,694 C356,580 384,490 418,462 C396,520 392,610 400,694 Z" fill="#c9b48c" stroke="none" />
+                <path d="M360,694 C350,560 390,474 430,454 C470,474 510,560 500,694 Z" fill="none" />
+                <path d="M360,600 Q430,620 500,600 M364,650 Q430,670 498,650 M376,560 Q430,576 486,560" stroke="#8a5a2b" stroke-width="6" fill="none" />
+                <ellipse cx="430" cy="514" rx="34" ry="40" fill="#3fb3a5" />
+                <path d="M412,506 L424,506 M436,506 L448,506 M418,532 L442,532" stroke-width="5" fill="none" />
+                <path d="M396,474 L404,430 L416,466 L430,420 L444,466 L456,430 L464,474 Z" fill="#0C7A52" stroke-width="4" />
+                <g class="s2-fl"><use href="#s2-flame" transform="translate(320,770) scale(0.5)" /></g>
+                <g class="s2-fl"><use href="#s2-flame" transform="translate(430,776) scale(0.55)" /></g>
+                <g class="s2-fl"><use href="#s2-flame" transform="translate(540,770) scale(0.5)" /></g>
+                <!-- envoys -->
+                <use href="#s2-kneel" transform="translate(780,880) scale(1.05)" style="--cloth:#f6f0e0;--clothSh:#cdb894;--skin:#9c6234" />
+                <use href="#s2-kneel" transform="translate(960,880) scale(1.05)" style="--cloth:#f6f0e0;--clothSh:#cdb894;--skin:#a86a38" />
+                <!-- throne -->
+                <rect x="1320" y="790" width="420" height="40" fill="#7a3420" />
+                <rect x="1350" y="728" width="360" height="64" fill="#a8452a" />
+                <rect x="1400" y="370" width="220" height="360" rx="50" fill="#c79a45" />
+                <g id="s2-reeds11" stroke="#8a6a32" stroke-width="3"></g>
+                <rect x="1400" y="370" width="220" height="360" rx="50" fill="none" />
+                <!-- new ruler -->
+                <g id="s2-ruler">
+                  <path d="M1470,730 L1474,660 L1496,660 L1494,730 Z M1506,730 L1504,660 L1526,660 L1530,730 Z" fill="#a86a38" stroke-width="5" />
+                  <path d="M1420,690 C1424,580 1440,480 1464,450 L1536,450 C1560,480 1576,580 1580,690 Z" fill="#2d5fa3" />
+                  <path d="M1424,688 C1428,580 1442,484 1464,454 L1478,454 C1460,520 1452,610 1454,688 Z" fill="#22487c" stroke="none" />
+                  <path d="M1420,690 L1580,690 L1578,660 L1422,660 Z" fill="#f3ead4" stroke-width="5" />
+                  <path d="M1420,690 C1424,580 1440,480 1464,450 L1536,450 C1560,480 1576,580 1580,690 Z" fill="none" />
+                  <path d="M1540,470 C1568,520 1574,560 1560,600 L1540,596 C1550,560 1546,520 1528,486 Z" fill="#a86a38" stroke-width="5" />
+                  <rect x="1482" y="408" width="36" height="46" fill="#8a5530" />
+                  <ellipse cx="1500" cy="376" rx="46" ry="56" fill="#a86a38" />
+                  <path d="M1464,340 C1446,370 1448,410 1470,428 C1460,400 1460,366 1474,338 Z" fill="#8a5530" stroke="none" />
+                  <path d="M1454,376 C1448,330 1470,312 1500,312 C1530,312 1552,330 1546,376 C1540,356 1530,350 1520,348 L1510,360 L1500,346 L1490,360 L1480,348 C1470,352 1460,360 1454,376 Z" fill="#1f1a17" stroke-width="5" />
+                  <path d="M1460,326 L1500,282 L1540,326 Z" fill="#3fb3a5" stroke-width="5" />
+                  <path d="M1458,328 L1542,328" stroke="#E8B423" stroke-width="10" />
+                  <path d="M1474,372 L1494,382 M1526,372 L1506,382" stroke-width="7" />
+                  <circle cx="1480" cy="390" r="4.5" fill="#1b130e" stroke="none" />
+                  <circle cx="1512" cy="390" r="4.5" fill="#1b130e" stroke="none" />
+                  <path d="M1499,392 L1492,410 L1502,412" fill="none" stroke-width="4" />
+                  <path d="M1486,422 Q1500,416 1514,422" fill="none" stroke-width="4" />
+                  <circle cx="1500" cy="432" r="6" fill="#E8B423" stroke-width="4" />
+                  <g id="s2-arm" transform="rotate(62 1474 474)">
+                    <path d="M1470,462 C1420,470 1340,480 1290,490 L1294,512 C1346,504 1424,494 1476,488 Z" fill="#a86a38" stroke-width="5" />
+                    <path d="M1296,486 C1280,486 1272,494 1274,506 C1276,514 1290,516 1298,512 Z" fill="#a86a38" stroke-width="4" />
+                    <path d="M1278,494 L1246,500" stroke-width="12" />
+                    <path d="M1278,494 L1248,500" stroke="#a86a38" stroke-width="5" />
+                    <path d="M1470,456 C1490,456 1496,476 1488,490 L1462,494 Z" fill="#2d5fa3" stroke-width="5" />
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- ============ BEAT 12 · Itzcoatl ============ -->
+        <div class="s2-scene" id="s2-b12">
+          <div class="s2-cam">
+            <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+              <g id="s2-bg12" style="filter:blur(7px)" stroke="#1b130e" stroke-width="6" stroke-linejoin="round">
+                <rect x="-40" y="-40" width="2000" height="1160" fill="#3a1e1a" stroke="none" />
+                <circle cx="1080" cy="380" r="220" fill="#5a2e22" stroke="none" />
+                <circle cx="1840" cy="380" r="220" fill="#5a2e22" stroke="none" />
+                <rect x="-40" y="820" width="2000" height="300" fill="#2a1612" stroke="none" />
+                <rect x="1070" y="400" width="22" height="440" fill="#6b3f22" />
+                <use href="#s2-flame" transform="translate(1081,404) scale(0.7)" />
+                <rect x="1830" y="400" width="22" height="440" fill="#6b3f22" />
+                <use href="#s2-flame" transform="translate(1841,404) scale(0.7)" />
+                <g id="s2-mourn">
+                  <use href="#s2-stand" transform="translate(1210,860) scale(1.25)" style="--cloth:#5a4a44;--clothSh:#3e322e;--skin:#7a4a2a;--skinSh:#5e3820;--shield:#5a4a44;--shieldSh:#3e322e;--feather:#5a4a44" />
+                  <use href="#s2-stand" transform="translate(1720,860) scale(-1.25,1.25)" style="--cloth:#5a4a44;--clothSh:#3e322e;--skin:#7a4a2a;--skinSh:#5e3820;--shield:#5a4a44;--shieldSh:#3e322e;--feather:#5a4a44" />
+                  <rect x="1330" y="740" width="270" height="60" fill="#6b3f22" />
+                  <path d="M1390,740 C1384,640 1420,580 1465,566 C1510,580 1546,640 1540,740 Z" fill="#d8ccb0" />
+                  <ellipse cx="1465" cy="620" rx="28" ry="32" fill="#3fb3a5" />
+                  <use href="#s2-stand" transform="translate(1110,900) scale(1.4)" style="--cloth:#4a3c38;--clothSh:#30262a;--skin:#6e4226;--skinSh:#50301c;--shield:#4a3c38;--shieldSh:#30262a;--feather:#4a3c38" />
+                  <use href="#s2-stand" transform="translate(1820,900) scale(-1.4,1.4)" style="--cloth:#4a3c38;--clothSh:#30262a;--skin:#6e4226;--skinSh:#50301c;--shield:#4a3c38;--shieldSh:#30262a;--feather:#4a3c38" />
+                </g>
+              </g>
+              <g id="s2-itz" stroke="#1b130e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M230,1100 C250,880 380,770 560,740 L960,740 C1140,770 1270,880 1290,1100 Z" fill="#0C7A52" />
+                <path d="M1286,1096 C1266,880 1140,774 960,744 L900,744 C1060,800 1150,900 1170,1096 Z" fill="#085e3f" stroke="none" />
+                <path d="M300,960 L370,900 L440,960 L510,900 L580,960 L650,900 L720,960 L790,900 L860,960 L930,900 L1000,960 L1070,900 L1140,960 L1210,900" stroke-width="22" fill="none" />
+                <path d="M300,960 L370,900 L440,960 L510,900 L580,960 L650,900 L720,960 L790,900 L860,960 L930,900 L1000,960 L1070,900 L1140,960 L1210,900" stroke="#E8B423" stroke-width="12" fill="none" />
+                <g fill="#9fd9b8" stroke="none" opacity="0.8">
+                  <circle cx="420" cy="1030" r="9" /><circle cx="560" cy="1030" r="9" /><circle cx="700" cy="1030" r="9" /><circle cx="840" cy="1030" r="9" /><circle cx="980" cy="1030" r="9" /><circle cx="1120" cy="1030" r="9" />
+                  <circle cx="500" cy="860" r="8" /><circle cx="1010" cy="860" r="8" />
+                </g>
+                <path d="M230,1100 C250,880 380,770 560,740 L960,740 C1140,770 1270,880 1290,1100 Z" fill="none" />
+                <!-- serpent-head clasp -->
+                <g>
+                  <path d="M940,780 C980,740 1060,744 1090,790 C1100,820 1070,850 1030,846 L1000,870 L990,842 C960,836 930,810 940,780 Z" fill="#E8B423" />
+                  <path d="M1040,846 L1060,880 L1030,868 Z" fill="#c4372a" stroke-width="4" />
+                  <circle cx="1040" cy="790" r="12" fill="#f3ead4" stroke-width="5" /><circle cx="1043" cy="790" r="5" fill="#1b130e" stroke="none" />
+                  <path d="M960,800 L1000,816 M970,820 L1010,830" stroke-width="4" fill="none" />
+                </g>
+                <path d="M680,600 L680,750 L840,750 L840,600 Z" fill="#a9693a" />
+                <path d="M680,650 C720,690 800,690 840,650 L840,700 C800,730 720,730 680,700 Z" fill="#82502b" stroke="none" />
+                <path d="M680,600 L680,750 M840,600 L840,750" fill="none" />
+                <ellipse cx="606" cy="470" rx="28" ry="44" fill="#a9693a" />
+                <ellipse cx="914" cy="470" rx="28" ry="44" fill="#82502b" />
+                <ellipse cx="760" cy="450" rx="152" ry="182" fill="#a9693a" />
+                <path d="M800,272 C900,300 930,400 912,500 C896,580 850,620 790,632 C860,580 880,440 800,272 Z" fill="#82502b" stroke="none" />
+                <path id="s2-torchlit" d="M630,420 C620,480 630,560 680,610 C650,540 648,480 660,420 Z" fill="#e0985a" stroke="none" />
+                <ellipse cx="760" cy="450" rx="152" ry="182" fill="none" />
+                <path d="M600,440 C584,290 670,240 760,240 C850,240 936,290 920,440 C908,380 880,350 866,342 L846,376 L812,344 L782,378 L748,344 L716,378 L684,344 L660,370 C636,380 612,408 600,440 Z" fill="#1f1a17" />
+                <path d="M660,290 C700,262 760,256 800,262" stroke="#3a332e" stroke-width="14" fill="none" />
+                <circle cx="594" cy="500" r="18" fill="#3f9a7a" stroke-width="5" />
+                <circle cx="926" cy="500" r="18" fill="#2f7a5e" stroke-width="5" />
+                <path d="M656,414 L742,432 M864,414 L778,432" stroke-width="16" />
+                <ellipse cx="702" cy="462" rx="30" ry="15" fill="#f3ead4" stroke-width="5" />
+                <ellipse cx="818" cy="462" rx="30" ry="15" fill="#e6dcc4" stroke-width="5" />
+                <circle cx="702" cy="462" r="11" fill="#1b130e" stroke="none" />
+                <circle cx="818" cy="462" r="11" fill="#1b130e" stroke="none" />
+                <circle cx="706" cy="458" r="3.5" fill="#f3ead4" stroke="none" />
+                <circle cx="822" cy="458" r="3.5" fill="#f3ead4" stroke="none" />
+                <path d="M762,462 L742,534 C752,544 772,544 784,534" fill="none" stroke-width="6" />
+                <path d="M710,582 Q760,592 810,582" fill="none" stroke-width="6" />
+                <path d="M690,560 L700,590 M830,560 L820,590" fill="none" stroke-width="3" />
+                <circle cx="760" cy="614" r="16" fill="#1c1c24" stroke-width="5" />
+                <ellipse cx="754" cy="609" rx="5" ry="3" fill="#f3ead4" stroke="none" />
+              </g>
+            </svg>
+          </div>
+          <div class="s2-name" id="s2-name12"><div class="s2-name-t">ITZCOATL</div><div class="s2-name-s">“Obsidian Serpent”</div></div>
+        </div>
+
+        <!-- ============ BEAT 13 · the mother from Azcapotzalco ============ -->
+        <div class="s2-scene" id="s2-b13">
+          <div class="s2-cam">
+            <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+              <g stroke="#1b130e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+                <!-- left panel -->
+                <rect x="-20" y="-20" width="1000" height="1120" fill="#e9b86a" stroke="none" />
+                <path d="M620,-20 L980,-20 L980,1100 L860,1100 Z" fill="#d39a4c" stroke="none" />
+                <rect x="-20" y="860" width="1000" height="240" fill="#b8733a" />
+                <path d="M120,300 L120,860 M260,300 L260,860" stroke="none" />
+                <rect x="90" y="250" width="160" height="380" rx="10" fill="#d9b25a" stroke-width="5" />
+                <path d="M110,290 L230,290 M110,340 L230,340 M110,390 L230,390 M110,440 L230,440 M110,490 L230,490 M110,540 L230,540 M110,590 L230,590" stroke="#b8913e" stroke-width="5" />
+                <path d="M780,860 C760,800 770,760 810,740 L870,740 C910,760 920,800 900,860 Z" fill="#c4572e" />
+                <path d="M790,780 L890,780" stroke="#f0c46a" stroke-width="6" />
+                <!-- woman -->
+                <g id="s2-mom">
+                  <path d="M300,590 C290,700 286,800 290,880 L470,880 C474,800 470,700 460,590 Z" fill="#2f3f7a" />
+                  <path d="M302,594 C294,700 290,800 294,876 L330,876 C324,790 326,700 334,594 Z" fill="#24305e" stroke="none" />
+                  <path d="M292,850 L468,850" stroke="#f3ead4" stroke-width="7" />
+                  <path d="M300,590 C290,700 286,800 290,880 L470,880 C474,800 470,700 460,590 Z" fill="none" />
+                  <path d="M330,880 L330,896 L366,896 L366,880 M396,880 L396,896 L432,896 L432,880" fill="#8a5530" stroke-width="5" />
+                  <path d="M286,610 L300,430 C320,408 440,408 460,430 L476,610 Z" fill="#f6f0e0" />
+                  <path d="M290,606 L302,434 C312,424 322,418 334,416 L322,606 Z" fill="#d6c8a6" stroke="none" />
+                  <path d="M286,610 L300,430 C320,408 440,408 460,430 L476,610 Z" fill="none" />
+                  <path d="M352,416 L360,446 L400,446 L408,416" fill="#a86a38" stroke-width="5" />
+                  <path d="M300,440 C280,500 272,560 276,620 L298,624 C298,566 306,510 318,460 Z" fill="#f6f0e0" stroke-width="5" />
+                  <circle cx="286" cy="632" r="14" fill="#a86a38" stroke-width="5" />
+                  <path d="M454,440 C480,500 500,560 512,622 L494,632 C478,574 462,516 440,462 Z" fill="#f6f0e0" stroke-width="5" />
+                  <circle cx="510" cy="638" r="15" fill="#a86a38" stroke-width="5" />
+                  <rect x="362" y="370" width="36" height="50" fill="#8a5530" />
+                  <ellipse cx="380" cy="330" rx="50" ry="60" fill="#a86a38" />
+                  <path d="M346,296 C330,326 334,366 356,384 C346,356 346,322 358,296 Z" fill="#8a5530" stroke="none" />
+                  <path d="M330,330 C326,280 350,262 380,262 C410,262 434,280 430,330 C420,300 400,290 382,290 L380,300 L378,290 C360,290 340,300 330,330 Z" fill="#1f1a17" stroke-width="5" />
+                  <path d="M334,330 C326,380 330,440 340,500" stroke-width="22" fill="none" />
+                  <path d="M334,330 C326,380 330,440 340,500" stroke="#1f1a17" stroke-width="12" fill="none" />
+                  <path d="M426,330 C434,380 430,440 420,500" stroke-width="22" fill="none" />
+                  <path d="M426,330 C434,380 430,440 420,500" stroke="#1f1a17" stroke-width="12" fill="none" />
+                  <path d="M326,400 L342,402 M327,440 L343,440 M432,400 L416,402 M431,440 L415,440" stroke="#5a3a6a" stroke-width="7" />
+                  <circle cx="362" cy="334" r="4.5" fill="#1b130e" stroke="none" />
+                  <circle cx="398" cy="334" r="4.5" fill="#1b130e" stroke="none" />
+                  <path d="M354,322 L370,320 M390,320 L406,322" stroke-width="4" />
+                  <path d="M380,336 L376,352 L384,354" fill="none" stroke-width="4" />
+                  <path d="M368,364 Q380,372 392,364" fill="none" stroke-width="4" />
+                </g>
+                <!-- boy -->
+                <g id="s2-boy">
+                  <path d="M576,790 L572,880 L594,880 L598,790 Z M612,790 L616,880 L638,880 L632,790 Z" fill="#a86a38" stroke-width="5" />
+                  <path d="M566,890 L600,890 M610,890 L644,890" stroke="#6b3f22" stroke-width="10" />
+                  <path d="M560,800 L566,670 C580,654 630,654 644,670 L650,800 Z" fill="#f6f0e0" />
+                  <path d="M562,796 L568,672 C574,666 580,662 588,660 L584,796 Z" fill="#d6c8a6" stroke="none" />
+                  <path d="M560,800 L566,670 C580,654 630,654 644,670 L650,800 Z" fill="none" />
+                  <path d="M570,676 C548,660 530,650 518,640 L506,654 C520,668 540,684 562,700 Z" fill="#a86a38" stroke-width="5" />
+                  <path d="M642,680 C656,710 660,740 656,770 L640,768 C642,740 638,712 630,690 Z" fill="#a86a38" stroke-width="5" />
+                  <rect x="592" y="630" width="26" height="30" fill="#8a5530" stroke-width="5" />
+                  <ellipse cx="605" cy="598" rx="44" ry="48" fill="#a86a38" />
+                  <path d="M562,594 C556,556 576,544 605,544 C634,544 654,556 648,594 C636,574 620,570 605,570 C590,570 574,574 562,594 Z" fill="#1f1a17" stroke-width="5" />
+                  <circle cx="590" cy="604" r="4.5" fill="#1b130e" stroke="none" />
+                  <circle cx="620" cy="604" r="4.5" fill="#1b130e" stroke="none" />
+                  <path d="M594,626 Q605,634 616,626" fill="none" stroke-width="4" />
+                </g>
+                <!-- right panel -->
+                <rect x="960" y="-20" width="980" height="1120" fill="#6d4a2e" />
+                <path d="M960,180 L1940,180 M960,420 L1940,420 M960,660 L1940,660 M960,900 L1940,900" stroke="#5a3b25" stroke-width="6" />
+                <g id="s2-map">
+                  <path d="M1044,130 L1856,110 L1870,820 L1030,840 Z" fill="#3e2a1a" stroke="none" transform="translate(12,12)" />
+                  <path d="M1044,130 L1856,110 L1870,820 L1030,840 Z" fill="#efdcae" />
+                  <path d="M1044,130 L1100,130 L1050,190 Z M1856,110 L1800,112 L1854,170 Z" fill="#d9c08a" stroke="none" />
+                  <path d="M1150,300 C1260,220 1500,226 1640,280 C1760,330 1780,480 1720,580 C1650,690 1430,720 1290,680 C1170,640 1120,520 1140,420 Z" fill="#9ccbc4" stroke-width="5" />
+                  <path d="M1250,360 L1330,360 M1560,420 L1660,420 M1300,600 L1420,600" stroke="#7fb3ab" stroke-width="5" fill="none" />
+                  <ellipse cx="1470" cy="480" rx="52" ry="32" fill="#d8c08a" stroke-width="5" />
+                  <path d="M1110,210 L1140,170 L1170,210 Z M1700,200 L1740,150 L1780,200 Z M1740,720 L1770,680 L1800,720 Z" fill="#c9a86a" stroke-width="4" />
+                  <!-- glyph dots -->
+                  <g id="s2-azdot">
+                    <circle id="s2-azring" cx="1130" cy="430" r="26" fill="none" stroke="#c4572e" stroke-width="5" />
+                    <circle cx="1130" cy="430" r="18" fill="#c4572e" stroke-width="5" />
+                    <path d="M1120,438 L1120,428 L1126,428 L1126,422 L1134,422 L1134,428 L1140,428 L1140,438 Z" fill="#f3ead4" stroke="none" />
+                  </g>
+                  <circle cx="1470" cy="478" r="18" fill="#0C7A52" stroke-width="5" />
+                  <path d="M1460,486 L1460,476 L1466,476 L1466,470 L1474,470 L1474,476 L1480,476 L1480,486 Z" fill="#f3ead4" stroke="none" />
+                  <g font-family="Cinzel, serif" font-weight="700" stroke="none" fill="#1b130e">
+                    <text x="1162" y="420" font-size="28">Azcapotzalco</text>
+                    <text x="1470" y="550" font-size="30" text-anchor="middle">Tenochtitlan</text>
+                  </g>
+                  <text x="1400" y="640" font-family="Playfair Display, serif" font-style="italic" font-weight="600" font-size="28" fill="#4a6a64" stroke="none">Lake Texcoco</text>
+                  <g transform="translate(1760,760)">
+                    <path d="M0,-40 L10,0 L0,40 L-10,0 Z" fill="#c4572e" stroke-width="4" />
+                    <path d="M-40,0 L0,-10 L40,0 L0,10 Z" fill="#1b130e" stroke="none" opacity="0.6" />
+                  </g>
+                </g>
+                <!-- divider -->
+                <rect x="954" y="-20" width="12" height="1120" fill="#E8B423" stroke-width="5" />
+                <!-- dotted line Azcapotzalco to the boy -->
+                <g clip-path="url(#s2-lineclip)">
+                  <path d="M1112,436 C980,330 780,420 650,560" fill="none" stroke="#f3ead4" stroke-width="16" stroke-dasharray="2 22" />
+                  <path d="M1112,436 C980,330 780,420 650,560" fill="none" stroke="#c4572e" stroke-width="9" stroke-dasharray="2 22" />
+                  <circle cx="650" cy="560" r="10" fill="#c4572e" stroke-width="4" />
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="s2-tag" id="s2-tag13"><div class="s2-tag-t">His mother: from Azcapotzalco</div><div class="s2-tag-s">(so it’s said)</div></div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const NS = "http://www.w3.org/2000/svg";
+          const $ = (id) => document.getElementById(id);
+          function rng(seed) {
+            return function () {
+              seed = (seed + 0x6d2b79f5) | 0;
+              let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+              t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+              return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+          }
+          const r = rng(1325);
+
+          // ---- procedural detail ----
+          let h = "";
+          for (let x = 1162; x < 1430; x += 22) h += `<line x1="${x}" y1="${x < 1200 || x > 1390 ? 340 : 306}" x2="${x}" y2="722"/>`;
+          $("s2-reeds7").innerHTML = h;
+          h = "";
+          for (let x = 1420; x < 1610; x += 20) h += `<line x1="${x}" y1="${x < 1440 || x > 1590 ? 410 : 384}" x2="${x}" y2="722"/>`;
+          $("s2-reeds11").innerHTML = h;
+          h = "";
+          for (let i = 0; i < 9; i++) { const y = 850 + i * 30; const k = (y - 820) / 280; h += `<line x1="${520 - 320 * k}" y1="${y}" x2="${1500 + 320 * k}" y2="${y}"/>`; }
+          $("s2-mat").innerHTML = h;
+          h = "";
+          for (let i = 0; i < 18; i++) h += `<circle class="s2-mote" cx="${380 + r() * 600}" cy="${330 + r() * 600}" r="${2 + r() * 3}"/>`;
+          $("s2-dust").innerHTML = h;
+          h = "";
+          for (let i = 0; i < 70; i++) {
+            const x = r() * 1920, y = r() * 560;
+            if (Math.hypot(x - 1380, y - 250) < 260) continue;
+            h += `<circle class="s2-star" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(1.5 + r() * 2.5).toFixed(1)}"/>`;
+          }
+          $("s2-stars").innerHTML = h;
+          h = "";
+          for (let i = 0; i < 12; i++) {
+            const x = 60 + i * 128 + (r() - 0.5) * 20;
+            const g1 = i % 2 ? "#c9a032" : "#2f7a62", g2 = i % 2 ? "#2f7a62" : "#c9a032";
+            h += `<g transform="translate(${x.toFixed(0)},838) scale(0.8)"><g class="s2-bob">` +
+              `<use href="#s2-banner" style="--f1:${g1};--f2:${g2};--disc:#9a3a3a"/>` +
+              `<use href="#s2-stand" style="--cloth:#d7deef;--clothSh:#8f9cc4;--skin:#6e5246;--skinSh:#4e3a34;--shield:#8a3b3e;--shieldSh:#64292e;--feather:#c9d2ea"/></g></g>`;
+          }
+          $("s2-col").innerHTML = h;
+          h = "";
+          for (let i = 0; i < 26; i++) {
+            const x = i < 13 ? -20 + i * 22 : 1660 + (i - 13) * 22, top = 880 + r() * 120, bend = (r() - 0.5) * 50;
+            h += `<path d="M${x},1100 Q${x + bend * 0.4},${(1100 + top) / 2} ${x + bend},${top.toFixed(0)}"/>`;
+          }
+          $("s2-fgreeds").innerHTML = h;
+          h = "";
+          for (let i = 0; i < 16; i++) {
+            const x = 1600 + i * 22, top = 700 + r() * 140, bend = (r() - 0.5) * 60;
+            h += `<path d="M${x},1100 Q${x + bend * 0.4},${(1100 + top) / 2} ${x + bend},${top.toFixed(0)}" stroke="#1b130e"/>` +
+              `<path d="M${x},1100 Q${x + bend * 0.4},${(1100 + top) / 2} ${x + bend},${top.toFixed(0)}" stroke="${i % 2 ? "#5d6e2c" : "#8a8a3a"}" stroke-width="4"/>`;
+          }
+          $("s2-reeds10").innerHTML = h;
+          const drops = [[505, 585], [612, 578], [560, 530], [640, 524], [870, 590], [1030, 628], [945, 528], [1440, 640], [1560, 690], [1172, 568], [1330, 520], [455, 676]];
+          h = "";
+          drops.forEach(([x, y]) => { h += `<g class="s2-drop"><ellipse cx="${x}" cy="${y}" rx="7" ry="9" fill="#cfeaf2"/><circle cx="${x - 2}" cy="${y - 3}" r="2" fill="#ffffff" stroke="none"/></g>`; });
+          $("s2-drops").innerHTML = h;
+
+          // ---- timeline ----
+          const tl = gsap.timeline({ paused: true });
+          const IO = { immediateRender: false };
+          const S = (n) => "#s2-b" + n;
+          const cam = (n) => S(n) + " .s2-cam";
+
+          tl.set([S(8), S(9), S(10), S(11), S(12), S(13)], { opacity: 0 }, 0);
+          tl.set(S(7), { opacity: 1 }, 0);
+
+          // slow camera drift under every beat
+          tl.fromTo(cam(7), { scale: 1, x: 0 }, { scale: 1.05, x: -20, duration: 6.1, ease: "none" }, 0);
+          tl.fromTo(cam(8), { scale: 1, x: 0 }, { scale: 1.06, x: -30, duration: 10.9, ease: "none" }, 5.28);
+          tl.fromTo(cam(9), { scale: 1.06, y: 0 }, { scale: 1.0, y: 0, duration: 8.6, ease: "none" }, 15.36);
+          tl.fromTo(cam(10), { scale: 1, x: 0 }, { scale: 1.05, x: 30, duration: 9.1, ease: "none" }, 23.18);
+          tl.fromTo(cam(11), { scale: 1, x: 0 }, { scale: 1.05, x: -20, duration: 7.3, ease: "none" }, 31.46);
+          tl.fromTo(cam(12), { scale: 1, x: 0 }, { scale: 1.08, x: 20, duration: 11.8, ease: "none" }, 37.88);
+          tl.fromTo(cam(13), { scale: 1, x: 0 }, { scale: 1.05, x: -15, duration: 8.24, ease: "none" }, 48.82);
+
+          // T1 5.28 — depth zoom: hall → night
+          tl.to(S(7), { scale: 1.16, opacity: 0, duration: 0.75, ease: "power2.inOut" }, 5.28);
+          tl.fromTo(S(8), { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.75, ease: "power2.inOut", ...IO }, 5.28);
+          // T2 15.36 — tilt-down push: moon → water
+          tl.set(S(9), { opacity: 1, yPercent: 100 }, 15.36);
+          tl.to(S(8), { yPercent: -100, duration: 0.8, ease: "power2.inOut" }, 15.36);
+          tl.fromTo(S(9), { yPercent: 100 }, { yPercent: 0, duration: 0.8, ease: "power2.inOut", ...IO }, 15.36);
+          tl.set(S(8), { opacity: 0 }, 16.2);
+          // T3 23.18 — blur-through dissolve
+          tl.to(S(9), { filter: "blur(14px)", duration: 0.8, ease: "sine.inOut" }, 23.18);
+          tl.fromTo(S(10), { opacity: 0, filter: "blur(14px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.8, ease: "sine.inOut", ...IO }, 23.18);
+          tl.set(S(9), { opacity: 0 }, 24.0);
+          tl.set(S(10), { filter: "none" }, 24.0);
+          // T4 31.46 — depth zoom: lake → torch hall
+          tl.to(S(10), { scale: 1.16, opacity: 0, duration: 0.75, ease: "power2.inOut" }, 31.46);
+          tl.fromTo(S(11), { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.75, ease: "power2.inOut", ...IO }, 31.46);
+          // T5 37.88 — cross-dissolve
+          tl.fromTo(S(12), { opacity: 0 }, { opacity: 1, duration: 0.85, ease: "sine.inOut", ...IO }, 37.88);
+          tl.set(S(11), { opacity: 0 }, 38.75);
+          // T6 48.82 — sideways push into the split frame
+          tl.set(S(13), { opacity: 1, xPercent: 100 }, 48.82);
+          tl.to(S(12), { xPercent: -100, duration: 0.85, ease: "power2.inOut" }, 48.82);
+          tl.fromTo(S(13), { xPercent: 100 }, { xPercent: 0, duration: 0.85, ease: "power2.inOut", ...IO }, 48.82);
+          tl.set(S(12), { opacity: 0 }, 49.7);
+
+          // ---- beat 7 ----
+          tl.fromTo("#s2-card7r", { scaleX: 0.55 }, { scaleX: 1, duration: 2.2, ease: "sine.inOut" }, 0);
+          tl.fromTo("#s2-card7", { x: 0 }, { x: 14, duration: 6, ease: "none" }, 0);
+          tl.fromTo("#s2-b7 .s2-bow", { rotation: 0 }, { rotation: 4, svgOrigin: "0 0", duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 3, stagger: 0.25 }, 0);
+          tl.fromTo("#s2-dust .s2-mote", { y: 0 }, { y: 60, x: 20, duration: 6, ease: "none", stagger: 0.05 }, 0);
+          tl.fromTo("#s2-shaft", { opacity: 0.18 }, { opacity: 0.26, duration: 3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+
+          // ---- beat 8 ----
+          tl.fromTo("#s2-col", { x: -60 }, { x: 220, duration: 10.9, ease: "none" }, 5.28);
+          tl.fromTo("#s2-col .s2-bob", { y: 0 }, { y: -8, duration: 0.55, ease: "sine.inOut", yoyo: true, repeat: 19, stagger: 0.09 }, 5.28);
+          tl.fromTo("#s2-fgreeds", { x: 0 }, { x: -140, duration: 10.9, ease: "none" }, 5.28);
+          tl.fromTo("#s2-halo", { scale: 1 }, { scale: 1.06, transformOrigin: "50% 50%", duration: 2.7, ease: "sine.inOut", yoyo: true, repeat: 3 }, 5.28);
+          tl.fromTo("#s2-stars .s2-star", { opacity: 1 }, { opacity: 0.35, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 7, stagger: { each: 0.13, from: "random" } }, 5.28);
+          tl.fromTo("#s2-refl rect", { x: 0 }, { x: 18, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 5, stagger: 0.2 }, 5.28);
+
+          // ---- beat 9 ----
+          tl.fromTo("#s2-raft", { rotation: -1.2, y: 0 }, { rotation: 1.2, y: 8, svgOrigin: "960 780", duration: 2.1, ease: "sine.inOut", yoyo: true, repeat: 3 }, 15.36);
+          tl.fromTo("#s2-rip ellipse", { scale: 0.9, opacity: 0.4 }, { scale: 1.15, opacity: 1, transformOrigin: "50% 50%", duration: 2, ease: "sine.inOut", yoyo: true, repeat: 3, stagger: 0.3 }, 15.36);
+          tl.fromTo("#s2-drops .s2-drop", { y: 0, opacity: 1 }, { y: 22, opacity: 0.25, duration: 1.6, ease: "sine.in", yoyo: true, repeat: 4, stagger: { each: 0.22, from: "random" } }, 15.4);
+          tl.fromTo("#s2-b9 .s2-lab", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", stagger: 0.62 }, 19.9);
+
+          // ---- beat 10 ----
+          tl.fromTo("#s2-canoe", { x: -80, y: 30, scale: 1.08 }, { x: 260, y: -40, scale: 0.7, svgOrigin: "1150 620", duration: 9.1, ease: "none" }, 23.18);
+          tl.fromTo("#s2-paddle", { attr: { transform: "rotate(-10 1060 560)" } }, { attr: { transform: "rotate(14 1060 560)" }, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 9 }, 23.18);
+          tl.fromTo("#s2-mist1", { x: 0 }, { x: 160, duration: 9.1, ease: "none" }, 23.18);
+          tl.fromTo("#s2-mist2", { x: 0 }, { x: -200, duration: 9.1, ease: "none" }, 23.18);
+          tl.fromTo("#s2-back", { y: 0 }, { y: -6, duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: 3 }, 23.18);
+
+          // ---- beat 11 ----
+          tl.fromTo("#s2-ruler", { y: 34 }, { y: 0, duration: 1.0, ease: "sine.inOut" }, 31.7);
+          tl.fromTo("#s2-arm", { attr: { transform: "rotate(62 1474 474)" } }, { attr: { transform: "rotate(0 1474 474)" }, duration: 0.85, ease: "power2.out" }, 32.7);
+          tl.fromTo("#s2-b11 .s2-fl", { scaleY: 1 }, { scaleY: 1.14, scaleX: 0.94, transformOrigin: "50% 100%", duration: 0.32, ease: "sine.inOut", yoyo: true, repeat: 21, stagger: 0.07 }, 31.46);
+          tl.fromTo("#s2-smoke ellipse", { y: 0, opacity: 0.6 }, { y: -90, opacity: 0.1, duration: 3.5, ease: "none", repeat: 1, stagger: 0.6 }, 31.46);
+          tl.fromTo("#s2-glow11", { opacity: 1 }, { opacity: 0.86, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 15 }, 31.46);
+
+          // ---- beat 12 ----
+          tl.fromTo("#s2-torchlit", { opacity: 0.9 }, { opacity: 0.55, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 23 }, 37.88);
+          tl.fromTo("#s2-mourn", { x: 0 }, { x: -50, duration: 11.8, ease: "none" }, 37.88);
+          tl.fromTo("#s2-name12", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 44.4);
+
+          // ---- beat 13 ----
+          tl.fromTo("#s2-tag13", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 49.7);
+          tl.fromTo("#s2-lineclip-r", { attr: { x: 1130, width: 0 } }, { attr: { x: 620, width: 510 }, duration: 1.8, ease: "sine.inOut" }, 51.0);
+          tl.fromTo("#s2-azring", { scale: 1, opacity: 1 }, { scale: 1.5, opacity: 0, transformOrigin: "50% 50%", duration: 1.2, ease: "sine.out", repeat: 3 }, 50.2);
+          tl.fromTo("#s2-mom, #s2-boy", { y: 0 }, { y: -5, duration: 1.8, ease: "sine.inOut", yoyo: true, repeat: 3, stagger: 0.4 }, 48.82);
+
+          window.__timelines["seg-02"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

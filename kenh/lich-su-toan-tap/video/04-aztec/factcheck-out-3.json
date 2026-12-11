@@ -1,0 +1,242 @@
+[
+ {
+  "id": 61,
+  "verdict": "keep",
+  "text": "A melted gold bar found in 1981 in central Mexico City (about 15 ft down, at a construction site) was dated by X-ray fluorescence to 1519–1520 and is thought to have been lost during the Spanish retreat of June 30, 1520 (the 'Noche Triste'). It is held at the National Museum of Anthropology.",
+  "source": "https://mexicocity.cdmx.gob.mx/venues/tree-of-the-victorious-night/?lang=en ; https://phys.org/news/2020-01-gold-bar-mexico-aztec-treasure.html",
+  "confidence": "high",
+  "note": "CDMX page + INAH study (Jan 2020, AFP/phys.org) agree on 1981, 1519–1520, link to the retreat. Weight ~1.93–2 kg if needed."
+ },
+ {
+  "id": 62,
+  "verdict": "keep",
+  "text": "The ahuehuete (Montezuma cypress) at Popotla: according to legend, Cortés sat and wept beneath it after the retreat. In 2021, for the 500th anniversary, Mexico City officially renamed it from 'Tree of the Sad Night' to 'Tree of the Victorious Night'.",
+  "source": "https://mexicocity.cdmx.gob.mx/venues/tree-of-the-victorious-night/?lang=en ; https://www.chilango.com/ciudad/realmente-tuvo-una-noche-triste-hernan-cortes-en-este-arbol/",
+  "confidence": "high",
+  "note": "Weeping story is legend: the chronicles never mention a tree; the tree story only appears in the mid-19th century — must be hedged ('according to legend'). Tree today is a dead stump — draw period tree only if 1520 scene."
+ },
+ {
+  "id": 63,
+  "verdict": "keep",
+  "text": "After Otumba (July 7, 1520), the Spaniards escaped to Tlaxcala, and Tlaxcala took the defeated men in instead of handing them to the Mexica. According to Díaz, only about 440 Spaniards were left, all wounded.",
+  "source": "https://en.wikipedia.org/wiki/Battle_of_Otumba ; https://www.historians.org/resource/spaniards-learn-that-the-tlaxcalans-continue-to-support-them/ ; Díaz, Historia verdadera (Cortés's speech at Tlaxcala)",
+  "confidence": "medium",
+  "note": "440 is Díaz quoting Cortés's speech ('440 of us left with 20 horses… all wounded'); some secondary sources say ~400; Wikipedia says 'less than 500' escaped the Noche Triste. If used: 'a few hundred'."
+ },
+ {
+  "id": 64,
+  "verdict": "keep",
+  "text": "Smallpox arrived with Narváez's expedition (Veracruz coast, spring 1520) and reached Tenochtitlan around late September–October 1520. Florentine Codex Book 12 ch.29: it lasted 'a full sixty days'; the sick were unable to change position or turn on their sides, 'many just starved to death', and some lost an eye or were blinded. Images: mats, blankets, empty streets; NO sores, NO bodies.",
+  "source": "https://enl.wired-humanities.org/FCBk12Ch29 ; https://users.pop.umn.edu/~rmccaa/vircatas/",
+  "confidence": "high",
+  "note": "FC: began in month Tepeilhuitl (= end of September per Spanish text). 'couldn't turn over' is a fair paraphrase of 'unable to change position, stretch out on their sides or face down'."
+ },
+ {
+  "id": 65,
+  "verdict": "fix",
+  "text": "Smallpox death rate in 1520 is disputed: McCaa puts it somewhere between one-tenth and one-half, probably near the middle, and rejects 'half' (from Motolinía) as too high; Wikipedia's '40%' and 'about 50%' lack a solid primary source. Estimates vary. Script: 'killed a huge share of the city'; do NOT say 'half' or '40%'.",
+  "source": "https://users.pop.umn.edu/~rmccaa/vircatas/ ; https://en.wikipedia.org/wiki/Fall_of_Tenochtitlan",
+  "confidence": "medium",
+  "note": "Fixed range: McCaa's range is 1/10–1/2, not 1/4–1/2. Script line unchanged."
+ },
+ {
+  "id": 66,
+  "verdict": "fix",
+  "text": "Cuitláhuac, Moctezuma's brother (born c. 1476, so in his forties), took the throne after the Spaniards retreated and died of smallpox in late 1520 (around late November–early December). Do NOT use '80 days' as a firm fact (Annals of Tenochtitlan say 80 days; Martyr says about four months). Script: 'his brother took the throne — and was dead within months.'",
+  "source": "https://users.pop.umn.edu/~rmccaa/vircatas/ ; https://en.wikipedia.org/wiki/List_of_tlatoque_of_Tenochtitlan ; https://www.britannica.com/biography/Cuitlahuac",
+  "confidence": "medium",
+  "note": "Birth year approximate → say 'in his forties' not '44'. Britannica returned 403; checked via McCaa + Wikipedia list."
+ },
+ {
+  "id": 67,
+  "verdict": "fix",
+  "text": "Cuauhtémoc, the last emperor, took the throne around early 1521 (often given as February 1521; some say late 1520). Birth year is uncertain (c. 1495, other estimates up to c. 1502), so he was in his early-to-mid twenties. He was Moctezuma's nephew and son-in-law (married Moctezuma's daughter Tecuichpo). Draw a young warrior.",
+  "source": "https://en.wikipedia.org/wiki/Fall_of_Tenochtitlan ; https://www.newworldencyclopedia.org/entry/Cuauht%C3%A9moc ; https://www.britannica.com/biography/Cuauhtemoc",
+  "confidence": "high",
+  "note": "'about 25–26' too precise given birth year uncertainty; use 'in his twenties'. Relation (nephew + son-in-law) confirmed."
+ },
+ {
+  "id": 68,
+  "verdict": "keep",
+  "text": "Texcoco, a founding member of the Triple Alliance, switched sides at the end of 1520 when its ruler Coanacoch fled to Tenochtitlan. Cortés installed a pro-Spanish ruler (later Ixtlilxochitl II), and Texcoco supplied men and canoes and served as the base for the siege. A faction of Texcocan warriors stayed loyal to Tenochtitlan.",
+  "source": "https://en.wikipedia.org/wiki/Fall_of_Tenochtitlan ; https://en.wikipedia.org/wiki/Ixtlilxochitl_II ; https://www.noticonquista.unam.mx/sites/default/files/2020-11/inoue-texcoco-en-la-conquista-final.pdf",
+  "confidence": "high",
+  "note": "Coanacoch later captured with Cuauhtémoc (Mexica side). Ixtlilxochitl troop figures (50,000) vary — don't use."
+ },
+ {
+  "id": 69,
+  "verdict": "keep",
+  "text": "13 brigantines (shallow-draft sailing ships with oars, about 40 ft long, carrying cannon) were built in Tlaxcala under shipwright Martín López, carried over the mountains in pieces by a huge Tlaxcalan convoy (Feb 1521) and reassembled at Texcoco. Cortés: 'the thirteen brigantines'.",
+  "source": "https://www.historians.org/resource/cortes-begins-to-retake-tenochtitlan-with-brigantines/ ; https://www.noticonquista.unam.mx/sites/default/files/2020-10/trejo-y-pinzon-labrar-bergantines-final.pdf",
+  "confidence": "high",
+  "note": "Convoy size (~30,000 porters escort ~20,000) only in one Cambridge article — don't put on screen."
+ },
+ {
+  "id": 70,
+  "verdict": "fix",
+  "text": "Cortés says a canal 'full half a league' long (well over a mile), about 12 ft deep and 12 ft wide, was dug to float the ships into the lake. It took 50 days, with more than 8,000 people working on it every day. The ships were launched April 28, 1521. These are Cortés's numbers and may be inflated.",
+  "source": "https://www.historians.org/resource/cortes-constructs-brigantines-as-crucial-weapon/ ; https://webdoc.sub.gwdg.de/ebook/p/2005/uni_virginia/xroads.virginia.edu/~hyper/prescott/bk06_ch01.html",
+  "confidence": "medium",
+  "note": "Half a Castilian league ≈ 2.1 km ≈ 1.3 mi, so '~1.5 miles' slightly high → 'over a mile'. Cortés says 'employed each day' in the work, not specifically 'digging'; Prescott: 8,000 labourers under Ixtlilxochitl. A UNAM piece claims 40,000 — estimates vary."
+ },
+ {
+  "id": 71,
+  "verdict": "keep",
+  "text": "The first lake battle (Cortés): more than 500 canoes ('so far as we could judge') came out to fight, and the brigantines, using sail and oar with a fair wind, broke 'an immense number of canoes'. Iztapalapa sent up smoke signals from its temple towers to the lakeside towns. The canoe count is Cortés's estimate.",
+  "source": "https://www.historians.org/resource/cortes-begins-to-retake-tenochtitlan-with-brigantines/ ; https://en.wikipedia.org/wiki/Fall_of_Tenochtitlan",
+  "confidence": "medium",
+  "note": "Quotes match Cortés's Third Letter exactly."
+ },
+ {
+  "id": 72,
+  "verdict": "keep",
+  "text": "Late May 1521, at the start of the siege: forces under Alvarado and Olid marched to Chapultepec and cut the aqueduct that carried fresh water into the city.",
+  "source": "https://en.wikipedia.org/wiki/Fall_of_Tenochtitlan ; https://www.noticonquista.unam.mx/sites/default/files/2021-07/arriaga-el-asedio-final.pdf ; https://mexicocity.cdmx.gob.mx/venues/banos-moctezuma/?lang=en",
+  "confidence": "high",
+  "note": "Exact day (often May 26) not confirmed — keep 'late May'. UNAM (Arriaga) confirms water cut; Wikipedia names Alvarado + Olid."
+ },
+ {
+  "id": 73,
+  "verdict": "keep",
+  "text": "The siege's length depends on when you start counting: Cortés says 75 days (from April 30), Britannica/INAH 93 days (May 22–Aug 13, 1521). Script: 'nearly three months'.",
+  "source": "https://www.historians.org/resource/cuauhtemoc-is-taken-prisoner/ ; https://www.britannica.com/event/Battle-of-Tenochtitlan ; https://www.inah.gob.mx/images/boletines/2025/391/Boletin%20391.pdf",
+  "confidence": "high",
+  "note": "INAH also uses 93 days."
+ },
+ {
+  "id": 74,
+  "verdict": "fix",
+  "text": "The besieging force: roughly 900 Spaniards (counts vary, about 800–1,300) and tens of thousands of Indigenous warriors (estimates vary widely). Historian Matthew Restall: Spain's Native allies outnumbered the conquistadors about 50 to 1; he calls it the 'Spanish-Aztec war'. Script: 'for every Spaniard, dozens of Native warriors'.",
+  "source": "https://en.wikipedia.org/wiki/Fall_of_Tenochtitlan ; https://www.npr.org/2019/11/10/777220132/500-years-later-the-spanish-conquest-of-mexico-is-still-being-debated ; https://www.britannica.com/event/Battle-of-Tenochtitlan",
+  "confidence": "high",
+  "note": "Britannica blocked (403), 'more than 800' wording not seen directly; Wikipedia body ≈ 930 Spaniards, infobox 900–1,300 + 50,000–200,000 allies. NPR: Restall 50-to-1 confirmed (Tlaxcallan allies). Script line safe."
+ },
+ {
+  "id": 75,
+  "verdict": "keep",
+  "text": "Inside the besieged city (Florentine Codex Book 12): hunger; people ate lizards, swallows, maize straw and salt-flat grass; the only drinking water was brackish; many fell sick with dysentery.",
+  "source": "https://digfir-published.macmillanusa.com/thinkingthroughsources/thinkingthroughsources_ch13_10.html ; https://enl.wired-humanities.org/node/36738",
+  "confidence": "high",
+  "note": "Two translations (Macmillan, Lockhart) agree. Avoid 'many died' imagery."
+ },
+ {
+  "id": 76,
+  "verdict": "keep",
+  "text": "Cortés himself wrote that he set fire to the great palaces on the square and to Moctezuma's aviary buildings: 'although it grieved me much, yet as it grieved the enemy more'. Images: birds flying from the cages, burning roofs, no people.",
+  "source": "https://www.historians.org/resource/cortes-decides-to-destroy-tenochtitlan/",
+  "confidence": "high",
+  "note": "Quote verified verbatim in Third Letter (MacNutt translation). Single primary source is fine since it's his own claim ('Cortés wrote')."
+ },
+ {
+  "id": 77,
+  "verdict": "keep",
+  "text": "August 13, 1521: a brigantine under Garci Holguín caught a canoe on the lake and captured Cuauhtémoc. According to Cortés, Cuauhtémoc put his hand on Cortés's dagger and told him to strike him dead (hedge this).",
+  "source": "https://www.historians.org/resource/cuauhtemoc-is-taken-prisoner/ ; https://en.wikipedia.org/wiki/Fall_of_Tenochtitlan",
+  "confidence": "high",
+  "note": "Location: on the lake near the last-held district (Tlatelolco) — fine. Must stay 'according to Cortés'."
+ },
+ {
+  "id": 78,
+  "verdict": "keep",
+  "text": "Lament from the Anales de Tlatelolco (anonymous Nahuatl annal, perhaps as early as 1528): 'Broken spears lie in the roads… we have chewed dry twigs and salt grasses.' Lockhart argues 'spears' is a mistranslation (mitl 'arrow' vs omitl 'bone' — 'broken bones'). Avoid the line about 'water turned red'.",
+  "source": "https://www.pbs.org/conquistadors/cortes/cortes_i02.html ; https://en.wikipedia.org/wiki/The_Broken_Spears ; https://muse.jhu.edu/article/316678/pdf",
+  "confidence": "high",
+  "note": "PBS just says 'anonymous native annal'; identification as Anales de Tlatelolco from Wikipedia. If quoted, say 'one Aztec survivor wrote'; 'broken bones' alternative is ad-risky — keep 'spears' line or skip."
+ },
+ {
+  "id": 79,
+  "verdict": "keep",
+  "text": "After 1521: Tlaxcala received privileges, including exemption from tribute and forced labor (encomienda). Huexotzinco, a former ally of Cortés, sued Spanish officials (the First Audiencia under Nuño de Guzmán) around 1531 over excessive tribute (the Huexotzinco Codex is at the Library of Congress). Cortés had Cuauhtémoc executed in 1525.",
+  "source": "https://en.wikipedia.org/wiki/San_Esteban_de_Nueva_Tlaxcala ; https://en.wikipedia.org/wiki/Huexotzinco_Codex ; https://www.britannica.com/biography/Cuauhtemoc ; https://www.newworldencyclopedia.org/entry/Cuauht%C3%A9moc",
+  "confidence": "high",
+  "note": "Execution Feb 1525 in Honduras (hanged for alleged treason) — don't show. Strong 'everyone who paid hated them' thread support: even allies ended up paying tribute."
+ },
+ {
+  "id": 80,
+  "verdict": "keep",
+  "text": "Today: the Great Temple was torn down after 1521, its stones reused for the new city, and a church (later the cathedral) was built on part of the precinct. On February 21, 1978, electric company workers digging a line hit the Coyolxauhqui stone (about 3.25 m across), which led to the Templo Mayor excavation. The museum opened in 1987 (Oct 12); the historic center became a UNESCO World Heritage site in 1987.",
+  "source": "https://en.wikipedia.org/wiki/Templo_Mayor ; https://en.wikipedia.org/wiki/Coyolxauhqui_Stone ; https://lugares.inah.gob.mx/en/node/4236 ; https://www.worldheritagesite.org/list/id/412",
+  "confidence": "high",
+  "note": "Coyolxauhqui diameter: Wikipedia gives 3.25 m in text but 3.4 m in infobox — say 'over 10 feet across' if needed. 'Monolith 3.25 m' fine as approx."
+ },
+ {
+  "id": 81,
+  "verdict": "keep",
+  "text": "Nahuatl is still the most widely spoken Indigenous language in Mexico: 1,651,958 speakers aged 3+ (2020 census), about 22% of all Indigenous-language speakers. English words from Nahuatl include tomato, avocado, chili, coyote, guacamole and chocolate (exact origins of some, e.g. chocolate, are debated).",
+  "source": "https://www.conalep.edu.mx/sites/default/files/2021-12/Informe_XIX_CENSO_.pdf ; https://iwgia.org/es/mexico/4149-mi-2021-mexico.htm",
+  "confidence": "high",
+  "note": "IWGIA/UNAM confirm ~1.65 million, 22.4–22.5%. On screen use 'about 1.65 million' / 'over a million and a half'."
+ },
+ {
+  "id": 82,
+  "verdict": "keep",
+  "text": "Mexico City is sinking because much of it sits on the clay bed of a drained lake. Mexico's coat of arms shows an eagle on a cactus on a rock in a lake, the founding legend of Tenochtitlan.",
+  "source": "https://eos.org/research-spotlights/the-looming-crisis-of-sinking-ground-in-mexico-city ; https://en.wikipedia.org/wiki/Coat_of_arms_of_Mexico",
+  "confidence": "high",
+  "note": "Founding story must be framed 'according to legend'. Main driver of sinking is groundwater pumping from that lakebed clay — avoid saying the lake alone causes it."
+ },
+ {
+  "id": 83,
+  "verdict": "fix",
+  "text": "Chinampas still exist at Xochimilco (with Tláhuac and Milpa Alta); FAO recognized the Mexico City chinampa system as a Globally Important Agricultural Heritage System (GIAHS) in 2017.",
+  "source": "https://www.fao.org/giahs/giahsaroundtheworld/designated-sites/latin-america-and-the-caribbean/chinampa-agriculture-in-the-world-natural-and-cultural-heritage-zone-in-xochimilco-tlahuac-and-milpa-alta/en/ ; https://sfcs.fao.org/giahs/giahs-around-the-world/mexico-chinampas-agricultural-system/en ; https://en.wikipedia.org/wiki/Chinampa",
+  "confidence": "high",
+  "note": "Year was wrong: FAO lists 'GIAHS since 2017' (proposal 2016), not 2018. Also UNESCO 1987 covers Xochimilco. Safer script: just 'still farmed today' without year."
+ },
+ {
+  "id": 84,
+  "verdict": "keep",
+  "text": "Plaque at Tlatelolco (Plaza de las Tres Culturas): 'It was neither a triumph nor a defeat; it was the painful birth of the mestizo people that is the Mexico of today.' (Spanish: 'No fue triunfo ni derrota, fue el doloroso nacimiento del pueblo mestizo que es el México de hoy.') A candidate for the 'why it matters' section.",
+  "source": "https://hoodline.com/2016/08/the-history-of-la-plaza-de-las-tres-culturas/ ; https://delange.org/ThreeCultures/ThreeCultures.htm ; https://www.expreso.com.pe/opinion/cholo-soy/",
+  "confidence": "high",
+  "note": "Multiple independent transcriptions agree on wording; plaque also says Tlatelolco fell Aug 13, 1521 after Cuauhtémoc's 'heroic defense'."
+ },
+ {
+  "id": 85,
+  "verdict": "keep",
+  "text": "The Tlatelolco market: Cortés counted 'more than sixty thousand souls' a day; a more conservative estimate (attributed to Sahagún) gives 20,000 on ordinary days and 40,000 on feast days. Díaz: the noise could be heard more than four miles away, and soldiers who had seen Rome and Constantinople had never seen a market so large, so orderly or so crowded. Script: 'tens of thousands a day'.",
+  "source": "https://www.historians.org/resource/cortes-describes-tenochtitlan/ ; https://www.gutenberg.org/ebooks/32474 ; https://en.wikipedia.org/wiki/Tenochtitlan",
+  "confidence": "high",
+  "note": "Díaz quote verified verbatim in Gutenberg 32474 (Lockhart 1844 transl.: 'more than four miles'; Spanish original says ~a league). Sahagún attribution only via Wikipedia; Anonymous Conquistador gives similar 20–25k daily / 40–50k market day."
+ },
+ {
+  "id": 86,
+  "verdict": "fix",
+  "text": "Copal resin incense burned in clay pans full of glowing embers (Díaz). Díaz first describes it on the Yucatán/Campeche coast in 1517; he also saw perfuming pans of copal in the Templo Mayor shrine in Tenochtitlan. A safe sensory detail to use instead of sacrifice imagery.",
+  "source": "https://www.gutenberg.org/ebooks/32474 ; https://revista.drclas.harvard.edu/sacred-smoke-of-copal",
+  "confidence": "high",
+  "note": "Verified in Gutenberg text (lines ~1086 and ~11519). The Tenochtitlan passage is surrounded by sacrifice description — use only the copal/smoke detail."
+ },
+ {
+  "id": 87,
+  "verdict": "keep",
+  "text": "The penacho (quetzal-feather headdress with more than 1,000 small gold plates) at the Weltmuseum Wien is early 16th century. It is not certain it belonged to Moctezuma and it is not a crown; it first appears in a 1596 Habsburg inventory. Script: 'a feather headdress often linked to Moctezuma'.",
+  "source": "https://www.weltmuseumwien.at/en/exhibitions/penacho-splendour-passion ; https://www.visitingvienna.com/sights/museums/queztal-feather-headdress/ ; https://smarthistory.org/?p=2043",
+  "confidence": "high",
+  "note": "Weltmuseum page 404 on direct fetch but search snippet confirms 'over a thousand small gold plates'; Vienna.at says >1,500 gold-and-brass pieces — keep 'more than 1,000'."
+ },
+ {
+  "id": 88,
+  "verdict": "fix",
+  "text": "1545 cocoliztli epidemic after the conquest: estimates of the whole 1545–1550 epidemic run from about 5 to 15 million dead (estimates vary; up to ~80% of the Native population in some accounts). Salmonella Paratyphi C DNA found in victims' teeth (Vågene et al., Nature Ecology & Evolution 2018; preprint 2017) is a strong candidate cause, not a confirmed one. The '80% of Aztecs' figure is called misleading.",
+  "source": "https://en.wikipedia.org/wiki/Cocoliztli_epidemics ; https://www.sciencealert.com/new-evidence-links-the-collapse-of-the-aztec-society-to-a-deadly-salmonella-outbreak",
+  "confidence": "medium",
+  "note": "'7–17 million' not found in any checked source; standard range is 5–15 million. Study year: 2018 journal (2017 preprint). Out of main scope (after 1521) — optional."
+ },
+ {
+  "id": 89,
+  "verdict": "fix",
+  "text": "Moctezuma II's palace is said to have been about 200 m × 200 m (≈40,000 m²), roughly seven to seven-and-a-half American football fields including end zones (our own calculation).",
+  "source": "https://en.wikipedia.org/wiki/Moctezuma_II",
+  "confidence": "low",
+  "note": "Only Wikipedia gives 200×200 m (no second source found; National Palace on the site is also ~40,000 m² — risk of conflation). Math: 40,000 / 5,351 m² per field ≈ 7.5. Prefer to skip on screen or hedge 'is said to'."
+ },
+ {
+  "id": 90,
+  "verdict": "keep",
+  "text": "DO NOT USE: 'Tlaxcala fought on the Mexica side in 1428' (only weak sources; Smith 2009 names only Huexotzinco), the '100,000-man army' of 1428, 'Tezozomoc built their aqueduct' (no citation), or 'the Aztecs invented chinampas' (chinampas predate the Mexica in the Basin of Mexico).",
+  "source": "Smith 2009 p.47 via https://en.wikipedia.org/wiki/Aztec_Empire ; https://en.wikipedia.org/wiki/Chapultepec_aqueduct ; https://en.wikipedia.org/wiki/Chinampa",
+  "confidence": "low",
+  "note": "Ban list — keep as-is. Wikipedia: two Aztec aqueducts built in 15th c., no Tezozomoc attribution."
+ }
+]

@@ -1,0 +1,772 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root { position: absolute; inset: 0; overflow: hidden; background: #1b1410; font-family: "Inter", sans-serif; }
+        #root .s03-scene { position: absolute; inset: 0; overflow: hidden; }
+        #root .s03-cam { position: absolute; inset: 0; }
+        #root .s03-cam svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+        #root .s03-card { position: absolute; background: #f7e8c0; border: 5px solid #1b1410; border-radius: 14px;
+          box-shadow: 8px 8px 0 #1b1410; color: #1b1410; }
+        #root .s03-pill { position: absolute; padding: 10px 24px; border-radius: 999px; background: #f7e8c0;
+          border: 4px solid #1b1410; box-shadow: 5px 5px 0 #1b1410; font: 700 26px/1.2 "Inter", sans-serif;
+          letter-spacing: 0.08em; text-transform: uppercase; color: #1b1410; white-space: nowrap; }
+        #s03-year { left: 96px; top: 88px; width: 400px; padding: 14px 0 20px; text-align: center; }
+        #s03-year .y { display: block; font: 700 150px/1 "Cinzel", serif; letter-spacing: 0.02em; }
+        #s03-year .t { display: block; margin-top: 8px; font: 700 24px/1.2 "Inter", sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: #0c7a52; }
+        #s03-tag3 { left: 50%; top: 52px; transform: translateX(-50%); background: #2b1f1a; color: #e8b423; border-color: #e8b423; box-shadow: 5px 5px 0 #000; }
+        #s03-quote3 { left: 410px; top: 130px; width: 1100px; padding: 22px 40px 24px; text-align: center; background: #f4e6c4; }
+        #s03-quote3 .q { display: block; font: 600 46px/1.3 "Playfair Display", serif; }
+        #s03-quote3 .d { display: block; margin-top: 12px; font: 600 26px/1.3 "Inter", sans-serif; color: #8f2a1e; }
+        #s03-tag5 { left: 1040px; top: 236px; }
+        #s03-tag7 { left: 80px; top: 70px; }
+        #s03-photo-bg { position: absolute; inset: -60px; background: url("../assets/photo-020.jpg") center / cover no-repeat;
+          filter: blur(38px) brightness(0.45) saturate(0.8); }
+        #s03-photo-frame { position: absolute; left: 196px; top: 90px; width: 742px; height: 776px; padding: 16px;
+          background: #f4e9cf; border: 5px solid #1b1410; border-radius: 6px; box-shadow: 12px 12px 0 rgba(0,0,0,0.55); }
+        #s03-photo-frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+        #s03-credit { position: absolute; right: 60px; top: 40px; width: 820px; text-align: right;
+          font: 400 19px/1.4 "Inter", sans-serif; color: #f3ead6; opacity: 0.92; }
+        #s03-woodcut { left: 1060px; top: 250px; }
+        #s03-seville { left: 1060px; top: 350px; width: 700px; padding: 34px 44px 34px; background: #f4e6c4; }
+        #s03-seville .q { display: block; font: 800 72px/1.12 "Playfair Display", serif; color: #1b1410; }
+        #s03-seville .q b { color: #0c7a52; font-weight: 800; }
+        #s03-seville .d { display: block; margin-top: 18px; font: 600 30px/1.3 "Inter", sans-serif; color: #8f2a1e; }
+        #s03-count { left: 410px; top: 64px; width: 1100px; padding: 24px 40px 26px; text-align: center; }
+        #s03-count .l1 { display: block; font: 800 60px/1.15 "Playfair Display", serif; }
+        #s03-count .num { color: #0c7a52; font-variant-numeric: tabular-nums; }
+        #s03-count .sub { display: block; margin-top: 6px; font: 600 28px/1.3 "Inter", sans-serif; color: #8f2a1e; }
+        #s03-count .l2 { display: block; margin-top: 18px; padding-top: 16px; border-top: 4px solid #1b1410;
+          font: 800 46px/1.2 "Playfair Display", serif; }
+        #s03-count .l2 b { color: #8a6208; font-weight: 800; }
+      </style>
+
+      <div id="root" data-composition-id="seg-03" data-width="1920" data-height="1080">
+        <!-- beat 14: map of 1428 -->
+        <div class="s03-scene" id="s03-s1">
+          <div class="s03-cam" id="s03-c1"><svg id="s03-v1" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"></svg></div>
+          <div class="s03-card" id="s03-year"><span class="y">1428</span><span class="t">Valley of Mexico</span></div>
+        </div>
+        <!-- beat 15: tribute canoes -->
+        <div class="s03-scene" id="s03-s2">
+          <div class="s03-cam" id="s03-c2"><svg id="s03-v2" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"></svg></div>
+        </div>
+        <!-- beat 16: burning paintings -->
+        <div class="s03-scene" id="s03-s3">
+          <div class="s03-cam" id="s03-c3"><svg id="s03-v3" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"></svg></div>
+          <div class="s03-pill" id="s03-tag3">Nahua accounts, recorded later</div>
+          <div class="s03-card" id="s03-quote3">
+            <span class="q">“It was not wise that all the people should know the paintings.”</span>
+            <span class="d" id="s03-debated">Who gave that order is still debated.</span>
+          </div>
+        </div>
+        <!-- beat 17: stone moved on the map -->
+        <div class="s03-scene" id="s03-s4">
+          <div class="s03-cam" id="s03-c4"><svg id="s03-v4" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"></svg></div>
+        </div>
+        <!-- beat 18: Itzcoatl receives tribute -->
+        <div class="s03-scene" id="s03-s5">
+          <div class="s03-cam" id="s03-c5"><svg id="s03-v5" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"></svg></div>
+          <div class="s03-pill" id="s03-tag5">Itzcoatl</div>
+        </div>
+        <!-- beat 19: chinampas -->
+        <div class="s03-scene" id="s03-s6">
+          <div class="s03-cam" id="s03-c6"><svg id="s03-v6" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"></svg></div>
+        </div>
+        <!-- beat 20a: painted map of Tenochtitlan -->
+        <div class="s03-scene" id="s03-s7">
+          <div class="s03-cam" id="s03-c7"><svg id="s03-v7" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"></svg></div>
+          <div class="s03-pill" id="s03-tag7">Tenochtitlan · c. 1519</div>
+        </div>
+        <!-- beat 20b: Nuremberg map photo -->
+        <div class="s03-scene" id="s03-s7p">
+          <div id="s03-photo-bg"></div>
+          <div id="s03-photo-frame"><img id="s03-photo" src="../assets/photo-020.jpg" alt="1524 Nuremberg map of Tenochtitlan" /></div>
+          <div id="s03-credit">Friedrich Peypus (printer), after a drawing sent with Cortés' second letter, Map of Tenochtitlan and the Gulf of Mexico</div>
+          <div class="s03-pill" id="s03-woodcut">European woodcut, 1524</div>
+          <div class="s03-card" id="s03-seville">
+            <span class="q">“as large as <b>Seville</b>”</span>
+            <span class="d">— Hernán Cortés, 1520</span>
+          </div>
+        </div>
+        <!-- beat 21: Tlatelolco market -->
+        <div class="s03-scene" id="s03-s8">
+          <div class="s03-cam" id="s03-c8"><svg id="s03-v8" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"></svg></div>
+          <div class="s03-card" id="s03-count">
+            <span class="l1" id="s03-l1">Tenochtitlan: maybe <span class="num" id="s03-num">200,000</span>?</span>
+            <span class="sub" id="s03-sub">(historians still argue)</span>
+            <span class="l2" id="s03-l2">Tlatelolco market: <b>tens of thousands</b> a day</span>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const INK = "#1B1410";
+          const $ = (id) => document.getElementById(id);
+          function rng(seed) {
+            let s = seed | 0;
+            return function () {
+              s = (s + 0x6d2b79f5) | 0;
+              let t = Math.imul(s ^ (s >>> 15), 1 | s);
+              t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+              return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+          }
+          const P = (d, fill, sw = 5, extra = "") =>
+            `<path d="${d}" fill="${fill}" stroke="${sw ? INK : "none"}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
+          const label = (x, y, txt, size = 28, anchor = "middle", color = INK, halo = "#F1DFB0", extra = "") =>
+            `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Cinzel, serif" font-weight="700" font-size="${size}" fill="${color}" stroke="${halo}" stroke-width="7" paint-order="stroke" stroke-linejoin="round" ${extra}>${txt}</text>`;
+          const peak = (x, y, w, h, light = "#C9A66B", shade = "#A9874F") =>
+            P(`M${x - w / 2},${y} L${x},${y - h} L${x + w / 2},${y}Z`, light, 0) +
+            P(`M${x},${y - h} L${x + w / 2},${y} L${x + w * 0.08},${y}Z`, shade, 0) +
+            P(`M${x - w / 2},${y} L${x},${y - h} L${x + w / 2},${y}Z`, "none", 3);
+          const temple = (s) =>
+            P(`M${-15 * s},${12 * s} L${-10 * s},${-2 * s} L${10 * s},${-2 * s} L${15 * s},${12 * s}Z`, "#FBF6EA", 3) +
+            P(`M${-6 * s},${-2 * s} L${-6 * s},${-13 * s} L${6 * s},${-13 * s} L${6 * s},${-2 * s}Z`, "#C8402E", 3);
+
+          /* ---------------- scene 1: Valley of Mexico, 1428 ---------------- */
+          (function () {
+            const r = rng(1428);
+            let s = `<rect width="1920" height="1080" fill="#E2C78E"/>`;
+            s += `<rect x="36" y="36" width="1848" height="1008" rx="10" fill="#F1DFB0" stroke="${INK}" stroke-width="6"/>`;
+            s += `<rect x="56" y="56" width="1808" height="968" rx="6" fill="none" stroke="${INK}" stroke-width="2"/>`;
+            for (let i = 0; i < 10; i++)
+              s += `<ellipse cx="${120 + r() * 1680}" cy="${120 + r() * 840}" rx="${40 + r() * 90}" ry="${20 + r() * 50}" fill="#E9D29C"/>`;
+            for (let i = 0; i < 52; i++) {
+              const a = (i / 52) * Math.PI * 2;
+              const x = 960 + Math.cos(a) * 800, y = 500 + Math.sin(a) * 410;
+              if ((x > 1330 && y > 520) || x < 90 || x > 1830 || y < 110 || y > 990) continue;
+              s += peak(x, y, 52 + r() * 40, 34 + r() * 30);
+            }
+            s += P("M760,170 C780,120 880,100 960,110 C1040,118 1080,150 1060,180 C1030,210 900,215 820,205 C780,200 750,190 760,170Z", "#4FB0CF", 4);
+            s += P("M760,770 C820,740 960,745 1060,752 C1160,758 1240,775 1230,808 C1215,842 1080,846 980,838 C880,830 770,822 755,798 C750,785 752,776 760,770Z", "#4FB0CF", 4);
+            s += P("M640,250 C720,200 900,220 1000,240 C1120,260 1240,300 1270,380 C1300,460 1250,560 1200,620 C1140,700 1000,730 900,720 C800,710 690,660 660,580 C640,520 650,460 645,400 C640,340 610,290 640,250Z", "#4FB0CF", 5);
+            s += P("M690,290 C780,250 920,262 1010,280 C1100,298 1180,330 1210,380 L1150,362 C1080,322 900,302 760,322 C722,330 700,320 690,290Z", "#7CC6DD", 0);
+            s += P("M700,640 C780,690 920,705 1040,690 L1000,712 C900,722 780,705 700,640Z", "#3B97BA", 0);
+            [[720, 300], [1000, 330], [1120, 420], [960, 600], [1150, 560], [740, 610], [1060, 650], [900, 380]].forEach(([x, y]) => {
+              s += `<path d="M${x},${y} q10,-8 20,0 t20,0" fill="none" stroke="#2E7E9C" stroke-width="3" stroke-linecap="round"/>`;
+            });
+            s += `<text x="1050" y="520" text-anchor="middle" font-family="Playfair Display, serif" font-weight="600" font-size="30" fill="#123E4E" letter-spacing="4">Lake Texcoco</text>`;
+            // volcanoes
+            s += P("M1390,740 L1480,590 L1570,740Z", "#B98E6A", 5) + P("M1480,590 L1570,740 L1500,740Z", "#946D50", 0) +
+              P("M1452,637 L1480,590 L1508,637 L1494,628 L1480,640 L1466,628Z", "#FBF6EA", 3);
+            s += P("M1500,700 L1600,530 L1700,700Z", "#C49A74", 5) + P("M1600,530 L1700,700 L1620,700Z", "#9C7656", 0) +
+              P("M1569,583 L1600,530 L1631,583 L1615,573 L1600,586 L1585,573Z", "#FBF6EA", 3);
+            s += P("M1390,740 L1480,590 L1570,740Z", "none", 5) + P("M1500,700 L1600,530 L1700,700Z", "none", 5);
+            // island
+            s += `<ellipse cx="830" cy="498" rx="66" ry="50" fill="#9CCB6A" stroke="${INK}" stroke-width="4"/>`;
+            // compass
+            s += `<g transform="translate(1730,170)">` + P("M0,-62 L14,0 L0,62 L-14,0Z", "#F7E8C0", 4) + P("M0,-62 L14,0 L0,0Z", "#E8B423", 0) +
+              P("M0,-62 L14,0 L0,62 L-14,0Z", "none", 4) + label(0, -74, "N", 26) + `</g>`;
+            // arrows
+            const arrows = [
+              "M800,470 C740,430 690,400 630,384",
+              "M1298,420 C1150,320 850,282 632,356",
+              "M590,490 C598,462 600,442 592,418",
+              "M1702,728 C1690,520 1520,240 1150,190 C900,160 720,240 616,342",
+            ];
+            arrows.forEach((d, i) => {
+              s += `<path id="s03-ar${i}" d="${d}" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`;
+              s += `<path id="s03-ah${i}" d="M0,0 L-30,-15 L-30,15Z" fill="${INK}" stroke="${INK}" stroke-width="4" stroke-linejoin="round" opacity="0"/>`;
+            });
+            const glyph = (id, x, y, rad, base) =>
+              `<g transform="translate(${x},${y})"><g id="${id}">` +
+              `<circle class="halo" r="${rad + 12}" fill="none" stroke="#E8B423" stroke-width="7" opacity="0"/>` +
+              `<circle r="${rad}" fill="${base}" stroke="${INK}" stroke-width="5"/>` +
+              `<circle class="lit" r="${rad}" fill="#E8B423" stroke="${INK}" stroke-width="5" opacity="0"/>` +
+              `<circle class="grey" r="${rad}" fill="#8F8B86" stroke="${INK}" stroke-width="5" opacity="0"/>` +
+              temple(rad / 30) + `</g></g>`;
+            s += glyph("s03-gTen", 830, 494, 34, "#E9D7A6");
+            s += glyph("s03-gTex", 1332, 440, 30, "#E9D7A6");
+            s += glyph("s03-gTla", 590, 528, 30, "#E9D7A6");
+            s += glyph("s03-gHue", 1726, 770, 22, "#E9D7A6");
+            s += glyph("s03-gAzc", 585, 370, 36, "#D8664F");
+            s += `<path id="s03-crack" d="M577,334 L589,356 L574,372 L594,386 L582,406" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+            for (let i = 0; i < 4; i++)
+              s += `<g transform="translate(${592 + (i % 2) * 8},322)"><path id="s03-smk${i}" d="M-14,0 C-22,-14 -6,-26 4,-20 C14,-30 30,-14 20,-2 C26,10 8,16 0,10 C-10,16 -24,10 -14,0Z" fill="#A39E97" stroke="${INK}" stroke-width="3" opacity="0"/></g>`;
+            s += label(830, 578, "Tenochtitlan");
+            s += label(1374, 448, "Texcoco", 28, "start");
+            s += label(544, 538, "Tlacopan", 28, "end");
+            s += label(1726, 830, "Huexotzinco", 24);
+            s += label(535, 380, "Azcapotzalco", 30, "end", INK, "#F1DFB0", 'id="s03-azcLabel"');
+            $("s03-v1").innerHTML = s;
+          })();
+
+          /* ---------------- scene 2: tribute canoes ---------------- */
+          (function () {
+            const r = rng(15);
+            let s = `<rect width="1920" height="1080" fill="#F7D99B"/>`;
+            s += `<rect y="330" width="1920" height="150" fill="#FAE6BA"/>`;
+            s += `<circle cx="1480" cy="210" r="70" fill="#F9C74F" stroke="${INK}" stroke-width="4"/>`;
+            const cloud = (x, y, k) => P(`M${x},${y} c${-10 * k},${-36 * k} ${40 * k},${-50 * k} ${60 * k},${-26 * k} c${18 * k},${-34 * k} ${78 * k},${-28 * k} ${80 * k},${8 * k} c${36 * k},${-6 * k} ${50 * k},${30 * k} ${24 * k},${40 * k} L${x - 4 * k},${y + 22 * k} c${-30 * k},${0} ${-34 * k},${-26 * k} ${-4 * k},${-22 * k}Z`, "#FFF8E8", 4);
+            s += `<g id="s03-cl2a">${cloud(240, 170, 1.3)}</g><g id="s03-cl2b">${cloud(880, 120, 1)}</g>`;
+            s += P("M1060,470 L1230,310 L1290,318 L1450,470Z", "#D8C1A6", 3, 'stroke-opacity="0.45"') + P("M1210,330 L1230,310 L1290,318 L1306,334 L1260,344Z", "#FBF6EA", 0);
+            s += P("M1380,470 L1520,350 L1660,470Z", "#E0CBB2", 3, 'stroke-opacity="0.45"') + P("M1497,370 L1520,350 L1543,370 L1520,378Z", "#FBF6EA", 0);
+            s += P("M0,470 C200,450 380,460 600,455 C900,448 1300,458 1920,450 L1920,500 L0,500Z", "#95C266", 4);
+            for (let i = 0; i < 26; i++) {
+              const x = 30 + i * 72 + r() * 30, w = 18 + r() * 16, h = 12 + r() * 12;
+              s += `<rect x="${x}" y="${466 - h}" width="${w}" height="${h}" fill="#FBF6EA" stroke="${INK}" stroke-width="2"/>`;
+            }
+            s += `<rect y="492" width="1920" height="600" fill="#3FA7C9"/>`;
+            [[520, 6], [570, 8], [640, 10], [730, 12], [850, 14], [980, 16]].forEach(([y, h], i) => {
+              s += `<rect x="${(i % 2) * 120}" y="${y}" width="1920" height="${h}" fill="#5BB8D6"/>`;
+            });
+            const canoe = (id, x, y, k, seed) => {
+              const q = rng(seed);
+              let c = `<g transform="translate(${x},${y}) scale(${k})"><g id="${id}">`;
+              c += `<ellipse cx="0" cy="38" rx="190" ry="12" fill="#2E8AAE"/>`;
+              c += P("M-180,-4 L180,-4 Q168,30 130,36 L-140,36 Q-170,30 -180,-4Z", "#8A5A32", 5) + P("M-168,20 L170,20 Q160,32 130,36 L-140,36 Q-160,32 -168,20Z", "#6B4224", 0);
+              c += P("M-180,-4 L180,-4 Q168,30 130,36 L-140,36 Q-170,30 -180,-4Z", "none", 5);
+              // paddler at stern
+              c += `<circle cx="-140" cy="-74" r="16" fill="#B97A4E" stroke="${INK}" stroke-width="4"/>` + P("M-154,-58 L-126,-58 L-122,-6 L-158,-6Z", "#FBF6EA", 4);
+              c += `<line x1="-110" y1="-80" x2="-170" y2="40" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><line x1="-110" y1="-80" x2="-170" y2="40" stroke="#C99A5A" stroke-width="4" stroke-linecap="round"/>`;
+              // cargo
+              let cx = -96;
+              for (let i = 0; i < 4; i++) {
+                const t = Math.floor(q() * 3);
+                if (t === 0) c += P(`M${cx},-4 L${cx + 6},-50 L${cx + 54},-50 L${cx + 60},-4Z`, "#D9A84A", 4) + `<path d="M${cx + 8},-30 L${cx + 52},-30 M${cx + 6},-16 L${cx + 54},-16" stroke="#9C6F22" stroke-width="3"/>` + `<ellipse cx="${cx + 30}" cy="-52" rx="24" ry="10" fill="#F2C94C" stroke="${INK}" stroke-width="3"/>`;
+                else if (t === 1) c += P(`M${cx},-4 L${cx},-44 L${cx + 60},-44 L${cx + 60},-4Z`, "#FBF6EA", 4) + `<rect x="${cx}" y="-30" width="60" height="9" fill="#C8402E"/>` + P(`M${cx},-4 L${cx},-44 L${cx + 60},-44 L${cx + 60},-4Z`, "none", 4);
+                else c += `<circle cx="${cx + 18}" cy="-22" r="18" fill="#F2C94C" stroke="${INK}" stroke-width="3"/><circle cx="${cx + 42}" cy="-22" r="18" fill="#E8B423" stroke="${INK}" stroke-width="3"/><circle cx="${cx + 30}" cy="-44" r="17" fill="#F2C94C" stroke="${INK}" stroke-width="3"/>`;
+                cx += 64;
+              }
+              return c + `</g></g>`;
+            };
+            const canoes = [[1480, 560, 0.36], [1180, 596, 0.44], [1720, 636, 0.52], [960, 668, 0.58], [1400, 724, 0.7], [1760, 800, 0.82], [1130, 860, 0.92]];
+            canoes.forEach(([x, y, k], i) => (s += canoe(`s03-cn${i}`, x, y, k, 40 + i)));
+            // stone landing
+            s += P("M-10,740 L860,740 L930,800 L930,1090 L-10,1090Z", "#A39276", 5);
+            s += P("M-10,740 L860,740 L880,760 L-10,760Z", "#CDBFA5", 0) + P("M-10,740 L860,740 L930,800 L-10,800Z", "#CDBFA5", 5);
+            for (let row = 0; row < 4; row++) {
+              const y = 800 + row * 72;
+              s += `<line x1="-10" y1="${y}" x2="930" y2="${y}" stroke="${INK}" stroke-width="3"/>`;
+              for (let x = (row % 2) * 70; x < 930; x += 140) s += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 72}" stroke="${INK}" stroke-width="3"/>`;
+            }
+            s += P("M860,740 L930,800 L930,1090 L1010,1090 L1010,850 L930,800Z", "#8C7C62", 4);
+            // tribute pile on landing
+            s += P("M560,770 L566,700 L640,700 L646,770Z", "#D9A84A", 4) + `<ellipse cx="603" cy="698" rx="40" ry="14" fill="#F2C94C" stroke="${INK}" stroke-width="4"/>`;
+            s += P("M660,772 L660,712 L760,712 L760,772Z", "#FBF6EA", 4) + `<rect x="660" y="732" width="100" height="12" fill="#C8402E"/>` + P("M660,772 L660,712 L760,712 L760,772Z", "none", 4);
+            s += P("M676,712 L676,662 L748,662 L748,712Z", "#E8DDC4", 4) + `<rect x="676" y="680" width="72" height="10" fill="#0C7A52"/>` + P("M676,712 L676,662 L748,662 L748,712Z", "none", 4);
+            s += `<circle cx="790" cy="752" r="20" fill="#F2C94C" stroke="${INK}" stroke-width="3"/><circle cx="822" cy="756" r="18" fill="#E8B423" stroke="${INK}" stroke-width="3"/><circle cx="806" cy="726" r="18" fill="#F2C94C" stroke="${INK}" stroke-width="3"/>`;
+            // calpixqui
+            let f = "";
+            f += `<line x1="222" y1="372" x2="236" y2="772" stroke="${INK}" stroke-width="16" stroke-linecap="round"/><line x1="222" y1="372" x2="236" y2="772" stroke="#8A5A32" stroke-width="8" stroke-linecap="round"/>`;
+            f += P("M196,368 C200,330 244,330 248,368 C236,382 208,382 196,368Z", "#0C7A52", 4) + `<circle cx="222" cy="364" r="9" fill="#E8B423" stroke="${INK}" stroke-width="3"/>`;
+            f += P("M280,700 L300,700 L302,770 L276,770Z", "#B97A4E", 4) + P("M322,700 L342,700 L346,770 L320,770Z", "#B97A4E", 4);
+            f += P("M266,770 L306,770 L308,782 L262,782Z", "#8A5A32", 3) + P("M312,770 L354,770 L356,782 L310,782Z", "#8A5A32", 3);
+            f += P("M252,500 L372,500 L404,722 L226,722Z", "#FBF6EA", 5) + P("M330,500 L372,500 L404,722 L352,722Z", "#DCD3BD", 0);
+            f += P("M229,700 L401,700 L404,722 L226,722Z", "#C8402E", 0) + P("M252,500 L372,500 L404,722 L226,722Z", "none", 5);
+            f += `<path d="M250,520 C236,560 228,590 232,610" fill="none" stroke="${INK}" stroke-width="30" stroke-linecap="round"/><path d="M250,520 C236,560 228,590 232,610" fill="none" stroke="#B97A4E" stroke-width="20" stroke-linecap="round"/>`;
+            f += `<circle cx="312" cy="452" r="46" fill="#B97A4E" stroke="${INK}" stroke-width="5"/>` + P("M312,406 C338,408 358,430 358,452 C358,476 338,496 312,498 C330,484 336,466 336,452 C336,436 328,418 312,406Z", "#9C6340", 0);
+            f += P("M266,452 C262,410 290,396 316,400 C340,404 356,416 356,428 L300,428 L298,474 C284,476 270,468 266,452Z", "#1B1410", 0);
+            f += `<rect x="270" y="420" width="88" height="10" rx="4" fill="#FBF6EA" stroke="${INK}" stroke-width="3"/><circle cx="338" cy="452" r="5" fill="${INK}"/>`;
+            f += `<g id="s03-tallyArm"><path d="M362,522 C392,546 412,566 420,580" fill="none" stroke="${INK}" stroke-width="30" stroke-linecap="round"/><path d="M362,522 C392,546 412,566 420,580" fill="none" stroke="#B97A4E" stroke-width="20" stroke-linecap="round"/>`;
+            f += `<rect x="404" y="508" width="150" height="104" rx="6" fill="#F4EAD0" stroke="${INK}" stroke-width="4"/>`;
+            for (let i = 0; i < 10; i++) f += `<circle class="s03-dot" cx="${430 + (i % 5) * 25}" cy="${540 + Math.floor(i / 5) * 40}" r="9" fill="#C8402E" stroke="${INK}" stroke-width="3" opacity="0"/>`;
+            f += `</g>`;
+            s += `<g id="s03-calp">${f}</g>`;
+            $("s03-v2").innerHTML = s;
+          })();
+
+          /* ---------------- scene 3: brazier ---------------- */
+          const screenfold = (cx, cy, n, pw, ph, seed, charClass) => {
+            const q = rng(seed);
+            let b = "", ch = "";
+            for (let i = 0; i < n; i++) {
+              const x0 = cx - (n * pw) / 2 + i * pw, up = i % 2 ? 10 : 0, up2 = i % 2 ? 0 : 10;
+              const d = `M${x0},${cy - ph / 2 + up} L${x0 + pw},${cy - ph / 2 + up2} L${x0 + pw},${cy + ph / 2 + up2} L${x0},${cy + ph / 2 + up}Z`;
+              b += P(d, i % 2 ? "#E2D3AE" : "#F4EAD0", 3);
+              const mx = x0 + pw / 2, my = cy + 5;
+              b += `<circle cx="${mx}" cy="${my - ph * 0.22}" r="${pw * 0.16}" fill="${["#C8402E", "#0C7A52", "#2E8AAE"][Math.floor(q() * 3)]}" stroke="${INK}" stroke-width="2"/>`;
+              b += `<rect x="${mx - pw * 0.2}" y="${my - ph * 0.08}" width="${pw * 0.4}" height="${ph * 0.3}" fill="${["#E8B423", "#C8402E", "#1B1410"][Math.floor(q() * 3)]}" stroke="${INK}" stroke-width="2"/>`;
+              ch += `<path class="${charClass}" d="${d}" fill="#1A1310" stroke="#E8862A" stroke-width="3" opacity="0"/>`;
+            }
+            return b + ch;
+          };
+          (function () {
+            const r = rng(16);
+            let s = `<rect width="1920" height="1080" fill="#2B1F1A"/>`;
+            for (let row = 0; row < 10; row++) {
+              const y = row * 90;
+              for (let x = (row % 2) * -80; x < 1920; x += 160)
+                s += `<rect x="${x}" y="${y}" width="160" height="90" fill="${(row + x / 160) % 2 ? "#33251F" : "#2E221C"}" stroke="#1A120E" stroke-width="4"/>`;
+            }
+            s += `<circle id="s03-glow1" cx="960" cy="520" r="560" fill="#4A3325" opacity="0.85"/><circle id="s03-glow2" cx="960" cy="540" r="380" fill="#5E3F2A" opacity="0.9"/>`;
+            s += `<rect y="860" width="1920" height="230" fill="#2A1D17"/><line x1="0" y1="860" x2="1920" y2="860" stroke="#120C09" stroke-width="5"/>`;
+            s += `<ellipse cx="960" cy="900" rx="520" ry="50" fill="#3D2B20"/>`;
+            // third noble behind (lower robe only, cut at top)
+            s += P("M1290,-20 L1500,-20 L1530,560 L1270,560Z", "#E9E1D2", 5) + P("M1440,-20 L1500,-20 L1530,560 L1470,560Z", "#C9BFAE", 0) +
+              P("M1272,530 L1528,530 L1530,560 L1270,560Z", "#B8352A", 0) + P("M1290,-20 L1500,-20 L1530,560 L1270,560Z", "none", 5);
+            s += `<path d="M1300,330 L1288,470" stroke="${INK}" stroke-width="34" stroke-linecap="round"/><path d="M1300,330 L1288,470" stroke="#8E5A3A" stroke-width="24" stroke-linecap="round"/>`;
+            // brazier
+            s += `<g id="s03-flBack">${P("M760,606 C740,530 800,480 790,410 C840,450 850,392 900,320 C920,392 960,374 980,296 C1010,374 1060,392 1080,338 C1110,412 1150,458 1170,430 C1180,508 1160,566 1160,606Z", "#D9482E", 5)}</g>`;
+            s += `<g id="s03-flMid">${P("M800,606 C790,546 840,506 845,450 C880,476 900,428 935,370 C955,428 990,420 1010,352 C1035,420 1070,448 1090,440 C1110,506 1110,566 1120,606Z", "#F08A2C", 4)}</g>`;
+            s += `<g id="s03-book1"><g transform="rotate(-6 960 580)">${screenfold(960, 560, 6, 62, 92, 161, "s03-ch1")}</g></g>`;
+            s += `<g id="s03-flCore">${P("M880,610 C876,572 900,548 908,518 C924,540 944,520 960,486 C974,522 996,534 1012,512 C1030,548 1040,580 1040,610Z", "#F7CD46", 4)}</g>`;
+            s += P("M690,600 L1230,600 L1180,724 C1120,774 800,774 740,724Z", "#8C8070", 6) + P("M1050,600 L1230,600 L1180,724 C1150,748 1110,760 1060,766Z", "#6E6457", 0);
+            s += P("M690,600 L1230,600 L1180,724 C1120,774 800,774 740,724Z", "none", 6);
+            s += `<rect x="668" y="584" width="584" height="30" rx="8" fill="#A3978A" stroke="${INK}" stroke-width="6"/>`;
+            let zz = "M720,662";
+            for (let i = 0; i < 24; i++) zz += ` L${730 + i * 20},${i % 2 ? 662 : 682}`;
+            s += `<path d="${zz}" fill="none" stroke="#C99A42" stroke-width="7" stroke-linejoin="round"/>`;
+            s += P("M860,762 L1060,762 L1100,872 L820,872Z", "#7A6F62", 5) + P("M1000,762 L1060,762 L1100,872 L1040,872Z", "#5E554B", 0) + P("M860,762 L1060,762 L1100,872 L820,872Z", "none", 5);
+            s += `<rect x="780" y="868" width="360" height="30" rx="6" fill="#8C8070" stroke="${INK}" stroke-width="5"/>`;
+            for (let i = 0; i < 14; i++)
+              s += `<g transform="translate(${820 + r() * 280},${560 - r() * 60})"><circle id="s03-em${i}" r="${4 + r() * 4}" fill="${r() > 0.5 ? "#F7CD46" : "#F08A2C"}" opacity="0"/></g>`;
+            // left noble (robe + arm with book)
+            s += `<g id="s03-armL"><path d="M120,640 L320,624" stroke="${INK}" stroke-width="46" stroke-linecap="round"/><path d="M120,640 L320,624" stroke="#9C6340" stroke-width="36" stroke-linecap="round"/>` +
+              `<circle cx="330" cy="622" r="26" fill="#9C6340" stroke="${INK}" stroke-width="5"/></g>`;
+            s += P("M-30,-20 L150,-20 L236,1100 L-30,1100Z", "#F2EBDD", 5) + P("M90,-20 L150,-20 L236,1100 L170,1100Z", "#D6CDBB", 0) +
+              P("M126,-20 L150,-20 L236,1100 L208,1100Z", "#B8352A", 0) + P("M-30,-20 L150,-20 L236,1100 L-30,1100Z", "none", 5);
+            s += `<g id="s03-book2"><g transform="rotate(-10 380 600)">${screenfold(380, 596, 4, 40, 64, 162, "s03-ch2")}</g></g>`;
+            // right noble
+            s += `<path d="M1800,640 L1610,626" stroke="${INK}" stroke-width="46" stroke-linecap="round"/><path d="M1800,640 L1610,626" stroke="#8E5A3A" stroke-width="36" stroke-linecap="round"/>`;
+            s += P("M1950,-20 L1772,-20 L1690,1100 L1950,1100Z", "#F2EBDD", 5) + P("M1950,-20 L1880,-20 L1880,1100 L1950,1100Z", "#D6CDBB", 0) +
+              P("M1772,-20 L1796,-20 L1716,1100 L1690,1100Z", "#B8352A", 0) + P("M1950,-20 L1772,-20 L1690,1100 L1950,1100Z", "none", 5);
+            s += `<g transform="rotate(8 1540 600)">${screenfold(1540, 598, 4, 40, 64, 163, "s03-ch3")}</g>`;
+            s += `<circle cx="1598" cy="624" r="26" fill="#8E5A3A" stroke="${INK}" stroke-width="5"/>`;
+            $("s03-v3").innerHTML = s;
+          })();
+
+          /* ---------------- scene 4: the stone moves ---------------- */
+          (function () {
+            const r = rng(17);
+            let s = `<rect width="1920" height="1080" fill="#EBD6A2"/>`;
+            for (let i = 0; i < 10; i++)
+              s += `<ellipse cx="${r() * 1920}" cy="${r() * 1080}" rx="${60 + r() * 120}" ry="${30 + r() * 60}" fill="#E3CB92"/>`;
+            s += P("M380,330 C520,180 900,170 1150,200 C1400,230 1560,330 1560,500 C1560,680 1400,800 1150,820 C900,840 560,800 430,700 C330,620 300,420 380,330Z", "#4FB0CF", 6);
+            s += P("M440,330 C560,232 900,222 1140,250 C1330,272 1460,340 1490,420 L1440,400 C1380,330 1200,298 1000,290 C760,282 560,300 440,330Z", "#7CC6DD", 0);
+            [[620, 420], [1260, 380], [1300, 640], [720, 650], [1100, 700]].forEach(([x, y]) => {
+              s += `<path d="M${x},${y} q14,-10 28,0 t28,0" fill="none" stroke="#2E7E9C" stroke-width="4" stroke-linecap="round"/>`;
+            });
+            s += `<ellipse cx="980" cy="505" rx="130" ry="92" fill="#9CCB6A" stroke="${INK}" stroke-width="5"/>`;
+            s += `<g transform="translate(980,452)">${temple(1.3)}</g>`;
+            s += label(980, 640, "Tenochtitlan", 34, "middle", INK, "#9CCB6A");
+            const towns = [[520, 250], [860, 196], [1240, 214], [1520, 380], [1500, 690], [1120, 816], [650, 766]];
+            towns.forEach(([x, y]) => {
+              s += `<circle cx="${x}" cy="${y}" r="30" fill="#F1DFB0" stroke="${INK}" stroke-width="4"/><g transform="translate(${x},${y})">${temple(0.8)}</g>`;
+              s += `<g transform="translate(${x + 30},${y + 26})"><ellipse rx="20" ry="15" fill="#B7AE9F" stroke="${INK}" stroke-width="4"/><path d="M-4,4 Q8,10 16,0 Q14,10 0,12Z" fill="#8F8678"/></g>`;
+            });
+            s += `<circle cx="395" cy="560" r="34" fill="#F1DFB0" stroke="${INK}" stroke-width="4"/><g transform="translate(395,560)">${temple(0.9)}</g>`;
+            s += label(395, 636, "Azcapotzalco", 30, "middle", INK, "#EBD6A2");
+            s += `<circle id="s03-ring4" cx="980" cy="505" r="62" fill="none" stroke="#E8B423" stroke-width="8" opacity="0"/>`;
+            s += `<g id="s03-small"><ellipse cx="980" cy="505" rx="22" ry="17" fill="#B7AE9F" stroke="${INK}" stroke-width="4"/><path d="M972,510 Q986,516 996,504 Q994,516 978,518Z" fill="#8F8678"/></g>`;
+            s += `<g id="s03-obs">` + P("M-34,-6 L-18,-28 L14,-30 L36,-8 L30,20 L4,32 L-26,24Z", "#17161C", 5) + P("M-18,-28 L14,-30 L4,-6 L-20,-4Z", "#3B3D4F", 0) +
+              P("M-12,-22 L2,-23 L-6,-14Z", "#C9CEDC", 0) + `</g>`;
+            let h = `<rect x="200" y="-48" width="1400" height="132" rx="20" fill="#0C7A52" stroke="${INK}" stroke-width="6"/><rect x="200" y="-48" width="1400" height="40" fill="#0A6644"/>`;
+            h += `<rect x="200" y="-48" width="1400" height="132" rx="20" fill="none" stroke="${INK}" stroke-width="6"/><rect x="196" y="-48" width="34" height="132" fill="#E8B423" stroke="${INK}" stroke-width="5"/>`;
+            h += `<rect x="80" y="-36" width="140" height="110" rx="40" fill="#D9A27A" stroke="${INK}" stroke-width="6"/><rect x="90" y="40" width="120" height="30" rx="14" fill="#B9805A"/>`;
+            h += `<rect x="60" y="14" width="70" height="24" rx="12" fill="#D9A27A" stroke="${INK}" stroke-width="5"/><rect x="62" y="36" width="64" height="24" rx="12" fill="#D9A27A" stroke="${INK}" stroke-width="5"/><rect x="70" y="56" width="56" height="22" rx="11" fill="#C99070" stroke="${INK}" stroke-width="5"/>`;
+            h += `<rect x="-4" y="-15" width="120" height="30" rx="15" fill="#D9A27A" stroke="${INK}" stroke-width="6"/><path d="M8,-6 L20,-6" stroke="#B9805A" stroke-width="4" stroke-linecap="round"/>`;
+            h += `<rect x="70" y="-62" width="100" height="32" rx="16" fill="#D9A27A" stroke="${INK}" stroke-width="6" transform="rotate(18 120 -46)"/>`;
+            s += `<g id="s03-hand"><g transform="rotate(32)">${h}</g></g>`;
+            $("s03-v4").innerHTML = s;
+          })();
+
+          /* ---------------- scene 5: Itzcoatl ---------------- */
+          (function () {
+            let s = `<rect width="1920" height="1080" fill="#E7C98C"/>`;
+            s += `<rect y="110" width="1920" height="96" fill="#C8402E" stroke="${INK}" stroke-width="5"/>`;
+            for (let x = 0; x < 1920; x += 96)
+              s += P(`M${x + 8},190 L${x + 8},128 L${x + 72},128 L${x + 72},170 L${x + 34},170 L${x + 34},150 L${x + 52},150`, "none", 0) +
+                `<path d="M${x + 8},190 L${x + 8},128 L${x + 72},128 L${x + 72},170 L${x + 34},170 L${x + 34},150 L${x + 52},150" fill="none" stroke="#E8B423" stroke-width="10" stroke-linejoin="round"/>`;
+            s += `<rect y="206" width="1920" height="22" fill="#0C7A52" stroke="${INK}" stroke-width="4"/>`;
+            s += `<rect y="600" width="1920" height="180" fill="#D9AE6A"/><rect y="600" width="1920" height="16" fill="#C8402E"/>`;
+            [70, 1830].forEach((x) => (s += `<rect x="${x - 46}" y="228" width="92" height="560" fill="#D8C3A0" stroke="${INK}" stroke-width="5"/><rect x="${x + 14}" y="228" width="32" height="560" fill="#B9A27C"/><rect x="${x - 46}" y="228" width="92" height="560" fill="none" stroke="${INK}" stroke-width="5"/>`));
+            s += `<rect y="780" width="1920" height="310" fill="#B98E5A"/><line x1="0" y1="780" x2="1920" y2="780" stroke="${INK}" stroke-width="5"/>`;
+            for (let x = -40; x < 1960; x += 160) s += `<line x1="${x}" y1="780" x2="${x - 120}" y2="1080" stroke="#9E7646" stroke-width="4"/>`;
+            s += `<line x1="0" y1="900" x2="1920" y2="900" stroke="#9E7646" stroke-width="4"/>`;
+            // throne
+            s += `<rect x="1180" y="350" width="160" height="430" rx="18" fill="#D9A84A" stroke="${INK}" stroke-width="6"/><rect x="1296" y="356" width="40" height="420" fill="#BF8F34"/>`;
+            for (let x = 1198; x < 1330; x += 20) s += `<line x1="${x}" y1="364" x2="${x}" y2="768" stroke="#A87A2A" stroke-width="4"/>`;
+            s += `<rect x="1180" y="350" width="160" height="430" rx="18" fill="none" stroke="${INK}" stroke-width="6"/>`;
+            s += `<rect x="1000" y="716" width="340" height="70" rx="10" fill="#C99A42" stroke="${INK}" stroke-width="6"/>`;
+            for (let x = 1020; x < 1340; x += 22) s += `<line x1="${x}" y1="722" x2="${x}" y2="780" stroke="#A07428" stroke-width="4"/>`;
+            // ruler
+            s += P("M1080,520 C1100,488 1180,488 1204,520 L1236,728 L1006,728Z", "#2FA79E", 6) + P("M1162,494 C1186,498 1198,508 1204,520 L1236,728 L1176,728Z", "#23857E", 0);
+            for (let x = 1012; x < 1230; x += 24) s += `<rect x="${x}" y="706" width="12" height="16" fill="${(x / 24) % 2 > 1 ? "#FBF6EA" : "#C8402E"}"/>`;
+            s += P("M1080,520 C1100,488 1180,488 1204,520 L1236,728 L1006,728Z", "none", 6);
+            s += `<ellipse cx="1030" cy="718" rx="56" ry="26" fill="#2FA79E" stroke="${INK}" stroke-width="5"/>`;
+            s += `<g id="s03-rArm"><path d="M1100,552 L1010,590" stroke="${INK}" stroke-width="40" stroke-linecap="round"/><path d="M1100,552 L1010,590" stroke="#B97A4E" stroke-width="30" stroke-linecap="round"/><circle cx="1000" cy="594" r="20" fill="#B97A4E" stroke="${INK}" stroke-width="5"/></g>`;
+            s += `<circle cx="1140" cy="446" r="50" fill="#B97A4E" stroke="${INK}" stroke-width="6"/>` + P("M1140,396 C1170,400 1190,420 1190,446 C1190,474 1170,494 1140,496 C1160,480 1166,462 1166,446 C1166,428 1158,410 1140,396Z", "#9C6340", 0);
+            s += P("M1150,404 C1190,404 1198,440 1194,470 C1192,486 1176,494 1166,490 L1160,430Z", INK, 0);
+            s += P("M1092,428 L1192,428 L1180,404 L1112,350Z", "#2FA79E", 5) + `<rect x="1090" y="420" width="104" height="14" rx="4" fill="#E8B423" stroke="${INK}" stroke-width="4"/>`;
+            s += `<circle cx="1112" cy="450" r="5" fill="${INK}"/><path d="M1092,452 Q1080,466 1094,470" fill="#B97A4E" stroke="${INK}" stroke-width="4"/><circle cx="1166" cy="462" r="11" fill="#E8B423" stroke="${INK}" stroke-width="4"/>`;
+            // bearers (kneeling, facing right)
+            const bearer = (id, x, y, k, kind) => {
+              let b = `<g transform="translate(${x},${y}) scale(${k})"><g id="${id}">`;
+              b += P("M-80,0 L14,0 L14,-20 L-74,-22Z", "#9C6340", 4);
+              b += P("M-46,-12 L10,-10 L4,-76 L-40,-80Z", "#9C6340", 4);
+              b += P("M-56,-70 L6,-70 L40,-160 L-6,-178Z", "#FBF6EA", 5) + P("M-56,-70 L6,-70 L12,-86 L-50,-86Z", "#0C7A52", 0) + P("M-56,-70 L6,-70 L40,-160 L-6,-178Z", "none", 5);
+              b += `<circle cx="42" cy="-194" r="28" fill="#9C6340" stroke="${INK}" stroke-width="5"/>` + P("M16,-200 C18,-226 52,-232 66,-212 L40,-208 L30,-186 C22,-186 16,-192 16,-200Z", INK, 0) + `<circle cx="58" cy="-194" r="4" fill="${INK}"/>`;
+              b += `<path d="M30,-150 L96,-120" stroke="${INK}" stroke-width="28" stroke-linecap="round"/><path d="M30,-150 L96,-120" stroke="#9C6340" stroke-width="18" stroke-linecap="round"/>`;
+              if (kind === 0) b += P("M84,-120 L90,-176 L160,-176 L166,-120Z", "#D9A84A", 5) + `<ellipse cx="125" cy="-178" rx="40" ry="14" fill="#F2C94C" stroke="${INK}" stroke-width="4"/><circle cx="112" cy="-190" r="12" fill="#F2C94C" stroke="${INK}" stroke-width="3"/><circle cx="136" cy="-188" r="12" fill="#E8B423" stroke="${INK}" stroke-width="3"/>`;
+              else if (kind === 1) b += P("M84,-110 L84,-170 L168,-170 L168,-110Z", "#FBF6EA", 5) + `<rect x="84" y="-150" width="84" height="14" fill="#C8402E"/><rect x="84" y="-130" width="84" height="8" fill="#2E8AAE"/>` + P("M84,-110 L84,-170 L168,-170 L168,-110Z", "none", 5);
+              else b += P("M96,-110 C70,-130 80,-176 110,-180 L144,-180 C172,-176 180,-130 154,-110Z", "#B5652E", 5) + P("M104,-180 L104,-196 L150,-196 L150,-180Z", "#8A4A20", 4) + `<path d="M90,-146 L162,-146" stroke="#F2C94C" stroke-width="6"/>`;
+              return b + `</g></g>`;
+            };
+            s += bearer("s03-b0", 210, 790, 1.15, 1) + bearer("s03-b1", 480, 790, 1.15, 0) + bearer("s03-b2", 750, 790, 1.15, 2);
+            // scribe stand + screenfold
+            s += `<rect x="1370" y="716" width="240" height="20" fill="#8A5A32" stroke="${INK}" stroke-width="4"/><rect x="1386" y="736" width="14" height="50" fill="#8A5A32" stroke="${INK}" stroke-width="4"/><rect x="1580" y="736" width="14" height="50" fill="#8A5A32" stroke="${INK}" stroke-width="4"/>`;
+            for (let i = 0; i < 4; i++) {
+              const x0 = 1374 + i * 58, a = i % 2 ? 12 : 0, b2 = i % 2 ? 0 : 12;
+              s += P(`M${x0},${560 + a} L${x0 + 58},${560 + b2} L${x0 + 58},${716} L${x0},${716}Z`, i % 2 ? "#ECE0C2" : "#FAF2DC", 4);
+            }
+            const pics = [
+              `<circle cx="1403" cy="616" r="14" fill="#C8402E" stroke="${INK}" stroke-width="3"/><rect x="1390" y="634" width="26" height="40" fill="#2FA79E" stroke="${INK}" stroke-width="3"/>`,
+              `<path d="M1440,690 L1462,620 L1484,690Z" fill="#E8B423" stroke="${INK}" stroke-width="3"/><rect x="1452" y="600" width="20" height="20" fill="#C8402E" stroke="${INK}" stroke-width="3"/>`,
+              `<circle cx="1519" cy="640" r="20" fill="#0C7A52" stroke="${INK}" stroke-width="3"/><circle cx="1519" cy="640" r="7" fill="#F2C94C"/><path d="M1500,684 L1538,684" stroke="${INK}" stroke-width="5"/>`,
+              `<rect x="1560" y="606" width="34" height="34" fill="#FBF6EA" stroke="${INK}" stroke-width="3"/><path d="M1560,623 L1594,623 M1577,606 L1577,640" stroke="#C8402E" stroke-width="5"/><circle cx="1577" cy="670" r="12" fill="#2E8AAE" stroke="${INK}" stroke-width="3"/>`,
+            ];
+            pics.forEach((p, i) => (s += `<g id="s03-pic${i}" opacity="0">${p}</g>`));
+            // scribe (seated, facing left)
+            s += `<ellipse cx="1720" cy="770" rx="110" ry="30" fill="#FBF6EA" stroke="${INK}" stroke-width="5"/>`;
+            s += P("M1680,560 C1700,540 1760,540 1776,566 L1800,760 L1650,760Z", "#FBF6EA", 5) + P("M1740,546 C1760,550 1772,556 1776,566 L1800,760 L1756,760Z", "#DCD3BD", 0) + P("M1680,560 C1700,540 1760,540 1776,566 L1800,760 L1650,760Z", "none", 5);
+            s += `<circle cx="1716" cy="500" r="42" fill="#9C6340" stroke="${INK}" stroke-width="5"/>` + P("M1700,462 C1740,452 1764,480 1760,512 C1756,530 1744,536 1736,534 L1730,486 L1700,482Z", INK, 0) + `<circle cx="1694" cy="502" r="5" fill="${INK}"/>`;
+            s += `<g id="s03-brushArm"><path d="M1690,590 L1610,640" stroke="${INK}" stroke-width="30" stroke-linecap="round"/><path d="M1690,590 L1610,640" stroke="#9C6340" stroke-width="20" stroke-linecap="round"/>` +
+              `<path d="M1612,640 L1572,628" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M1574,628 L1560,624" stroke="#C8402E" stroke-width="8" stroke-linecap="round"/></g>`;
+            s += `<g transform="translate(1660,760)"><circle cx="0" cy="0" r="16" fill="#C8402E" stroke="${INK}" stroke-width="4"/><circle cx="34" cy="4" r="14" fill="#0C7A52" stroke="${INK}" stroke-width="4"/></g>`;
+            $("s03-v5").innerHTML = s;
+          })();
+
+          /* ---------------- scene 6: chinampas ---------------- */
+          (function () {
+            const r = rng(19);
+            let s = `<rect width="1920" height="1080" fill="#F7DCA2"/><rect y="320" width="1920" height="120" fill="#FAE8C0"/>`;
+            s += `<g id="s03-cl6">` + P("M1300,150 c-10,-40 50,-56 70,-28 c20,-38 90,-30 90,8 c40,-6 56,34 26,44 L1300,176 c-30,0 -30,-28 0,-26Z", "#FFF8E8", 4) + `</g>`;
+            s += P("M0,430 C300,380 520,400 700,410 C1000,420 1400,370 1920,400 L1920,450 L0,450Z", "#A9C478", 4);
+            s += P("M1420,410 L1540,300 L1660,404Z", "#D8C1A6", 3, 'stroke-opacity="0.4"');
+            // distant island with modest temple
+            s += `<ellipse cx="640" cy="452" rx="230" ry="30" fill="#8DBF5A" stroke="${INK}" stroke-width="4"/>`;
+            for (let i = 0; i < 9; i++) s += `<rect x="${450 + i * 40 + r() * 10}" y="${426 - r() * 10}" width="26" height="22" fill="#FBF6EA" stroke="${INK}" stroke-width="3"/>`;
+            s += P("M600,440 L612,410 L668,410 L680,440Z", "#E9DCC0", 4) + P("M616,410 L624,390 L656,390 L664,410Z", "#E9DCC0", 4) + `<rect x="630" y="370" width="20" height="20" fill="#C8402E" stroke="${INK}" stroke-width="3"/>`;
+            s += `<rect y="450" width="1920" height="640" fill="#46A9C6"/>`;
+            [[480, 6], [540, 8], [640, 10], [800, 12], [960, 14]].forEach(([y, h], i) => (s += `<rect x="${i % 2 ? 0 : 200}" y="${y}" width="1920" height="${h}" fill="#62BAD5"/>`));
+            // far plot
+            s += P("M1000,486 L1920,478 L1920,510 L990,516Z", "#5A4030", 3);
+            for (let x = 1010; x < 1920; x += 26) s += `<path d="M${x},486 l6,-14 l6,14" fill="#4E9A3A" stroke="${INK}" stroke-width="2"/>`;
+            // mid plot with willows
+            s += P("M860,566 L1920,552 L1920,620 L840,630Z", "#5A4030", 4) + P("M860,566 L1920,552 L1920,566 L856,578Z", "#6E5038", 0);
+            for (let x = 880; x < 1920; x += 34) s += `<path d="M${x},574 l8,-18 l8,18" fill="#5DAA45" stroke="${INK}" stroke-width="3"/>`;
+            const willow = (x, y, h) => `<line x1="${x}" y1="${y}" x2="${x}" y2="${y - h}" stroke="${INK}" stroke-width="8"/><line x1="${x}" y1="${y}" x2="${x}" y2="${y - h}" stroke="#7A5A3A" stroke-width="4"/>` +
+              P(`M${x},${y - h - 30} C${x - 26},${y - h + 10} ${x - 22},${y - h + 50} ${x - 8},${y - h + 40} L${x},${y - h + 10} L${x + 8},${y - h + 40} C${x + 22},${y - h + 50} ${x + 26},${y - h + 10} ${x},${y - h - 30}Z`, "#7DB653", 3);
+            for (let x = 900; x < 1920; x += 150) s += willow(x, 600, 70);
+            // near plot under construction
+            s += P("M820,660 L1920,646 L1920,780 L800,790Z", "#4A3426", 5) + P("M820,660 L1920,646 L1920,664 L816,678Z", "#5E4332", 0) + P("M820,660 L1920,646 L1920,780 L800,790Z", "none", 5);
+            s += `<g id="s03-heap">` + P("M1220,676 C1240,600 1380,592 1400,672Z", "#3A281D", 4) + P("M1260,640 l8,-26 l10,24 M1320,620 l6,-28 l12,26", "none", 4) + `</g>`;
+            for (let x = 1450; x < 1920; x += 40) s += `<path d="M${x},680 l8,-22 l8,22" fill="#5DAA45" stroke="${INK}" stroke-width="3"/>`;
+            for (let x = 1000; x < 1920; x += 230) s += willow(x, 670, 90);
+            // stake fence at the plot front
+            for (let x = 830; x < 1920; x += 44) {
+              const yb = 790 - ((x - 800) / 1120) * 10;
+              s += `<rect x="${x}" y="${yb - 60}" width="12" height="74" fill="#8A5A32" stroke="${INK}" stroke-width="3"/>`;
+            }
+            s += `<path d="M820,756 L1920,744" stroke="#C99A5A" stroke-width="10"/><path d="M820,756 L1920,744" stroke="${INK}" stroke-width="2"/><path d="M820,776 L1920,764" stroke="#C99A5A" stroke-width="10"/>`;
+            // new stakes in open water (left)
+            for (let i = 0; i < 6; i++) s += `<rect x="${190 + i * 100}" y="${700 + i * 2}" width="12" height="80" fill="#8A5A32" stroke="${INK}" stroke-width="3"/>`;
+            s += `<rect y="772" width="820" height="10" fill="#62BAD5"/>`;
+            const farmer = (id, x, y, k, flip, armId, tool) => {
+              let f = `<g transform="translate(${x},${y}) scale(${flip * k},${k})"><g id="${id}">`;
+              f += P("M-34,-170 L34,-170 L40,20 L-40,20Z", "#9C6340", 5) + P("M8,-170 L34,-170 L40,20 L14,20Z", "#7E4C30", 0) + P("M-34,-170 L34,-170 L40,20 L-40,20Z", "none", 5);
+              f += P("M-40,-30 L40,-30 L40,20 L-40,20Z", "#FBF6EA", 4);
+              f += `<circle cx="4" cy="-202" r="30" fill="#9C6340" stroke="${INK}" stroke-width="5"/>` + P("M-26,-206 C-24,-236 26,-240 34,-212 L4,-214 L-6,-190 C-18,-190 -26,-196 -26,-206Z", INK, 0) + `<circle cx="22" cy="-202" r="4" fill="${INK}"/>`;
+              f += `<g id="${armId}">${tool}</g>`;
+              f += `<rect x="-70" y="0" width="140" height="44" fill="#46A9C6"/><path d="M-62,4 q16,-10 32,0 t32,0 t32,0 t32,0" fill="none" stroke="#FBF6EA" stroke-width="4" stroke-linecap="round"/>`;
+              return f + `</g></g>`;
+            };
+            const mallet = `<path d="M20,-150 L70,-210" stroke="${INK}" stroke-width="26" stroke-linecap="round"/><path d="M20,-150 L70,-210" stroke="#9C6340" stroke-width="16" stroke-linecap="round"/>` +
+              `<line x1="70" y1="-210" x2="96" y2="-260" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><line x1="70" y1="-210" x2="96" y2="-260" stroke="#C99A5A" stroke-width="6"/><rect x="74" y="-290" width="50" height="34" rx="8" fill="#8A5A32" stroke="${INK}" stroke-width="5" transform="rotate(-25 99 -273)"/>`;
+            const basket = `<path d="M20,-140 L80,-110" stroke="${INK}" stroke-width="26" stroke-linecap="round"/><path d="M20,-140 L80,-110" stroke="#9C6340" stroke-width="16" stroke-linecap="round"/>` +
+              P("M66,-100 L74,-150 L150,-150 L158,-100Z", "#D9A84A", 5) + `<ellipse cx="112" cy="-152" rx="40" ry="12" fill="#3A281D" stroke="${INK}" stroke-width="4"/>`;
+            const plant = `<path d="M20,-140 L74,-120" stroke="${INK}" stroke-width="26" stroke-linecap="round"/><path d="M20,-140 L74,-120" stroke="#9C6340" stroke-width="16" stroke-linecap="round"/>` +
+              P("M84,-120 l-14,-40 l14,18 l6,-34 l8,34 l16,-18 l-12,40Z", "#5DAA45", 4);
+            s += `<g id="s03-stake"><rect x="800" y="710" width="14" height="96" fill="#8A5A32" stroke="${INK}" stroke-width="4"/></g>`;
+            s += farmer("s03-f1", 700, 840, 1.05, 1, "s03-mallet", mallet);
+            s += farmer("s03-f2", 1180, 860, 1.1, 1, "s03-basket", basket);
+            s += farmer("s03-f3", 1620, 850, 1.0, -1, "s03-plant", plant);
+            $("s03-v6").innerHTML = s;
+          })();
+
+          /* ---------------- scene 7: Tenochtitlan c.1519 ---------------- */
+          (function () {
+            const r = rng(20);
+            let s = `<rect width="1920" height="1080" fill="#3FA7C9"/>`;
+            [[160, 1100], [420, 900], [760, 1300], [960, 700]].forEach(([y, x]) => (s += `<path d="M${x - 300},${y} q20,-12 40,0 t40,0 M${x + 200},${y + 60} q20,-12 40,0 t40,0" fill="none" stroke="#2E8AAE" stroke-width="4" stroke-linecap="round"/>`));
+            // shores
+            s += P("M-20,-20 L330,-20 C300,160 330,300 300,420 C280,560 320,700 280,1100 L-20,1100Z", "#8DBF5A", 5) + P("M-20,-20 L200,-20 C180,300 200,700 170,1100 L-20,1100Z", "#79A94A", 0) + P("M-20,-20 L330,-20 C300,160 330,300 300,420 C280,560 320,700 280,1100 L-20,1100Z", "none", 5);
+            s += P("M600,-20 L1500,-20 L1480,40 C1300,70 1100,64 960,66 C800,68 700,60 600,40Z", "#8DBF5A", 5);
+            s += P("M1200,1100 C1230,960 1320,880 1500,860 C1700,840 1860,860 1940,900 L1940,1100Z", "#8DBF5A", 5);
+            [[120, 410], [180, 470], [100, 520], [1040, 30], [980, 34], [1400, 940], [1460, 960], [1340, 990]].forEach(([x, y]) => (s += `<rect x="${x - 12}" y="${y - 12}" width="24" height="20" fill="#FBF6EA" stroke="${INK}" stroke-width="3"/>`));
+            // causeways (under island)
+            const cw = [
+              ["s03-cwN", "M960,200 L985,40"],
+              ["s03-cwW", "M640,450 L300,440"],
+              ["s03-cwS", "M985,700 C990,800 1010,900 1060,1000 L1100,1100"],
+            ];
+            cw.forEach(([id, d]) => (s += `<path id="${id}a" d="${d}" fill="none" stroke="${INK}" stroke-width="34" stroke-linecap="butt"/><path id="${id}b" d="${d}" fill="none" stroke="#F1E3BE" stroke-width="22" stroke-linecap="butt"/>`));
+            const bridges = [[981, 110, 9], [520, 446, 90], [400, 443, 90], [990, 820, -3], [1030, 930, -18]];
+            bridges.forEach(([x, y, a], i) => (s += `<g transform="translate(${x},${y}) rotate(${a})"><g id="s03-br${i}" opacity="0"><rect x="-22" y="-12" width="44" height="24" fill="#3FA7C9"/><rect x="-24" y="-7" width="48" height="14" fill="#A0703F" stroke="${INK}" stroke-width="4"/></g></g>`));
+            // island
+            const isl = "M700,300 C760,200 900,170 1000,176 C1120,184 1240,240 1280,350 C1310,440 1290,560 1220,640 C1140,720 980,730 880,716 C760,700 660,620 640,500 C630,420 650,360 700,300Z";
+            s += `<defs><clipPath id="s03-isl"><path d="${isl}"/></clipPath></defs>`;
+            s += P(isl, "#B9D98A", 6);
+            let g = "";
+            for (let y = 170; y < 740; y += 34)
+              for (let x = 630; x < 1310; x += 50) {
+                const d = Math.hypot((x - 960) / 330, (y - 460) / 270);
+                g += `<rect class="s03-plot" data-d="${d.toFixed(3)}" x="${x + 4}" y="${y + 4}" width="42" height="26" fill="${r() > 0.5 ? "#7DB653" : "#679A42"}" stroke="#2E5A2A" stroke-width="2" opacity="${d < 0.45 ? 1 : 0}"/>`;
+              }
+            s += `<g clip-path="url(#s03-isl)">${g}`;
+            for (let y = 204; y < 740; y += 136) s += `<rect x="600" y="${y - 4}" width="720" height="8" fill="#3FA7C9"/>`;
+            for (let x = 680; x < 1310; x += 200) s += `<rect x="${x - 4}" y="150" width="8" height="600" fill="#3FA7C9"/>`;
+            s += `<path d="M960,180 L985,700 M640,450 L1300,460" stroke="#F1E3BE" stroke-width="16"/></g>`;
+            s += P(isl, "none", 6);
+            // Tlatelolco
+            s += `<rect x="900" y="210" width="110" height="92" fill="#F3E7C6" stroke="#8F2A1E" stroke-width="6"/><rect x="935" y="232" width="44" height="44" fill="#D8C3A0" stroke="${INK}" stroke-width="4"/><rect x="945" y="242" width="24" height="24" fill="#E9DCC0" stroke="${INK}" stroke-width="3"/>`;
+            s += label(955, 196, "Tlatelolco", 28, "middle", INK, "#F1E3BE");
+            // sacred precinct + twin temple
+            s += `<rect x="872" y="380" width="200" height="190" fill="#F3E7C6" stroke="#8F2A1E" stroke-width="8"/>`;
+            s += `<rect x="922" y="420" width="100" height="100" fill="#D8C3A0" stroke="${INK}" stroke-width="5"/><rect x="938" y="436" width="68" height="68" fill="#E2D2B2" stroke="${INK}" stroke-width="4"/><rect x="952" y="450" width="40" height="40" fill="#EDE2C8" stroke="${INK}" stroke-width="3"/>`;
+            s += `<rect x="954" y="456" width="16" height="28" fill="#C8402E" stroke="${INK}" stroke-width="3"/><rect x="974" y="456" width="16" height="28" fill="#2E8AAE" stroke="${INK}" stroke-width="3"/>`;
+            s += label(972, 600, "Great Temple", 26, "middle", INK, "#F3E7C6");
+            // labels
+            s += label(1000, 96, "Tepeyac", 30, "start", INK, "#F1E3BE", 'id="s03-lN" opacity="0"');
+            s += label(150, 400, "Tlacopan", 30, "middle", INK, "#F1E3BE", 'id="s03-lW" opacity="0"');
+            s += label(1070, 830, "Iztapalapa · the longest", 30, "start", INK, "#F1E3BE", 'id="s03-lS" opacity="0"');
+            $("s03-v7").innerHTML = s;
+          })();
+
+          /* ---------------- scene 8: Tlatelolco market ---------------- */
+          (function () {
+            const r = rng(21);
+            let s = `<rect width="1920" height="1080" fill="#F7D99B"/><rect y="300" width="1920" height="160" fill="#FAE6BA"/>`;
+            s += P("M1380,470 L1560,330 L1620,336 L1780,470Z", "#D8C1A6", 3, 'stroke-opacity="0.45"') + P("M1540,346 L1560,330 L1620,336 L1636,350 L1588,360Z", "#FBF6EA", 0);
+            s += P("M140,470 L190,420 L250,420 L300,470Z", "#E2D2B2", 4) + P("M170,420 L180,400 L260,400 L270,420Z", "#E2D2B2", 4);
+            s += `<rect y="420" width="1920" height="670" fill="#D9B377"/><rect y="420" width="1920" height="12" fill="#C49A5E"/>`;
+            const goods = (kind, x, y, w) => {
+              let g = "";
+              if (kind === 0) for (let i = 0; i < 7; i++) g += `<ellipse cx="${x + 18 + (i % 4) * (w / 4.6)}" cy="${y - 14 - Math.floor(i / 4) * 22}" rx="${w / 10}" ry="13" fill="${i % 2 ? "#F2C94C" : "#E8B423"}" stroke="${INK}" stroke-width="3"/>`;
+              else if (kind === 1) for (let i = 0; i < 9; i++) g += `<path d="M${x + 12 + (i % 5) * (w / 5.5)},${y - 8 - Math.floor(i / 5) * 20} q14,-22 30,-6" fill="none" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><path d="M${x + 12 + (i % 5) * (w / 5.5)},${y - 8 - Math.floor(i / 5) * 20} q14,-22 30,-6" fill="none" stroke="#D9382A" stroke-width="7" stroke-linecap="round"/>`;
+              else if (kind === 2) for (let i = 0; i < 3; i++) g += `<rect x="${x + 10}" y="${y - 22 - i * 22}" width="${w - 20}" height="22" fill="${i === 1 ? "#E8DDC4" : "#FBF6EA"}" stroke="${INK}" stroke-width="3"/><rect x="${x + 10}" y="${y - 14 - i * 22}" width="${w - 20}" height="5" fill="${i === 1 ? "#0C7A52" : "#C8402E"}"/>`;
+              else if (kind === 3) for (let i = 0; i < 5; i++) g += P(`M${x + 20 + i * (w / 5.6)},${y} C${x + 4 + i * (w / 5.6)},${y - 50} ${x + 14 + i * (w / 5.6)},${y - 80} ${x + 26 + i * (w / 5.6)},${y - 90} C${x + 40 + i * (w / 5.6)},${y - 70} ${x + 40 + i * (w / 5.6)},${y - 40} ${x + 20 + i * (w / 5.6)},${y}Z`, ["#0C7A52", "#2FA79E", "#2E8AAE", "#E8B423", "#C8402E"][i], 3);
+              else for (let i = 0; i < 4; i++) g += P(`M${x + 14 + i * (w / 4.4)},${y} C${x + 2 + i * (w / 4.4)},${y - 30} ${x + 10 + i * (w / 4.4)},${y - 52} ${x + 24 + i * (w / 4.4)},${y - 54} L${x + 44 + i * (w / 4.4)},${y - 54} C${x + 58 + i * (w / 4.4)},${y - 52} ${x + 64 + i * (w / 4.4)},${y - 30} ${x + 54 + i * (w / 4.4)},${y}Z`, i % 2 ? "#B5652E" : "#C97A3E", 3);
+              return g;
+            };
+            const stall = (x, y, w, h, c1, c2, kind) => {
+              let t = `<rect x="${x + 10}" y="${y}" width="10" height="${h}" fill="#8A5A32" stroke="${INK}" stroke-width="3"/><rect x="${x + w - 20}" y="${y}" width="10" height="${h}" fill="#8A5A32" stroke="${INK}" stroke-width="3"/>`;
+              const n = 6, sw = w / n;
+              for (let i = 0; i < n; i++) t += `<rect x="${x + i * sw}" y="${y - 40}" width="${sw}" height="40" fill="${i % 2 ? c2 : c1}"/>`;
+              let sc = `M${x},${y}`;
+              for (let i = 0; i < n; i++) sc += ` q${sw / 2},${22} ${sw},0`;
+              t += `<path d="${sc} L${x + w},${y - 2} L${x},${y - 2}Z" fill="${c1}"/><path d="${sc}" fill="none" stroke="${INK}" stroke-width="4"/>`;
+              t += P(`M${x - 10},${y - 40} L${x + w + 10},${y - 40} L${x + w},${y - 60} L${x},${y - 60}Z`, c2, 4);
+              t += `<rect x="${x}" y="${y - 40}" width="${w}" height="40" fill="none" stroke="${INK}" stroke-width="4"/>`;
+              t += `<rect x="${x}" y="${y + h - 50}" width="${w}" height="50" fill="#A0703F" stroke="${INK}" stroke-width="4"/><rect x="${x}" y="${y + h - 50}" width="${w}" height="12" fill="#B98450"/>`;
+              t += goods(kind, x, y + h - 50, w);
+              return t;
+            };
+            const backCols = [["#C8402E", "#FBF6EA"], ["#E8B423", "#0C7A52"], ["#2E8AAE", "#FBF6EA"], ["#0C7A52", "#E8B423"]];
+            for (let i = 0; i < 9; i++) {
+              const [c1, c2] = backCols[i % 4];
+              s += stall(20 + i * 214, 440, 190, 110, c1, c2, i % 5);
+            }
+            let row1 = "";
+            const person = (x, y, k, col) => P(`M${x},${y - 64 * k} m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0 M${x - 14 * k},${y} L${x - 10 * k},${y - 50 * k} L${x + 10 * k},${y - 50 * k} L${x + 14 * k},${y}Z`, col, 0);
+            for (let i = 0; i < 34; i++) row1 += person(-60 + i * 62 + r() * 14, 640, 1.05, "#5A4234");
+            s += `<g id="s03-row1">${row1}</g>`;
+            const frontCols = [["#C8402E", "#FBF6EA"], ["#0C7A52", "#E8B423"], ["#E8B423", "#C8402E"], ["#2E8AAE", "#FBF6EA"], ["#C8402E", "#E8B423"]];
+            [0, 1, 2, 3, 4].forEach((i) => {
+              const [c1, c2] = frontCols[i];
+              s += stall(40 + i * 376, 730, 330, 170, c1, c2, i);
+            });
+            // turkeys
+            const turkey = (x, y, f) => `<g transform="translate(${x},${y}) scale(${f},1)">` + P("M-40,-10 C-60,-60 -20,-80 -6,-50 C0,-70 30,-74 40,-50 C50,-30 30,0 0,0 L-30,0Z", "#5A3A2A", 4) + P("M24,-50 L34,-92 C38,-102 52,-100 50,-88 L44,-48Z", "#5A3A2A", 4) + `<circle cx="50" cy="-82" r="6" fill="#C8402E" stroke="${INK}" stroke-width="2"/><path d="M-6,0 L-8,16 M8,0 L10,16" stroke="${INK}" stroke-width="5"/></g>`;
+            s += turkey(1520, 960, 1) + turkey(1630, 966, -1) + turkey(400, 964, 1);
+            let row2 = "";
+            for (let i = 0; i < 22; i++) row2 += person(-80 + i * 100 + r() * 20, 1050, 1.6, "#3A2B24");
+            s += `<g id="s03-row2">${row2}</g>`;
+            $("s03-v8").innerHTML = s;
+          })();
+
+          /* ======================= timeline ======================= */
+          const tl = gsap.timeline({ paused: true });
+          const B = [0, 8.92, 13.54, 25.36, 31.14, 39.24, 45.42, 55.22, 65.16];
+          const D = 65.16;
+          const sc = (n) => $("s03-s" + n);
+          const cam = (n) => $("s03-c" + n);
+          const scenes = ["1", "2", "3", "4", "5", "6", "7", "7p", "8"];
+          scenes.forEach((n, i) => { if (i > 0) gsap.set(sc(n), { opacity: 0 }); });
+
+          // slow camera drift under every beat
+          const drift = (el, a, b, from, to, extra = {}) => tl.fromTo(el, Object.assign({ scale: from, transformOrigin: "50% 50%" }, extra.from || {}), Object.assign({ scale: to, duration: b - a, ease: "none" }, extra.to || {}), a);
+          drift(cam(1), 0, 9.5, 1.0, 1.06);
+          drift(cam(2), 8.6, 14.3, 1.0, 1.05, { from: { x: 20 }, to: { x: -20 } });
+          drift(cam(3), 13.2, 26.0, 1.0, 1.06);
+          drift(cam(4), 25.0, 31.9, 1.06, 1.0);
+          drift(cam(5), 30.8, 39.9, 1.0, 1.05, { from: { x: -20 }, to: { x: 20 } });
+          drift(cam(6), 38.9, 46.1, 1.0, 1.06);
+          drift(cam(7), 45.1, 52.4, 1.0, 1.07);
+          drift(cam(8), 54.9, D, 1.0, 1.06);
+          tl.fromTo("#s03-photo-frame", { scale: 1.0 }, { scale: 1.035, duration: 4, ease: "none" }, 51.4);
+          tl.fromTo("#s03-photo-bg", { scale: 1.05 }, { scale: 1.12, duration: 4, ease: "none" }, 51.4);
+
+          /* transitions (each ~0.3 s ahead of the boundary, never the same kind twice in a row) */
+          const T = 0.8;
+          // 1 → 2 : depth zoom
+          tl.to(sc(1), { scale: 1.14, duration: T, ease: "power2.inOut" }, 8.62);
+          tl.to(sc(1), { opacity: 0, duration: 0.5, ease: "sine.inOut" }, 9.0);
+          tl.fromTo(sc(2), { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: T, ease: "power2.inOut" }, 8.62);
+          // 2 → 3 : cross-dissolve
+          tl.fromTo(sc(3), { opacity: 0 }, { opacity: 1, duration: T, ease: "sine.inOut" }, 13.24);
+          tl.to(sc(2), { opacity: 0, duration: 0.4, ease: "sine.inOut" }, 13.95);
+          // 3 → 4 : blur-through
+          tl.to(sc(3), { filter: "blur(16px)", duration: T, ease: "sine.inOut" }, 25.06);
+          tl.fromTo(sc(4), { opacity: 0, filter: "blur(16px)" }, { opacity: 1, filter: "blur(0px)", duration: T, ease: "sine.inOut" }, 25.06);
+          tl.to(sc(3), { opacity: 0, duration: 0.4, ease: "sine.inOut" }, 25.8);
+          // 4 → 5 : horizontal push
+          tl.to(sc(4), { x: -1920, duration: 0.9, ease: "power2.inOut" }, 30.84);
+          tl.fromTo(sc(5), { x: 1920, opacity: 1 }, { x: 0, duration: 0.9, ease: "power2.inOut" }, 30.84);
+          // 5 → 6 : cross-dissolve
+          tl.fromTo(sc(6), { opacity: 0 }, { opacity: 1, duration: T, ease: "sine.inOut" }, 38.94);
+          tl.to(sc(5), { opacity: 0, duration: 0.4, ease: "sine.inOut" }, 39.65);
+          // 6 → 7 : vertical push (tilt down onto the map)
+          tl.to(sc(6), { y: -1080, duration: 0.9, ease: "power2.inOut" }, 45.12);
+          tl.fromTo(sc(7), { y: 1080, opacity: 1 }, { y: 0, duration: 0.9, ease: "power2.inOut" }, 45.12);
+          // 7 → 7p : blur dissolve into the archival map
+          tl.to(sc(7), { filter: "blur(14px)", duration: T, ease: "sine.inOut" }, 51.5);
+          tl.fromTo(sc("7p"), { opacity: 0, filter: "blur(14px)" }, { opacity: 1, filter: "blur(0px)", duration: T, ease: "sine.inOut" }, 51.5);
+          tl.to(sc(7), { opacity: 0, duration: 0.4, ease: "sine.inOut" }, 52.25);
+          // 7p → 8 : depth zoom
+          tl.to(sc("7p"), { scale: 1.12, duration: T, ease: "power2.inOut" }, 54.92);
+          tl.to(sc("7p"), { opacity: 0, duration: 0.5, ease: "sine.inOut" }, 55.3);
+          tl.fromTo(sc(8), { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: T, ease: "power2.inOut" }, 54.92);
+
+          /* ---- beat 14 ---- */
+          const lightUp = (id, t) => {
+            const g = $(id);
+            tl.fromTo(g.querySelector(".lit"), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, t);
+            tl.fromTo(g.querySelector(".halo"), { opacity: 0, scale: 0.9, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1.12, duration: 0.6, ease: "power2.out" }, t);
+          };
+          tl.fromTo("#s03-gAzc .halo", { opacity: 0.0 }, { opacity: 0.9, duration: 0.6, ease: "sine.inOut" }, 0.1);
+          tl.to("#s03-gAzc .halo", { opacity: 0, duration: 0.6, ease: "sine.inOut" }, 1.0);
+          lightUp("s03-gTen", 1.0);
+          lightUp("s03-gTex", 2.1);
+          lightUp("s03-gTla", 3.2);
+          lightUp("s03-gHue", 4.4);
+          [[0, 5.2, 1.1], [1, 5.35, 1.3], [2, 5.5, 0.8], [3, 5.45, 1.5]].forEach(([i, t, d]) => {
+            const p = $("s03-ar" + i), L = p.getTotalLength();
+            const e = p.getPointAtLength(L), e2 = p.getPointAtLength(L - 10);
+            const ang = (Math.atan2(e.y - e2.y, e.x - e2.x) * 180) / Math.PI;
+            const h = $("s03-ah" + i);
+            h.setAttribute("transform", `translate(${e.x + Math.cos((ang * Math.PI) / 180) * 18},${e.y + Math.sin((ang * Math.PI) / 180) * 18}) rotate(${ang})`);
+            tl.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, t);
+            tl.fromTo(h, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.out" }, t + d - 0.2);
+          });
+          {
+            const c = $("s03-crack"), L = c.getTotalLength();
+            tl.fromTo(c, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 0.45, ease: "power1.inOut" }, 6.9);
+          }
+          tl.fromTo("#s03-gAzc .grey", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "sine.inOut" }, 7.05);
+          tl.to("#s03-azcLabel", { attr: { fill: "#6E6A66" }, duration: 0.7, ease: "sine.inOut" }, 7.05);
+          for (let i = 0; i < 4; i++) {
+            const t = 7.3 + i * 0.45;
+            tl.fromTo("#s03-smk" + i, { opacity: 0, y: 0, x: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 0.85, y: -40, x: 6, scale: 1, duration: 0.7, ease: "sine.out" }, t);
+            tl.to("#s03-smk" + i, { opacity: 0, y: -110, x: 16 - i * 6, scale: 1.5, duration: 1.2, ease: "sine.in" }, t + 0.7);
+          }
+          tl.fromTo("#s03-year", { y: 0 }, { y: -6, duration: 8.6, ease: "sine.inOut" }, 0);
+
+          /* ---- beat 15 ---- */
+          for (let i = 0; i < 7; i++) {
+            tl.fromTo("#s03-cn" + i, { x: 120 }, { x: -260 - i * 10, duration: 5.8, ease: "none" }, 8.62);
+            tl.fromTo("#s03-cn" + i, { y: 0 }, { y: -4, duration: 0.7 + (i % 3) * 0.1, ease: "sine.inOut", yoyo: true, repeat: 7 }, 8.62);
+          }
+          tl.fromTo("#s03-cl2a", { x: 0 }, { x: 60, duration: 5.8, ease: "none" }, 8.62);
+          tl.fromTo("#s03-cl2b", { x: 0 }, { x: 40, duration: 5.8, ease: "none" }, 8.62);
+          tl.fromTo("#s03-tallyArm", { rotation: 0 }, { rotation: -2, svgOrigin: "362 522", duration: 0.6, yoyo: true, repeat: 5, ease: "sine.inOut" }, 9.4);
+          tl.fromTo("#s03-v2 .s03-dot", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out", stagger: 0.38 }, 9.6);
+
+          /* ---- beat 16 ---- */
+          [["#s03-flBack", 0.42, 0], ["#s03-flMid", 0.34, 0.1], ["#s03-flCore", 0.28, 0.05]].forEach(([id, d, o]) => {
+            const n = Math.floor(13.4 / (d * 2));
+            tl.fromTo(id, { scaleY: 0.96, scaleX: 1.02, transformOrigin: "50% 100%" }, { scaleY: 1.06, scaleX: 0.97, duration: d, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, 13.0 + o);
+          });
+          tl.fromTo("#s03-glow2", { opacity: 0.8 }, { opacity: 0.95, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 23 }, 13.0);
+          for (let i = 0; i < 14; i++) {
+            const t = 13.4 + i * 0.8;
+            tl.fromTo("#s03-em" + i, { opacity: 0, y: 0 }, { opacity: 1, y: -60, duration: 0.6, ease: "sine.out" }, t);
+            tl.to("#s03-em" + i, { opacity: 0, y: -240, x: (i % 2 ? 1 : -1) * 30, duration: 1.6, ease: "sine.in" }, t + 0.6);
+          }
+          tl.fromTo("#s03-v3 .s03-ch1", { opacity: 0 }, { opacity: 0.92, duration: 1.4, ease: "sine.inOut", stagger: 0.7 }, 13.6);
+          tl.fromTo("#s03-book1", { scaleY: 1, transformOrigin: "50% 100%" }, { scaleY: 0.55, duration: 6, ease: "sine.inOut" }, 15.0);
+          tl.to("#s03-book1", { opacity: 0, duration: 1.5, ease: "sine.inOut" }, 21.0);
+          // the one move: a noble feeds a second book to the fire
+          tl.fromTo("#s03-armL", { x: 0 }, { x: 140, duration: 1.2, ease: "power2.inOut" }, 15.6);
+          tl.to("#s03-armL", { x: 30, duration: 1.2, ease: "power2.inOut" }, 17.4);
+          tl.fromTo("#s03-book2", { x: 0, y: 0, rotation: 0 }, { x: 140, y: 0, duration: 1.2, ease: "power2.inOut" }, 15.6);
+          tl.to("#s03-book2", { x: 590, y: -20, rotation: 8, svgOrigin: "380 596", duration: 1.0, ease: "power2.inOut" }, 16.8);
+          tl.fromTo("#s03-v3 .s03-ch2", { opacity: 0 }, { opacity: 0.92, duration: 1.4, ease: "sine.inOut", stagger: 0.6 }, 17.8);
+          tl.to("#s03-book2", { scaleY: 0.6, duration: 5, ease: "sine.inOut" }, 18.4);
+          tl.fromTo("#s03-tag3", { opacity: 1 }, { opacity: 1, duration: 0.1 }, 13.0);
+          tl.fromTo("#s03-quote3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 18.2);
+          tl.fromTo("#s03-debated", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 22.7);
+
+          /* ---- beat 17 ---- */
+          tl.fromTo("#s03-hand", { x: 2050, y: 1250 }, { x: 395, y: 560, duration: 1.2, ease: "power2.inOut" }, 25.7);
+          tl.fromTo("#s03-obs", { x: 395, y: 560 }, { x: 980, y: 505, duration: 1.5, ease: "power2.inOut" }, 27.05);
+          tl.to("#s03-hand", { x: 980, y: 505, duration: 1.5, ease: "power2.inOut" }, 27.05);
+          tl.fromTo("#s03-small", { x: 0, y: 0, rotation: 0 }, { x: 230, y: 120, rotation: 60, svgOrigin: "980 505", duration: 0.7, ease: "power2.out" }, 28.15);
+          tl.to("#s03-hand", { x: 2050, y: 1250, duration: 1.3, ease: "power2.inOut" }, 29.0);
+          tl.fromTo("#s03-ring4", { opacity: 0, scale: 0.85, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.6, ease: "sine.out" }, 28.7);
+
+          /* ---- beat 18 ---- */
+          [0, 1, 2].forEach((i) => {
+            tl.fromTo("#s03-b" + i, { x: -30, rotation: 0 }, { x: 10, duration: 6.5, ease: "sine.inOut" }, 31.0 + i * 0.3);
+            tl.to("#s03-b" + i, { rotation: 6, svgOrigin: "0 0", duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 1 }, 32.6 + i * 1.3);
+          });
+          tl.fromTo("#s03-rArm", { rotation: 0 }, { rotation: -4, svgOrigin: "1100 552", duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 3 }, 31.6);
+          tl.fromTo("#s03-brushArm", { rotation: 0 }, { rotation: 3, svgOrigin: "1690 590", duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 15 }, 32.8);
+          [0, 1, 2, 3].forEach((i) => tl.fromTo("#s03-pic" + i, { opacity: 0, scale: 0.7, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" }, 33.0 + i * 1.3));
+          tl.fromTo("#s03-tag5", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 31.7);
+
+          /* ---- beat 19 ---- */
+          tl.fromTo("#s03-mallet", { rotation: 0 }, { rotation: 38, svgOrigin: "20 -150", duration: 0.45, ease: "power2.in", yoyo: true, repeat: 11 }, 39.2);
+          tl.fromTo("#s03-stake", { y: 0 }, { y: 22, duration: 5.4, ease: "none" }, 39.2);
+          tl.fromTo("#s03-heap", { scaleY: 0.45, transformOrigin: "50% 100%" }, { scaleY: 1.05, duration: 5.6, ease: "sine.inOut" }, 39.3);
+          tl.fromTo("#s03-basket", { rotation: 0 }, { rotation: -12, svgOrigin: "20 -140", duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 5 }, 39.4);
+          tl.fromTo("#s03-plant", { rotation: 0 }, { rotation: 10, svgOrigin: "20 -140", duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: 4 }, 39.6);
+          tl.fromTo("#s03-cl6", { x: 0 }, { x: -60, duration: 7, ease: "none" }, 38.9);
+
+          /* ---- beat 20 ---- */
+          const plots = Array.from(document.querySelectorAll("#s03-v7 .s03-plot")).filter((p) => +p.dataset.d >= 0.45);
+          plots.forEach((p) => tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 45.9 + Math.min(1, (+p.dataset.d - 0.45) / 0.75) * 3.0));
+          [["s03-cwN", 49.9, 0.8, "#s03-lN"], ["s03-cwW", 50.3, 0.9, "#s03-lW"], ["s03-cwS", 50.6, 1.0, "#s03-lS"]].forEach(([id, t, d, lb]) => {
+            ["a", "b"].forEach((k) => {
+              const p = $(id + k), L = p.getTotalLength();
+              tl.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, t);
+            });
+            tl.fromTo(lb, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.out" }, t + d - 0.2);
+          });
+          [[0, 50.6], [1, 51.0], [2, 51.1], [3, 51.4], [4, 51.5]].forEach(([i, t]) => tl.fromTo("#s03-br" + i, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.out" }, t));
+          tl.fromTo("#s03-woodcut", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 52.2);
+          tl.fromTo("#s03-seville", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 52.9);
+
+          /* ---- beat 21 ---- */
+          tl.fromTo("#s03-row1", { x: 0 }, { x: -50, duration: 10.2, ease: "none" }, 54.92);
+          tl.fromTo("#s03-row2", { x: 0 }, { x: 60, duration: 10.2, ease: "none" }, 54.92);
+          tl.fromTo("#s03-count", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 55.7);
+          const num = $("s03-num"), cnt = { v: 0 };
+          tl.fromTo(cnt, { v: 0 }, { v: 200000, duration: 1.4, ease: "power2.out", onUpdate: () => { num.textContent = (Math.round(cnt.v / 1000) * 1000).toLocaleString("en-US"); } }, 55.9);
+          tl.fromTo("#s03-sub", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 57.6);
+          tl.fromTo("#s03-l2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 59.9);
+
+          tl.set({}, {}, D);
+          window.__timelines["seg-03"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

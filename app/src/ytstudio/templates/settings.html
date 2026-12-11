@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% macro keyfield(name, label, help, placeholder="") %}
+<label>{{label}}</label>
+<input type="password" name="{{name}}" placeholder="{{ '•••• đã lưu — dán key mới để thay' if keys[name] else placeholder }}" autocomplete="off">
+<div class="small muted">{{help|safe}} {% if keys[name] %}<label style="display:inline"><input type="checkbox" name="clear_{{name}}"> xoá</label>{% endif %}</div>
+{% endmacro %}
+{% block main %}
+<h2>Cài đặt & key</h2>
+<p class="muted">Key lưu trong <code>app/data/ytstudio.db</code> trên máy bạn, không gửi đi đâu ngoài chính dịch vụ đó.</p>
+<form method="post" class="card">
+  <h3 style="margin-top:0">Nguồn AI</h3>
+  <label style="color:var(--ink)"><input type="radio" name="llm_provider" value="cli" {{'checked' if prov == 'cli'}}>
+    <b>Claude CLI (tài khoản subscription)</b> — gọi lệnh <code>claude -p</code> trên máy, dùng tài khoản bạn đã đăng nhập trong Claude Code. Không cần API key; tính vào hạn mức gói Pro/Max.
+    {% if cli_found %}<span class="pill g">tìm thấy {{cli_found}}</span>{% else %}<span class="pill r">không thấy lệnh claude</span>{% endif %}</label>
+  <label style="color:var(--ink)"><input type="radio" name="llm_provider" value="api" {{'checked' if prov == 'api'}}>
+    <b>Anthropic API key</b> — trả theo token ở console.anthropic.com (tách riêng với subscription).</label>
+  <label style="color:var(--ink)"><input type="radio" name="llm_provider" value="demo" {{'checked' if prov == 'demo'}}>
+    <b>Demo</b> — AI giả lập, 0 đồng, để tập quy trình.</label>
+  <div class="row">
+    <div><label>Model cho CLI</label>
+      <select name="cli_model">
+        {% set cur = keys.cli_model or "opus" %}
+        <option value="opus" {{'selected' if cur == 'opus'}}>opus — mạnh nhất, tốn hạn mức nhất</option>
+        <option value="sonnet" {{'selected' if cur == 'sonnet'}}>sonnet — nhanh, đủ tốt cho hầu hết bước</option>
+        <option value="haiku" {{'selected' if cur == 'haiku'}}>haiku — rẻ nhất, chỉ hợp việc đơn giản</option>
+        {% if cur not in ("opus", "sonnet", "haiku") %}<option value="{{cur}}" selected>{{cur}} (tự nhập)</option>{% endif %}
+      </select></div>
+    <div><label>…hoặc gõ tên model đầy đủ (để trống = dùng ô bên trái)</label>
+      <input type="text" name="cli_model_custom" placeholder="vd. claude-opus-4-8"></div>
+  </div>
+  <label>Đường dẫn lệnh <code>claude</code> trên máy — app phải gọi đúng file này vì <code>claude</code> trong Terminal của bạn chỉ là alias</label>
+  <input type="text" name="cli_path" value="{{keys.cli_path}}" placeholder="để trống = tự tìm (đang thấy: {{cli_found or 'không thấy'}})">
+  <p class="small muted">Chế độ CLI chạy với system prompt riêng, không nạp CLAUDE.md, settings hay MCP — mỗi lượt gọi chỉ ~1k token phụ. Research dùng công cụ WebSearch của CLI; học luật thumbnail dùng công cụ Read để xem ảnh.</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+  {{ keyfield("anthropic_api_key", "Claude API key (bắt buộc để chạy thật)", "Lấy ở <a href='https://console.anthropic.com/settings/keys' target=_blank>console.anthropic.com</a>. Dùng cổng bán lẻ thì điền thêm Base URL bên dưới.", "sk-ant-…") }}
+  <div class="row">
+    <div><label>Base URL (tuỳ chọn — cổng bán lẻ, vd. api.shopaikey.com)</label><input type="text" name="anthropic_base_url" value="{{keys.anthropic_base_url}}" placeholder="để trống = Anthropic chính hãng"></div>
+    <div><label>Model</label><input type="text" name="claude_model" value="{{keys.claude_model}}" placeholder="claude-opus-5"></div>
+  </div>
+  <p class="small muted">Học luật thumbnail cần model nhìn được ảnh. Với key chính hãng, app bật sẵn <i>server-side fallback</i>: nếu model từ chối một yêu cầu, Anthropic tự chạy lại trên model dự phòng.</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+  <h3 style="margin-top:0">Vẽ ảnh tự động (tuỳ chọn)</h3>
+  {{ keyfield("gemini_api_key", "Gemini API key", "Lấy ở <a href='https://aistudio.google.com' target=_blank>aistudio.google.com</a>. Để trống thì app đọc <code>KEYAI</code> trong <code>app/.env</code>. Cùng dòng model mà Google Flow dùng, nhưng vẽ được hàng loạt và tự đính ảnh gốc để giữ nhân vật.", "AIza… hoặc AQ.…") }}
+  <div class="row">
+    <div><label>Model vẽ</label><select name="image_model">
+      {% set im = keys.image_model or "gemini-3.1-flash-image" %}
+      <option value="gemini-3.1-flash-lite-image" {{'selected' if im == 'gemini-3.1-flash-lite-image'}}>Lite — rẻ nhất</option>
+      <option value="gemini-3.1-flash-image" {{'selected' if im == 'gemini-3.1-flash-image'}}>Nano Banana 2 — cân bằng</option>
+      <option value="gemini-3-pro-image" {{'selected' if im == 'gemini-3-pro-image'}}>Nano Banana Pro — chuẩn nhất</option>
+    </select></div>
+    <div><label>Kích thước (càng to càng đắt)</label><select name="image_size">
+      {% for sz in ["1K", "2K", "4K"] %}<option {{'selected' if (keys.image_size or "1K") == sz}}>{{sz}}</option>{% endfor %}</select></div>
+    <div><label>Bật/tắt</label><select name="image_provider">
+      <option value="gemini" {{'selected' if (keys.image_provider or "gemini") == "gemini"}}>Bật — hiện nút vẽ tự động ở ô ⑥⑦</option>
+      <option value="none" {{'selected' if keys.image_provider == "none"}}>Tắt — chỉ vẽ tay ở G-Labs/Flow</option>
+    </select></div>
+  </div>
+  <table class="small" style="margin-top:10px"><tr><th>Giá ước tính</th><th>1K</th><th>2K</th><th>4K</th><th>Video 20 ảnh (1K)</th></tr>
+    {% for m, label in [("gemini-3.1-flash-lite-image","Lite"), ("gemini-3.1-flash-image","Nano Banana 2"), ("gemini-3-pro-image","Pro")] %}
+    <tr><td>{{label}}</td>{% for f in [1, 3, 6] %}<td>{{ (prices[m] * f * 26000)|round|int }}đ</td>{% endfor %}
+      <td><b>{{ (prices[m] * 20 * 26000)|round|int }}đ</b></td></tr>{% endfor %}</table>
+  <div class="row"><div><label>Số luồng vẽ song song (1-8) — không tốn thêm tiền, chỉ nhanh hơn</label>
+    <input type="text" name="image_workers" value="{{keys.image_workers or 3}}"></div></div>
+  <div class="row"><div><label>Trần chi Gemini mỗi ngày (ảnh + giọng, đ) — 0 = không giới hạn</label>
+    <input type="text" name="image_daily_cap" value="{{cap}}"></div>
+    <div><label>Hôm nay đã tiêu (app tự đếm)</label><input type="text" value="{{spent}}đ" readonly></div></div>
+  <p class="small muted">Chạm trần thì app dừng vẽ / dừng đọc giọng Gemini ngay, kể cả khi tài khoản Google còn tiền. Đây là lớp chặn của riêng app, độc lập với Google.
+  Ảnh 2K tốn khoảng 3 lần ảnh 1K. Video YouTube phát 1080p nên <b>1K là đủ</b> — app đã để mặc định 1K.
+  Mỗi lượt vẽ đều hiện số tiền ước tính trước khi bấm, và ghi lại token thật sau khi vẽ.</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+  <h3 style="margin-top:0">Cách dựng hình</h3>
+  {% set re_ = keys.render_engine or "images" %}
+  <label style="color:var(--ink)"><input type="radio" name="render_engine" value="hyperframes" {{'checked' if re_ == 'hyperframes'}}>
+    <b>HyperFrames</b>: Claude CLI vẽ cảnh bằng code (SVG + chuyển động); một phần nhỏ dùng ảnh Gemini và ảnh thật tư liệu (Claude chỉ chỗ + chủ đề, bạn tìm và nạp). Tiền ảnh thấp, nhưng tốn nhiều quota Claude (đo thật: khoảng 40 phút opus cho mỗi 90 giây video). Cần Node 22.</label>
+  <label style="color:var(--ink)"><input type="radio" name="render_engine" value="images" {{'checked' if re_ == 'images'}}>
+    <b>Ảnh tĩnh + zoom</b>: mỗi cảnh một ảnh Gemini/G-Labs, ghép bằng ffmpeg.</label>
+  <div class="row">
+    <div><label>% cảnh dùng ảnh Gemini</label>
+      <input type="text" name="hf_image_pct" value="{{ ((keys.hf_image_ratio or 0.1)|float * 100)|round|int }}"></div>
+    <div><label>% cảnh dùng ảnh thật (bạn tự nạp)</label>
+      <input type="text" name="hf_photo_pct" value="{{ ((keys.hf_photo_ratio or 0.1)|float * 100)|round|int }}"></div>
+    <div><label>Số đoạn Claude vẽ song song (1-6), mỗi đoạn ~90 giây</label>
+      <input type="text" name="hf_workers" value="{{keys.hf_workers or 2}}"></div>
+    <div><label>Model vẽ cảnh</label><select name="hf_model">
+      {% set hm = keys.hf_model or "opus" %}
+      <option value="opus" {{'selected' if hm == 'opus'}}>opus: đẹp nhất</option>
+      <option value="sonnet" {{'selected' if hm == 'sonnet'}}>sonnet: nhanh, tiết kiệm quota</option></select></div>
+  </div>
+  <label>Thư mục bin của Node 22+ (để trống thì app tự tìm trong nvm/Homebrew)</label>
+  <input type="text" name="node_bin" value="{{keys.node_bin}}" placeholder="vd. /Users/ban/.nvm/versions/node/v22.23.1/bin">
+  <p class="small muted">Nên bật thêm bộ skill HyperFrames cho đẹp hơn: chạy <code>npx skills add heygen-com/hyperframes</code> ở gốc repo. App tự dùng skill nếu có. Cách dựng được chốt cho từng video khi duyệt ô ⑤, nên đổi ở đây chỉ áp dụng cho video sau.</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+  {{ keyfield("youtube_api_key", "YouTube Data API key (miễn phí, 10.000 lượt/ngày)", "console.cloud.google.com → bật YouTube Data API v3 → Credentials → API key → Application restrictions = <b>None</b> (không thì lỗi 403). Không có key thì dán CSV từ Apify ở từng bước.", "AIza…") }}
+  <h3>Giọng đọc — miễn phí <span class="small muted">giọng neural Microsoft, không cần key, có mốc từng từ</span></h3>
+  <div class="row">
+    <div><label>Giọng</label><select name="edge_voice">
+      {% for v in edge_voices %}<option {{'selected' if (keys.edge_voice or "en-US-AndrewMultilingualNeural") == v}}>{{v}}</option>{% endfor %}</select></div>
+    <div><label>Tốc độ</label><select name="edge_rate">
+      {% for r in ["-15%", "-10%", "-5%", "+0%", "+5%", "+10%"] %}<option {{'selected' if (keys.edge_rate or "+0%") == r}}>{{r}}</option>{% endfor %}</select></div>
+  </div>
+  <p class="small muted">Dùng dịch vụ đọc của trình duyệt Edge qua gói <code>edge-tts</code> — miễn phí, nhưng là endpoint không chính thức của Microsoft, có thể đổi bất cứ lúc nào.</p>
+  <h3>Giọng đọc bằng Gemini TTS <span class="small muted">— dùng chung key vẽ ảnh</span></h3>
+  <div class="row">
+    <div><label>Giọng</label><select name="tts_voice">
+      {% for v in voices %}<option {{'selected' if (keys.tts_voice or "Charon") == v}}>{{v}}</option>{% endfor %}</select></div>
+    <div><label>Model</label><select name="tts_model">
+      {% set tm = keys.tts_model or "gemini-3.8-flash-tts" %}
+      <option value="gemini-3.8-flash-tts" {{'selected' if tm == 'gemini-3.8-flash-tts'}}>Flash TTS — ngữ điệu tốt nhất</option>
+      <option value="gemini-3.8-flash-lite-tts" {{'selected' if tm == 'gemini-3.8-flash-lite-tts'}}>Flash-Lite TTS — rẻ hơn</option>
+    </select></div>
+  </div>
+  <label>Chỉ đạo ngữ điệu (viết bằng lời, tiếng Anh) — để trống thì app ghép từ giọng kể của kênh</label>
+  <input type="text" name="tts_style" value="{{keys.tts_style}}" placeholder="vd. warm documentary narrator, slow down on the numbers, short beat before each twist">
+  <p class="small muted">Đọc theo từng ĐOẠN để giọng liền mạch — đọc từng cảnh thì mỗi cảnh giọng reset về trung tính, nghe như đọc danh sách.
+  Mốc thời gian đo thật ở từng đoạn nên ảnh khớp giọng tốt.</p>
+  <details {% if keys.elevenlabs_api_key %}open{% endif %}><summary class="small">Nâng cao · ElevenLabs (Studio tự đọc giọng, mốc thời gian có sẵn — tốn tiền theo gói ElevenLabs)</summary>
+  {{ keyfield("elevenlabs_api_key", "ElevenLabs API key", "elevenlabs.io → Profile → API keys. Người mới nên đi đường Nạp file (.mp3 + .srt).", "sk_…") }}
+  <label>Voice ID</label><input type="text" name="elevenlabs_voice_id" value="{{keys.elevenlabs_voice_id}}" placeholder="vd. 21m00Tcm4TlvDq8ikWAM"></details>
+  <label style="margin-top:14px"><input type="checkbox" name="research_web" {% if keys.research_web != "0" %}checked{% endif %}> Research tra web (Claude web search, mỗi fact kèm URL nguồn) — tốn thêm phí tìm kiếm của Anthropic</label>
+  <p><button>Lưu</button></p>
+</form>
+<div class="card small row">
+  <form method="post" action="/settings/test-cli" style="flex:0 0 auto"><button class="sec">Gọi thử Claude CLI</button></form>
+  <form method="post" action="/settings/test-image" style="flex:0 0 auto"><button class="sec">Vẽ thử 1 ảnh (Gemini)</button></form>
+  <span class="muted">mỗi nút chạy một lượt nhỏ để kiểm tra key</span>
+</div>
+<div class="card small">
+  <b>Công cụ ngoài app</b> (xem <code>TOOLS.md</code>): app <b>G-Labs</b> (vẽ ảnh 0đ — dán prompt app xuất ra, nạp ảnh về) ·
+  <b>ElevenLabs / LarVoice</b> (tạo giọng .mp3) · <b>CapCut</b> (Phụ đề tự động → xuất .srt; ráp nốt) · <b>Suno</b> hoặc YouTube Audio Library (nhạc).
+  App này tự dựng ra MP4 bằng ffmpeg + bộ nguyên liệu rời để ráp trong CapCut.
+</div>
+{% endblock %}

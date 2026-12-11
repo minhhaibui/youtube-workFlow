@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block main %}
+<h2>Bản đồ 6 ô</h2>
+<p class="muted">Tìm ngách (2 giờ) → Dựng kênh (1 ngày) → Làm 10 video (6 tuần) ⟲ Đọc số → <b>Cửa 20.000 view</b> → Ra tiền → Nhân bản.
+Chia thời gian: 5% chọn ngách · 15% dựng kênh · 70% làm video & đọc số · 10% mổ lượt thất bại.</p>
+
+<div class="card">
+  <h3 style="margin-top:0">① Tìm ngách <span class="small muted">— Phần C, khoá đồng hồ 2 giờ</span></h3>
+  <p class="small muted">Chuẩn bị trước: tài khoản YouTube theo dõi (feed chín vài ngày) · YouTube Data API key (miễn phí) hoặc file CSV cào từ Apify · Claude key.</p>
+  <form method="post" action="/niche/new" class="row">
+    <div><label>Tên lượt</label><input type="text" name="name" placeholder="vd. Lịch sử đế chế"></div>
+    <div><label>Bước 0 · Thị trường (nước + tiếng)</label>
+      <select name="market"><option>US · English</option><option>VN · Tiếng Việt</option><option>UK · English</option><option>Khác</option></select></div>
+    <div style="flex:0 0 auto"><button>Bắt đầu tìm ngách</button></div>
+  </form>
+  {% if runs %}
+  <table style="margin-top:12px"><tr><th>Lượt</th><th>Thị trường</th><th>KHUÔN</th><th>Nhóm chọn</th><th></th></tr>
+  {% for r in runs|reverse %}<tr><td><a href="/niche/{{r.id}}">{{r.name}}</a></td><td>{{r.market}}</td><td>{{r.template or "—"}}</td>
+    <td>{{r.chosen_group or "—"}}</td><td>{% if r.done %}<span class="pill g">đã chốt</span>{% endif %}</td></tr>{% endfor %}
+  </table>{% endif %}
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0">② Dựng kênh</h3>
+  <form method="post" action="/channels/new" class="row">
+    <div><label>Tên kênh (đặt tạm, đổi sau được)</label><input type="text" name="name" required></div>
+    <div><label>Từ kết quả Tìm ngách</label><select name="run_id"><option value="">— dựng tay (không khuyên) —</option>
+      {% for r in runs if r.template %}<option value="{{r.id}}">{{r.name}} · {{r.template}}</option>{% endfor %}</select></div>
+    <div style="flex:0 0 auto"><button>Dựng kênh</button></div>
+  </form>
+  <p class="small muted">Đừng dựng kênh khi chưa có KHUÔN · ANGLE · kênh thước · nhóm chủ đề — máy sẽ đoán bừa và kênh thành bản sao.</p>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0">③ Video gần đây</h3>
+  {% if videos %}<table><tr><th>#</th><th>Kênh</th><th>Chủ đề / tiêu đề</th><th>Ô</th><th>Trạng thái</th></tr>
+  {% for v in videos|reverse %}{% set chn = (channels|selectattr("id","equalto",v.parent)|first) %}
+  <tr><td><a href="/videos/{{v.id}}">#{{v.id}}</a></td><td>{{chn.name if chn else "?"}}</td><td>{{v.title or v.topic}}</td>
+  <td>{{v.step}}/9 · {{STEPS[v.step]}}</td><td><span class="pill {{ {'gate':'y','done':'g','error':'r','running':'b'}.get(v.status[v.step|string],'') }}">{{v.status[v.step|string]}}</span></td></tr>{% endfor %}</table>
+  {% else %}<p class="muted">Chưa có video. Mở một kênh → tab Làm video.</p>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,983 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root { position: absolute; inset: 0; overflow: hidden; background: #1d1712; font-family: "Inter", sans-serif; }
+        #s08-stage { position: absolute; inset: 0; overflow: hidden; }
+        .s08-scene { position: absolute; inset: 0; overflow: hidden; }
+        .s08-zoom, .s08-cam { position: absolute; inset: 0; }
+        .s08-art { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+        .s08-ui { position: absolute; inset: 0; pointer-events: none; }
+
+        .s08-card { position: absolute; background: #FBF1D9; border: 4px solid #1d1712; border-radius: 16px;
+          box-shadow: 8px 8px 0 #1d1712; padding: 18px 30px 20px; color: #1d1712; }
+        .s08-kicker { font: 700 20px/1.2 "Inter", sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #0C7A52; }
+        .s08-title { font: 700 46px/1.15 "Cinzel", serif; margin-top: 6px; }
+        .s08-sub { font: 600 24px/1.3 "Inter", sans-serif; color: #5a3a22; margin-top: 6px; }
+        .s08-tag { position: absolute; background: #1d1712; color: #FBF1D9; border: 3px solid #1d1712; border-radius: 999px;
+          padding: 8px 22px; font: 700 26px/1.2 "Inter", sans-serif; white-space: nowrap; box-shadow: 5px 5px 0 rgba(29,23,18,0.35); }
+        .s08-tag.gold { background: #E8B423; color: #1d1712; }
+        .s08-tag.red { background: #C8402F; color: #FBF1D9; }
+        .s08-tag.cream { background: #FBF1D9; color: #1d1712; }
+
+        /* beat 57a — archive print */
+        .s08-blurfill { position: absolute; left: -80px; top: -80px; width: 2080px; height: 1240px; object-fit: cover;
+          filter: blur(30px) brightness(0.5) saturate(0.85); }
+        .s08-print { position: absolute; left: 120px; top: 84px; width: 1150px; background: #F4EAD2; border: 4px solid #1d1712;
+          border-radius: 6px; padding: 18px 18px 14px; box-shadow: 12px 12px 0 rgba(10,8,6,0.6); }
+        .s08-photo-wrap { position: relative; width: 1106px; }
+        .s08-photo { display: block; width: 1106px; height: auto; border: 2px solid #3a2a1f; }
+        .s08-ring { position: absolute; left: 82.5%; top: 63%; width: 300px; height: 230px; margin: -115px 0 0 -150px;
+          border: 6px solid #E8B423; border-radius: 50%; box-shadow: 0 0 0 3px #1d1712, inset 0 0 0 3px #1d1712; }
+        .s08-credit { font: 500 15px/1.35 "Inter", sans-serif; color: #4a3626; margin-top: 10px; }
+        .s08-count { font: 700 150px/1 "Cinzel", serif; color: #E8B423; -webkit-text-stroke: 5px #1d1712; paint-order: stroke fill; }
+        .s08-quote { font: 600 48px/1.3 "Playfair Display", serif; margin-top: 12px; color: #2a1c12; }
+      </style>
+
+      <div id="root" data-composition-id="seg-08" data-width="1920" data-height="1080">
+        <div id="s08-stage">
+          <!-- beat 56: Texcoco camp -->
+          <div class="s08-scene" id="s08-s1">
+            <div class="s08-zoom"><div class="s08-cam"><svg class="s08-art" viewBox="0 0 1920 1080"></svg></div></div>
+            <div class="s08-ui">
+              <div class="s08-card" id="s08-s1-card" style="left: 60px; top: 50px; width: 600px;">
+                <div class="s08-kicker">Texcoco · end of 1520</div>
+                <div class="s08-title">An old ally switches sides</div>
+              </div>
+              <div class="s08-tag gold" id="s08-s1-tag" style="left: 1540px; top: 470px;">Some stayed loyal</div>
+            </div>
+          </div>
+
+          <!-- beat 57a: archival print -->
+          <div class="s08-scene" id="s08-s2a">
+            <div class="s08-zoom"><div class="s08-cam">
+              <img class="s08-blurfill" src="assets/photo-057.jpg" alt="" />
+              <div class="s08-print" id="s08-print">
+                <div class="s08-photo-wrap">
+                  <img class="s08-photo" src="assets/photo-057.jpg" alt="Codex Durán: building the brigantines" />
+                  <div class="s08-ring" id="s08-ring"></div>
+                </div>
+                <div class="s08-credit">Unknown native illustrator (Diego Durán ms.), Codex Durán – building Cortés' brigantines (c. 1579–1581). Biblioteca Nacional de España</div>
+              </div>
+            </div></div>
+            <div class="s08-ui">
+              <div class="s08-card" id="s08-s2a-card" style="left: 1350px; top: 210px; width: 470px;">
+                <div class="s08-kicker">Built in Tlaxcala</div>
+                <div class="s08-count" id="s08-count13">0</div>
+                <div class="s08-title" style="font-size: 44px; margin-top: 0;">brigantines</div>
+                <div class="s08-sub">small ships · oars · cannon</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- beat 57b: mountain convoy -->
+          <div class="s08-scene" id="s08-s2b">
+            <div class="s08-zoom"><div class="s08-cam"><svg class="s08-art" viewBox="0 0 1920 1080"></svg></div></div>
+            <div class="s08-ui">
+              <div class="s08-card" id="s08-s2b-card" style="left: 60px; top: 50px; width: 640px;">
+                <div class="s08-kicker">February 1521 · over the mountains</div>
+                <div class="s08-title">Tlaxcala to Texcoco, 1521</div>
+              </div>
+              <div class="s08-tag gold" id="s08-s2b-chip" style="left: 1380px; top: 70px;">13 brigantines · in pieces</div>
+            </div>
+          </div>
+
+          <!-- beat 58: the canal, top-down -->
+          <div class="s08-scene" id="s08-s3">
+            <div class="s08-zoom"><div class="s08-cam"><svg class="s08-art" viewBox="0 0 1920 1080"></svg></div></div>
+            <div class="s08-ui">
+              <div class="s08-card" id="s08-s3-card" style="left: 520px; top: 46px; width: 880px; text-align: center;">
+                <div class="s08-kicker">The canal to the lake</div>
+                <div class="s08-title" style="font-size: 52px;"><span id="s08-n8000">0</span>+ a day · <span id="s08-n50">0</span> days</div>
+                <div class="s08-sub">— Cortés's numbers</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- beat 59: the map, arrows flipped -->
+          <div class="s08-scene" id="s08-s4">
+            <div class="s08-zoom"><div class="s08-cam"><svg class="s08-art" viewBox="0 0 1920 1080"></svg></div></div>
+            <div class="s08-ui">
+              <div class="s08-card" id="s08-s4-cardA" style="left: 40px; top: 40px; width: 470px;">
+                <div class="s08-kicker">The tribute map</div>
+                <div class="s08-sub" style="color:#1d1712;">Gold arrows: tribute flowing to the island</div>
+              </div>
+              <div class="s08-card" id="s08-s4-cardB" style="left: 40px; top: 40px; width: 470px;">
+                <div class="s08-kicker" style="color:#C8402F;">Flipped</div>
+                <div class="s08-sub" style="color:#1d1712;">Red arrows: men and canoes against the island</div>
+              </div>
+              <div class="s08-tag red" id="s08-s4-tagAlly" style="left: 1370px; top: 300px;">old ally</div>
+              <div class="s08-tag red" id="s08-s4-tagTrib" style="left: 1320px; top: 690px;">old tribute-payers</div>
+            </div>
+          </div>
+
+          <!-- beat 60: the lake closes in -->
+          <div class="s08-scene" id="s08-s5">
+            <div class="s08-zoom"><div class="s08-cam"><svg class="s08-art" viewBox="0 0 1920 1080"></svg></div></div>
+            <div class="s08-ui">
+              <div class="s08-card" id="s08-s5-card" style="left: 60px; top: 50px; width: 620px;">
+                <div class="s08-kicker">One historian's estimate</div>
+                <div class="s08-title" style="font-size: 40px;">For every Spaniard, dozens of Native warriors</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- beat 61: inside the besieged city -->
+          <div class="s08-scene" id="s08-s6">
+            <div class="s08-zoom"><div class="s08-cam"><svg class="s08-art" viewBox="0 0 1920 1080"></svg></div></div>
+            <div class="s08-ui">
+              <div class="s08-card" id="s08-s6-card" style="left: 60px; top: 50px; width: 540px;">
+                <div class="s08-kicker">Inside Tenochtitlan</div>
+                <div class="s08-title">Nearly 3 months of siege</div>
+              </div>
+              <div class="s08-tag cream" id="s08-s6-aq" style="left: 1500px; top: 560px;">aqueduct cut</div>
+              <div class="s08-tag gold" id="s08-s6-liz" style="left: 880px; top: 420px;">lizards</div>
+              <div class="s08-tag gold" id="s08-s6-grass" style="left: 1030px; top: 615px;">salt grass</div>
+              <div class="s08-tag gold" id="s08-s6-water" style="left: 1230px; top: 640px;">brackish water</div>
+            </div>
+          </div>
+
+          <!-- beat 62: the capture on the lake -->
+          <div class="s08-scene" id="s08-s7">
+            <div class="s08-zoom"><div class="s08-cam"><svg class="s08-art" viewBox="0 0 1920 1080"></svg></div></div>
+            <div class="s08-ui">
+              <div class="s08-card" id="s08-s7-card" style="left: 60px; top: 50px; width: 470px;">
+                <div class="s08-kicker">Lake Texcoco</div>
+                <div class="s08-title">13 August 1521</div>
+              </div>
+              <div class="s08-tag gold" id="s08-s7-tag" style="left: 580px; top: 530px;">Cuauhtémoc</div>
+            </div>
+          </div>
+
+          <!-- beat 63: the lament -->
+          <div class="s08-scene" id="s08-s8">
+            <div class="s08-zoom"><div class="s08-cam"><svg class="s08-art" viewBox="0 0 1920 1080"></svg></div></div>
+            <div class="s08-ui">
+              <div class="s08-card" id="s08-s8-card" style="left: 1090px; top: 90px; width: 760px;">
+                <div class="s08-kicker">A Nahua lament · perhaps as early as 1528</div>
+                <div class="s08-quote">“…we have chewed dry twigs and salt grasses.”</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const I = "#1d1712";
+          const stage = document.getElementById("s08-stage");
+          const $ = (s) => stage.querySelector(s);
+          const $$ = (s) => Array.from(stage.querySelectorAll(s));
+
+          // seeded rng (mulberry32)
+          function rngOf(seed) {
+            let a = seed >>> 0;
+            return function () {
+              a = (a + 0x6d2b79f5) >>> 0;
+              let t = a;
+              t = Math.imul(t ^ (t >>> 15), t | 1);
+              t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+              return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+          }
+          const f = (n) => Math.round(n * 10) / 10;
+
+          // svg helpers
+          const P = (d, fill, sw = 5, extra = "") =>
+            `<path d="${d}" fill="${fill}" stroke="${sw ? I : "none"}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
+          const L = (d, col, w, extra = "") =>
+            `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
+          const IL = (d, col, w) => L(d, I, w + 7) + L(d, col, w); // inked line
+          const C = (cx, cy, r, fill, sw = 5, extra = "") =>
+            `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="${fill}" stroke="${sw ? I : "none"}" stroke-width="${sw}" ${extra}/>`;
+          const E = (cx, cy, rx, ry, fill, sw = 5, extra = "") =>
+            `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(rx)}" ry="${f(ry)}" fill="${fill}" stroke="${sw ? I : "none"}" stroke-width="${sw}" ${extra}/>`;
+          const R = (x, y, w, h, fill, sw = 5, rx = 0, extra = "") =>
+            `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${rx}" fill="${fill}" stroke="${sw ? I : "none"}" stroke-width="${sw}" stroke-linejoin="round" ${extra}/>`;
+          const G = (inner, tr = "", extra = "") => `<g ${tr ? `transform="${tr}"` : ""} ${extra}>${inner}</g>`;
+          const T = (x, y, txt, size, fill, extra = "") =>
+            `<text x="${x}" y="${y}" font-family="Cinzel, serif" font-weight="700" font-size="${size}" fill="${fill}" text-anchor="middle" ${extra}>${txt}</text>`;
+
+          const SKIN_L = "#E8B48C", SKIN_L2 = "#D39B72", SKIN = "#A8673E", SKIN2 = "#8C5230";
+          const GOLD = "#E8B423", GREEN = "#0C7A52", RED = "#C8402F", CREAM = "#F4EBD3";
+
+          function pine(x, y, h, c = "#2F6B45", c2 = "#245636") {
+            let s = R(-h * 0.05, -h * 0.17, h * 0.1, h * 0.17, "#6b4a2a", 3);
+            [[0.15, 0.62, 0.34], [0.4, 0.86, 0.27], [0.62, 1, 0.19]].forEach(([b, t, w]) => {
+              const d = `M0 ${f(-h * t)} L ${f(h * w)} ${f(-h * b)} L ${f(-h * w)} ${f(-h * b)}Z`;
+              s += P(d, c, 0) + P(`M0 ${f(-h * t)} L ${f(h * w)} ${f(-h * b)} L 0 ${f(-h * b)}Z`, c2, 0) + P(d, "none", 3.5);
+            });
+            return G(s, `translate(${f(x)} ${f(y)})`);
+          }
+          function cloud(x, y, s, col = "#FBF1D9") {
+            const d = "M-120 0 Q -130 -40 -80 -44 Q -60 -90 -10 -70 Q 30 -110 70 -66 Q 130 -70 120 0 Z";
+            return G(P(d, col, 4), `translate(${x} ${y}) scale(${s})`);
+          }
+
+          // ---------- figures (feet at 0,0) ----------
+          function spaniard(x, y, s, o = {}) {
+            let g = "";
+            if (o.spear) g += IL("M64 -330 L 64 0", "#7a4a24", 6) + P("M64 -362 L 74 -328 L 54 -328Z", "#D4D8DE", 4);
+            g += R(-26, -96, 22, 96, "#5B4A3A", 5) + R(4, -96, 22, 96, "#5B4A3A", 5);
+            g += R(-31, -22, 29, 22, "#2a1f17", 4, 5) + R(2, -22, 29, 22, "#2a1f17", 4, 5);
+            g += P("M-38 -124 Q -46 -90 -26 -84 L 26 -84 Q 46 -90 38 -124 Z", RED);
+            if (o.armsUp) {
+              g += R(-62, -300, 20, 110, "#C9CDD4", 5, 8) + R(42, -300, 20, 110, "#C9CDD4", 5, 8);
+            } else {
+              g += R(-60, -196, 20, 84, "#C9CDD4", 5, 8) + R(40, -196, 20, 84, "#C9CDD4", 5, 8);
+              g += C(-50, -110, 10, SKIN_L, 4) + C(50, -110, 10, SKIN_L, 4);
+            }
+            g += P("M-40 -202 Q -46 -152 -36 -120 L 36 -120 Q 46 -152 40 -202 Q 0 -214 -40 -202Z", "#C9CDD4");
+            g += P("M8 -207 Q 30 -205 38 -200 Q 44 -152 34 -122 L 8 -122Z", "#9EA4AE", 0);
+            g += P("M-40 -202 Q -46 -152 -36 -120 L 36 -120 Q 46 -152 40 -202 Q 0 -214 -40 -202Z", "none");
+            g += R(-38, -128, 76, 11, "#6b4a2a", 4);
+            g += E(0, -207, 28, 9, CREAM, 4);
+            g += C(0, -236, 27, SKIN_L) + P("M5 -262 A27 27 0 0 1 5 -210Z", SKIN_L2, 0) + C(0, -236, 27, "none");
+            g += P("M-22 -233 Q -20 -206 0 -203 Q 20 -206 22 -233 Q 0 -222 -22 -233Z", "#5a3a22", 4);
+            g += C(-9, -241, 3.6, I, 0) + C(9, -241, 3.6, I, 0);
+            g += P("M-46 -252 Q 0 -244 46 -252 Q 32 -270 23 -262 Q 15 -300 0 -304 Q -15 -300 -23 -262 Q -32 -270 -46 -252Z", "#D4D8DE");
+            g += P("M-14 -297 Q 0 -324 14 -297Z", "#C9CDD4", 4) + P("M0 -320 Q 18 -340 30 -330 Q 16 -320 4 -316Z", RED, 3.5);
+            if (o.armsUp) g += C(-52, -300, 10, SKIN_L, 4) + C(52, -300, 10, SKIN_L, 4);
+            return G(g, `translate(${x} ${y}) scale(${s})`);
+          }
+          function warrior(x, y, s, o = {}) {
+            let g = "";
+            if (o.club) g += R(52, -250, 16, 200, "#7a4a24", 4, 6) + P("M52 -246 L 42 -236 L 52 -226 L 42 -216 L 52 -206 L 42 -196 L 52 -186Z", "#2a2a33", 3);
+            g += R(-24, -96, 20, 96, SKIN, 5) + R(4, -96, 20, 96, SKIN, 5);
+            g += R(-29, -11, 28, 11, "#7a4a24", 4, 4) + R(1, -11, 28, 11, "#7a4a24", 4, 4);
+            g += P("M-34 -122 L 34 -122 L 24 -88 L 8 -88 L 0 -60 L -8 -88 L -24 -88Z", CREAM);
+            const armor = o.armor || "#F1E2BC";
+            if (o.armsUp) {
+              g += R(-60, -300, 20, 112, SKIN, 5, 8) + R(40, -300, 20, 112, SKIN, 5, 8);
+            } else if (!o.crossed) {
+              g += R(-58, -198, 20, 84, SKIN, 5, 8) + R(38, -198, 20, 84, SKIN, 5, 8);
+              g += C(-48, -112, 10, SKIN, 4) + C(48, -112, 10, SKIN, 4);
+            }
+            g += P("M-40 -204 Q -46 -160 -38 -120 L 38 -120 Q 46 -160 40 -204 Q 0 -214 -40 -204Z", armor, 0);
+            g += P("M6 -209 Q 30 -207 40 -204 Q 46 -160 38 -120 L 6 -120Z", "#D9C597", 0);
+            g += L("M-40 -180 L 40 -180 M-42 -152 L 42 -152 M-14 -208 L -14 -120 M14 -208 L 14 -120", "#BCA676", 3);
+            g += P("M-40 -204 Q -46 -160 -38 -120 L 38 -120 Q 46 -160 40 -204 Q 0 -214 -40 -204Z", "none");
+            if (o.crossed) {
+              g += R(-50, -184, 100, 24, SKIN, 5, 12) + R(-52, -170, 104, 22, SKIN2, 5, 11);
+            }
+            g += C(0, -236, 27, SKIN) + P("M5 -262 A27 27 0 0 1 5 -210Z", SKIN2, 0) + C(0, -236, 27, "none");
+            g += P("M-27 -238 Q -29 -266 0 -266 Q 29 -266 27 -238 L 22 -249 L -22 -249Z", I, 3);
+            g += R(-28, -256, 56, 10, o.band || GREEN, 4, 3);
+            const fc = [GREEN, GOLD, GREEN, GOLD, GREEN];
+            for (let k = -2; k <= 2; k++) g += E(0, -30, 9, 32, fc[k + 2], 3.5, `transform="translate(0 -258) rotate(${k * 18})"`);
+            g += C(-28, -232, 5.5, GOLD, 3) + C(28, -232, 5.5, GOLD, 3);
+            if (o.glare) {
+              g += L("M-19 -253 L -4 -245 M19 -253 L 4 -245", I, 5);
+              g += C(-9, -240, 3.6, I, 0) + C(9, -240, 3.6, I, 0);
+              g += L("M-9 -219 Q 0 -224 9 -219", I, 4);
+            } else {
+              g += C(-9, -240, 3.6, I, 0) + C(9, -240, 3.6, I, 0);
+              g += L("M-7 -221 Q 0 -217 7 -221", I, 3.5);
+            }
+            if (o.shield) {
+              g += C(-64, -150, 42, GREEN) + C(-64, -150, 27, GOLD, 4) + C(-64, -150, 11, CREAM, 4);
+              g += P("M-96 -122 L -90 -100 L -82 -116 L -72 -96 L -64 -112 L -56 -96 L -46 -116 L -38 -100 L -32 -122Z", "#F4EBD3", 3);
+            }
+            if (o.armsUp) g += C(-50, -300, 10, SKIN, 4) + C(50, -300, 10, SKIN, 4);
+            return G(g, `translate(${x} ${y}) scale(${s})`);
+          }
+          function canoeSide(x, y, len, col = "#9A5B2E", col2 = "#7A4320", sc = 1) {
+            const l = len / 2;
+            const d = `M${-l} -8 Q ${-l + 10} 34 ${-l * 0.6} 36 L ${l * 0.6} 36 Q ${l - 10} 34 ${l} -8 Q 0 4 ${-l} -8Z`;
+            const s = `M${-l * 0.9} 18 Q ${-l * 0.6} 36 ${-l * 0.5} 36 L ${l * 0.5} 36 Q ${l * 0.6} 36 ${l * 0.9} 18Z`;
+            return G(P(d, col, 0) + P(s, col2, 0) + P(d, "none", 5) + L(`M${-l + 14} -2 Q 0 8 ${l - 14} -2`, "#5a3418", 3), `translate(${x} ${y}) scale(${sc})`);
+          }
+
+          // ================= SCENE 1 — Texcoco camp =================
+          function buildS1() {
+            const rnd = rngOf(56);
+            let s = "";
+            s += R(0, 0, 1920, 300, "#F2C97A", 0) + R(0, 300, 1920, 200, "#F7DDA0", 0);
+            s += C(1460, 220, 100, "#FBE6AE", 0) + C(1460, 220, 70, "#FFF2C8", 4);
+            s += `<g class="s1-cloud">${cloud(420, 170, 1.1)}${cloud(980, 120, 0.8)}</g>`;
+            s += `<g class="s1-cloud2">${cloud(1760, 150, 0.9)}</g>`;
+            s += P("M820 500 L 990 380 L 1060 410 L 1180 330 L 1300 420 L 1360 400 L 1520 500Z", "#A9BFA0", 5);
+            s += P("M1060 500 L 1260 300 L 1330 340 L 1420 255 L 1660 500Z", "#8FB3AE", 0);
+            s += P("M1420 255 L 1660 500 L 1480 500 L 1450 330Z", "#759C97", 0);
+            s += P("M1060 500 L 1260 300 L 1330 340 L 1420 255 L 1660 500Z", "none", 5);
+            s += P("M1260 300 L 1296 336 L 1270 330 L 1242 318Z", "#FBF6EA", 4) + P("M1420 255 L 1462 296 L 1430 290 L 1400 300 L 1392 282Z", "#FBF6EA", 4);
+            s += R(-10, 486, 1940, 170, "#3E9C8F", 5) + R(-10, 488, 1940, 26, "#56AFA0", 0);
+            // distant island city
+            s += `<g opacity="0.75">${R(560, 470, 34, 20, "#6E9D94", 3)}${P("M610 492 L 622 456 L 650 456 L 662 492Z", "#6E9D94", 3)}${R(668, 474, 30, 18, "#6E9D94", 3)}${R(700, 478, 40, 14, "#6E9D94", 3)}</g>`;
+            for (let i = 0; i < 26; i++) {
+              const x = rnd() * 1880, y = 525 + rnd() * 110;
+              s += `<path class="s1-wave" d="M${f(x)} ${f(y)} q 14 -8 28 0 q 14 8 28 0" fill="none" stroke="#2C7C70" stroke-width="4" stroke-linecap="round"/>`;
+            }
+            // shore
+            s += P("M-10 640 C 400 610, 700 664, 1000 650 S 1600 612, 1930 660 L 1930 1090 L -10 1090Z", "#E3B76E", 5);
+            s += P("M-10 900 C 300 880, 700 930, 1100 900 S 1700 880, 1930 920 L 1930 1090 L -10 1090Z", "#CFA05A", 0);
+            s += L("M-10 660 C 400 630, 700 684, 1000 670 S 1600 632, 1930 680", "#C99A55", 6);
+            // loyal group's rise
+            s += P("M1440 900 Q 1520 800 1680 790 Q 1860 790 1930 840 L 1930 940 L 1440 940Z", "#D9AC63", 5);
+            s += `<ellipse id="s08-s1-spot" cx="1700" cy="850" rx="260" ry="46" fill="#FBE6AE" opacity="0"/>`;
+            // tents
+            const tent = (x, y, w, h) => G(
+              P(`M${-w / 2} 0 L 0 ${-h} L ${w / 2} 0Z`, "#F4EBD3", 0) + P(`M0 ${-h} L ${w / 2} 0 L 0 0Z`, "#D9CDAF", 0) +
+              P(`M${-w / 2} 0 L 0 ${-h} L ${w / 2} 0Z`, "none", 5) + P(`M-24 0 L 0 ${-h * 0.45} L 24 0Z`, "#5a3a22", 4) +
+              L(`M0 ${-h} L 0 ${-h - 46}`, I, 4) + P(`M0 ${-h - 46} L 40 ${-h - 36} L 0 ${-h - 26}Z`, RED, 3.5, 'class="s1-flag"'), `translate(${x} ${y})`);
+            s += tent(140, 720, 240, 190) + tent(330, 700, 200, 160);
+            // stacked canoes + spears + shields
+            s += canoeSide(1040, 690, 230) + canoeSide(1290, 700, 250) + canoeSide(1290, 668, 230) + canoeSide(1290, 636, 210);
+            const teepee = (x, y) => G(IL("M-40 0 L 22 -190", "#7a4a24", 6) + IL("M40 0 L -22 -190", "#7a4a24", 6) + IL("M0 4 L 0 -200", "#7a4a24", 6) +
+              P("M22 -190 L 30 -214 L 12 -196Z", "#2a2a33", 3) + P("M-22 -190 L -30 -214 L -12 -196Z", "#2a2a33", 3) + P("M0 -200 L 8 -224 L -8 -224Z", "#2a2a33", 3), `translate(${x} ${y})`);
+            s += teepee(470, 770) + teepee(560, 760);
+            s += G(C(0, 0, 36, GREEN) + C(0, 0, 22, GOLD, 4) + C(0, 0, 8, CREAM, 3), "translate(500 790)");
+            s += G(C(0, 0, 32, RED) + C(0, 0, 18, CREAM, 4), "translate(560 800)");
+            // campfire
+            s += G(IL("M-40 10 L 40 -6", "#6b4a2a", 9) + IL("M-40 -6 L 40 10", "#6b4a2a", 9) +
+              `<g id="s08-s1-fire">${P("M-28 0 Q -34 -40 -8 -70 Q -6 -40 6 -50 Q 4 -76 22 -92 Q 40 -40 28 0Z", "#F09A2E", 4)}${P("M-12 0 Q -14 -26 2 -44 Q 10 -24 14 0Z", "#FFE07A", 0)}</g>`, "translate(700 830)");
+            for (let i = 0; i < 5; i++) s += `<circle class="s1-smoke" cx="${700 + (i % 2) * 12}" cy="730" r="${22 + i * 3}" fill="#E9DCC0" stroke="${I}" stroke-width="3" opacity="0"/>`;
+            // working group
+            s += spaniard(820, 930, 0.98, { spear: true });
+            s += warrior(960, 936, 1.0, { shield: true });
+            s += `<g id="s08-s1-carry">${spaniard(1135, 948, 1.0, { armsUp: true })}${warrior(1320, 950, 1.0, { armsUp: true })}${canoeSide(1228, 604, 340, "#A8683A", "#86502A")}</g>`;
+            // loyal Texcocans apart, glaring
+            s += `<g id="s08-s1-loyal">${warrior(1590, 880, 0.92, { crossed: true, glare: true, band: RED })}${warrior(1720, 870, 0.95, { glare: true, club: true, band: RED, armor: "#E9D3A6" })}${warrior(1850, 884, 0.92, { crossed: true, glare: true, band: RED })}</g>`;
+            $("#s08-s1 svg").innerHTML = s;
+          }
+
+          // ================= SCENE 2b — mountain convoy =================
+          function bez(segs) {
+            const pts = [];
+            segs.forEach((g, si) => {
+              for (let i = si ? 1 : 0; i <= 80; i++) {
+                const t = i / 80, m = 1 - t;
+                pts.push([m * m * m * g[0][0] + 3 * m * m * t * g[1][0] + 3 * m * t * t * g[2][0] + t * t * t * g[3][0],
+                  m * m * m * g[0][1] + 3 * m * m * t * g[1][1] + 3 * m * t * t * g[2][1] + t * t * t * g[3][1]]);
+              }
+            });
+            const cum = [0];
+            for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+            const tot = cum[cum.length - 1];
+            const d = segs.map((g, i) => (i ? "" : `M${g[0][0]} ${g[0][1]} `) + `C ${g[1][0]} ${g[1][1]}, ${g[2][0]} ${g[2][1]}, ${g[3][0]} ${g[3][1]}`).join(" ");
+            return {
+              d,
+              at(u) {
+                const target = Math.max(0, Math.min(1, u)) * tot;
+                let lo = 0, hi = cum.length - 1;
+                while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (cum[mid] < target) lo = mid; else hi = mid; }
+                const k = (target - cum[lo]) / Math.max(1e-6, cum[hi] - cum[lo]);
+                return [pts[lo][0] + (pts[hi][0] - pts[lo][0]) * k, pts[lo][1] + (pts[hi][1] - pts[lo][1]) * k];
+              },
+            };
+          }
+          function porter(type) {
+            const DK = "#3B2B20";
+            let g = "";
+            const body = (dx) =>
+              L(`M${dx - 6} -40 L ${dx - 13} 0 M${dx + 6} -40 L ${dx + 12} 0`, DK, 9) +
+              P(`M${dx - 14} -82 Q ${dx - 16} -40 ${dx - 10} -38 L ${dx + 10} -38 Q ${dx + 16} -40 ${dx + 14} -82 Q ${dx} -90 ${dx - 14} -82Z`, DK, 3) +
+              C(dx - 2, -96, 11, DK, 3);
+            if (type === "cannon") {
+              g += body(-50) + body(60);
+              g += IL("M-80 -106 L 92 -106", "#8a5a2e", 5) + L("M-10 -106 L -10 -94 M 30 -106 L 30 -94", I, 3) + R(-28, -96, 74, 22, "#4a4a52", 3, 10) + C(46, -85, 7, "#2a2a33", 3);
+              return g;
+            }
+            g += body(0);
+            if (type === "plank") g += R(-30, -112, 140, 12, "#C98B4A", 3, 2);
+            if (type === "rib") g += IL("M2 -86 Q 50 -170 96 -86", "#C98B4A", 7);
+            if (type === "oars") g += IL("M-20 -70 L 80 -140", "#C98B4A", 4) + IL("M-14 -62 L 86 -128", "#C98B4A", 4) + R(64, -150, 22, 34, "#C98B4A", 3, 4);
+            if (type === "bundle") g += R(8, -100, 50, 40, "#B98A55", 3, 6) + L("M8 -80 L 58 -80", I, 2.5);
+            if (type === "spaniard") {
+              g = L("M-6 -40 L -13 0 M6 -40 L 12 0", "#4a4a52", 9) +
+                P("M-14 -82 Q -16 -40 -10 -38 L 10 -38 Q 16 -40 14 -82 Q 0 -90 -14 -82Z", "#9EA4AE", 3) + C(-2, -96, 11, SKIN_L, 3) +
+                P("M-22 -102 Q -2 -98 18 -102 Q 10 -126 -2 -128 Q -14 -126 -22 -102Z", "#C9CDD4", 3) + IL("M-24 -150 L -24 0", "#7a4a24", 3) + P("M-24 -166 L -19 -148 L -29 -148Z", "#D4D8DE", 2.5);
+            }
+            return g;
+          }
+          let s2Paths = null;
+          function buildS2b() {
+            const rnd = rngOf(57);
+            let s = "";
+            s += R(0, 0, 1920, 1080, "#F3D79A", 0) + R(0, 0, 1920, 200, "#EFC77F", 0);
+            s += `<g class="s2-cloud">${cloud(300, 150, 0.9)}${cloud(1500, 110, 1.1)}${cloud(1000, 200, 0.6)}</g>`;
+            s += P("M-10 520 L 160 380 L 300 450 L 480 290 L 640 430 L 820 330 L 1000 450 L 1180 270 L 1360 420 L 1540 320 L 1720 430 L 1930 340 L 1930 1090 L -10 1090Z", "#9DB8A6", 5);
+            s += P("M480 290 L 536 340 L 500 334 L 460 350 L 446 320Z", "#FBF6EA", 4) + P("M1180 270 L 1236 320 L 1196 314 L 1160 330 L 1146 302Z", "#FBF6EA", 4);
+            s += P("M-10 640 Q 300 520 560 600 T 1100 560 T 1600 600 T 1930 540 L 1930 1090 L -10 1090Z", "#6E9A6B", 5);
+            const back = bez([[[1990, 585], [1700, 560], [1500, 640], [1200, 615]], [[1200, 615], [900, 590], [700, 660], [420, 640]], [[420, 640], [200, 625], [60, 690], [-70, 670]]]);
+            const front = bez([[[2010, 880], [1700, 840], [1400, 930], [1050, 895]], [[1050, 895], [750, 860], [500, 820], [220, 860]], [[220, 860], [80, 880], [-20, 900], [-110, 890]]]);
+            // far trees above the back path
+            for (let i = 0; i < 44; i++) {
+              const x = rnd() * 1960 - 20;
+              s += pine(x, 580 + rnd() * 18 - Math.sin(x / 300) * 20, 46 + rnd() * 22, "#3E7A50", "#30663F");
+            }
+            s += L(back.d, I, 30) + L(back.d, "#D9B477", 22);
+            s += `<g id="s08-s2-back"></g>`;
+            for (let i = 0; i < 18; i++) {
+              const x = rnd() * 1960 - 20;
+              s += pine(x, 720 + rnd() * 50, 70 + rnd() * 30);
+            }
+            s += P("M-10 830 Q 500 700 960 780 T 1930 760 L 1930 1090 L -10 1090Z", "#4E7D4C", 5);
+            s += L(front.d, I, 52) + L(front.d, "#E2BE80", 42);
+            s += `<g id="s08-s2-front"></g>`;
+            [[60, 1000, 220], [240, 1060, 190], [1700, 990, 230], [1860, 1050, 260], [1540, 1070, 160]].forEach(([x, y, h]) => (s += pine(x, y, h)));
+            $("#s08-s2b svg").innerHTML = s;
+            const types = ["plank", "rib", "oars", "plank", "bundle", "cannon", "rib", "spaniard", "plank", "oars", "bundle", "rib"];
+            const mk = (gid, n, sc, seed) => {
+              const r2 = rngOf(seed);
+              const items = [];
+              let html = "";
+              for (let i = 0; i < n; i++) {
+                const ty = types[(i + seed) % types.length];
+                html += `<g class="s2-p" data-i="${i}">${porter(ty)}</g>`;
+                items.push({ u0: (i + 0.15 + r2() * 0.5) / n, ph: r2() * 6.28 });
+              }
+              const host = $(gid);
+              host.innerHTML = html;
+              return { els: Array.from(host.children), items, sc };
+            };
+            s2Paths = [
+              Object.assign(mk("#s08-s2-back", 26, 0.42, 3), { path: back }),
+              Object.assign(mk("#s08-s2-front", 15, 0.74, 7), { path: front }),
+            ];
+          }
+          function placeS2(p) {
+            s2Paths.forEach((band) => {
+              band.els.forEach((el, i) => {
+                const it = band.items[i];
+                const u = (it.u0 + p * (band.sc > 0.5 ? 0.07 : 0.05)) % 1;
+                const [x, y] = band.path.at(u);
+                const bob = Math.abs(Math.sin(it.ph + p * 60)) * 5;
+                el.setAttribute("transform", `translate(${f(x)} ${f(y - bob + 4)}) scale(${band.sc})`);
+              });
+            });
+          }
+
+          // ================= SCENE 3 — canal, top-down =================
+          function buildS3() {
+            const rnd = rngOf(58);
+            let s = R(0, 0, 1920, 1080, "#D6B26A", 0);
+            for (let i = 0; i < 40; i++) {
+              const x = rnd() * 1500 - 40, y = rnd() * 1080, w = 90 + rnd() * 160, h = 60 + rnd() * 110;
+              if (y + h > 430 && y < 690) continue;
+              s += R(x, y, w, h, rnd() > 0.5 ? "#9DBB62" : "#B9C873", 4, 6);
+              s += L(`M${f(x + 12)} ${f(y + h / 2)} L ${f(x + w - 12)} ${f(y + h / 2)}`, "#86A452", 3);
+            }
+            s += P("M1480 -10 C 1430 200, 1520 380, 1460 560 S 1440 900, 1500 1090 L 1930 1090 L 1930 -10Z", "#3E9C8F", 6);
+            for (let i = 0; i < 26; i++) {
+              const x = 1560 + rnd() * 340, y = rnd() * 1060;
+              s += `<path class="s3-wave" d="M${f(x)} ${f(y)} q 12 -7 24 0 q 12 7 24 0" fill="none" stroke="#2C7C70" stroke-width="4" stroke-linecap="round"/>`;
+            }
+            // banks & planned route
+            s += R(300, 492, 1180, 152, "#C4975A", 0);
+            s += R(330, 522, 1150, 92, "none", 4, 6, 'stroke-dasharray="18 14"');
+            // basin at the head
+            s += R(56, 376, 290, 386, "#4FA9A0", 6, 40);
+            s += `<rect id="s08-s3-water" x="330" y="526" width="620" height="84" fill="#4FA9A0" stroke="${I}" stroke-width="5"/>`;
+            s += L("M70 420 q 14 -6 28 0 M200 740 q 14 -6 28 0", "#3A8A82", 4);
+            // 13 brigantines, top-down
+            const ship = (x, y) => G(
+              P("M-50 0 Q -46 -15 -28 -15 L 30 -15 Q 50 -11 60 0 Q 50 11 30 15 L -28 15 Q -46 15 -50 0Z", "#B07040", 4) +
+              P("M-36 0 L 44 0", "none", 3) + R(-30, -7, 54, 14, "#8C5530", 0, 4) + C(6, 0, 6, CREAM, 3) +
+              L("M-28 -15 L -32 -28 M-8 -15 L -12 -28 M12 -15 L 8 -28 M-28 15 L -32 28 M-8 15 L -12 28 M12 15 L 8 28", I, 3), `translate(${x} ${y})`);
+            for (let i = 0; i < 13; i++) {
+              const col = i < 7 ? 0 : 1, row = i < 7 ? i : i - 7;
+              s += `<g class="s3-ship">${ship(140 + col * 128, 418 + row * 50 + col * 25)}</g>`;
+            }
+            // spoil heaps along the banks
+            for (let x = 360; x < 1460; x += 46 + rnd() * 20) {
+              s += E(x, 466 + rnd() * 8, 22 + rnd() * 8, 13, "#A97A42", 3) + E(x + 10, 672 + rnd() * 8, 22 + rnd() * 8, 13, "#A97A42", 3);
+            }
+            // laborers along both banks
+            const cols = [CREAM, "#C8553D", GOLD, "#F4EBD3"];
+            let crowd = "";
+            for (let x = 340; x < 960; x += 13) {
+              [500, 513, 622, 635].forEach((yy) => {
+                if (rnd() < 0.75) crowd += C(x + rnd() * 6, yy + rnd() * 4, 5, cols[Math.floor(rnd() * 4)], 2);
+              });
+            }
+            s += crowd;
+            // basket chains: baskets carried out to the heaps
+            for (let x = 380; x < 940; x += 64) {
+              s += L(`M${x} 500 L ${x} 470 M${x + 10} 634 L ${x + 10} 668`, "#8a6a3a", 2);
+              s += `<g class="s3-chainU" data-x="${x}">${C(x, 496, 5, GOLD, 2)}${C(x, 482, 5, GOLD, 2)}</g>`;
+              s += `<g class="s3-chainD">${C(x + 10, 638, 5, GOLD, 2)}${C(x + 10, 652, 5, GOLD, 2)}</g>`;
+            }
+            // dig-front crew (moves with the water)
+            let fr = "";
+            for (let i = 0; i < 60; i++) fr += C(rnd() * 70 - 10, 500 + rnd() * 140, 5, cols[Math.floor(rnd() * 4)], 2);
+            s += `<g id="s08-s3-front">${R(-6, 520, 18, 96, "#A97A42", 3, 4)}${fr}</g>`;
+            $("#s08-s3 svg").innerHTML = s;
+          }
+
+          // ================= SCENE 4 — map & arrows =================
+          const ISLAND = [900, 470];
+          const TOWNS = [
+            { n: "Texcoco", x: 1450, y: 430, flip: true },
+            { n: "Chalco", x: 1270, y: 760, flip: true },
+            { n: "Xochimilco", x: 760, y: 790, flip: true },
+            { n: "Tlacopan", x: 420, y: 470, flip: false },
+          ];
+          function arrowD(Lg) {
+            return `M0 -12 L ${Lg - 48} -12 L ${Lg - 48} -28 L ${Lg} 0 L ${Lg - 48} 28 L ${Lg - 48} 12 L 0 12Z`;
+          }
+          function buildS4() {
+            const rnd = rngOf(59);
+            let s = R(0, 0, 1920, 1080, "#5C3A20", 0);
+            for (let y = 60; y < 1080; y += 135) s += L(`M0 ${y} L 1920 ${y}`, "#432914", 5);
+            for (let i = 0; i < 14; i++) s += L(`M${f(rnd() * 1900)} ${f(rnd() * 1060)} q 40 -6 80 0`, "#4E3119", 3);
+            s += P("M230 96 Q 600 80 960 92 T 1690 88 Q 1700 500 1686 990 Q 1300 1004 960 994 T 236 992 Q 222 560 230 96Z", "#EAD7A8", 6);
+            s += C(420, 220, 60, "#DCC48F", 0) + C(1560, 860, 80, "#DCC48F", 0) + C(1500, 200, 36, "#DCC48F", 0);
+            // lake
+            s += P("M560 280 C 700 200, 1020 210, 1180 260 C 1340 310, 1390 440, 1340 560 C 1300 680, 1180 760, 980 770 C 800 780, 640 740, 580 640 C 520 540, 470 360, 560 280Z", "#7FB8B0", 5);
+            for (let i = 0; i < 22; i++) {
+              const a = rnd() * 6.28, r = 120 + rnd() * 240;
+              const x = 930 + Math.cos(a) * r * 1.4, y = 500 + Math.sin(a) * r * 0.7;
+              s += `<path d="M${f(x)} ${f(y)} q 8 -10 16 0 q 8 10 16 0" fill="none" stroke="#5C9C93" stroke-width="4" stroke-linecap="round"/>`;
+            }
+            // island + temple glyph
+            s += C(ISLAND[0], ISLAND[1], 52, "#E3C98E", 5) + P(`M${ISLAND[0] - 30} ${ISLAND[1] + 22} L ${ISLAND[0] - 18} ${ISLAND[1] - 18} L ${ISLAND[0] + 18} ${ISLAND[1] - 18} L ${ISLAND[0] + 30} ${ISLAND[1] + 22}Z`, "#C8553D", 4);
+            s += R(ISLAND[0] - 16, ISLAND[1] - 36, 12, 18, CREAM, 3) + R(ISLAND[0] + 4, ISLAND[1] - 36, 12, 18, CREAM, 3);
+            s += T(ISLAND[0], ISLAND[1] - 70, "Tenochtitlan", 30, "#4a2e18");
+            // towns
+            TOWNS.forEach((t) => {
+              s += G(R(-26, -16, 52, 34, "#F4EBD3", 4) + P("M-32 -14 L 0 -40 L 32 -14Z", "#C8553D", 4) + R(-8, 0, 16, 18, "#5a3a22", 3), `translate(${t.x} ${t.y})`);
+              s += T(t.x, t.y + 54, t.n, 28, "#4a2e18");
+            });
+            // arrows
+            TOWNS.forEach((t, i) => {
+              const dx = ISLAND[0] - t.x, dy = ISLAND[1] - t.y, len = Math.hypot(dx, dy);
+              const ux = dx / len, uy = dy / len;
+              const sx = t.x + ux * 66, sy = t.y + uy * 66;
+              const Lg = len - 66 - 78;
+              const ang = (Math.atan2(dy, dx) * 180) / Math.PI;
+              t.mid = [sx + ux * Lg * 0.5, sy + uy * Lg * 0.5];
+              t.s = [sx, sy]; t.e = [sx + ux * Lg, sy + uy * Lg];
+              const d = arrowD(Lg);
+              s += `<g transform="translate(${f(sx)} ${f(sy)}) rotate(${f(ang)})"><g class="s4-flip" id="s08-s4-ar${i}">` +
+                `<g class="s4-gold">${P(d, GOLD, 5)}${L(`M10 0 L ${f(Lg - 60)} 0`, "#C99A18", 3, 'stroke-dasharray="4 14"')}</g>` +
+                `<g class="s4-red" opacity="0">${P(d, RED, 5)}${L(`M10 -4 L 30 4 M40 -4 L 60 4`, "#8E2A1E", 4)}</g>` +
+                `</g></g>`;
+            });
+            // canoes riding the Texcoco arrow
+            let cn = "";
+            for (let i = 0; i < 5; i++) cn += `<g class="s4-canoe" opacity="0">${P("M-22 0 Q 0 12 22 0 Q 0 4 -22 0Z", "#8C5A2E", 3)}${C(-6, -4, 3.5, I, 0)}${C(6, -4, 3.5, I, 0)}</g>`;
+            s += `<g id="s08-s4-canoes">${cn}</g>`;
+            // narrator's hand (fingertip at 0,0)
+            s += `<g id="s08-s4-hand"><g transform="rotate(-24)">` +
+              R(-15, -6, 30, 150, SKIN_L, 5, 15) + R(-2, -6, 13, 150, SKIN_L2, 0, 6) + R(-15, -6, 30, 150, "none", 5, 15) +
+              L("M-12 90 L 12 90", "#B98060", 3) +
+              P("M-64 120 Q -70 100 -40 104 L 52 104 Q 84 110 82 160 L 80 300 Q 40 330 -40 320 Q -84 300 -80 240 Z", SKIN_L) +
+              P("M30 108 Q 80 112 80 160 L 78 300 Q 60 318 30 322Z", SKIN_L2, 0) +
+              P("M-64 120 Q -70 100 -40 104 L 52 104 Q 84 110 82 160 L 80 300 Q 40 330 -40 320 Q -84 300 -80 240 Z", "none") +
+              L("M-40 130 Q -50 160 -40 180 M-4 128 Q -14 160 -4 182 M34 130 Q 26 160 36 184", "#B98060", 4) +
+              P("M-76 210 Q -120 170 -110 140 Q -96 124 -70 160 Z", SKIN_L, 5) +
+              R(-90, 300, 186, 240, GREEN, 5, 10) + R(-90, 300, 186, 36, "#0A6544", 5, 6) +
+              `</g></g>`;
+            $("#s08-s4 svg").innerHTML = s;
+          }
+
+          // ================= SCENE 5 — lake closing in =================
+          function buildS5() {
+            const rnd = rngOf(60);
+            const CX = 960, CY = 600;
+            let s = R(0, 0, 1920, 440, "#D8CFB8", 0) + R(0, 0, 1920, 170, "#CFC6AE", 0);
+            s += C(1380, 200, 64, "#EDE4CC", 4);
+            s += P("M-10 440 L 200 330 L 380 400 L 560 300 L 760 410 L 1000 330 L 1240 420 L 1460 310 L 1700 400 L 1930 340 L 1930 450 L -10 450Z", "#A9AE9E", 4);
+            s += R(-10, 436, 1940, 660, "#5E9C93", 5) + R(-10, 440, 1940, 60, "#79AFA5", 0);
+            s += R(0, 300, 1920, 160, "#E9E2CF", 0, 0, 'opacity="0.35"');
+            // causeways
+            s += IL(`M${CX - 40} ${CY - 40} L 700 440`, "#C9AE78", 12) + IL(`M${CX} ${CY + 50} L 980 1090`, "#C9AE78", 16) + IL(`M${CX - 240} ${CY} L -10 640`, "#C9AE78", 14);
+            // island city
+            s += E(CX, CY, 270, 74, "#D9BE86", 5);
+            for (let i = 0; i < 26; i++) {
+              const x = CX - 230 + rnd() * 460, y = CY - 30 + rnd() * 50;
+              s += R(x, y - 18, 30 + rnd() * 20, 20, rnd() > 0.5 ? "#F1E2BC" : "#E3CFA0", 3);
+            }
+            s += P(`M${CX - 80} ${CY - 6} L ${CX - 50} ${CY - 110} L ${CX + 50} ${CY - 110} L ${CX + 80} ${CY - 6}Z`, "#C8553D", 5);
+            s += P(`M${CX + 6} ${CY - 108} L ${CX + 50} ${CY - 110} L ${CX + 80} ${CY - 6} L ${CX + 6} ${CY - 6}Z`, "#A9442F", 0);
+            s += P(`M${CX - 80} ${CY - 6} L ${CX - 50} ${CY - 110} L ${CX + 50} ${CY - 110} L ${CX + 80} ${CY - 6}Z`, "none", 5);
+            s += R(CX - 44, CY - 148, 34, 38, "#4F8FB0", 4) + R(CX + 10, CY - 148, 34, 38, "#C8402F", 4);
+            // canoe rings
+            const canoe = (x, y, sc) => G(P("M-24 0 Q 0 13 24 0 Q 0 5 -24 0Z", "#8C5A2E", 3) + C(-8, -4, 4, I, 0) + C(4, -4, 4, I, 0) + C(14, -3, 3.5, I, 0), `translate(${f(x)} ${f(y)}) scale(${f(sc * 100) / 100})`);
+            for (let r = 0; r < 6; r++) {
+              const rx = 360 + r * 120, ry = rx * 0.3;
+              const n = 28 + r * 9;
+              let ring = "";
+              const list = [];
+              for (let k = 0; k < n; k++) {
+                const a = (k / n) * 6.283 + rnd() * 0.12;
+                const x = CX + Math.cos(a) * rx * (0.95 + rnd() * 0.1), y = CY + Math.sin(a) * ry * (0.95 + rnd() * 0.1);
+                if (y < 452) continue;
+                list.push([x, y]);
+              }
+              list.sort((p, q) => p[1] - q[1]).forEach(([x, y]) => (ring += canoe(x, y, 0.55 + ((y - 440) / 640) * 1.0)));
+              s += `<g class="s5-ring">${ring}</g>`;
+            }
+            // brigantines
+            const brig = (x, y, sc, flip) => G(
+              P("M-80 -10 L 80 -10 L 64 18 L -66 18Z", "#9A5B2E", 4) + IL("M0 -10 L 0 -120", "#7a4a24", 4) +
+              P("M-40 -112 L 40 -112 L 34 -40 L -34 -40Z", "#F1E6CB", 4) + P("M0 -112 L 40 -112 L 34 -40 L 0 -40Z", "#D9CBA9", 0) +
+              L("M-50 4 L -66 34 M-20 4 L -34 34 M10 4 L -4 34 M40 4 L 26 34", I, 4) + R(-96, -14, 22, 9, "#4a4a52", 3, 3),
+              `translate(${x} ${y}) scale(${flip ? -sc : sc} ${sc})`, 'class="s5-brig"');
+            s += brig(560, 760, 0.95, false) + brig(1420, 740, 0.95, true) + brig(1300, 520, 0.6, true) + brig(640, 515, 0.6, false);
+            for (let i = 0; i < 4; i++) s += `<circle class="s5-puff" cx="${[470, 1510, 1356, 586][i]}" cy="${[748, 728, 512, 507][i]}" r="${i < 2 ? 22 : 14}" fill="#EDE7D8" stroke="${I}" stroke-width="3" opacity="0"/>`;
+            s += R(0, 0, 1920, 1080, "#E9E2CF", 0, 0, 'opacity="0.12"');
+            $("#s08-s5 svg").innerHTML = s;
+          }
+
+          // ================= SCENE 6 — inside the siege =================
+          function buildS6() {
+            const rnd = rngOf(61);
+            let s = R(0, 0, 1920, 220, "#3B2A4F", 0) + R(0, 220, 1920, 140, "#6E3E5A", 0) + R(0, 360, 1920, 110, "#B45A50", 0) + R(0, 470, 1920, 120, "#E07A4A", 0);
+            s += C(1180, 560, 80, "#F2B05E", 4);
+            s += R(-10, 520, 1940, 90, "#7D6A80", 4);
+            s += `<g opacity="0.55">${L("M-10 560 L 700 548", "#B8A3A8", 8)}${L("M1300 552 L 1930 566", "#B8A3A8", 8)}</g>`;
+            // burned houses
+            const house = (x, w, h, burn) => {
+              let g = R(x, 640 - h, w, h, "#4A3540", 5) + R(x + w * 0.55, 640 - h, w * 0.45, h, "#3B2A33", 0) + R(x, 640 - h, w, h, "none", 5);
+              g += R(x + w * 0.2, 640 - h * 0.6, w * 0.22, h * 0.3, I, 3);
+              if (burn) g += P(`M${x} ${640 - h} L ${x + w * 0.3} ${640 - h - 18} L ${x + w * 0.5} ${640 - h} Z`, "#2A1E24", 3) + C(x + w * 0.7, 640 - h + 10, 7, "#E07A4A", 3);
+              return g;
+            };
+            [[60, 220, 190, 1], [300, 180, 150, 0], [500, 240, 210, 1], [1360, 220, 170, 1], [1600, 260, 220, 0], [1290, 90, 120, 0]].forEach((h) => (s += house(...h)));
+            for (let c = 0; c < 3; c++) {
+              const bx = [170, 620, 1480][c];
+              for (let i = 0; i < 5; i++) s += `<circle class="s6-smoke s6-smoke${c}" cx="${bx + (i % 2) * 18}" cy="${430}" r="${30 + i * 6}" fill="#6E5C68" stroke="${I}" stroke-width="3" opacity="0"/>`;
+            }
+            // stone wall with dry aqueduct spout
+            s += R(-10, 630, 1940, 160, "#9A8270", 5);
+            for (let y = 630; y < 790; y += 40) for (let x = ((y / 40) % 2) * 60 - 10; x < 1930; x += 120) s += R(x, y, 120, 40, "none", 3);
+            s += R(-10, 630, 1940, 18, "#B39A82", 4);
+            s += R(1600, 680, 120, 40, "#8A7262", 5) + P("M1600 720 L 1600 790", "none", 0) + L("M1612 720 Q 1610 750 1616 780", "#7A6252", 6);
+            // walkway + dry cracked channel
+            s += R(-10, 780, 1940, 26, "#B39A82", 5);
+            s += R(-10, 806, 1940, 120, "#6E5A49", 5) + R(-10, 830, 1940, 70, "#8C735C", 0);
+            for (let i = 0; i < 9; i++) {
+              const x = 40 + i * 215 + rnd() * 60;
+              s += L(`M${f(x)} 836 l 18 14 l -12 12 l 22 14 l -8 14 l 16 6`, I, 4);
+            }
+            s += R(-10, 926, 1940, 170, "#A88E76", 5);
+            // mother
+            let m = "";
+            m += E(-60, 2, 30, 10, SKIN, 4) + E(40, 2, 30, 10, SKIN, 4);
+            m += P("M-92 0 Q -112 -90 -62 -150 Q -20 -190 30 -172 Q 82 -142 92 -60 Q 96 -20 80 0 Z", "#6F7FA0", 0);
+            m += P("M10 -176 Q 82 -142 92 -60 Q 96 -20 80 0 L 10 0Z", "#5A6987", 0);
+            m += P("M-92 0 Q -112 -90 -62 -150 Q -20 -190 30 -172 Q 82 -142 92 -60 Q 96 -20 80 0 Z", "none", 5);
+            m += L("M-40 -40 L 60 -40", "#4E5C7A", 4);
+            m += IL("M40 -140 Q 92 -150 126 -128", SKIN, 12);
+            m += P("M-46 -150 Q -66 -232 0 -262 Q 54 -266 64 -212 Q 68 -172 44 -150 Z", "#B9895A", 0) + P("M20 -262 Q 58 -258 64 -212 Q 68 -172 44 -150 L 20 -150Z", "#9C7046", 0);
+            m += P("M-46 -150 Q -66 -232 0 -262 Q 54 -266 64 -212 Q 68 -172 44 -150 Z", "none", 5);
+            m += E(28, -206, 23, 30, SKIN, 4) + P("M28 -236 A23 30 0 0 1 28 -176 Z", SKIN2, 0) + E(28, -206, 23, 30, "none", 4);
+            m += P("M8 -228 Q 26 -244 50 -226 Q 30 -232 8 -222Z", I, 3);
+            m += L("M18 -212 Q 24 -209 30 -212", I, 3.5) + L("M16 -220 L 28 -222", I, 3) + L("M38 -200 Q 44 -192 40 -184", "#6E3A1E", 3) + L("M22 -188 L 32 -188", I, 3.5);
+            m += C(128, -128, 11, SKIN, 4);
+            m += IL("M118 -116 L 220 -214", "#7a4a24", 4);
+            m += G(P("M-30 0 Q -10 -12 22 -6 Q 36 -2 30 6 Q 10 12 -30 0Z", "#8C5A2E", 3) + L("M-30 0 Q -50 -4 -62 8", "#8C5A2E", 5) + L("M-30 0 Q -50 -4 -62 8", I, 1.5) + L("M-10 -6 L -16 -18 M8 -6 L 12 -18 M-10 6 L -16 16 M8 6 L 12 16", I, 3.5) + C(24, -2, 2.5, I, 0), "translate(212 -206) rotate(-42)");
+            s += `<g transform="translate(760 782)"><g id="s08-s6-mother">${m}</g></g>`;
+            // salt grass bundle
+            let gr = "";
+            for (let k = -6; k <= 6; k++) gr += L(`M0 0 Q ${k * 4} -50 ${k * 13} ${-96 + Math.abs(k) * 5}`, I, 6) + L(`M0 0 Q ${k * 4} -50 ${k * 13} ${-96 + Math.abs(k) * 5}`, "#DCD6A8", 3);
+            s += `<g transform="translate(1090 782)"><g id="s08-s6-grassG">${gr}${R(-16, -40, 32, 14, "#8C6A3A", 3, 3)}</g></g>`;
+            // clay bowl
+            s += `<g id="s08-s6-bowl" transform="translate(1310 782)">${P("M-74 -44 Q -70 8 0 10 Q 70 8 74 -44Z", "#C0643A")}${P("M0 -44 L 74 -44 Q 70 8 0 10Z", "#9E4E2C", 0)}${P("M-74 -44 Q -70 8 0 10 Q 70 8 74 -44Z", "none")}${E(0, -44, 74, 16, "#C0643A", 5)}${E(0, -44, 60, 11, "#6B6B3E", 3)}${C(-18, -46, 3, "#8C8A5A", 0)}${C(14, -42, 2.5, "#8C8A5A", 0)}</g>`;
+            s += R(0, 0, 1920, 1080, "#3B2A4F", 0, 0, 'opacity="0.10"');
+            $("#s08-s6 svg").innerHTML = s;
+          }
+
+          // ================= SCENE 7 — the capture =================
+          function buildS7() {
+            const rnd = rngOf(62);
+            let s = R(0, 0, 1920, 300, "#AEB4B6", 0) + R(0, 300, 1920, 220, "#C8CCC8", 0);
+            s += `<g class="s7-cloud">${cloud(360, 160, 1.4, "#BFC4C4")}${cloud(1100, 110, 1.2, "#BFC4C4")}${cloud(1700, 200, 1.3, "#BFC4C4")}</g>`;
+            // smoky skyline
+            let sky = "";
+            for (let x = 120; x < 1840; x += 70 + rnd() * 40) sky += R(x, 500 - 20 - rnd() * 40, 50 + rnd() * 40, 60, "#7F8C93", 4);
+            sky += P("M820 506 L 850 400 L 970 400 L 1000 506Z", "#6E7B83", 5) + R(856, 366, 40, 36, "#6E7B83", 4) + R(924, 366, 40, 36, "#6E7B83", 4);
+            s += `<g id="s08-s7-city">${sky}</g>`;
+            for (let c = 0; c < 4; c++) {
+              const bx = [300, 760, 1080, 1520][c];
+              for (let i = 0; i < 4; i++) s += `<circle class="s7-smoke" cx="${bx + (i % 2) * 16}" cy="440" r="${26 + i * 7}" fill="#8D9190" stroke="${I}" stroke-width="3" opacity="0"/>`;
+            }
+            s += R(-10, 500, 1940, 600, "#8FA3A0", 5) + R(-10, 504, 1940, 40, "#A3B4B0", 0) + R(-10, 860, 1940, 240, "#7E9390", 0);
+            for (let i = 0; i < 34; i++) {
+              const x = rnd() * 1880, y = 560 + rnd() * 480;
+              s += `<path class="s7-wave" d="M${f(x)} ${f(y)} q 16 -8 32 0 q 16 8 32 0" fill="none" stroke="#E9EEEC" stroke-width="4" stroke-linecap="round"/>`;
+            }
+            // brigantine (bow left)
+            let b = "";
+            b += E(0, 52, 300, 24, "#A3B4B0", 0, 'class="s7-wake"');
+            for (let i = 0; i < 7; i++) b += `<g class="s7-oar" transform="translate(${-170 + i * 58} -6)">${IL("M0 0 L -60 112", "#C98B4A", 5)}</g>`;
+            b += R(-8, -390, 16, 380, "#7a4a24", 5) + R(-120, -360, 240, 13, "#7a4a24", 4);
+            b += P("M-110 -347 Q 0 -330 110 -347 L 100 -170 Q 0 -150 -100 -170Z", "#F1E6CB", 0) + P("M0 -340 Q 60 -338 110 -347 L 100 -170 Q 50 -160 0 -158Z", "#D9CBA9", 0) + P("M-110 -347 Q 0 -330 110 -347 L 100 -170 Q 0 -150 -100 -170Z", "none", 5);
+            b += P("M8 -390 L 56 -378 L 8 -366Z", RED, 4, 'id="s08-s7-flag"');
+            [-160, -70, 50, 140].forEach((x) => (b += C(x, -46, 13, SKIN_L, 4) + P(`M${x - 18} -50 Q ${x} -48 ${x + 18} -50 Q ${x + 10} -70 ${x} -70 Q ${x - 10} -70 ${x - 18} -50Z`, "#C9CDD4", 3.5)));
+            b += R(170, -86, 100, 66, "#9A5B2E", 5) + R(180, -76, 26, 20, I, 0);
+            b += P("M-290 -54 Q -262 20 -200 50 L 230 50 Q 262 20 272 -24 L -230 -24 Q -260 -30 -290 -54Z", "#9A5B2E", 0);
+            b += P("M-250 20 Q -230 40 -200 50 L 230 50 Q 250 34 260 14Z", "#7A4320", 0);
+            b += P("M-290 -54 Q -262 20 -200 50 L 230 50 Q 262 20 272 -24 L -230 -24 Q -260 -30 -290 -54Z", "none", 5);
+            b += L("M-244 -14 L 262 -14", GOLD, 6) + R(-312, -44, 30, 12, "#4a4a52", 3, 4);
+            s += `<g id="s08-s7-brig"><g transform="translate(1500 690) scale(0.92)">${b}</g></g>`;
+            // canoe with Cuauhtémoc
+            let c = "";
+            c += E(0, 46, 230, 18, "#A3B4B0", 0, 'class="s7-wake"');
+            const paddler = (x, flipP) => {
+              let g = `<g class="s7-paddle" transform="translate(${x + (flipP ? 26 : -26)} -60)">${IL("M0 0 L -30 104", "#C98B4A", 5)}${P("M-30 104 L -44 140 L -22 142Z", "#C98B4A", 3)}</g>`;
+              g += P(`M${x - 24} 4 Q ${x - 28} -50 ${x - 14} -74 Q ${x} -82 ${x + 14} -74 Q ${x + 28} -50 ${x + 24} 4Z`, "#E8DCC0", 4);
+              g += C(x, -94, 17, SKIN, 4) + P(`M${x - 17} -98 Q ${x} -118 ${x + 17} -98 L ${x + 14} -104 L ${x - 14} -104Z`, I, 2.5) + C(x - 5, -96, 2.5, I, 0) + C(x + 5, -96, 2.5, I, 0);
+              return g;
+            };
+            c += paddler(-130, false) + paddler(140, true);
+            // Cuauhtémoc, upright in a feathered cloak
+            let q = "";
+            q += P("M-46 6 Q -54 -70 -32 -112 Q 0 -126 32 -112 Q 54 -70 46 6Z", GREEN);
+            for (let ry = -98; ry <= -6; ry += 22) for (let rx = -38; rx <= 38; rx += 15) q += P(`M${rx - 7} ${ry} Q ${rx} ${ry + 13} ${rx + 7} ${ry}`, GOLD, 2.5);
+            q += C(0, -142, 24, SKIN) + P("M4 -166 A24 24 0 0 1 4 -118Z", SKIN2, 0) + C(0, -142, 24, "none");
+            q += P("M-24 -146 Q -26 -170 0 -170 Q 26 -170 24 -146 L 20 -156 L -20 -156Z", I, 3);
+            q += R(-25, -162, 50, 9, GOLD, 3, 3);
+            [-14, 0, 14].forEach((a, k) => (q += E(0, -26, 7, 26, k === 1 ? GOLD : GREEN, 3, `transform="translate(0 -164) rotate(${a})"`)));
+            q += C(-8, -145, 3.2, I, 0) + C(8, -145, 3.2, I, 0) + L("M-6 -129 L 6 -129", I, 3.5) + C(-24, -140, 5, GOLD, 3) + C(24, -140, 5, GOLD, 3);
+            c += `<g id="s08-s7-cuau">${q}</g>`;
+            c += P("M-220 -6 Q -206 40 -140 46 L 150 46 Q 214 40 226 -10 Q 150 4 0 4 Q -150 4 -220 -6Z", "#8C5A2E", 0) + P("M-200 26 Q -170 46 -140 46 L 150 46 Q 190 44 214 22Z", "#6F4522", 0) + P("M-220 -6 Q -206 40 -140 46 L 150 46 Q 214 40 226 -10 Q 150 4 0 4 Q -150 4 -220 -6Z", "none", 5);
+            s += `<g id="s08-s7-canoe"><g transform="translate(700 780)">${c}</g></g>`;
+            s += R(0, 0, 1920, 1080, "#DDE1DE", 0, 0, 'opacity="0.10"');
+            $("#s08-s7 svg").innerHTML = s;
+          }
+
+          // ================= SCENE 8 — the lament =================
+          function buildS8() {
+            const rnd = rngOf(63);
+            let s = R(0, 0, 1920, 1080, "#3A2416", 0);
+            for (let y = 0; y < 1080; y += 150) s += L(`M0 ${y} L 1920 ${y}`, "#2C1A10", 6);
+            for (let i = 0; i < 16; i++) s += L(`M${f(rnd() * 1900)} ${f(rnd() * 1060)} q 60 -8 120 0`, "#47301E", 3);
+            // candle glow
+            s += `<g id="s08-s8-glow">${C(1660, 560, 520, "#F7C35F", 0, 'opacity="0.06"')}${C(1660, 560, 360, "#F7C35F", 0, 'opacity="0.08"')}${C(1660, 560, 220, "#F7C35F", 0, 'opacity="0.10"')}</g>`;
+            s += `<defs><filter id="s08-ink-blur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="3.2"/></filter></defs>`;
+            // manuscript page
+            let pg = P("M0 0 L 880 10 Q 892 400 884 880 L 6 872 Q -8 420 0 0Z", "#E6D3A6", 6);
+            pg += P("M660 8 L 880 10 Q 892 400 884 880 L 660 878Z", "#D8C18F", 0) + P("M0 0 L 880 10 Q 892 400 884 880 L 6 872 Q -8 420 0 0Z", "none", 6);
+            for (let i = 0; i < 9; i++) pg += C(40 + rnd() * 800, 40 + rnd() * 800, 8 + rnd() * 26, "#CDB27C", 0, 'opacity="0.6"');
+            let ink = "";
+            for (let y = 70; y < 830; y += 40) {
+              let x = 60 + rnd() * 20;
+              while (x < 800) {
+                const w = 26 + rnd() * 90;
+                if (x + w > 820) break;
+                ink += `<path d="M${f(x)} ${f(y)} q ${f(w / 2)} ${f(rnd() * 6 - 3)} ${f(w)} 0" fill="none" stroke="#6E4524" stroke-width="7" stroke-linecap="round"/>`;
+                x += w + 16 + rnd() * 10;
+              }
+            }
+            pg += `<g filter="url(#s08-ink-blur)" opacity="0.55">${ink}</g>`;
+            s += G(pg, "translate(130 120) rotate(-3)");
+            // twigs
+            const twig = (x, y, a, l) => G(IL(`M0 0 L ${l} 0`, "#8A6440", 7) + IL(`M${l * 0.4} 0 L ${l * 0.55} -26`, "#8A6440", 4) + IL(`M${l * 0.7} 0 L ${l * 0.82} 20`, "#8A6440", 4), `translate(${x} ${y}) rotate(${a})`);
+            s += twig(1090, 820, -8, 300) + twig(1120, 860, 4, 260) + twig(1160, 790, -16, 220);
+            // salt grass tuft
+            let gr = "";
+            for (let k = -7; k <= 7; k++) gr += L(`M0 0 Q ${k * 5} -40 ${k * 16} ${-110 + Math.abs(k) * 6}`, I, 6) + L(`M0 0 Q ${k * 5} -40 ${k * 16} ${-110 + Math.abs(k) * 6}`, "#DCD6A8", 3);
+            s += `<g id="s08-s8-grass" transform="translate(1450 870) rotate(-70)">${gr}${R(-16, -18, 32, 14, "#8C6A3A", 3, 3)}</g>`;
+            // candle
+            s += E(1660, 880, 110, 24, "#6E5038", 5) + R(1610, 640, 100, 240, "#F1E6CB", 0) + R(1662, 640, 48, 240, "#D9CBA9", 0) + R(1610, 640, 100, 240, "none", 5, 6);
+            s += E(1660, 640, 50, 12, "#F7EED8", 4) + P("M1620 646 Q 1616 680 1626 700 Q 1634 670 1640 650Z", "#F7EED8", 3) + L("M1660 640 L 1660 618", I, 4);
+            s += `<g id="s08-s8-flame">${P("M1660 520 Q 1700 580 1680 610 Q 1660 630 1640 610 Q 1622 580 1660 520Z", "#F09A2E", 4)}${P("M1660 562 Q 1676 594 1668 606 Q 1660 614 1652 606 Q 1646 590 1660 562Z", "#FFE9A6", 0)}</g>`;
+            // vignette
+            s += R(0, 0, 1920, 1080, "#120A06", 0, 0, 'opacity="0.18"');
+            $("#s08-s8 svg").innerHTML = s;
+          }
+
+          buildS1(); buildS2b(); buildS3(); buildS4(); buildS5(); buildS6(); buildS7(); buildS8();
+
+          // ================= TIMELINE =================
+          const tl = gsap.timeline({ paused: true });
+          const END = 69.62;
+          const sc = (id) => $("#s08-" + id);
+          const zm = (id) => $("#s08-" + id + " .s08-zoom");
+          const cm = (id) => $("#s08-" + id + " .s08-cam");
+
+          function wave(t, from, to, start, end, period, ease = "sine.inOut") {
+            const half = period / 2;
+            const n = Math.max(1, Math.floor((end - start) / half));
+            tl.fromTo(t, from, Object.assign({}, to, { duration: half, ease, yoyo: true, repeat: n - 1 }), start);
+          }
+          function rise(els, start, end, period, dy, maxOp) {
+            els.forEach((el, i) => {
+              const off = (i / els.length) * period;
+              const n = Math.max(0, Math.floor((end - start - off) / period) - 1);
+              tl.fromTo(el, { y: 0, scale: 0.6, opacity: 0, transformOrigin: "50% 50%" },
+                { keyframes: [{ y: -dy * 0.3, scale: 0.9, opacity: maxOp, duration: period * 0.3, ease: "sine.out" }, { y: -dy, scale: 1.5, opacity: 0, duration: period * 0.7, ease: "sine.in" }], repeat: n }, start + off);
+            });
+          }
+          const fadeIn = (el, at, d = 0.6, extra = {}) => tl.fromTo(el, Object.assign({ opacity: 0, y: 16 }, extra.from || {}), { opacity: 1, y: 0, duration: d, ease: "power2.out" }, at);
+
+          const WIN = { s1: [0, 9.74], s2a: [9.04, 14.8], s2b: [14.0, 19.5], s3: [18.8, 26.44], s4: [25.64, 37.72], s5: [36.92, 42.42], s6: [41.62, 51.82], s7: [51.02, 61.62], s8: [60.82, END] };
+          Object.keys(WIN).forEach((k) => {
+            tl.set(sc(k), { opacity: k === "s1" ? 1 : 0 }, 0);
+            tl.fromTo(cm(k), { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.06, duration: WIN[k][1] - WIN[k][0], ease: "none" }, WIN[k][0]);
+          });
+
+          // ---- beat 56 (0 – 9.34) ----
+          wave($$("#s08-s1 .s1-cloud"), { x: 0 }, { x: 40 }, 0, 9.8, 9.8);
+          wave($$("#s08-s1 .s1-wave"), { x: 0 }, { x: 14 }, 0, 9.8, 3.2);
+          wave($("#s08-s1-carry"), { y: 0 }, { y: -10 }, 0, 9.8, 2.4);
+          wave($("#s08-s1-fire"), { scaleY: 1, transformOrigin: "50% 100%" }, { scaleY: 1.12 }, 0, 9.8, 0.9);
+          wave($$("#s08-s1 .s1-flag"), { skewY: 0, transformOrigin: "0% 50%" }, { skewY: -8 }, 0, 9.8, 1.6);
+          rise($$("#s08-s1 .s1-smoke"), 0, 9.8, 3.4, 220, 0.8);
+          tl.fromTo($("#s08-s1-spot"), { opacity: 0 }, { opacity: 0.75, duration: 0.9, ease: "sine.inOut" }, 6.2);
+          fadeIn($("#s08-s1-tag"), 6.5);
+          wave($("#s08-s1-loyal"), { x: 0 }, { x: -6 }, 6.2, 9.8, 3.4);
+
+          // ---- T1 dissolve → archive print (9.04) ----
+          tl.fromTo(sc("s2a"), { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "sine.inOut" }, 9.04);
+          tl.set(sc("s1"), { opacity: 0 }, 9.8);
+
+          // ---- beat 57a (9.34 – ~14.3) ----
+          tl.fromTo($("#s08-print"), { y: 10 }, { y: -6, duration: 5.4, ease: "sine.inOut" }, 9.04);
+          tl.fromTo($("#s08-s2a-card"), { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.7, ease: "power2.out" }, 9.9);
+          const c13 = { v: 0 };
+          const n13 = $("#s08-count13");
+          tl.fromTo(c13, { v: 0 }, { v: 13, duration: 1.4, ease: "power2.out", onUpdate: () => (n13.textContent = Math.round(c13.v)) }, 10.4);
+          tl.fromTo($("#s08-ring"), { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power2.out" }, 11.6);
+
+          // ---- T2 depth zoom → mountain pass (14.0) ----
+          tl.to(zm("s2a"), { scale: 1.3, duration: 0.8, ease: "power2.inOut", transformOrigin: "50% 50%" }, 14.0);
+          tl.to(sc("s2a"), { opacity: 0, duration: 0.8, ease: "power2.inOut" }, 14.0);
+          tl.fromTo(zm("s2b"), { scale: 1.14, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.8, ease: "power2.inOut" }, 14.0);
+          tl.fromTo(sc("s2b"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.inOut" }, 14.0);
+
+          // ---- beat 57b (14 – 19.1) ----
+          const s2p = { p: 0 };
+          placeS2(0);
+          tl.fromTo(s2p, { p: 0 }, { p: 1, duration: 5.5, ease: "none", onUpdate: () => placeS2(s2p.p) }, 14.0);
+          wave($$("#s08-s2b .s2-cloud"), { x: 0 }, { x: -50 }, 14.0, 19.5, 5.5);
+          fadeIn($("#s08-s2b-card"), 14.6);
+          fadeIn($("#s08-s2b-chip"), 15.3);
+
+          // ---- T3 blur-through → canal (18.8) ----
+          tl.to(sc("s2b"), { filter: "blur(14px)", duration: 0.45, ease: "sine.in" }, 18.8);
+          tl.fromTo(sc("s3"), { opacity: 0, filter: "blur(14px)" }, { opacity: 1, filter: "blur(14px)", duration: 0.4, ease: "sine.inOut" }, 19.0);
+          tl.to(sc("s3"), { filter: "blur(0px)", duration: 0.45, ease: "sine.out" }, 19.25);
+          tl.set(sc("s2b"), { opacity: 0 }, 19.5);
+
+          // ---- beat 58 (19.1 – 25.94) ----
+          tl.fromTo(cm("s3"), { x: 0 }, { x: -50, duration: 7.6, ease: "none" }, 18.8);
+          tl.fromTo($("#s08-s3-water"), { attr: { width: 620 } }, { attr: { width: 1060 }, duration: 7.4, ease: "none" }, 18.8);
+          tl.fromTo($("#s08-s3-front"), { x: 950 }, { x: 1390, duration: 7.4, ease: "none" }, 18.8);
+          $$("#s08-s3 .s3-chainU").forEach((g, i) => wave(g, { y: 0 }, { y: -26 }, 18.8 + (i % 3) * 0.2, 26.4, 1.4));
+          $$("#s08-s3 .s3-chainD").forEach((g, i) => wave(g, { y: 0 }, { y: 26 }, 18.8 + (i % 3) * 0.2, 26.4, 1.4));
+          wave($$("#s08-s3 .s3-ship"), { x: 0 }, { x: 4 }, 18.8, 26.4, 2.6);
+          wave($$("#s08-s3 .s3-wave"), { x: 0 }, { x: 10 }, 18.8, 26.4, 3);
+          fadeIn($("#s08-s3-card"), 19.5);
+          const k8 = { v: 0, d: 0 };
+          const e8 = $("#s08-n8000"), e50 = $("#s08-n50");
+          tl.fromTo(k8, { v: 0, d: 0 }, {
+            v: 8000, d: 50, duration: 2.6, ease: "power2.out",
+            onUpdate: () => { e8.textContent = (Math.round(k8.v / 100) * 100).toLocaleString("en-US"); e50.textContent = Math.round(k8.d); },
+          }, 19.8);
+
+          // ---- T4 push → the map (25.64) ----
+          tl.fromTo(sc("s3"), { x: 0 }, { x: -1920, duration: 0.8, ease: "power2.inOut" }, 25.64);
+          tl.set(sc("s4"), { opacity: 1 }, 25.64);
+          tl.fromTo(sc("s4"), { x: 1920 }, { x: 0, duration: 0.8, ease: "power2.inOut", immediateRender: false }, 25.64);
+          tl.set(sc("s3"), { opacity: 0 }, 26.5);
+
+          // ---- beat 59 (25.94 – 37.22) ----
+          fadeIn($("#s08-s4-cardA"), 26.3);
+          tl.set($("#s08-s4-cardB"), { opacity: 0 }, 0);
+          const hand = $("#s08-s4-hand");
+          const tx = TOWNS;
+          tl.fromTo(hand, { x: 1560, y: 1320 }, { x: tx[0].mid[0], y: tx[0].mid[1], duration: 1.0, ease: "power2.out" }, 26.8);
+          const flipAt = [28.0, 29.3, 30.6];
+          [0, 1, 2].forEach((i, k) => {
+            const t0 = flipAt[k];
+            if (k > 0) tl.to(hand, { x: tx[i].mid[0], y: tx[i].mid[1], duration: 0.8, ease: "power2.inOut" }, t0 - 0.85);
+            tl.to(hand, { scale: 0.94, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 1, transformOrigin: "50% 0%" }, t0 - 0.1);
+            const ar = $("#s08-s4-ar" + i);
+            tl.fromTo(ar, { scaleY: 1, transformOrigin: "50% 50%" }, { scaleY: 0, duration: 0.25, ease: "sine.in" }, t0);
+            tl.set(ar.querySelector(".s4-gold"), { opacity: 0 }, t0 + 0.25);
+            tl.set(ar.querySelector(".s4-red"), { opacity: 1 }, t0 + 0.25);
+            tl.to(ar, { scaleY: 1, duration: 0.3, ease: "sine.out" }, t0 + 0.25);
+          });
+          tl.to(hand, { x: 1640, y: 1380, duration: 1.0, ease: "power2.in" }, 31.3);
+          tl.to($("#s08-s4-cardA"), { opacity: 0, duration: 0.5, ease: "sine.inOut" }, 31.0);
+          tl.fromTo($("#s08-s4-cardB"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 31.2);
+          fadeIn($("#s08-s4-tagTrib"), 31.9);
+          fadeIn($("#s08-s4-tagAlly"), 33.0);
+          // Texcoco sends canoes
+          $$("#s08-s4 .s4-canoe").forEach((cn, i) => {
+            const [sx, sy] = tx[0].s, [ex, ey] = tx[0].e;
+            const t0 = 34.4 + i * 0.35;
+            tl.fromTo(cn, { x: sx, y: sy - 34, opacity: 0 }, { x: sx + (ex - sx) * 0.25, y: sy + (ey - sy) * 0.25 - 34, opacity: 1, duration: 0.6, ease: "sine.out" }, t0);
+            tl.to(cn, { x: ex - (ex - sx) * 0.08, y: ey - 34, duration: 2.6 - i * 0.2, ease: "sine.inOut" }, t0 + 0.6);
+          });
+          wave($("#s08-s4-ar0"), { scale: 1 }, { scale: 1.08 }, 34.2, 37.7, 1.6);
+
+          // ---- T5 match-cut on the island (36.92) ----
+          tl.to(zm("s4"), { scale: 2.6, duration: 0.8, ease: "power2.inOut", transformOrigin: `${ISLAND[0]}px ${ISLAND[1]}px` }, 36.92);
+          tl.to(sc("s4"), { opacity: 0, duration: 0.5, ease: "sine.inOut" }, 37.2);
+          tl.fromTo(zm("s5"), { scale: 1.8, transformOrigin: "960px 600px" }, { scale: 1, duration: 0.9, ease: "power2.inOut" }, 36.92);
+          tl.fromTo(sc("s5"), { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.inOut" }, 37.0);
+
+          // ---- beat 60 (37.22 – 41.92) ----
+          $$("#s08-s5 .s5-ring").forEach((rg, i) => {
+            tl.fromTo(rg, { scale: 1.16 + i * 0.015, svgOrigin: "960 600" }, { scale: 1.0, duration: 5.5, ease: "sine.out" }, 36.92);
+          });
+          wave($$("#s08-s5 .s5-brig"), { y: 0 }, { y: -5 }, 36.92, 42.4, 1.8);
+          rise($$("#s08-s5 .s5-puff"), 37.6, 42.4, 2.4, 60, 0.85);
+          fadeIn($("#s08-s5-card"), 37.7);
+
+          // ---- T6 dissolve → inside the city (41.62) ----
+          tl.fromTo(sc("s6"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "sine.inOut" }, 41.62);
+          tl.set(sc("s5"), { opacity: 0 }, 42.45);
+
+          // ---- beat 61 (41.92 – 51.32) ----
+          [0, 1, 2].forEach((c) => rise($$("#s08-s6 .s6-smoke" + c), 41.62 + c * 0.6, 51.8, 4.2, 300, 0.85));
+          wave($("#s08-s6-mother"), { y: 0 }, { y: -3 }, 41.62, 51.8, 3.6);
+          fadeIn($("#s08-s6-card"), 42.3);
+          fadeIn($("#s08-s6-aq"), 45.2);
+          fadeIn($("#s08-s6-liz"), 47.4);
+          fadeIn($("#s08-s6-grass"), 48.3);
+          fadeIn($("#s08-s6-water"), 49.2);
+          wave($("#s08-s6-grassG"), { rotation: 0, transformOrigin: "50% 100%" }, { rotation: 2 }, 41.62, 51.8, 3);
+
+          // ---- T7 push → the capture (51.02) ----
+          tl.fromTo(sc("s6"), { x: 0 }, { x: -1920, duration: 0.8, ease: "power2.inOut" }, 51.02);
+          tl.set(sc("s7"), { opacity: 1 }, 51.02);
+          tl.fromTo(sc("s7"), { x: 1920 }, { x: 0, duration: 0.8, ease: "power2.inOut", immediateRender: false }, 51.02);
+          tl.set(sc("s6"), { opacity: 0 }, 51.9);
+
+          // ---- beat 62 (51.32 – 61.12) ----
+          tl.fromTo($("#s08-s7-brig"), { x: 0 }, { x: -330, duration: 10.2, ease: "sine.inOut" }, 51.02);
+          tl.fromTo($("#s08-s7-canoe"), { x: 0 }, { x: -40, duration: 10.4, ease: "sine.inOut" }, 51.02);
+          wave($$("#s08-s7 .s7-oar"), { rotation: -10, transformOrigin: "100% 0%" }, { rotation: 9 }, 51.02, 61.6, 1.6);
+          wave($$("#s08-s7 .s7-paddle"), { rotation: -8, transformOrigin: "100% 0%" }, { rotation: 8 }, 51.02, 61.6, 1.8);
+          wave($$("#s08-s7 .s7-wave"), { x: 0 }, { x: 16 }, 51.02, 61.6, 3);
+          wave($$("#s08-s7 .s7-cloud"), { x: 0 }, { x: 40 }, 51.02, 61.6, 10.6);
+          wave($("#s08-s7-flag"), { skewY: 0, transformOrigin: "0% 50%" }, { skewY: -10 }, 51.02, 61.6, 1.4);
+          rise($$("#s08-s7 .s7-smoke"), 51.02, 61.6, 3.8, 260, 0.75);
+          fadeIn($("#s08-s7-card"), 51.7);
+          fadeIn($("#s08-s7-tag"), 53.6);
+          tl.to($("#s08-s7-city"), { opacity: 0.55, duration: 1.4, ease: "sine.inOut" }, 59.3);
+
+          // ---- T8 blur-through → the lament (60.82) ----
+          tl.to(sc("s7"), { filter: "blur(14px)", duration: 0.45, ease: "sine.in" }, 60.82);
+          tl.fromTo(sc("s8"), { opacity: 0, filter: "blur(14px)" }, { opacity: 1, filter: "blur(14px)", duration: 0.4, ease: "sine.inOut" }, 61.0);
+          tl.to(sc("s8"), { filter: "blur(0px)", duration: 0.5, ease: "sine.out" }, 61.25);
+          tl.set(sc("s7"), { opacity: 0 }, 61.65);
+
+          // ---- beat 63 (61.12 – 68.82, tail to 69.62) ----
+          tl.fromTo(cm("s8"), { x: 0 }, { x: -30, duration: END - 60.82, ease: "none" }, 60.82);
+          const fr = rngOf(630);
+          for (let t = 60.82; t < END - 0.05; t += 0.35) {
+            const d = Math.min(0.35, END - t);
+            tl.to($("#s08-s8-flame"), { scaleY: 0.9 + fr() * 0.2, skewX: (fr() - 0.5) * 6, duration: d, ease: "sine.inOut", transformOrigin: "50% 100%" }, t);
+            tl.to($("#s08-s8-glow"), { opacity: 0.8 + fr() * 0.2, duration: d, ease: "sine.inOut" }, t);
+          }
+          wave($("#s08-s8-grass"), { rotation: -70, svgOrigin: "1450 870" }, { rotation: -68 }, 60.82, END, 3.2);
+          fadeIn($("#s08-s8-card"), 61.9, 0.8);
+
+          tl.to({}, { duration: 0.01 }, END - 0.01);
+          window.__timelines["seg-08"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

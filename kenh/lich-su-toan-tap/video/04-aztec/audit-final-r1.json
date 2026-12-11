@@ -1,0 +1,8 @@
+[
+  {
+    "old": "A crier walked the streets, shouting a shopping list.",
+    "new": "A crier shouted a shopping list.",
+    "reason": "Cold open 40 từ ≈ 16 s ở 150 từ/phút → câu hỏi sụp đổ kết thúc sau giây 15. Bớt 4 từ (37 từ ≈ 14,8 s) để câu hỏi xong trước giây 15; giữ nguyên hình ảnh người rao (Florentine Codex Book 12 ch.17).",
+    "severity": "light"
+  }
+]

@@ -1,0 +1,27 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python venvs
+.venv/
+venv/
+.stt/
+**/.stt/
+**/.venv/
+
+# python caches
+__pycache__/
+*.pyc
+*.pyo
+
+# node
+node_modules/
+
+# playwright / tool caches
+.playwright-mcp/
+
+# os / editor
+.DS_Store
+.idea/
+*.swp

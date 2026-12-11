@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block main %}
+<h2>📊 Đo ngách</h2>
+<p class="muted">Đo sơ bộ {{niches|length}} ngách ở thị trường <b>Mỹ</b> để chọn ngách nào đưa vào <b>① Tìm ngách</b>. Cập nhật: <b>{{updated or "chưa đo"}}</b>.</p>
+
+<div class="card small">
+  <b>Cách đo.</b> Mỗi ngách gõ 2 câu tìm kiếm (lọc <i>năm nay</i>, video 4-20 phút và &gt;20 phút) → lấy tối đa {{max_ch}} kênh → đo <b>trung vị view 20 video gần nhất</b> của từng kênh. Không dùng cookie, không đụng feed tài khoản theo dõi.<br>
+  <span class="pill g">P</span> qua <b>cửa 2</b> của guide: dưới 15K sub và trung vị ≥ 20K ·
+  <span class="pill b">Y</span> <b>kênh trẻ thắng</b>: ≤ 50 video, trung vị ≥ 50K, dưới 200K sub ·
+  <span class="pill r">D</span> <b>kênh nhỏ chết</b>: dưới 15K sub và trung vị &lt; 1K ·
+  <span class="pill y">↓</span> <b>đang tụt</b>: 5 video mới nhất chỉ còn &lt; 30% trung vị (không tính là bằng chứng) ·
+  <span class="pill">M</span> kênh tin tức/podcast &gt; 1.000 video (bỏ khỏi điểm).<br>
+  <b>Điểm</b> = 2 × (số đo: 3·P + 2·Y + cầu lớn − kênh nhỏ chết hàng loạt) + <i>đánh giá cảm tính</i> (hợp app · RPM · an toàn, mỗi mục 0-2).
+  ⚠️ Kết quả tìm kiếm nghiêng về kênh to — đây là <b>lọc ứng viên</b>, không thay cho Tìm ngách đầy đủ.
+  <form method="post" action="/scan/run" style="margin-top:10px">
+    {% if st.running %}<span class="pill y">⏳ đang đo {{st.done}}/{{st.total}} ngách…</span> <a href="/scan">tải lại</a>
+    {% else %}<button>🔄 Đo lại tất cả ({{catalog|length}} ngách, ~5-10 phút)</button>{% endif %}
+    {% if st.error %}<span class="pill r">lỗi lần đo trước: {{st.error}}</span>{% endif %}
+  </form>
+</div>
+
+{% if summary %}<div class="card" style="border-left:4px solid var(--acc)">{{summary|safe}}</div>{% endif %}
+
+{% if niches %}
+<h3>⭐ Điểm cao nhất (máy chấm)</h3>
+{% for n in top %}
+<div class="card">
+  <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline">
+    <h3 style="margin:0">{{loop.index}}. {{n.name}} <span class="pill {{ {'xanh':'g','vàng':'y','đỏ':'r'}[n.verdict] }}">{{n.verdict}}</span></h3>
+    <span class="small muted">điểm <b>{{n.score}}</b> · số đo {{n.measured}} · cảm tính {{n.judged}}/6</span>
+  </div>
+  <p class="small">{{n.note}}</p>
+  <p class="small muted">P {{n.pass}} · Y {{n.young}} · kênh nhỏ chết {{n.dead}}/{{n.small}} · trung vị cao nhất {{n.top_median|k}}</p>
+  {% set chs = notable(n) %}
+  {% include "_scan_channels.html" %}
+</div>
+{% endfor %}
+
+<h3>Tất cả ngách</h3>
+<div class="card" style="overflow:auto">
+<table>
+  <tr><th>#</th><th>Ngách</th><th></th><th>Điểm</th><th title="qua cửa 2">P</th><th title="kênh trẻ thắng">Y</th><th>Kênh nhỏ chết</th><th>Trung vị cao nhất</th><th title="cảm tính">App · RPM · An toàn</th><th></th></tr>
+  {% for n in niches %}
+  <tr><td>{{loop.index}}</td><td><a href="#{{n.id}}">{{n.name}}</a></td>
+    <td><span class="pill {{ {'xanh':'g','vàng':'y','đỏ':'r'}[n.verdict] }}">{{n.verdict}}</span></td>
+    <td><b>{{n.score}}</b></td><td>{{n.pass}}</td><td>{{n.young}}</td><td>{{n.dead}}/{{n.small}}</td><td>{{n.top_median|k}}</td>
+    <td>{{n.fit}} · {{n.rpm}} · {{n.safe}}</td>
+    <td><form method="post" action="/scan/run"><input type="hidden" name="id" value="{{n.id}}"><button class="sec" {% if st.running %}disabled{% endif %}>đo lại</button></form></td></tr>
+  {% endfor %}
+</table>
+</div>
+
+<h3>Chi tiết từng ngách</h3>
+{% for n in niches %}
+<details class="card" id="{{n.id}}">
+  <summary><b>{{n.name}}</b> <span class="pill {{ {'xanh':'g','vàng':'y','đỏ':'r'}[n.verdict] }}">{{n.verdict}}</span>
+    <span class="small muted">· {{n.channels|length}} kênh · gõ: {{n.queries|join(" / ")}}</span></summary>
+  <p class="small">{{n.note}}</p>
+  {% set chs = n.channels %}
+  {% include "_scan_channels.html" %}
+</details>
+{% endfor %}
+{% else %}
+<div class="card"><p class="muted">Chưa có dữ liệu. Bấm <b>Đo lại tất cả</b> ở trên.</p></div>
+{% endif %}
+{% endblock %}

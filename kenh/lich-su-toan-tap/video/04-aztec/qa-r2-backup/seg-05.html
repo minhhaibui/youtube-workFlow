@@ -1,0 +1,618 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        /* Cinzel is loaded by the host page; this inert face only declares the family for the linter. */
+        @font-face { font-family: "Cinzel"; src: local("Cinzel"); font-weight: 950; }
+        #root { position: absolute; inset: 0; overflow: hidden; background: #a6d9e0; font-family: "Inter", sans-serif; }
+        #root .beat { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+        #root #s5-b32 { opacity: 1; }        #root .zw, #root .cam { position: absolute; inset: 0; }
+        #root svg.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+        #root .card { position: absolute; left: 90px; top: 78px; background: #f6ecd2; border: 5px solid #1d1612; border-radius: 14px;
+          box-shadow: 9px 9px 0 #1d1612; padding: 14px 30px 16px 40px; color: #1d1612; opacity: 0; }
+        #root .card::before { content: ""; position: absolute; left: 12px; top: 14px; bottom: 14px; width: 10px; border-radius: 5px; background: #E8B423; border: 3px solid #1d1612; }
+        #root .card .k { font: 600 22px/1.2 "Inter", sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #0C7A52; }
+        #root .card .t { font: 700 64px/1.1 "Cinzel", serif; }
+        #root .card.small .t { font-size: 46px; }
+        #root .blurfill { position: absolute; left: -60px; top: -60px; width: 2040px; height: 1200px; background-size: cover; background-position: center; filter: blur(30px) brightness(0.5) saturate(0.9); }
+        #root .print { position: absolute; background: #f3e9cf; border: 5px solid #1d1612; padding: 18px; box-shadow: 12px 12px 0 rgba(10, 6, 4, 0.75); }
+        #root .print img { display: block; width: 100%; height: 100%; object-fit: contain; }
+        #root .credit { position: absolute; right: 26px; top: 22px; max-width: 900px; padding: 6px 12px; border-radius: 6px; background: rgba(12, 9, 7, 0.72);
+          color: #f2e8d2; font: 400 17px/1.35 "Inter", sans-serif; text-align: right; opacity: 0; }
+        #root .ptitle { position: absolute; color: #fbf3df; opacity: 0; }
+        #root .ptitle .k { font: 600 22px/1.3 "Inter", sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #E8B423; }
+        #root .ptitle .t { font: 800 50px/1.12 "Playfair Display", serif; margin-top: 8px; }
+        #root .ptitle .s { font: 400 24px/1.4 "Inter", sans-serif; color: #e7dcc4; margin-top: 10px; }
+        #root .panel { position: absolute; background: #f6ecd2; border: 5px solid #1d1612; border-radius: 16px; box-shadow: 9px 9px 0 #1d1612; color: #1d1612; opacity: 0; }
+        #root .panel .k { font: 600 21px/1.3 "Inter", sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #0C7A52; }
+        #root .quote { font: italic 600 44px/1.3 "Playfair Display", serif; }
+        #root .src { font: 600 24px/1.3 "Inter", sans-serif; color: #5b4a3a; margin-top: 16px; }
+        #root .legend { display: flex; gap: 28px; font: 600 21px/1.2 "Inter", sans-serif; margin-top: 10px; }
+        #root .legend i { display: inline-block; width: 24px; height: 24px; border: 3px solid #1d1612; border-radius: 5px; vertical-align: -5px; margin-right: 9px; }
+        #root .counter { position: absolute; left: 110px; top: 786px; display: flex; gap: 18px; }
+        #root .chip { background: #f6ecd2; border: 5px solid #1d1612; border-radius: 40px; box-shadow: 6px 6px 0 #1d1612; padding: 8px 28px 10px;
+          font: 700 34px/1.2 "Inter", sans-serif; color: #1d1612; opacity: 0; }
+        #root .chip b { font-family: "Cinzel", serif; color: #0C7A52; font-size: 40px; margin-right: 6px; }
+        #root .tag { position: absolute; background: #E8B423; border: 4px solid #1d1612; border-radius: 10px; padding: 6px 16px; font: 700 26px/1.2 "Inter", sans-serif; color: #1d1612; opacity: 0; }
+      </style>
+
+      <div id="root" data-composition-id="seg-05" data-width="1920" data-height="1080">
+        <!-- beat 32 · coronation (toon) -->
+        <div class="beat" id="s5-b32"><div class="zw" id="s5-z32" style="transform-origin: 960px 560px"><div class="cam" id="s5-c32" style="transform-origin: 960px 600px">
+          <svg class="scene" id="s5-svg32" viewBox="0 0 1920 1080"></svg>
+        </div></div>
+          <div class="card" id="s5-card32" style="opacity: 1"><div class="k">Tenochtitlan</div><div class="t">1502</div></div>
+        </div>
+
+        <!-- beat 32 · archival photo + inset map -->
+        <div class="beat" id="s5-b32p"><div class="zw" id="s5-z32p"><div class="cam" id="s5-c32p" style="transform-origin: 570px 470px">
+          <div class="blurfill" style="background-image: url(assets/photo-032.jpg)"></div>
+          <div class="print" style="left: 150px; top: 86px; width: 847px; height: 776px"><img src="assets/photo-032.jpg" alt="Codex Durán: coronation of Moctezuma II" /></div>
+        </div></div>
+          <div class="ptitle" id="s5-pt32" style="left: 1080px; top: 96px; width: 720px">
+            <div class="k">Codex Durán · c. 1579–81</div>
+            <div class="t">Moctezuma II is crowned</div>
+          </div>
+          <div class="panel" id="s5-map" style="left: 1080px; top: 300px; width: 700px; padding: 18px 22px 20px">
+            <div class="k">Lands under Aztec control</div>
+            <svg id="s5-mapsvg" viewBox="0 0 600 380" style="display: block; width: 646px; height: 409px; margin-top: 10px"></svg>
+            <div class="legend"><span><i style="background: #0C7A52"></i>Before his uncle</span><span><i style="background: #E8B423"></i>After his uncle's wars</span></div>
+          </div>
+          <div class="credit" id="s5-cr32">Unknown native illustrator (Diego Durán ms.), Codex Durán fol. 152 – coronation of Moctezuma II (c. 1579–1581). Biblioteca Nacional de España via Wikimedia Commons / Public domain</div>
+        </div>
+
+        <!-- beat 33 · Texcoco hall (over-shoulder) -->
+        <div class="beat" id="s5-b33"><div class="zw" id="s5-z33" style="transform-origin: 1650px 640px"><div class="cam" id="s5-c33" style="transform-origin: 960px 600px">
+          <svg class="scene" id="s5-svg33" viewBox="0 0 1920 1080"></svg>
+        </div></div>
+          <div class="card" id="s5-card33"><div class="k">The allied city</div><div class="t">Texcoco</div></div>
+        </div>
+
+        <!-- beat 34 · the rival prince, close -->
+        <div class="beat" id="s5-b34"><div class="zw" id="s5-z34" style="transform-origin: 900px 500px"><div class="cam" id="s5-c34" style="transform-origin: 900px 480px">
+          <svg class="scene" id="s5-svg34" viewBox="0 0 1920 1080"></svg>
+        </div></div>
+          <div class="card small" id="s5-card34" style="left: auto; right: 90px"><div class="k">Meanwhile</div><div class="t">Huexotzinco breaks away</div></div>
+        </div>
+
+        <!-- beat 35 · tribute porters on the coastal plain -->
+        <div class="beat" id="s5-b35"><div class="zw" id="s5-z35" style="transform-origin: 1640px 372px"><div class="cam" id="s5-c35" style="transform-origin: 960px 450px">
+          <svg class="scene" id="s5-svg35" viewBox="0 0 1920 1080"></svg>
+        </div></div>
+          <div class="panel" id="s5-quote35" style="left: 330px; top: 60px; width: 1260px; padding: 24px 40px 24px; text-align: center">
+            <div class="quote">“…the resentment of the subject tribes to the increasing demands for tribute…”</div>
+            <div class="src">— Encyclopaedia Britannica</div>
+          </div>
+        </div>
+
+        <!-- beat 36 · Cuban harbour -->
+        <div class="beat" id="s5-b36"><div class="zw" id="s5-z36" style="transform-origin: 960px 540px"><div class="cam" id="s5-c36" style="transform-origin: 960px 560px">
+          <svg class="scene" id="s5-svg36" viewBox="0 0 1920 1080"></svg>
+        </div></div>
+          <div class="card" id="s5-card36"><div class="k">February</div><div class="t">Cuba, 1519</div></div>
+          <div class="counter">
+            <div class="chip" id="s5-chip1"><b>11</b>ships</div>
+            <div class="chip" id="s5-chip2">about <b>500</b>men</div>
+            <div class="chip" id="s5-chip3"><b>16</b>horses</div>
+          </div>
+        </div>
+
+        <!-- beat 37 · Potonchan beach -->
+        <div class="beat" id="s5-b37"><div class="zw" id="s5-z37" style="transform-origin: 960px 540px"><div class="cam" id="s5-c37" style="transform-origin: 760px 560px">
+          <svg class="scene" id="s5-svg37" viewBox="0 0 1920 1080"></svg>
+        </div></div>
+          <div class="card" id="s5-card37"><div class="k">Gulf coast · March</div><div class="t">Potonchan, 1519</div></div>
+        </div>
+
+        <!-- beat 38 · Malintzin translating (toon) -->
+        <div class="beat" id="s5-b38"><div class="zw" id="s5-z38" style="transform-origin: 960px 540px"><div class="cam" id="s5-c38" style="transform-origin: 960px 420px">
+          <svg class="scene" id="s5-svg38" viewBox="0 0 1920 1080"></svg>
+        </div></div>
+          <div class="tag" id="s5-tag38" style="left: 1060px; top: 120px">“The tongue”</div>
+        </div>
+
+        <!-- beat 38 · archival photo -->
+        <div class="beat" id="s5-b38p"><div class="zw" id="s5-z38p" style="transform-origin: 700px 430px"><div class="cam" id="s5-c38p" style="transform-origin: 700px 430px">
+          <div class="blurfill" style="background-image: url(assets/photo-038.jpg)"></div>
+          <div class="print" style="left: 96px; top: 96px; width: 1186px; height: 683px">
+            <img src="assets/photo-038.jpg" alt="Codex Durán: Malintzin speaking for Cortés" />
+            <svg viewBox="0 0 1150 647" style="position: absolute; left: 18px; top: 18px; width: 1150px; height: 647px; overflow: visible">
+              <ellipse id="s5-ring38" cx="612" cy="372" rx="138" ry="292" fill="none" stroke="#E8B423" stroke-width="9" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" />
+            </svg>
+          </div>
+        </div></div>
+          <div class="tag" id="s5-tag38p" style="left: 470px; top: 46px">Malintzin</div>
+          <div class="panel" id="s5-quote38" style="left: 1340px; top: 250px; width: 480px; padding: 26px 30px 26px">
+            <div class="k">Historian Camilla Townsend</div>
+            <div class="quote" style="font-size: 50px; margin-top: 12px">“absolutely no evidence”</div>
+            <div class="src" style="font-size: 22px">that anyone thought Cortés was a returning god</div>
+          </div>
+          <div class="credit" id="s5-cr38" style="top: auto; bottom: 214px; right: 26px; max-width: 560px">Unknown native illustrator (Diego Durán ms.), Codex Durán – Malintzin speaking for Cortés (c. 1579–1581). Biblioteca Nacional de España via Wikimedia Commons / Public domain</div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          const INK = "#1d1612";
+          const $ = (id) => document.getElementById(id);
+          let UID = 0;
+          function rng(seed) { return function () { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+          // ---------- drawing primitives (flat fill + bold ink) ----------
+          const P = (d, f, sw = 5, ex = "") => `<path d="${d}" fill="${f}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" ${ex}/>`;
+          const NP = (d, f, ex = "") => `<path d="${d}" fill="${f}" ${ex}/>`;
+          const E = (cx, cy, rx, ry, f, sw = 5, ex = "") => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${INK}" stroke-width="${sw}" ${ex}/>`;
+          const C = (cx, cy, r, f, sw = 5, ex = "") => E(cx, cy, r, r, f, sw, ex);
+          const R = (x, y, w, h, f, sw = 5, rx = 0, ex = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${INK}" stroke-width="${sw}" ${ex}/>`;
+          const NR = (x, y, w, h, f, ex = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${ex}/>`;
+          const L = (d, sw = 4, col = INK) => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+          const limb = (d, col, w = 20) => L(d, w + 10) + L(d, w, col);
+          const G = (inner, tr = "", id = "") => `<g${tr ? ` transform="${tr}"` : ""}${id ? ` id="${id}"` : ""}>${inner}</g>`;
+          const place = (inner, x, y, s, id = "") => G(G(inner, "", id), `translate(${x},${y}) scale(${s})`);
+          function blob(list, fill, sw = 5) {
+            let a = "", b = "";
+            list.forEach(([cx, cy, rx, ry]) => { a += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${INK}" stroke="${INK}" stroke-width="${sw * 2}"/>`; b += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}"/>`; });
+            return a + b;
+          }
+          const cloud = (x, y, s) => G(blob([[0, 0, 90, 38], [-70, 10, 60, 28], [70, 12, 64, 28], [10, -26, 56, 34]], "#fbf3dd"), `translate(${x},${y}) scale(${s})`);
+
+          // ---------- character ----------
+          function person(o) {
+            o = Object.assign({ skin: "#c8875a", skinSh: "#a2683f", hair: "#191311", outfit: "cloak", cloak: "#f2ede0", cloakSh: "#d0c6ae", trim: "#1f7fb0",
+              tunic: "#f2ede0", tunicSh: "#d6cdb8", legs: null, hairStyle: "bob", beard: false, look: 0, brow: "calm", eyes: "open", mouth: "calm",
+              hat: null, hatId: "", arms: null, spools: null, back: false, noLegs: false, shade: 1, shadeOff: 52, rim: null, mouthId: "", load: false,
+              band: "#E8B423", embroid: "#c8402e", skirt: "#e3d8c0" }, o);
+            const id = "s5f" + UID++, lx = o.look * 13;
+            let bh = "", s = "", fr = "";
+            const sleeve = { spaniard: "#4a3a30", cortes: "#2c2630", priest: "#2b2522" }[o.outfit] || o.skin;
+            // priest: long hair bound at the nape, the tail hanging behind one shoulder
+            if (o.hairStyle === "priest") bh += limb("M-26,-336 Q-58,-310 -62,-200", o.hair, 22) + R(-66, -312, 30, 12, "#f4efe2", 3, 3);
+            if (o.hairStyle === "long") bh += P("M-46,-350 L-60,-236 L60,-236 L46,-350 Z", o.hair) + R(-62, -258, 124, 12, "#efe6cf", 4, 4);
+            // QA r1: Cortés no longer wears a floor-length black cape (read as a priest's cassock) — see breastplate below
+            if (o.load) bh += R(14, -300, 74, 128, "#b07a3c", 5, 12) + L("M24,-262 L80,-262 M24,-226 L80,-226 M51,-298 L51,-174", 4) + R(30, -318, 44, 22, "#7a9a4a", 4, 6);
+            if (!o.noLegs) {
+              const legC = o.legs || o.skin, shoe = o.outfit === "spaniard" || o.outfit === "cortes" ? "#2a1d16" : "#8a5a32";
+              s += R(-28, -134, 22, 126, legC, 5, 6) + R(6, -134, 22, 126, legC, 5, 6);
+              s += P("M-34,-16 L-4,-16 L-2,0 L-40,0 Z", shoe, 4) + P("M4,-16 L34,-16 L40,0 L2,0 Z", shoe, 4);
+            }
+            s += R(-13, -302, 26, 34, o.skin, 5);
+            const clipBody = (cd, fill, shadeCol, extra) => `<clipPath id="k${id}"><path d="${cd}"/></clipPath>` + NP(cd, fill) + `<g clip-path="url(#k${id})">` +
+              NP(o.back ? "M-120,-300 L-26,-300 L-40,-40 L-120,-40 Z" : "M18,-300 L120,-300 L120,-40 L34,-40 Z", shadeCol) + (extra || "") + `</g>` + P(cd, "none");
+            if (o.outfit === "cloak") {
+              if (!o.back) s += P("M-44,-272 L-50,-120 L50,-120 L44,-272 Z", o.tunic);
+              let dots = ""; for (let x = -74; x <= 74; x += 22) dots += NR(x - 4, -88, 8, 8, "#f6efe0");
+              s += clipBody("M-54,-276 Q-72,-190 -80,-66 L78,-66 Q70,-190 54,-276 Z", o.cloak, o.cloakSh, NR(-100, -102, 200, 36, o.trim) + dots + L("M-100,-102 L100,-102", 4));
+              if (!o.back) s += C(40, -264, 9, o.trim, 4) + L("M-20,-270 Q10,-240 40,-264", 4);
+            } else if (o.outfit === "priest") {
+              // QA r1: knee-length black cloak with a bordered hem, bare legs — reads as a male Mexica priest, not a nun's habit
+              s += clipBody("M-56,-278 L-68,-104 L68,-104 L56,-278 Z", "#2b2522", "#171311", NR(-80, -130, 160, 26, "#8a2a22") + L("M-80,-130 L80,-130", 4) + (() => { let d = ""; for (let x = -60; x <= 60; x += 24) d += NR(x - 4, -121, 8, 8, "#f4efe2"); return d; })());
+            } else if (o.outfit === "huipil") {
+              s += P("M-48,-160 L-58,-10 L58,-10 L48,-160 Z", o.skirt) + NP("M20,-160 L58,-10 L30,-10 Z", "#c9bea6") + P("M-48,-160 L-58,-10 L58,-10 L48,-160 Z", "none");
+              s += clipBody("M-52,-276 L-72,-136 L72,-136 L52,-276 Z", "#f8f4ea", "#ddd5c2", NR(-90, -156, 180, 20, o.embroid) + L("M-90,-156 L90,-156 M-90,-136 L90,-136", 4));
+              s += R(-24, -276, 48, 30, o.embroid, 4, 4) + R(-12, -276, 24, 18, "#f8f4ea", 3, 2);
+            } else if (o.outfit === "spaniard" || o.outfit === "cortes") {
+              const dbl = o.outfit === "cortes" ? "#2c2630" : "#4a3a30";
+              s += P("M-50,-152 Q-62,-112 -30,-104 L30,-104 Q62,-112 50,-152 Z", o.outfit === "cortes" ? "#3a2f3a" : "#5a2f2a");
+              s += clipBody("M-46,-276 L-50,-140 L50,-140 L46,-276 Z", dbl, "#1f1a20");
+              if (o.outfit === "spaniard" || o.outfit === "cortes") s += P("M-42,-268 Q-48,-188 0,-148 Q48,-188 42,-268 Z", "#b9c3c9") + NP("M10,-262 Q30,-200 2,-152 Q42,-190 38,-264 Z", "#8f9aa2") + P("M-42,-268 Q-48,-188 0,-148 Q48,-188 42,-268 Z", "none") + L("M0,-262 L0,-156", 3);
+              if (o.outfit === "cortes") s += P("M-24,-278 Q0,-264 24,-278 L20,-266 Q0,-256 -20,-266 Z", "#f4efe2", 3);
+            } else {
+              s += clipBody("M-44,-274 L-54,-112 L54,-112 L44,-274 Z", o.tunic, o.tunicSh);
+            }
+            const hand = (x, y, fist) => C(x, y, fist ? 14 : 12, o.skin, 4);
+            if (!o.arms) {
+              if (o.outfit === "cloak") s += hand(-66, -140) + hand(64, -140);
+              else s += limb("M-46,-262 L-62,-150", sleeve) + limb("M46,-262 L62,-150", sleeve) + hand(-62, -146) + hand(62, -146);
+            }
+            // head
+            s += E(-40, -330, 9, 13, o.skin, 5) + E(40, -330, 9, 13, o.skin, 5);
+            s += `<clipPath id="h${id}"><ellipse cx="0" cy="-335" rx="40" ry="46"/></clipPath><ellipse cx="0" cy="-335" rx="40" ry="46" fill="${o.skin}"/>`;
+            s += `<g clip-path="url(#h${id})"><ellipse cx="${o.shade * o.shadeOff}" cy="-330" rx="40" ry="62" fill="${o.skinSh}"/>${o.rim ? `<ellipse cx="${-o.shade * 64}" cy="-335" rx="40" ry="62" fill="${o.rim}"/>` : ""}</g>`;
+            s += E(0, -335, 40, 46, "none");
+            if (o.back) {
+              s += P("M-44,-310 C-58,-400 58,-400 44,-310 Q0,-296 -44,-310 Z", o.hair);
+            } else {
+              if (o.hairStyle === "bob" || o.hairStyle === "long") s += P("M-46,-314 C-54,-404 54,-404 46,-314 L38,-314 L36,-352 L-36,-352 L-38,-314 Z", o.hair);
+              else if (o.hairStyle === "braids") s += P("M-44,-316 C-52,-404 52,-404 44,-316 L38,-330 Q30,-372 0,-374 Q-30,-372 -38,-330 Z", o.hair) + L("M0,-374 L0,-382", 3, "#3a2c26");
+              else if (o.hairStyle === "spanish") s += P("M-42,-332 C-48,-402 48,-402 42,-332 L36,-348 Q0,-374 -36,-348 Z", o.hair);
+              else if (o.hairStyle === "priest") s += P("M-42,-330 C-48,-402 48,-402 42,-330 L38,-350 Q0,-378 -38,-350 Z", o.hair);
+              const ey = -338;
+              [-1, 1].forEach((side) => {
+                const ex = lx + side * 15;
+                if (o.eyes === "narrow") s += E(ex, ey, 8, 4.5, "#fff", 3) + C(ex + o.look * 2, ey, 3.2, INK, 0);
+                else s += E(ex, ey, 7, 9, "#fff", 3) + C(ex + o.look * 2.5, ey + 1, 4, INK, 0);
+                if (o.eyes === "down") s += P(`M${ex - 8},${ey - 1} Q${ex},${ey - 13} ${ex + 8},${ey - 1} Z`, o.skinSh, 3);
+                const inner = side < 0 ? ex + 9 : ex - 9, outer = side < 0 ? ex - 10 : ex + 10;
+                if (o.brow === "angry") s += L(`M${outer},${ey - 20} L${inner},${ey - 11}`, 5);
+                else if (o.brow === "sad") s += L(`M${outer},${ey - 13} L${inner},${ey - 19}`, 4);
+                else if (o.brow === "intent") s += L(`M${outer},${ey - 17} L${inner},${ey - 14}`, 5);
+                else s += L(`M${ex - 9},${ey - 15} Q${ex},${ey - 19} ${ex + 9},${ey - 15}`, 4);
+              });
+              const nd = o.look >= 0 ? 1 : -1;
+              s += L(`M${lx + o.look * 4},-333 L${lx + o.look * 8 + nd * 6},-318 L${lx},-315`, 4);
+              if (o.beard === "thin") s += L("M-36,-318 Q-30,-290 -8,-284", 3, o.hair) + L("M36,-318 Q30,-290 8,-284", 3, o.hair) + P(`M${lx - 8},-292 Q${lx},-276 ${lx + 8},-292 Z`, o.hair, 3) + P(`M${lx - 12},-307 Q${lx},-313 ${lx + 12},-307 Q${lx},-309 ${lx - 12},-307 Z`, o.hair, 3);
+              else if (o.beard) s += P("M-37,-326 Q-34,-284 0,-280 Q34,-284 37,-326 L30,-322 Q26,-296 0,-292 Q-26,-296 -30,-322 Z", o.hair, 3) + P(`M${lx - 13},-307 Q${lx},-314 ${lx + 13},-307 Q${lx},-309 ${lx - 13},-307 Z`, o.hair, 3);
+              let m = "";
+              if (o.mouth === "talk") m = E(lx, -300, 8, 7, "#7a2a22", 4);
+              else if (o.mouth === "frown") m = L(`M${lx - 10},-297 Q${lx},-305 ${lx + 10},-297`, 4);
+              else if (o.mouth === "set") m = L(`M${lx - 11},-300 L${lx + 11},-300`, 5);
+              else m = L(`M${lx - 9},-302 Q${lx},-297 ${lx + 9},-302`, 4);
+              s += o.mouthId ? `<g id="${o.mouthId}">${m}</g>` : m;
+            }
+            if (o.spools) s += C(-41, -312, 9, o.spools, 4) + C(41, -312, 9, o.spools, 4) + C(-43, -315, 2.5, "#e6fff2", 0) + C(39, -315, 2.5, "#e6fff2", 0);
+            let hat = "";
+            if (o.hat === "diadem") hat = P("M-40,-368 L-34,-394 L6,-432 L38,-370 Z", "#2bb3a6") + NP("M6,-428 L36,-372 L14,-372 Z", "#1d8a80") + P("M-40,-368 L-34,-394 L6,-432 L38,-370 Z", "none") + R(-44, -372, 88, 18, "#2bb3a6", 5, 4) + C(-20, -363, 4, "#E8B423", 2) + C(0, -363, 4, "#E8B423", 2) + C(20, -363, 4, "#E8B423", 2);
+            if (o.hat === "cabasset") hat = E(0, -364, 64, 9, "#a7b1b8", 5) + P("M-48,-364 Q-50,-428 0,-432 Q50,-428 48,-364 Z", "#bcc6cc") + NP("M14,-428 Q46,-420 46,-366 L20,-366 Z", "#8f9aa2") + P("M-48,-364 Q-50,-428 0,-432 Q50,-428 48,-364 Z", "none") + P("M-6,-430 L0,-448 L6,-430 Z", "#a7b1b8", 4);
+            if (o.hat === "band") hat = R(-43, -372, 86, 13, o.band, 4, 3) + P("M30,-372 Q50,-410 40,-446 Q66,-414 42,-370 Z", "#0C7A52", 4);
+            s += o.hatId ? `<g id="${o.hatId}">${hat}</g>` : hat;
+            if (o.hairStyle === "braids" && !o.back) fr += limb("M-40,-322 Q-50,-270 -44,-206", o.hair, 13) + limb("M40,-322 Q50,-270 44,-206", o.hair, 13) + C(-44, -204, 7, o.embroid, 3) + C(44, -204, 7, o.embroid, 3);
+            if (o.arms) o.arms.forEach((a) => { fr += limb(a.d, a.col || sleeve, a.w || 20) + hand(a.hand[0], a.hand[1], a.fist); });
+            return bh + s + fr;
+          }
+
+          function palm(x, y, s, lean = 0) {
+            let f = "";
+            [-160, -120, -75, -35, 10, 40].forEach((a, i) => { f += G(P("M0,0 Q50,-34 120,-8 Q60,-6 0,0 Z", i % 2 ? "#3f8f4e" : "#2f7a42", 4), `rotate(${a})`); });
+            return G(limb(`M0,0 Q${lean * 0.5},-120 ${lean},-260`, "#8a6236", 16) + G(f, `translate(${lean},-262)`), `translate(${x},${y}) scale(${s})`);
+          }
+
+          function ship(o) {
+            o = Object.assign({ hull: "#8b5632", hullSh: "#6a3d20", sail: "#f3ead3", sailSh: "#d8caa6", cross: true, flagId: "" }, o);
+            const wood = "#6e4428";
+            let s = "";
+            s += limb("M-20,-60 L-20,-340", wood, 8) + limb("M74,-60 L74,-270", wood, 7) + limb("M-118,-96 L-118,-250", wood, 6) + limb("M150,-82 L222,-150", wood, 6);
+            s += P("M-150,-110 L-70,-270 L-112,-110 Z", o.sail, 4);
+            s += P("M-82,-318 Q-20,-306 42,-318 L50,-156 Q-20,-138 -90,-156 Z", o.sail) + NP("M8,-314 Q30,-312 42,-318 L50,-156 Q36,-150 18,-147 Z", o.sailSh) + P("M-82,-318 Q-20,-306 42,-318 L50,-156 Q-20,-138 -90,-156 Z", "none");
+            if (o.cross) s += P("M-27,-284 L-15,-284 L-15,-250 L8,-250 L8,-237 L-15,-237 L-15,-190 L-27,-190 L-27,-237 L-50,-237 L-50,-250 L-27,-250 Z", "#b8322a", 3);
+            s += P("M36,-262 Q74,-254 112,-262 L118,-148 Q74,-136 30,-148 Z", o.sail, 4);
+            s += P("M-46,-366 Q-20,-360 6,-366 L10,-326 Q-20,-320 -50,-326 Z", o.sail, 4);
+            s += `<g id="${o.flagId}">` + P("M-20,-372 L-20,-392 L22,-384 L4,-378 L22,-372 Z", "#E8B423", 3) + `</g>`;
+            s += P("M-178,-114 L-118,-114 L-112,-64 L118,-64 L124,-92 L180,-96 L152,-8 Q0,14 -152,-6 Z", o.hull) + NP("M-160,-36 L170,-40 L152,-8 Q0,14 -152,-6 Z", o.hullSh) + P("M-178,-114 L-118,-114 L-112,-64 L118,-64 L124,-92 L180,-96 L152,-8 Q0,14 -152,-6 Z", "none");
+            s += L("M-170,-82 L-112,-80 L126,-80 L176,-84", 5, "#E8B423") + L("M-170,-82 L176,-84", 2);
+            for (let x = -90; x <= 110; x += 40) s += C(x, -46, 6, "#2a1a12", 3);
+            return s;
+          }
+
+          function horse() {
+            const c = "#8a5a3a", sh = "#6a4128";
+            let s = limb("M-46,20 L-56,70", c, 14) + limb("M-22,24 L-24,74", c, 14) + limb("M34,22 L40,72", c, 14) + limb("M54,18 L66,66", c, 14);
+            s += L("M-74,-6 Q-104,10 -96,52", 14, INK) + L("M-74,-6 Q-104,10 -96,52", 8, "#3a2418");
+            s += E(0, 0, 76, 36, c) + NP("M-60,16 Q0,40 60,16 Q0,30 -60,16 Z", sh);
+            s += P("M48,-18 L84,-66 L108,-58 L80,-6 Z", c) + P("M84,-66 L128,-46 Q136,-32 120,-26 L96,-40 Z", c) + C(96, -56, 3, INK, 0) + L("M56,-24 L82,-64", 6, "#3a2418");
+            s += R(-60, -14, 120, 22, "#d9c9a3", 4, 6);
+            return s;
+          }
+
+          // ---------- beat 32: Great Temple top, 1502 ----------
+          function scene32() {
+            let s = NR(0, 0, 1920, 1080, "#a6d9e0");
+            s += G(cloud(700, 150, 1.1) + cloud(1260, 110, 0.9) + cloud(1720, 210, 0.8), "", "s5-clouds32");
+            s += P("M1100,620 L1330,360 L1380,382 L1430,350 L1700,620 Z", "#7f9fb8") + NP("M1430,350 L1700,620 L1520,620 L1420,420 Z", "#6a8aa0") + P("M1290,404 L1330,360 L1380,382 L1430,350 L1474,398 L1432,412 L1392,394 L1340,420 Z", "#f8f4ea", 4);
+            s += P("M1520,620 L1660,450 L1760,430 L1860,470 L1920,520 L1920,620 Z", "#8aa8bc") + P("M1630,486 L1660,450 L1760,430 L1860,470 L1830,488 L1760,470 L1690,494 Z", "#f8f4ea", 4);
+            s += R(-10, 610, 1940, 90, "#58aec0", 5);
+            let city = "";
+            for (let i = 0; i < 9; i++) city += R(560 + i * 64, 596 - (i % 3) * 10, 46, 20 + (i % 3) * 10, i % 2 ? "#efe2c4" : "#e6cfa6", 3);
+            s += city + L("M640,650 L760,650 M900,668 L1040,668 M1200,648 L1360,648", 4, "#8fd0dc");
+            s += R(-10, 690, 1940, 400, "#dcc79c", 5);
+            for (let y = 760; y < 1080; y += 80) s += L(`M0,${y} L1920,${y}`, 3, "#b89c6a");
+            for (let y = 690, k = 0; y < 1080; y += 80, k++) for (let x = (k % 2) * 110; x < 1920; x += 220) s += L(`M${x},${y} L${x},${y + 80}`, 3, "#b89c6a");
+            s += R(-10, 672, 1940, 30, "#c9a873", 5);
+            // QA r1: twin shrines on top of the Great Temple — flat-roofed, painted frieze, crest of merlons (no pitched tile roof)
+            const shrine = (x, w, top, frieze, accent, stripes) => {
+              let t = R(x, top, w, 690 - top, "#f1e6cf") + NP(`M${x + w * 0.72},${top + 5} L${x + w - 2},${top + 5} L${x + w - 2},688 L${x + w * 0.72},688 Z`, "#dccdb0") + R(x, top, w, 690 - top, "none");
+              t += R(x - 14, top - 70, w + 28, 70, frieze);
+              if (stripes) for (let k = x + 4; k < x + w; k += 36) t += NR(k, top - 64, 16, 58, accent);
+              else for (let k = x + 30; k < x + w; k += 50) t += C(k, top - 35, 11, accent, 4);
+              t += R(x - 14, top - 70, w + 28, 70, "none") + R(x - 24, top - 84, w + 48, 16, "#3a2a20", 4);
+              for (let k = x - 14; k < x + w + 4; k += 44) t += P(`M${k},${top - 84} L${k},${top - 120} Q${k + 14},${top - 138} ${k + 28},${top - 120} L${k + 28},${top - 84} Z`, stripes ? "#f8f4ea" : "#c8402e", 4);
+              t += R(x + w / 2 - 75, top + 140, 150, 690 - top - 140, "#2a1d18", 5, 4) + R(x, top + 40, w, 30, "#E8B423", 5);
+              return t;
+            };
+            s += shrine(40, 420, 360, "#c8402e", "#f8f4ea", false);
+            s += shrine(1530, 420, 380, "#f8f4ea", "#3d86c6", true);
+            // brazier with copal smoke
+            let puffs = "";
+            for (let i = 0; i < 7; i++) puffs += `<g id="s5-puff${i}">` + blob([[0, 0, 30, 24], [22, -10, 22, 18], [-20, -8, 20, 16]], "#ebe6dc", 4) + `</g>`;
+            s += G(puffs, "translate(372,760)");
+            s += P("M330,900 L414,900 L396,806 L348,806 Z", "#a3563a") + P("M300,800 Q372,858 444,800 L432,776 L312,776 Z", "#c0663f") + NP("M380,800 Q420,800 436,790 L432,776 L390,776 Z", "#9a4b2c") + P("M300,800 Q372,858 444,800 L432,776 L312,776 Z", "none");
+            s += P("M330,780 Q372,752 414,780 Z", "#f0913c", 4);
+            // priests and Moctezuma
+            s += place(person({ outfit: "priest", hairStyle: "priest", hair: "#141010", look: 0.5, skin: "#4e403b", skinSh: "#3a2e2a", brow: "angry", mouth: "set",
+              arms: [{ d: "M-44,-260 Q-40,-200 -8,-190", col: "#2b2522" }, { d: "M44,-260 Q40,-200 8,-196", col: "#2b2522", hand: [8, -194] }].map((a, i) => Object.assign(a, { hand: i ? [8, -192] : [-8, -190] })) }), 640, 1110, 1.35);
+            s += place(person({ outfit: "cloak", cloak: "#3d86c6", cloakSh: "#2c679e", trim: "#f4f1e8", tunic: "#f4f1e8", beard: true, look: 0.05, hat: "diadem", hatId: "s5-diadem", spools: "#2fa77a" }), 960, 1120, 1.45, "s5-mocte");
+            s += place(person({ outfit: "priest", hairStyle: "priest", hair: "#141010", look: -0.8, skin: "#4e403b", skinSh: "#3a2e2a", brow: "intent", mouth: "set",
+              arms: [{ d: "M-42,-262 Q-118,-300 -166,-384", col: "#2b2522", hand: [-168, -388] }, { d: "M40,-258 Q-30,-226 -146,-352", col: "#2b2522", hand: [-148, -356] }] }), 1262, 1110, 1.4);
+            return s;
+          }
+
+          // ---------- inset map ----------
+          function mapSvg() {
+            let s = NR(0, 0, 600, 380, "#86c8d4");
+            for (let i = 0; i < 5; i++) s += L(`M${40 + i * 110},${330 - (i % 2) * 20} q12,-8 24,0 t24,0`, 3, "#5fb0c0");
+            s += P("M-6,24 L170,20 L232,96 L284,170 L360,214 L452,226 L506,196 L548,150 L606,136 L606,386 L520,386 L470,322 L400,304 L330,296 L250,270 L168,222 L92,160 L-6,122 Z", "#efe0b6", 4);
+            // QA r1: "before" already reached the Gulf coast; "after" ≈ 2.3× it (fact: "more than doubled"), out to the Pacific and toward Guatemala
+            s += `<g id="s5-mapAfter">` + P("M106,112 L172,62 L232,96 L284,170 L360,214 L452,226 L500,232 L530,262 L556,306 L586,350 L600,386 L520,386 L470,322 L400,304 L330,296 L250,270 L168,222 L118,168 Z", "#E8B423", 4) + `</g>`;
+            s += `<g id="s5-mapBefore">` + P("M118,118 L174,82 L232,96 L284,170 L326,198 L360,214 L374,240 L334,262 L266,250 L212,226 L164,198 L130,160 Z", "#0C7A52", 4) + `</g>`;
+            s += `<text x="594" y="24" text-anchor="end" font-family="Inter" font-style="italic" font-size="16" fill="#2d6f80">rough sketch</text>`;
+            s += C(206, 168, 9, "#c8402e", 4) + `<text x="222" y="160" font-family="Inter" font-weight="700" font-size="18" fill="${INK}" stroke="#fbf3df" stroke-width="5" paint-order="stroke">Tenochtitlan</text>`;
+            s += `<text x="420" y="110" font-family="Inter" font-style="italic" font-size="17" fill="#2d6f80">Gulf of Mexico</text><text x="60" y="352" font-family="Inter" font-style="italic" font-size="17" fill="#2d6f80">Pacific Ocean</text>`;
+            return s;
+          }
+
+          // ---------- beat 33: Texcoco palace hall ----------
+          function scene33() {
+            let s = NR(0, 0, 1920, 1080, "#e9cf98");
+            s += R(-10, 70, 1940, 70, "#0C7A52", 5);
+            for (let x = 0; x < 1920; x += 80) s += L(`M${x + 10},128 L${x + 10},92 L${x + 50},92 L${x + 50},116 L${x + 30},116 L${x + 30},104`, 6, "#E8B423");
+            s += R(-10, 660, 1940, 110, "#b4542f", 5);
+            for (let x = 30; x < 1920; x += 120) s += C(x, 715, 16, "#E8B423", 4);
+            s += R(-10, 770, 1940, 320, "#c99a5c", 5);
+            for (let y = 830; y < 1080; y += 70) s += L(`M0,${y} L1920,${y}`, 3, "#a87d45");
+            [150, 1770].forEach((x) => { s += R(x - 55, 140, 110, 640, "#c7623a") + NP(`M${x + 15},145 L${x + 52},145 L${x + 52},776 L${x + 15},776 Z`, "#a54c2a") + R(x - 55, 140, 110, 640, "none") + R(x - 72, 140, 144, 40, "#E8B423", 5, 4); });
+            // wall hanging with the Tenochtitlan glyph (eagle on cactus on stone)
+            s += `<g transform="translate(190,20)">` + R(330, 170, 320, 360, "#f3ead6", 5, 6) + R(346, 186, 288, 328, "none", 8, 4, `stroke="#c8402e"`) + R(346, 186, 288, 328, "none", 3, 4);
+            s += P("M420,470 L560,470 L548,430 L432,430 Z", "#9b6a45") + L("M450,450 Q490,440 530,450", 3);
+            s += E(490, 400, 22, 30, "#3f8f4e", 4) + E(460, 370, 18, 24, "#3f8f4e", 4) + E(522, 368, 18, 24, "#3f8f4e", 4) + E(490, 340, 16, 20, "#3f8f4e", 4);
+            s += P("M470,320 Q490,280 512,300 L540,270 L528,312 L560,300 L530,332 Q500,346 470,320 Z", "#8a5a32", 4) + C(500, 294, 10, "#8a5a32", 4) + P("M506,286 L522,290 L508,296 Z", "#E8B423", 2) + `</g>`;
+            // tribute pile
+            s += P("M820,930 L860,860 L940,860 L980,930 Z", "#d9c49a") + L("M840,895 L960,895", 3) + E(900, 860, 40, 10, "#e8d8b0", 4);
+            s += R(950, 880, 90, 60, "#efe6cf", 5, 10) + L("M995,880 L995,940 M950,910 L1040,910", 4, "#c8402e");
+            s += P("M790,940 Q770,890 800,870 Q830,890 812,940 Z", "#0C7A52", 4) + P("M806,940 Q800,880 834,862 Q846,900 824,940 Z", "#E8B423", 4);
+            // reed throne and Cacamatzin
+            s += `<clipPath id="s5-thr"><path d="M1080,500 Q1180,450 1280,500 L1270,880 L1090,880 Z"/></clipPath>` + NP("M1080,500 Q1180,450 1280,500 L1270,880 L1090,880 Z", "#e2b84a");
+            let hatch = ""; for (let k = -6; k < 12; k++) hatch += L(`M${1040 + k * 40},460 L${1240 + k * 40},900 M${1240 + k * 40},460 L${1040 + k * 40},900`, 3, "#b98f2a");
+            s += `<g clip-path="url(#s5-thr)">${hatch}</g>` + P("M1080,500 Q1180,450 1280,500 L1270,880 L1090,880 Z", "none");
+            s += place(person({ outfit: "cloak", cloak: "#E8B423", cloakSh: "#c99520", trim: "#0C7A52", hat: "band", band: "#2bb3a6", look: -0.25, noLegs: true, spools: "#2fa77a", skin: "#c48558" }), 1180, 1000, 1.05);
+            s += R(1020, 962, 320, 44, "#9c6a3c", 5) + R(1060, 900, 240, 60, "#c99a35", 5, 6);
+            s += P("M1088,872 Q1180,846 1272,872 L1282,930 Q1180,948 1078,930 Z", "#E8B423") + NP("M1078,912 Q1180,930 1282,912 L1282,930 Q1180,948 1078,930 Z", "#0C7A52") + P("M1088,872 Q1180,846 1272,872 L1282,930 Q1180,948 1078,930 Z", "none");
+            s += E(1150, 950, 22, 10, "#8a5a32", 4) + E(1212, 950, 22, 10, "#8a5a32", 4);
+            // rival prince, fists clenched
+            s += place(person({ outfit: "cloak", cloak: "#c94f3d", cloakSh: "#a43c2e", trim: "#f4f1e8", look: -0.55, brow: "angry", mouth: "set", eyes: "narrow", spools: "#2fa77a", skin: "#bd7c50",
+              arms: [{ d: "M-50,-262 L-74,-150", hand: [-76, -144], fist: true }, { d: "M50,-262 L72,-150", hand: [74, -144], fist: true }] }), 1650, 1010, 1.02, "s5-prince33");
+            // envoy seen over the shoulder, holding out the tied decree bundle
+            s += G(limb("M548,906 Q640,880 712,812", "#c48558", 26) + C(716, 808, 17, "#c48558", 5) + R(684, 724, 138, 96, "#efe2c0", 5, 16) + NP("M760,728 L818,728 L818,816 L760,816 Z", "#d8c69c") + R(684, 724, 138, 96, "none", 5, 16) + L("M753,724 L753,820 M684,772 L822,772", 6, "#c8402e") + C(753, 772, 9, "#c8402e", 4), "", "s5-bundle");
+            s += place(person({ back: true, outfit: "cloak", cloak: "#2f6fa3", cloakSh: "#24567f", trim: "#E8B423", skin: "#c48558" }), 430, 1520, 2.3);
+            return s;
+          }
+
+          // ---------- beat 34: the prince, close, firelit ----------
+          function scene34() {
+            let s = NR(0, 0, 1920, 1080, "#2a1c19");
+            s += NR(150, 0, 170, 1080, "#3b2721") + L("M150,0 L150,1080 M320,0 L320,1080", 5);
+            s += `<g id="s5-glow34">` + `<circle cx="1620" cy="860" r="560" fill="#ff9a3c" opacity="0.16"/><circle cx="1620" cy="880" r="330" fill="#ffb253" opacity="0.18"/>` + `</g>`;
+            s += NP("M1260,0 L1920,0 L1920,1080 L1180,1080 Q1300,600 1260,0 Z", "#4a2c20", `opacity="0.7"`);
+            s += place(person({ outfit: "cloak", cloak: "#8f3a2d", cloakSh: "#5a231c", trim: "#b8885a", skin: "#a8683f", skinSh: "#5b3324", shade: -1, shadeOff: 26, rim: "#e6964f",
+              look: 0.35, brow: "angry", eyes: "narrow", mouth: "set", spools: "#2fb37f" }), 880, 1954, 4.4);
+            s += `<g id="s5-flame34">` + P("M1540,960 Q1520,880 1570,820 Q1580,870 1600,850 Q1600,780 1650,730 Q1650,800 1690,830 Q1700,880 1700,960 Z", "#f0913c") + P("M1580,960 Q1570,900 1610,860 Q1620,900 1640,880 Q1660,920 1660,960 Z", "#f8d24a", 4) + `</g>`;
+            s += P("M1490,950 Q1620,1010 1750,950 L1736,930 L1504,930 Z", "#7a3a24") + P("M1540,1080 L1700,1080 L1680,990 L1560,990 Z", "#5a2a1c");
+            return s;
+          }
+
+          // ---------- beat 35: tribute porters, coastal plain ----------
+          function scene35() {
+            const r = rng(35);
+            let s = NR(0, 0, 1920, 1080, "#9fd3df") + NR(0, 250, 1920, 120, "#c3e6e4");
+            s += G(cloud(260, 150, 0.9) + cloud(1000, 120, 1.1) + cloud(1600, 180, 0.8), "", "s5-clouds35");
+            s += R(-10, 366, 1940, 110, "#3f95a8", 5);
+            s += G(L("M1300,400 q14,-6 28,0 M1520,420 q14,-6 28,0 M1720,394 q14,-6 28,0 M1120,440 q14,-6 28,0", 3, "#9fd8e0"), "", "s5-waves35");
+            let sails = "";
+            [[1560, 368, 0.13], [1660, 366, 0.1], [1760, 369, 0.12], [1840, 367, 0.09]].forEach(([x, y, sc], i) => { sails += G(G(ship({ sail: "#f7f2e6", cross: false }), "", `s5-sail${i}`), `translate(${x},${y}) scale(${sc})`); });
+            s += `<g id="s5-sails35">${sails}</g>`;
+            s += R(-10, 474, 1940, 30, "#e8d29a", 5);
+            s += P("M-10,520 Q200,420 520,470 Q760,420 980,500 L980,560 L-10,560 Z", "#8aa36a") + R(-10, 500, 1940, 600, "#c9b56a", 5);
+            s += NP("M-10,560 Q500,520 1100,580 Q1500,620 1930,560 L1930,620 L-10,640 Z", "#b7a25a");
+            s += P("M-20,930 Q600,820 1100,760 Q1500,712 1940,690 L1940,760 Q1500,780 1120,830 Q640,900 -20,1010 Z", "#dcc58a", 4);
+            for (let i = 0; i < 40; i++) { const x = r() * 1920, y = 560 + r() * 500; s += L(`M${x},${y} l-8,-18 M${x},${y} l0,-22 M${x},${y} l8,-18`, 4, "#8f8040"); }
+            s += palm(160, 640, 0.9, -40) + palm(1840, 600, 0.75, 30) + palm(1290, 560, 0.55, 20);
+            let por = "";
+            for (let i = 0; i < 9; i++) {
+              const x = 170 + i * 200, y = 965 - i * 31, sc = 0.66 - i * 0.04;
+              por += G(G(person({ outfit: "tunic", tunic: i % 2 ? "#efe6cf" : "#e3d6b4", load: true, look: -0.6, eyes: "down", brow: "sad", mouth: "frown", skin: i % 3 ? "#b97a50" : "#c48558", skinSh: "#93593a",
+                arms: [{ d: "M40,-262 Q62,-300 46,-344", hand: [44, -348] }] }), "", `s5-por${i}`), `translate(${x},${y}) scale(${sc})`);
+            }
+            s += `<g id="s5-porters">${por}</g>`;
+            return s;
+          }
+
+          // ---------- beat 36: Cuban harbour ----------
+          function scene36() {
+            let s = NR(0, 0, 1920, 1080, "#a9dbe2");
+            s += G(cloud(380, 140, 1) + cloud(1050, 100, 0.8) + cloud(1600, 160, 1.05), "", "s5-clouds36");
+            s += P("M-10,470 Q120,370 300,400 Q480,330 700,420 Q900,380 1100,450 L1100,480 L-10,480 Z", "#6f9e7c") + P("M1300,470 Q1500,400 1700,420 Q1840,390 1930,430 L1930,480 L1300,480 Z", "#7fae86");
+            s += R(-10, 470, 1940, 620, "#3d93a6", 5);
+            s += NP("M-10,560 L1930,540 L1930,1080 L-10,1080 Z", "#3889a0");
+            s += P("M-20,560 Q200,540 330,610 Q220,660 -20,690 Z", "#ecd49a") + palm(80, 610, 0.7, -30) + palm(200, 590, 0.55, 20);
+            let bg = "";
+            [[140, 520, 0.2], [330, 500, 0.16], [520, 520, 0.22], [1040, 506, 0.2], [1180, 530, 0.26], [1650, 500, 0.17], [1820, 516, 0.21], [960, 560, 0.3], [1760, 580, 0.32]].forEach(([x, y, sc], i) => {
+              bg += G(G(ship({ cross: i % 2 === 0 }), "", `s5-bship${i}`), `translate(${x},${y}) scale(${sc})`);
+            });
+            s += bg;
+            s += G(L("M300,640 q14,-6 28,0 M700,700 q14,-6 28,0 M1000,640 q14,-6 28,0 M560,900 q14,-6 28,0 M1200,960 q14,-6 28,0 M300,980 q14,-6 28,0", 4, "#8fd0dc"), "", "s5-waves36");
+            // horse ship with the horse in a sling
+            s += G(G(ship({}) + L("M-40,-250 L-170,-208", 7, "#6e4428") + G(G(L("M0,-6 L0,150", 4, "#5a4030") + G(horse(), "translate(0,192) scale(0.8)"), "", "s5-horse"), "translate(-168,-208)"), "", "s5-hship"), "translate(800,640) scale(0.8)");
+            // wading soldiers and rowboat
+            let wade = "";
+            [[360, 780, -0.3], [450, 790, -0.2], [540, 776, 0.2]].forEach(([x, y, lk], i) => {
+              wade += G(G(person({ outfit: "spaniard", hat: "cabasset", hairStyle: "spanish", look: lk, legs: "#2e2c3a", skin: "#e2b48e", skinSh: "#c4906a", beard: i === 1,
+                arms: [{ d: "M-46,-262 Q-70,-330 -50,-420", hand: [-50, -424], col: "#4a3a30" }, { d: "M46,-262 Q70,-330 50,-420", hand: [50, -424], col: "#4a3a30" }] }) + R(-70, -470, 140, 50, "#9a6a3a", 5, 8), "", `s5-wade${i}`), `translate(${x},${y}) scale(0.36)`);
+            });
+            s += wade + P("M300,736 q20,-8 40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 L580,800 L300,800 Z", "#3889a0", 4) + NR(296, 740, 288, 70, "#3889a0");
+            s += G(G(P("M-70,-20 L70,-20 L52,12 L-52,12 Z", "#8b5632") + L("M-40,-20 L-40,-60", 5, "#6e4428"), "", "s5-rowboat"), "translate(680,742)");
+            // lead ship with Cortés on deck
+            s += G(G(ship({ flagId: "s5-flag36" }) + place(person({ outfit: "cortes", hairStyle: "spanish", beard: "thin", look: -0.3, legs: "#25222c", skin: "#e8cdb4", skinSh: "#c9a88e" }), 70, -64, 0.3), "", "s5-lship"), "translate(1420,780) scale(1.35)");
+            return s;
+          }
+
+          // ---------- beat 37: Potonchan beach ----------
+          function scene37() {
+            let s = NR(0, 0, 1920, 1080, "#a6d8e0");
+            s += G(cloud(1180, 130, 1) + cloud(1700, 200, 0.85), "", "s5-clouds37");
+            s += R(-10, 430, 1940, 140, "#3f95a8", 5);
+            s += G(L("M1000,470 q14,-6 28,0 M1300,500 q14,-6 28,0 M1600,460 q14,-6 28,0 M1800,520 q14,-6 28,0", 4, "#9fd8e0"), "", "s5-waves37");
+            s += blob([[100, 400, 170, 170], [300, 360, 160, 160], [520, 410, 170, 140], [700, 470, 140, 110], [-40, 330, 120, 190]], "#3f8f4e") + blob([[160, 470, 120, 80], [420, 480, 140, 80], [640, 520, 100, 60]], "#2f7a42");
+            s += palm(260, 520, 0.95, -30) + palm(820, 560, 0.8, 40);
+            s += P("M-10,560 Q500,520 1000,560 Q1500,580 1930,550 L1930,1090 L-10,1090 Z", "#efd59a");
+            s += P("M820,566 Q1300,540 1930,560 L1930,578 Q1300,560 820,578 Z", "#f8f2e2", 3);
+            [[160, 1000], [700, 1030], [1500, 990], [1800, 1040]].forEach(([x, y]) => { s += L(`M${x},${y} q16,-8 32,0`, 4, "#c9ad6c"); });
+            // women in white huipils
+            s += place(person({ outfit: "huipil", hairStyle: "bob", look: 0.3, embroid: "#0C7A52", skin: "#b97a50", skinSh: "#93593a" }), 240, 890, 0.95);
+            s += place(person({ outfit: "huipil", hairStyle: "braids", look: 0.4, embroid: "#E8B423", skin: "#c48558" }), 380, 880, 0.95);
+            s += place(person({ outfit: "huipil", hairStyle: "bob", look: 0.5, embroid: "#2bb3a6", skin: "#b97a50", skinSh: "#93593a" }), 510, 900, 0.95);
+            s += place(person({ outfit: "huipil", hairStyle: "braids", look: 0.55, brow: "intent", embroid: "#c8402e", skin: "#c48558" }), 660, 962, 1.08, "s5-malin37");
+            // Spaniards in cabassets with halberds
+            [[1360, 900, -0.3], [1530, 890, -0.45], [1700, 905, -0.35]].forEach(([x, y, lk], i) => {
+              s += place(L("M70,-470 L70,-20", 14, INK) + L("M70,-470 L70,-20", 6, "#8a6236") + P("M70,-470 L84,-500 L98,-470 L84,-420 Z", "#bcc6cc", 4) + P("M70,-450 L40,-440 L40,-410 L70,-418 Z", "#bcc6cc", 4) +
+                person({ outfit: "spaniard", hat: "cabasset", hairStyle: "spanish", look: lk, beard: i !== 1, legs: "#2e2c3a", skin: "#e2b48e", skinSh: "#c4906a",
+                  arms: [{ d: "M-46,-262 L-62,-150", hand: [-62, -146] }, { d: "M46,-262 Q70,-230 70,-200", hand: [70, -196] }] }), x, y, 0.98);
+            });
+            s += place(person({ outfit: "cortes", hairStyle: "spanish", beard: "thin", look: -0.75, legs: "#25222c", skin: "#e8cdb4", skinSh: "#c9a88e", brow: "intent",
+              arms: [{ d: "M-46,-262 Q-90,-220 -110,-190", hand: [-112, -188] }, { d: "M46,-262 L60,-150", hand: [60, -146] }] }), 1090, 962, 1.1, "s5-cortes37");
+            return s;
+          }
+
+          // ---------- beat 38: Malintzin translating, close ----------
+          function scene38() {
+            let s = NR(0, 0, 1920, 1080, "#a6d8e0");
+            s += R(-10, 380, 1940, 120, "#3f95a8", 5) + blob([[1500, 360, 200, 120], [1760, 330, 220, 150], [1950, 300, 160, 200]], "#3f8f4e");
+            s += R(-10, 496, 1940, 600, "#efd59a", 5);
+            s += place(person({ outfit: "cortes", hairStyle: "spanish", beard: "thin", look: 0.8, legs: "#25222c", skin: "#e8cdb4", skinSh: "#c9a88e", brow: "intent" }), 250, 1300, 2.35);
+            s += place(person({ outfit: "cloak", cloak: "#f4f1e8", cloakSh: "#d2c9b2", trim: "#c8402e", hat: "band", band: "#c8402e", look: -0.7, brow: "intent", spools: "#2fa77a", skin: "#b97a50", skinSh: "#93593a" }), 1830, 1330, 2.2);
+            s += place(person({ outfit: "cloak", cloak: "#0C7A52", cloakSh: "#0a5f40", trim: "#E8B423", hat: "band", look: -0.8, brow: "intent", mouth: "set", spools: "#2fa77a", skin: "#c48558" }), 1600, 1300, 2.3);
+            s += place(person({ outfit: "huipil", hairStyle: "braids", look: 0.15, mouth: "talk", mouthId: "s5-mouth38", embroid: "#c8402e", skin: "#c48558",
+              arms: [{ d: "M48,-262 L100,-246 L98,-336", hand: [98, -342], w: 18 }] }), 960, 1290, 2.5, "s5-malin38");
+            return s;
+          }
+
+          $("s5-svg32").innerHTML = scene32();
+          $("s5-mapsvg").innerHTML = mapSvg();
+          $("s5-svg33").innerHTML = scene33();
+          $("s5-svg34").innerHTML = scene34();
+          $("s5-svg35").innerHTML = scene35();
+          $("s5-svg36").innerHTML = scene36();
+          $("s5-svg37").innerHTML = scene37();
+          $("s5-svg38").innerHTML = scene38();
+
+          // ---------- timeline ----------
+          const tl = gsap.timeline({ paused: true });
+          const DUR = 63.86;
+          const rep = (span, half) => Math.max(0, Math.floor(span / half) - 1);
+          const sway = (el, from, to, half, start, end) => tl.fromTo($(el), from, Object.assign({}, to, { duration: half, ease: "sine.inOut", yoyo: true, repeat: rep(end - start, half) }), start);
+          const drift = (el, from, to, start, end, ease = "sine.inOut") => tl.fromTo($(el), from, Object.assign({}, to, { duration: end - start, ease }), start);
+          const show = (el, at, dur = 0.6, dy = 16) => tl.fromTo($(el), { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, at);
+          const hide = (el, at, dur = 0.5) => tl.to($(el), { opacity: 0, duration: dur, ease: "sine.inOut" }, at);
+          // linear looping element already mid-cycle at `start`
+          function cycle(el, a, b, period, phase, start, end) {
+            const lerp = (k) => { const o = {}; for (const p in a) o[p] = a[p] + (b[p] - a[p]) * k; return o; };
+            const first = (1 - phase) * period;
+            tl.fromTo($(el), lerp(phase), Object.assign(lerp(1), { duration: first, ease: "none" }), start);
+            const n = Math.floor((end - start - first) / period);
+            if (n > 0) tl.fromTo($(el), a, Object.assign({}, b, { duration: period, ease: "none", repeat: n - 1, immediateRender: false }), start + first);
+          }
+
+          // beat 32 — toon coronation (0 → 2.85)
+          drift("s5-c32", { scale: 1.0 }, { scale: 1.05 }, 0, 2.9, "none");
+          drift("s5-clouds32", { x: 0 }, { x: 40 }, 0, 2.9, "none");
+          tl.fromTo($("s5-diadem"), { y: -14 }, { y: 0, duration: 1.6, ease: "power2.inOut" }, 0);
+          for (let i = 0; i < 7; i++) cycle(`s5-puff${i}`, { y: 0, x: 0, scale: 0.5, opacity: 0.85 }, { y: -320, x: 36, scale: 1.5, opacity: 0 }, 2.8, i / 7, 0, 2.9);
+          // T1 blur-dissolve to the codex photo
+          tl.to($("s5-z32"), { filter: "blur(14px)", opacity: 0, duration: 0.7, ease: "sine.inOut" }, 2.15);
+          hide("s5-card32", 2.15, 0.6);
+          tl.fromTo($("s5-b32p"), { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "sine.inOut" }, 2.15);
+          tl.fromTo($("s5-z32p"), { filter: "blur(14px)" }, { filter: "blur(0px)", duration: 0.7, ease: "sine.inOut" }, 2.15);
+          drift("s5-c32p", { scale: 1.0 }, { scale: 1.05 }, 2.15, 6.24, "none");
+          show("s5-cr32", 2.5);
+          show("s5-pt32", 2.65);
+          show("s5-map", 3.05);
+          tl.fromTo($("s5-mapAfter"), { scale: 0.42, opacity: 0, transformOrigin: "27% 40%" }, { scale: 1, opacity: 1, duration: 1.5, ease: "power2.inOut" }, 3.75);
+
+          // T2 push to Texcoco (5.39 → 6.24)
+          tl.to($("s5-b32p"), { x: -1920, duration: 0.85, ease: "power2.inOut" }, 5.39);
+          tl.fromTo($("s5-b33"), { x: 1920, opacity: 1 }, { x: 0, opacity: 1, duration: 0.85, ease: "power2.inOut" }, 5.39);
+          drift("s5-c33", { scale: 1.0, x: 0 }, { scale: 1.08, x: -60 }, 5.39, 17.75);
+          tl.fromTo($("s5-bundle"), { x: -14, y: 6 }, { x: 10, y: -4, duration: 1.6, ease: "sine.inOut" }, 6.1);
+          show("s5-card33", 6.5);
+          hide("s5-card33", 15.9);
+
+          // T3 depth zoom into the prince (16.95 → 17.75)
+          tl.to($("s5-z33"), { scale: 1.5, opacity: 0, duration: 0.8, ease: "power2.inOut" }, 16.95);
+          tl.fromTo($("s5-b34"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.inOut" }, 16.95);
+          tl.fromTo($("s5-z34"), { scale: 1.14 }, { scale: 1, duration: 0.8, ease: "power2.inOut" }, 16.95);
+          drift("s5-c34", { scale: 1.0 }, { scale: 1.06 }, 16.95, 25.25, "none");
+          sway("s5-flame34", { scaleY: 0.92, scaleX: 1.02, transformOrigin: "50% 100%" }, { scaleY: 1.08, scaleX: 0.97 }, 0.42, 16.95, 25.25);
+          sway("s5-glow34", { opacity: 0.85 }, { opacity: 1 }, 0.66, 16.95, 25.25);
+          show("s5-card34", 21.2);
+          hide("s5-card34", 24.2);
+
+          // T4 cross-dissolve to the coastal plain (24.5 → 25.25)
+          hide("s5-b34", 24.5, 0.75);
+          tl.fromTo($("s5-b35"), { opacity: 0 }, { opacity: 1, duration: 0.75, ease: "sine.inOut" }, 24.5);
+          drift("s5-c35", { scale: 1.0, x: 0 }, { scale: 1.05, x: -40 }, 24.5, 38.6, "none");
+          drift("s5-clouds35", { x: 0 }, { x: 70 }, 24.5, 38.6, "none");
+          drift("s5-porters", { x: 0, y: 0 }, { x: -170, y: 26 }, 24.5, 38.6, "none");
+          for (let i = 0; i < 9; i++) sway(`s5-por${i}`, { y: 0 }, { y: -10 }, 0.45 + (i % 3) * 0.04, 24.5, 38.6);
+          sway("s5-waves35", { x: -10 }, { x: 10 }, 1.6, 24.5, 38.6);
+          tl.set($("s5-sails35"), { opacity: 0 }, 0);
+          tl.fromTo($("s5-sails35"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 1.8, ease: "sine.inOut" }, 35.3);
+          show("s5-quote35", 25.9, 0.7);
+          hide("s5-quote35", 33.4, 0.7);
+
+          // T5 depth zoom toward the sails (37.8 → 38.6)
+          tl.to($("s5-z35"), { scale: 1.6, opacity: 0, duration: 0.8, ease: "power2.inOut" }, 37.8);
+          tl.fromTo($("s5-b36"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.inOut" }, 37.8);
+          tl.fromTo($("s5-z36"), { scale: 1.16 }, { scale: 1, duration: 0.8, ease: "power2.inOut" }, 37.8);
+          drift("s5-c36", { scale: 1.0, x: 0 }, { scale: 1.05, x: -30 }, 37.8, 46.95, "none");
+          drift("s5-clouds36", { x: 0 }, { x: 50 }, 37.8, 46.95, "none");
+          sway("s5-lship", { y: 0, rotation: -0.8, transformOrigin: "50% 100%" }, { y: 6, rotation: 0.8 }, 1.7, 37.8, 46.95);
+          sway("s5-hship", { y: 0, rotation: 0.6, transformOrigin: "50% 100%" }, { y: 5, rotation: -0.6 }, 1.5, 37.8, 46.95);
+          sway("s5-horse", { rotation: -4, transformOrigin: "50% 0%" }, { rotation: 4 }, 1.3, 37.8, 46.95);
+          for (let i = 0; i < 9; i++) sway(`s5-bship${i}`, { y: 0 }, { y: 6 }, 1.4 + (i % 4) * 0.15, 37.8, 46.95);
+          for (let i = 0; i < 3; i++) sway(`s5-wade${i}`, { y: 0 }, { y: -12 }, 0.7 + i * 0.08, 37.8, 46.95);
+          sway("s5-rowboat", { y: 0 }, { y: 6 }, 1.2, 37.8, 46.95);
+          sway("s5-waves36", { x: -12 }, { x: 12 }, 1.8, 37.8, 46.95);
+          show("s5-card36", 39.0);
+          show("s5-chip1", 40.9, 0.5);
+          show("s5-chip2", 41.8, 0.5);
+          show("s5-chip3", 42.9, 0.5);
+          hide("s5-card36", 45.6);
+          ["s5-chip1", "s5-chip2", "s5-chip3"].forEach((c, i) => hide(c, 45.7 + i * 0.08));
+
+          // T6 blur-dissolve to Potonchan (46.15 → 46.95)
+          tl.to($("s5-z36"), { filter: "blur(12px)", opacity: 0, duration: 0.8, ease: "sine.inOut" }, 46.15);
+          tl.fromTo($("s5-b37"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "sine.inOut" }, 46.15);
+          tl.fromTo($("s5-z37"), { filter: "blur(12px)" }, { filter: "blur(0px)", duration: 0.8, ease: "sine.inOut" }, 46.15);
+          drift("s5-c37", { scale: 1.0 }, { scale: 1.06 }, 46.15, 52.5, "none");
+          drift("s5-clouds37", { x: 0 }, { x: 40 }, 46.15, 52.5, "none");
+          sway("s5-waves37", { x: -10 }, { x: 10 }, 1.5, 46.15, 52.5);
+          tl.fromTo($("s5-cortes37"), { x: 18, rotation: 1.5, transformOrigin: "50% 100%" }, { x: 0, rotation: 0, duration: 1.4, ease: "sine.inOut" }, 47.0);
+          show("s5-card37", 47.2);
+          hide("s5-card37", 51.1);
+
+          // T7 eased push to the close-up (51.7 → 52.5)
+          tl.to($("s5-b37"), { x: -1920, duration: 0.8, ease: "power2.inOut" }, 51.7);
+          tl.fromTo($("s5-b38"), { x: 1920, opacity: 1 }, { x: 0, opacity: 1, duration: 0.8, ease: "power2.inOut" }, 51.7);
+          drift("s5-c38", { scale: 1.0 }, { scale: 1.06 }, 51.7, 56.8, "none");
+          sway("s5-mouth38", { scaleY: 0.45, transformOrigin: "50% 40%" }, { scaleY: 1 }, 0.18, 52.5, 56.4);
+          sway("s5-malin38", { rotation: -0.6, transformOrigin: "50% 100%" }, { rotation: 0.6 }, 1.1, 51.7, 56.8);
+          show("s5-tag38", 53.0, 0.5);
+
+          // T8 cross-dissolve to the codex page (56.0 → 56.8)
+          hide("s5-b38", 56.0, 0.8);
+          tl.fromTo($("s5-b38p"), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "sine.inOut" }, 56.0);
+          tl.fromTo($("s5-z38p"), { scale: 0.97 }, { scale: 1, duration: 0.8, ease: "sine.inOut" }, 56.0);
+          drift("s5-c38p", { scale: 1.0 }, { scale: 1.06 }, 56.0, DUR, "none");
+          show("s5-cr38", 56.5);
+          tl.to($("s5-ring38"), { attr: { "stroke-dashoffset": 0 }, duration: 1.0, ease: "sine.inOut" }, 57.0);
+          show("s5-tag38p", 57.3, 0.5);
+          show("s5-quote38", 58.6, 0.7);
+          tl.to({}, { duration: 0.01 }, DUR - 0.01);
+
+          window.__timelines["seg-05"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,320 @@
+{% extends "base.html" %}
+{% set cur = v.step %}{% set status = v.status[cur|string] %}
+{% block head %}{% if running or status == "running" %}<meta http-equiv="refresh" content="3">{% endif %}{% endblock %}
+{% block title %}#{{v.id}} {{v.title or v.topic}}{% endblock %}
+{% macro act(a, label, cls="", extra="") %}<button name="a" value="{{a}}" class="{{cls}}" {{extra|safe}}>{{label}}</button>{% endmacro %}
+{% block main %}
+<script>
+async function copyPrompts(url, btn) {
+  const txt = await (await fetch(url)).text();
+  const n = txt.trim() ? txt.trim().split("\n").length : 0;
+  try { await navigator.clipboard.writeText(txt); btn.textContent = "✓ Đã chép " + n + " prompt — dán vào G-Labs"; }
+  catch (e) { btn.textContent = "Không chép được — bấm 'mở .txt' rồi copy tay"; }
+  setTimeout(() => (btn.textContent = btn.dataset.label), 6000);
+}
+</script>
+
+<p class="small"><a href="/channels/{{ch.id}}?tab=video">← {{ch.name}}</a></p>
+<h2>{{v.title or v.topic}}</h2>
+<div style="display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:start">
+<div class="card" style="padding:10px;position:sticky;top:10px">
+  {% for i, name in STEPS.items() %}{% set s = v.status[i|string] %}
+  <a href="?view={{i}}" style="display:block;padding:6px 8px;border-radius:6px;margin:2px 0;{{'background:#e0ecff;' if i == view}}{{'color:#999;' if s == 'locked'}}">
+    {{ {'done':'✓','gate':'⏸','running':'⏳','error':'⛔','locked':'·'}[s] }} {{i}} · {{name}}</a>{% endfor %}
+</div>
+<div>
+{% if status == "running" or running %}
+  <div class="card"><b>⏳ Máy đang chạy ô {{cur}} · {{STEPS[cur]}}…</b> <span class="muted small">trang tự tải lại mỗi 3 giây{% if cur == 9 and v.package %} · render {{v.package.render}}{% endif %}</span></div>
+{% endif %}
+{% if status == "error" %}
+  <div class="flash err"><b>Dây chuyền dừng ở ô {{cur}} · {{STEPS[cur]}}</b>
+{{v.error}}</div>
+  <form method="post" action="/videos/{{v.id}}/act">{{ act("retry", "Thử lại từ đây") }}</form>
+{% endif %}
+
+{% if view < cur and v.status[view|string] == "done" %}
+  <div class="card">
+    <b>Ô {{view}} · {{STEPS[view]}} — đã duyệt.</b>
+    <form method="post" action="/videos/{{v.id}}/act" style="display:inline"><input type="hidden" name="step" value="{{view}}">
+      {{ act("reopen", "Sửa tay ô này (các ô sau phải duyệt lại)", "sec") }}</form>
+  </div>
+{% endif %}
+
+{# ---------------------------------- ① ---------------------------------- #}
+{% if view == 1 and v.ideas %}
+<form method="post" action="/videos/{{v.id}}/act" class="card" id="gate">
+  <h3 style="margin-top:0">① Cổng Ý tưởng — chọn cái đáng làm <span class="small muted">ý tưởng quyết cái TRẦN; không ô nào sau sửa được</span></h3>
+  <table><tr><th></th><th>Chủ đề</th><th>Điểm /50</th><th>Vì sao</th></tr>
+  {% for i in v.ideas %}<tr><td><input type="radio" name="topic" value="{{i.topic}}" {{'checked' if loop.first}}></td><td>{{i.topic}}</td><td>{{i.score}}</td><td class="small">{{i.why}} · {{i.angle_fit}}</td></tr>{% endfor %}</table>
+</form>
+{% endif %}
+
+{# ---------------------------------- ② ---------------------------------- #}
+{% if view == 2 and v.packaging %}{% set pk = v.packaging %}
+<form method="post" action="/videos/{{v.id}}/act" class="card" id="gate">
+  <h3 style="margin-top:0">② Tiêu đề + Thumbnail — ĐÓNG GÓI TRƯỚC khi viết <span class="small muted">đòn bẩy cao nhất cả dây chuyền · KILL: {{v.kills}}</span></h3>
+  <label>Tiêu đề (chọn hoặc sửa)</label>
+  {% for t in pk.titles %}<label style="color:var(--ink)"><input type="radio" name="_t" onclick="document.getElementById('title').value=this.value" value="{{t.title}}" {{'checked' if t.title == v.title}}> {{t.title}} <span class="small muted">— {{t.why}}</span></label>{% endfor %}
+  <input type="text" id="title" name="title" value="{{v.title}}">
+  <label>Concept thumbnail (bố cục + cảm xúc)</label>
+  {% for c in pk.concepts %}<label style="color:var(--ink)"><input type="radio" name="concept" value="{{loop.index0}}" {{'checked' if loop.index0 == v.concept}}> <b>{{c.emotion}}</b> — {{c.concept}}<div class="small muted">prompt nền: {{c.image_prompt}}</div></label>{% endfor %}
+  <label>Chữ trên thumbnail (3-6 từ, lấy từ tiêu đề — không chép cả câu)</label>
+  <input type="text" name="thumb_text" value="{{v.thumb_text}}">
+  <div class="row" style="margin-top:10px">
+    {% if "thumbnail.jpg" in files %}<div><img src="/files/{{v.id}}/thumbnail.jpg?{{range(1,99999)|random}}" style="width:100%;max-width:420px;border-radius:8px"></div>{% endif %}
+    <div>{{ act("thumb", "Chốt tiêu đề · xem thumbnail", "sec") }}
+      <p class="small muted">Tự hỏi: ở cỡ nhỏ trên điện thoại, chính mình có muốn bấm không? Không → KILL, hoặc giết chủ đề.</p></div>
+  </div>
+  <label>Ghi chú/nguồn cho bước Research (tuỳ chọn — dán link, trích đoạn tài liệu bạn có)</label><textarea name="notes"></textarea>
+  <label>Góp ý khi KILL</label><input type="text" name="feedback" placeholder="vd. nghịch lý mạnh hơn, có con số">
+</form>
+<form method="post" action="/videos/{{v.id}}/upload" enctype="multipart/form-data" class="card small">
+  <input type="hidden" name="kind" value="thumb_bg"> Ảnh nền thumbnail (vẽ bằng prompt nền ở G-Labs): <input type="file" name="file" accept="image/*"> <button class="sec">Nạp nền</button>
+</form>
+{% endif %}
+
+{# ---------------------------------- ③ ---------------------------------- #}
+{% if view == 3 and v.facts is defined %}
+<form method="post" action="/videos/{{v.id}}/act" class="card" id="gate">
+  <h3 style="margin-top:0">③ Cổng Dữ kiện — cổng chống bịa số <span class="small muted">kịch bản chỉ được dùng số trong bảng này</span></h3>
+  <input type="hidden" name="n" value="{{v.facts|length}}">
+  <table><tr><th>Loại</th><th>Fact</th><th>Nguồn</th><th>Chắc?</th><th>Xoá</th></tr>
+  {% for f in v.facts + [{},{},{}] %}{% set i = loop.index0 %}<tr>
+    <td><select name="kind{{i}}">{% for k in ["timeline","number","sensory","character"] %}<option {{'selected' if f.kind == k}}>{{k}}</option>{% endfor %}</select></td>
+    <td style="width:48%"><input type="text" name="text{{i}}" value="{{f.text or ''}}"></td><td style="width:22%"><input type="text" name="src{{i}}" value="{{f.source or ''}}"></td>
+    <td><select name="conf{{i}}">{% for k in ["high","medium","low"] %}<option {{'selected' if f.confidence == k}}>{{k}}</option>{% endfor %}</select>
+      {% if f.confidence == "low" %}<span class="pill r">kiểm</span>{% endif %}</td>
+    <td>{% if f.text %}<input type="checkbox" name="del{{i}}">{% endif %}</td></tr>{% endfor %}</table>
+  <p class="small muted">Thấy máy bịa hoặc lệch → tick xoá, thêm dòng bạn biết chắc. Bảng toàn số chung chung, không có gì sốc → chủ đề nhạt: giết chủ đề, về ①.</p>
+  <label>GÓC KỂ — trục của cả video</label>
+  {% for a in v.angles %}<label style="color:var(--ink)"><input type="radio" name="angle_choice" value="{{a}}" {{'checked' if a == v.angle_choice}}> {{a}}</label>{% endfor %}
+  {% if v.open_questions %}<p class="small">Người xem hay thắc mắc: {{v.open_questions|join(" · ")}}</p>{% endif %}
+  <details><summary class="small">Research lại với ghi chú/nguồn mới</summary><textarea name="notes">{{v.notes}}</textarea>{{ act("research", "Research lại", "sec", 'onclick="this.form.rerun.value=1"') }}<input type="hidden" name="rerun" value=""></details>
+</form>
+{% endif %}
+
+{# ---------------------------------- ④ ---------------------------------- #}
+{% if view == 4 and v.script and v.stats %}{% set q = v.qc %}{% set s = v.stats %}
+<div class="card">
+  <h3 style="margin-top:0">④ Cổng Kịch bản <span class="small muted">sửa chữ ở đây là rẻ nhất — mỗi câu sau thành một cảnh</span></h3>
+  {% if q %}<table class="small"><tr><th>Máy chấm</th><td><b>{{q.score_40}}/40</b> {% if q.score_40 < 28 %}<span class="pill y">CẦN SỬA</span>{% endif %}</td>
+    <th>Hook</th><td><span class="pill {{'g' if q.hook_ok else 'r'}}">{{'mở vòng tò mò' if q.hook_ok else 'yếu'}}</span></td>
+    <th>Giữ lời hứa</th><td><span class="pill {{'g' if q.promise_kept else 'r'}}">{{'có' if q.promise_kept else 'không'}}</span></td></tr>
+  <tr><th>Từ đệm /100 từ (4-6)</th><td><span class="pill {{'g' if s.filler_ok else 'y'}}">{{s.filler_per_100}}</span></td>
+    <th>Quan điểm (≥3)</th><td><span class="pill {{'g' if q.opinion_count >= 3 else 'y'}}">{{q.opinion_count}}</span></td>
+    <th>Gạch dài/phút (≤2)</th><td><span class="pill {{'g' if s.dash_ok else 'y'}}">{{s.dash_per_min}}</span></td></tr>
+  <tr><th>Câu song song (≤1)</th><td><span class="pill {{'g' if q.parallel_count <= 1 else 'y'}}">{{q.parallel_count}}</span></td>
+    <th>Châm ngôn (≤1)</th><td><span class="pill {{'g' if q.maxim_count <= 1 else 'y'}}">{{q.maxim_count}}</span></td>
+    <th>Số/tên ngoài bảng fact</th><td><span class="pill {{'g' if not q.facts_outside_table else 'r'}}">{{q.facts_outside_table|length}}</span> <span class="small">{{q.facts_outside_table|join("; ")}}</span></td></tr></table>
+  {% if q.narrative_arc_ok is defined %}<p class="small" style="margin:8px 0"><b>Luật kiếm tiền YouTube:</b>
+    <span class="pill {{'g' if q.narrative_arc_ok else 'r'}}">{{'có mạch kể' if q.narrative_arc_ok else 'thiếu mạch kể'}}</span>
+    <span class="pill {{'g' if (q.insight_lines|length) >= 3 else 'y'}}">{{q.insight_lines|length}} câu góc nhìn riêng</span>
+    {% if q.reads_like_reference %}<span class="pill r">đọc như bài bách khoa</span>{% endif %}
+    {% if q.shock_without_story %}<span class="pill y">có đoạn gây sốc không phục vụ mạch kể</span>{% endif %}
+    {% if q.advice_on_sensitive %}<span class="pill r">có lời khuyên sức khoẻ/pháp lý/tài chính</span>{% endif %}
+    {% if q.policy_notes %}<span class="muted"> · {{q.policy_notes}}</span>{% endif %}</p>{% endif %}
+  {% if v.similar %}<div class="small" style="margin:6px 0">{% for x in v.similar %}<div><span class="pill y">lặp</span> Giống video #{{x.id}} “{{x.title}}”: {{x.body}}% đoạn văn · hook {{x.hook}}% — viết lại phần trùng (luật Generic or Repetitive).</div>{% endfor %}</div>{% endif %}
+  {% if q.fixes %}<details open><summary class="small">Câu nên sửa</summary><table class="small">{% for fx in q.fixes %}<tr><td>{{fx.old}}</td><td>→ {{fx.new}}</td></tr>{% endfor %}</table></details>{% endif %}{% endif %}
+  <form method="post" action="/videos/{{v.id}}/act" id="gate">
+    <label>Kịch bản ({{s.words}} từ · khung {{v.frame}}) — các đoạn cách nhau một dòng trống; đoạn 1 là HOOK</label>
+    <textarea name="script" style="min-height:420px">{{v.script|join("\n\n")}}</textarea>
+    <div class="row"><div><label>Sửa theo góp ý (máy viết lại)</label><input type="text" name="feedback" placeholder="vd. hook ngắn hơn, xưng hô gần gũi hơn, thêm 1 ví dụ đoạn giữa"></div>
+      <div style="flex:0 0 auto">{{ act("script_revise", "Viết lại theo góp ý", "sec") }}</div><div style="flex:0 0 auto">{{ act("script_save", "Lưu & chấm lại", "sec") }}</div></div>
+    <p class="small muted">Trước khi duyệt: đọc to 30 giây đầu — nghe như bạn thân kể, không như đọc slide.</p>
+  </form>
+</div>
+{% endif %}
+
+{# ---------------------------------- ⑤ ---------------------------------- #}
+{% if view == 5 and v.scenes and sb %}
+<div class="card">
+  <h3 style="margin-top:0">⑤ Cổng Phân cảnh — {{sb.n}} cảnh · ~{{sb.total_s // 60}}:{{'%02d'|format(sb.total_s % 60)}} · nhịp {{sb.min_s}}-{{sb.max_s}}s (TB {{sb.avg_s}}s)
+    {% if sb.yellow %}<span class="pill y">{{sb.yellow}} cảnh VÀNG (quá dài)</span>{% endif %}
+    {% if sb.short %}<span class="pill y">{{sb.short}} cảnh vụn</span>{% endif %}</h3>
+  <p class="small muted">Chỉ đụng cảnh tô VÀNG (quá dài → Tách đôi) và cảnh vụn (Gộp với cảnh dưới). Sửa mô tả hình ở đây để prompt ô ⑦ ra đúng.</p>
+  <form method="post" action="/videos/{{v.id}}/act" class="small" style="margin:6px 0"><input type="hidden" name="a" value="set_engine">
+    <b>Dựng hình:</b>
+    <label style="display:inline;color:var(--ink)"><input type="radio" name="engine" value="hyperframes" {{'checked' if engine == 'hyperframes'}} onchange="this.form.submit()"> HyperFrames (Claude vẽ bằng code, chỉ vài cảnh dùng ảnh)</label>
+    <label style="display:inline;color:var(--ink)"><input type="radio" name="engine" value="images" {{'checked' if engine == 'images'}} onchange="this.form.submit()"> Ảnh tĩnh + zoom (mọi cảnh một ảnh)</label>
+    {% if engine == 'hyperframes' %}<span class="muted"> · {{v.scenes|selectattr("kind", "equalto", "image")|list|length}} cảnh ảnh Gemini · {{v.scenes|selectattr("kind", "equalto", "photo")|list|length}} cảnh ảnh thật · còn lại vẽ bằng code (đổi từng cảnh ở ô ⑦)</span>{% endif %}</form>
+  <table>{% for s in v.scenes %}<tr id="sc{{s.n}}" style="{{'background:var(--y)' if s.too_long}}"><td>{{s.n}}<div class="small muted">{{s.est_s}}s</div></td>
+    <td style="width:40%">{{s.text}}</td>
+    <td><form method="post" action="/videos/{{v.id}}/act"><input type="hidden" name="n" value="{{s.n}}">
+      <textarea name="visual" style="min-height:60px">{{s.visual or ""}}</textarea>
+      <div class="small muted">{{s.shot}} · {{s.location}} · {{(s.characters or [])|join(", ")}}</div>
+      <button name="a" value="edit" class="sec small" style="padding:2px 8px">lưu mô tả</button>
+      <button name="a" value="split" class="sec small" style="padding:2px 8px">tách đôi</button>
+      <button name="a" value="merge" class="sec small" style="padding:2px 8px">gộp với cảnh dưới</button></form></td></tr>{% endfor %}</table>
+</div>
+{% endif %}
+
+{# ---------------------------------- ⑥ ---------------------------------- #}
+{% if view == 6 and v.cast %}
+<div class="card">
+  <h3 style="margin-top:0">⑥ Dàn diễn viên & bối cảnh — {{v.cast.characters|length}} nhân vật · {{v.cast.locations|length}} bối cảnh ref · ảnh gốc {{refs.have}}/{{refs.total}}</h3>
+  <p class="small muted">Nhân vật ≥2 cảnh và bối cảnh ≥4 cảnh có ảnh gốc; còn lại vẽ thẳng trong cảnh. Sai ở đây là sai cả loạt cảnh sau.</p>
+  <form method="post" action="/videos/{{v.id}}/act">
+  <div class="grid">{% for c in v.cast.characters + v.cast.locations %}
+    <div class="card" style="margin:0;padding:8px;{{'border-color:var(--bad)' if c.ref not in files}}">
+      {% if c.ref in files %}<img src="/files/{{v.id}}/{{c.ref}}">{% endif %}
+      <b>{{c.name}}</b> <span class="small muted">· {{c.scenes}} cảnh</span><div class="small">{{c.look}}</div><div class="small muted">{{c.ref}}</div>
+      <label style="color:var(--ink)"><input type="checkbox" name="keep_{{c.ref}}" {{'checked' if c.keep}}> ⭐ giữ cho video sau</label></div>{% endfor %}</div>
+  <p>{{ act("cast_keep", "Lưu ⭐", "sec") }}</p></form>
+  {% if v.cast.inline_characters or v.cast.inline_locations %}<p class="small muted">Vẽ khi dựng: {{(v.cast.inline_characters + v.cast.inline_locations)|join(", ")}}</p>{% endif %}
+  <form method="post" action="/videos/{{v.id}}/act" class="row small"><div><label>Gộp: ô bị gộp</label><input type="text" name="drop"></div><div><label>vào ô</label><input type="text" name="keep"></div><div style="flex:0 0 auto">{{ act("cast_merge", "Gộp (cùng một người)", "sec") }}</div></form>
+  <h3>3 bước: Xuất prompt → vẽ ở app G-Labs (tab Flow Ảnh → Nhập danh sách prompt → CHẠY) → Nạp ảnh về</h3>
+  <p><button class="btn" data-label="📋 Sao chép {{refs.total}} prompt ảnh gốc"
+       onclick="copyPrompts('/videos/{{v.id}}/prompts/refs.txt', this)">📋 Sao chép {{refs.total}} prompt ảnh gốc</button>
+     <a class="btn sec" href="/videos/{{v.id}}/prompts/refs.txt" target="_blank">mở .txt</a>
+     <span class="small muted">mỗi dòng = 1 ảnh, dạng <code>tên-file | prompt</code></span></p>
+  <form method="post" action="/videos/{{v.id}}/upload" enctype="multipart/form-data"><input type="hidden" name="kind" value="images">
+    <input type="file" name="files" multiple accept="image/*"> <button class="sec">Nạp ảnh về</button> <span class="small muted">giữ tên file (ref-…)</span></form>
+  <form method="post" action="/videos/{{v.id}}/act" style="margin-top:8px">
+    {% if draw.on %}{{ act("draw_refs", "🎨 Vẽ tự động %d ảnh gốc (~%dđ)"|format(refs.total - refs.have, (refs.total - refs.have) * draw.cost * 26000), "", 'onclick="return confirm(\'Vẽ bằng Gemini API — tốn tiền theo key của bạn. Tiếp tục?\')"') }}{% endif %}
+    {{ act("demo_refs", "Tạo ảnh gốc placeholder (demo)", "sec") }}</form>
+{% if v.draw and v.draw.total %}<p class="small">🎨 Vẽ tự động ({{v.draw.model}} · {{v.draw.size or "?"}}): <b>{{v.draw.done}}/{{v.draw.total}}</b> ảnh{% if v.draw.workers %} · {{v.draw.workers}} luồng{% endif %} · ước {{(v.draw.cost * 26000)|round|int}}đ{% if v.draw.tokens %} · {{v.draw.tokens}} token thật{% endif %}
+  {% for e in v.draw.errors[:3] %}<div style="color:var(--bad)">⛔ {{e}}</div>{% endfor %}</p>{% endif %}
+
+</div>
+{% endif %}
+
+{# ---------------------------------- ⑦ ---------------------------------- #}
+{% if view == 7 and sst %}
+<div class="card">
+  <h3 style="margin-top:0">⑦ Vẽ ảnh cảnh — {{sst.have}}/{{sst.total}} đã về · {{sst.missing|length}} còn thiếu
+    {% if v.engine == 'hyperframes' %}<span class="pill g">HyperFrames · {{sst.code}} cảnh Claude vẽ bằng code</span>{% endif %}</h3>
+  {% if v.engine == 'hyperframes' %}<p class="small">Cảnh <b>ẢNH AI</b> cần ảnh Gemini/G-Labs; cảnh <b>ẢNH THẬT</b> bạn tìm và nạp ở bảng dưới; cảnh <b>CODE</b> Claude vẽ ở ô ⑨. Bấm nhãn để đổi loại (CODE → ẢNH AI → ẢNH THẬT).</p>
+  {% if pst and pst.total %}<div class="card" style="background:#fbf8f0">
+    <b>📷 Ảnh thật cần tìm: {{pst.have}}/{{pst.total}} đã nạp</b>{% if pst.no_credit %} <span class="pill r">{{pst.no_credit|length}} ảnh chưa ghi nguồn</span>{% endif %}
+    <p class="small muted">Chỉ dùng ảnh <b>public domain hoặc CC</b> (Wikimedia Commons, Library of Congress, bảo tàng open access như The Met, Rijksmuseum…). Ghi nguồn theo dạng <i>"Tên ảnh — Tác giả, Nguồn, Giấy phép"</i>; app tự thêm vào mục <i>Image credits</i> của mô tả và in góc hình. Ảnh có bản quyền → khiếu nại bản quyền, tệ hơn nhiều so với dùng AI.</p>
+    <table class="small">{% for s in v.scenes if s.kind == 'photo' %}{% set pf = "photo-%03d.jpg"|format(s.n) %}{% set q = (s.photo_query or s.photo_subject or s.text[:60])|urlencode %}
+      <tr id="ph{{s.n}}"><td style="width:110px">{% if pf in files %}<img src="/files/{{v.id}}/{{pf}}" style="max-width:100px">{% else %}<span class="pill r">chưa có</span>{% endif %}</td>
+      <td><b>Cảnh {{s.n}}</b> · {{s.text[:120]}}
+        <div><b>Cần:</b> {{s.photo_subject or "(Claude chưa gợi ý — tự chọn theo lời kể)"}}</div>
+        <div>Tìm: <a href="https://commons.wikimedia.org/w/index.php?search={{q}}&title=Special:MediaSearch&type=image" target="_blank">Wikimedia Commons</a> ·
+          <a href="https://www.loc.gov/photos/?q={{q}}" target="_blank">Library of Congress</a> ·
+          <a href="https://www.metmuseum.org/art/collection/search?q={{q}}&showOnly=openAccess" target="_blank">The Met (open access)</a>
+          <span class="muted">· từ khoá: {{s.photo_query or "—"}}</span></div>
+        <form method="post" action="/videos/{{v.id}}/upload" enctype="multipart/form-data" class="row" style="margin-top:4px">
+          <input type="hidden" name="kind" value="photo"><input type="hidden" name="n" value="{{s.n}}">
+          <div style="flex:0 0 auto"><input type="file" name="file" accept="image/*"></div>
+          <div><input type="text" name="credit" value="{{s.photo_credit or ''}}" placeholder="vd. Solidus of Constantine I — Classical Numismatic Group, Wikimedia Commons, CC BY-SA 3.0"></div>
+          <div style="flex:0 0 auto"><button class="sec">Lưu</button></div></form></td></tr>{% endfor %}</table></div>{% endif %}{% endif %}
+  <p class="small">⚠️ Trước khi dán prompt cảnh: nạp <b>bộ ảnh gốc</b> (ref-…png ở ô ⑥) vào Kho ảnh của app G-Labs, <b>giữ nguyên tên file</b> — không thì mặt nhân vật đổi mỗi cảnh.
+  {% if refs and refs.missing %}<span class="pill y">{{refs.missing|length}} nhân vật/bối cảnh chưa có ảnh gốc — cảnh vẫn vẽ, mặt có thể lệch</span>{% endif %}</p>
+  <p><button class="btn" data-label="📋 Sao chép {{sst.missing|length}} prompt còn thiếu"
+       onclick="copyPrompts('/videos/{{v.id}}/prompts/missing.txt', this)">📋 Sao chép {{sst.missing|length}} prompt còn thiếu</button>
+     <button class="btn sec" data-label="📋 Sao chép tất cả ({{sst.total}})"
+       onclick="copyPrompts('/videos/{{v.id}}/prompts/all.txt', this)">📋 Sao chép tất cả ({{sst.total}})</button>
+     <a class="btn sec" href="/videos/{{v.id}}/prompts/all.txt" target="_blank">mở .txt</a>
+     <span class="small muted">mỗi dòng = 1 cảnh</span></p>
+  <form method="post" action="/videos/{{v.id}}/upload" enctype="multipart/form-data"><input type="hidden" name="kind" value="images">
+    <input type="file" name="files" multiple accept="image/*"> <button>Nạp ảnh về</button> <span class="small muted">tên file có số cảnh: scene-012.png</span></form>
+{% if v.draw and v.draw.total %}<p class="small">🎨 Vẽ tự động ({{v.draw.model}} · {{v.draw.size or "?"}}): <b>{{v.draw.done}}/{{v.draw.total}}</b> ảnh{% if v.draw.workers %} · {{v.draw.workers}} luồng{% endif %} · ước {{(v.draw.cost * 26000)|round|int}}đ{% if v.draw.tokens %} · {{v.draw.tokens}} token thật{% endif %}
+  {% for e in v.draw.errors[:3] %}<div style="color:var(--bad)">⛔ {{e}}</div>{% endfor %}</p>{% endif %}
+  <form method="post" action="/videos/{{v.id}}/act" style="margin-top:8px">
+    {% if draw.on %}{{ act("draw_scenes", "🎨 Vẽ tự động %d ảnh cảnh (~%dđ)"|format(sst.missing|length, (sst.missing|length) * draw.cost * 26000), "", 'onclick="return confirm(\'Vẽ bằng Gemini API — tốn tiền theo key của bạn. Tiếp tục?\')"') }}{% endif %}
+    {{ act("demo_scenes", "Tạo ảnh cảnh placeholder (demo)", "sec") }}
+    {% if v.engine == 'hyperframes' and (sst.missing or (pst and pst.missing)) %}{{ act("drop_missing", "Chuyển %d cảnh thiếu ảnh sang vẽ bằng code · sang Giọng"|format(sst.missing|length + (pst.missing|length if pst else 0)), "sec") }}
+    {% elif sst.missing and sst.have %}{{ act("drop_missing", "Bỏ %d cảnh thiếu · sang Giọng"|format(sst.missing|length), "sec", 'onclick="return confirm(\'Cảnh bị bỏ không có trong video. Tiếp tục?\')"') }}{% endif %}</form>
+  <p class="small muted">Soi 4 lỗi bằng mắt: lệch mặt · trôi chất vẽ · chữ méo · tay dị dạng. Ảnh hỏng → vẽ lại đúng cảnh đó rồi nạp đè.</p>
+  <div class="grid">{% for s in v.scenes %}{% set hfm = v.engine == 'hyperframes' %}{% set k = s.kind if hfm else 'image' %}
+    {% set f = ("photo-%03d.jpg" if k == 'photo' else "scene-%03d.png")|format(s.n) %}
+    <div id="sc{{s.n}}" style="{{'outline:2px solid var(--bad);border-radius:6px' if f not in files and k != 'code'}}">{% if k == 'code' %}<div class="small muted" style="padding:18px 8px;background:#f3f0fa;border-radius:6px">🧩 Claude vẽ bằng code: {{(s.visual or "")[:90]}}</div>{% elif f in files %}<img src="/files/{{v.id}}/{{f}}" loading="lazy">{% elif k == 'photo' %}<div class="small" style="padding:18px 8px;background:#fbf8f0;border-radius:6px">📷 cần ảnh thật: {{(s.photo_subject or s.text)[:90]}}</div>{% endif %}
+      <div class="small">{% if hfm %}<form method="post" action="/videos/{{v.id}}/act" style="display:inline"><input type="hidden" name="n" value="{{s.n}}"><button name="a" value="toggle_kind" class="sec small" style="padding:0 6px">{{ {'code':'CODE','image':'ẢNH AI','photo':'ẢNH THẬT'}[k] }} ⇄</button></form> {% endif %}{{s.n}} · {{s.text[:70]}}</div></div>{% endfor %}</div>
+</div>
+{% endif %}
+
+{# ---------------------------------- ⑧ ---------------------------------- #}
+{% if view == 8 and v.status["8"] != "locked" %}{% set vo = v.voice or {} %}
+<div class="card">
+  <h3 style="margin-top:0">⑧ Giọng — nạp .mp3 + .srt</h3>
+  <p><a class="btn sec" href="/videos/{{v.id}}/prompts/narration.txt" target="_blank">Chép lời thoại</a>
+    <span class="small muted">→ dán vào ElevenLabs / LarVoice → tải mp3 → kéo vào CapCut → Phụ đề tự động → xuất .srt</span></p>
+  <form method="post" action="/videos/{{v.id}}/upload" enctype="multipart/form-data" class="row"><input type="hidden" name="kind" value="voice">
+    <div><label>File giọng (.mp3/.wav/.m4a — giọng khô, chưa trộn nhạc)</label><input type="file" name="mp3" accept="audio/*"></div>
+    <div><label>Kèm .srt (0 đồng, ảnh khớp giọng chính xác)</label><input type="file" name="srt" accept=".srt"></div>
+    <div style="flex:0 0 auto"><button>Nạp giọng</button></div></form>
+  <form method="post" action="/videos/{{v.id}}/upload" enctype="multipart/form-data" class="small" style="margin-top:8px"><input type="hidden" name="kind" value="music">
+    Nhạc nền (Suno của bạn / YouTube Audio Library / CC0 — không dùng Pixabay), đặt −24 dB dưới giọng: <input type="file" name="file" accept="audio/*"> <button class="sec">Nạp nhạc</button> {% if "music.mp3" in files %}<span class="pill g">đã có nhạc</span>{% endif %}</form>
+  <form method="post" action="/videos/{{v.id}}/act" style="margin-top:8px">
+    {{ act("delivery", "✍️ Claude soạn bản đọc (ngắt nhịp · nhấn nhá)", "sec") }}
+    {{ act("edge_tts", "🎙 Đọc bằng giọng neural (miễn phí)", "") }}
+    {% if has_gtts %}{{ act("gemini_tts", "🎙 Đọc bằng Gemini TTS (có ngữ điệu, ~%dđ)"|format(tts_quote), "", 'onclick="return confirm(\'Đọc cả kịch bản bằng Gemini TTS — ước ~%dđ credit Gemini của bạn. Tiếp tục?\')"'|format(tts_quote)) }}{% endif %}
+    {% if has_el %}{{ act("elevenlabs", "Nâng cao · ElevenLabs đọc (tốn phí, có báo giá ở tài khoản ElevenLabs)", "sec", 'onclick="return confirm(\'Đọc cả kịch bản bằng ElevenLabs — tốn ký tự trong gói của bạn. Tiếp tục?\')"') }}{% endif %}
+    {{ act("demo_voice", "Giọng máy macOS để xem thử (demo)", "sec") }}</form>
+  {% if v.delivery %}<details class="small" style="margin:8px 0"><summary>Bản đọc Claude soạn — {{v.delivery|length}} câu (chữ này mới là chữ đem đi đọc)</summary>
+    <table>{% for l in v.delivery %}<tr><td>{{l.text}}</td><td class="muted" style="width:32%">{{l.style}}</td></tr>{% endfor %}</table></details>{% endif %}
+  {% if vo.file %}<p>Đã nạp <code>{{vo.file}}</code> · {{vo.duration}}s (kịch bản ước ~{{vo.expected}}s)
+    {% if vo.srt %}<span class="pill g">có .srt → mốc đo thật</span>{% else %}<span class="pill y">thiếu .srt → canh bằng nhẩm (lệch ~1s cuối video 30 phút)</span>{% endif %}
+    {% if vo.demo %}<span class="pill y">giọng demo (máy macOS, không ngữ điệu)</span>{% endif %}
+    {% if vo.delivery %}<span class="pill g">đọc theo bản Claude soạn</span>{% endif %}
+    {% if vo.source == "edge" %}<span class="pill g">giọng neural miễn phí · {{vo.voice_name}}</span>{% endif %}
+    {% if vo.source == "gemini" %}<span class="pill g">Gemini TTS · giọng {{vo.voice_name}}{% if vo.vnd %} · ~{{vo.vnd}}đ{% endif %}</span>{% endif %}
+    {% if vo.source == "elevenlabs" %}<span class="pill g">ElevenLabs</span>{% endif %}
+    {% if vo.expected and ((vo.duration - vo.expected)|abs) > vo.expected * 0.35 %}<span class="pill r">độ dài lệch nhiều so với kịch bản — đúng file chưa?</span>{% endif %}</p>
+    <audio controls src="/files/{{v.id}}/{{vo.file}}"></audio>{% endif %}
+</div>
+{% endif %}
+
+{# ---------------------------------- ⑨ ---------------------------------- #}
+{% if view == 9 and v.package %}{% set pk = v.package %}
+<div class="card">
+  <h3 style="margin-top:0">⑨ Đóng gói</h3>
+  <p><b>Kiểm · mốc ảnh ↔ giọng:</b> {% if pk.mode == "do" %}<span class="pill g">đo thật từ mốc giọng (.srt)</span>{% else %}<span class="pill y">ảnh có thể không khớp giọng — đang canh bằng nhẩm theo số chữ</span>{% endif %}
+    · {{pk.scenes}} cảnh · {{(pk.duration // 60)|int}}:{{'%02d'|format((pk.duration % 60)|int)}}</p>
+  {% if pk.mp4 %}<video controls src="/files/{{v.id}}/{{pk.mp4}}" style="width:100%;max-width:720px;border-radius:8px"></video>
+    <p><a class="btn" href="/files/{{v.id}}/{{pk.mp4}}" download>Tải video.mp4</a> {% endif %}
+    <a class="btn sec" href="/files/{{v.id}}/{{pk.kit}}" download>Tải bộ nguyên liệu rời (ráp trong CapCut)</a>
+    <a class="btn sec" href="/files/{{v.id}}/thumbnail.jpg" download>Thumbnail</a>
+    <a class="btn sec" href="/files/{{v.id}}/subtitles.srt" download>Phụ đề .srt</a></p>
+  {% if v.status["9"] == "gate" and not running %}<form method="post" action="/videos/{{v.id}}/act" style="margin:8px 0">
+    {{ act("repack", "🔁 Ráp lại video (ảnh/giọng mới, giữ mô tả + tag)", "sec", 'onclick="return confirm(\'Ráp lại sẽ ghi đè video.mp4 hiện tại. Tiếp tục?\')"') }}
+    <span class="small muted">Dùng sau khi vẽ lại vài cảnh hoặc đổi giọng — không gọi AI, 0 đồng.</span></form>{% endif %}
+  {% if pk.render and pk.render not in ("done", "skipped") %}<p class="small">⏳ Đang dựng MP4: {{pk.render}}{% if pk.engine != 'hyperframes' %} cảnh{% endif %}</p>{% endif %}
+  {% if v.hf and v.hf.segments %}<div class="card" style="background:#fafbfc"><b>HyperFrames: {{v.hf.segments|selectattr("status", "equalto", "done")|list|length}}/{{v.hf.segments|length}} đoạn đã vẽ</b>
+    <span class="small muted">· {{v.hf.workers}} đoạn song song · {{'có skill HyperFrames' if v.hf.skills else 'chưa có skill (chạy npx skills add heygen-com/hyperframes ở gốc repo)'}}</span>
+    <table class="small">{% for g in v.hf.segments %}<tr><td>{{g.id}}</td><td>{{'%d:%02d'|format(g.start // 60, g.start % 60)}}–{{'%d:%02d'|format(g.end // 60, g.end % 60)}}</td><td>{{g.scenes|length}} cảnh</td>
+      <td>{{ {'done':'✅ xong','running':'⏳ Claude đang vẽ','pending':'chờ','error':'⛔ lỗi'}.get(g.status, g.status) }}{% if g.minutes %} · {{g.minutes}} phút{% endif %}</td>
+      <td class="muted">{{g.error or ""}}</td></tr>{% endfor %}</table>
+    {% if v.status["9"] == "gate" and not running %}<form method="post" action="/videos/{{v.id}}/act">{{ act("hf_rewrite", "🧩 Claude vẽ lại TẤT CẢ đoạn (tốn quota)", "sec", 'onclick="return confirm(\'Vẽ lại mọi đoạn — tốn nhiều quota Claude. Tiếp tục?\')"') }}
+      <span class="small muted">Nút "Ráp lại" ở trên chỉ vẽ lại đoạn có cảnh bị đổi.</span></form>{% endif %}
+    <p class="small muted">Dự án HyperFrames ở <code>data/videos/{{v.id}}/hf/</code>: mở preview bằng <code>npx hyperframes preview</code> trong thư mục đó để sửa tay.</p></div>{% endif %}
+  {% if renders|length > 1 %}<div class="card" style="background:#fafbfc"><b>Các bản đã dựng</b>
+    <form method="post" action="/videos/{{v.id}}/act"><input type="hidden" name="a" value="set_main">
+    <table class="small">{% for r in renders %}<tr><td>{{r.label}}{% if r.file == "video.mp4" and pk.main_from %} <span class="muted">(từ {{pk.main_from}})</span>{% endif %}</td><td>{{r.mb}} MB</td>
+      <td><a href="/files/{{v.id}}/{{r.file}}" target="_blank">xem</a> · <a href="/files/{{v.id}}/{{r.file}}" download>tải</a></td>
+      <td>{% if r.file != "video.mp4" %}<button name="file" value="{{r.file}}" class="sec">Đặt làm bản chính</button>{% endif %}</td>
+      <td class="muted">{{r.file}}</td></tr>{% endfor %}</table></form>
+    <p class="small muted">Bản chính là <code>video.mp4</code> — mỗi lần Ráp lại sẽ ghi đè bản này. Đặt bản khác làm chính thì bản chính cũ được giữ lại với tên <code>ban-chinh-cu-N.mp4</code>.</p></div>{% endif %}
+  {% if checks %}<div class="card" style="background:#fafbfc"><b>Bảng kiểm luật kiếm tiền YouTube</b>
+    <span class="small muted">— <a href="https://support.google.com/youtube/answer/1311392" target="_blank">luật YPP</a> ·
+    <a href="https://support.google.com/youtube/answer/14328491" target="_blank">nhãn AI</a></span>
+    <table class="small">{% for c in checks %}<tr><td style="width:70px"><span class="pill {{c.level}}">{{ {'g':'ổn','y':'xem lại','r':'phải làm'}[c.level] }}</span></td><td>{{c.text}}</td></tr>{% endfor %}</table></div>{% endif %}
+  <label>Tiêu đề</label><input type="text" value="{{v.title}}" readonly onclick="this.select()">
+  <label>Mô tả (kèm chương)</label><textarea readonly onclick="this.select()" style="min-height:160px">{{pk.description}}</textarea>
+  <label>Tag</label><input type="text" readonly value="{{pk.meta.tags|join(', ')}}" onclick="this.select()">
+  <p class="small muted">Bảng kiểm trước khi đăng: mặt nhân vật giống nhau · không cảnh trôi chất vẽ · chữ trong ảnh không méo · tay không dị dạng · tiếng khớp hình · nghe mù 30 giây đầu như người thật · tiêu đề + thumbnail khớp nội dung.
+  Đăng xong: thử A/B 2-3 thumbnail trong YouTube Studio, rồi ghi view ở tab Đọc số.</p>
+</div>
+{% endif %}
+</div></div>
+{% endblock %}
+
+{% block dock %}
+<div class="dock">
+  <span class="small muted">Bước {{cur}}/9 · {{STEPS[cur]}} · {{ {'gate':'tới lượt bạn duyệt','running':'máy đang chạy','error':'lỗi — thử lại','done':'xong'}.get(status, status) }}</span>
+  <span style="flex:1"></span>
+  {% if status == "gate" and not running %}
+    {% if cur == 1 %}<button form="gate" name="a" value="idea">Chọn ý tưởng · đóng gói</button>
+    {% elif cur == 2 %}<button form="gate" name="a" value="kill" class="bad">KILL (đẻ lại)</button> <button form="gate" name="a" value="go" class="ok">GO · research</button>
+    {% elif cur == 3 %}<button form="gate" name="a" value="research">Duyệt dữ kiện · viết kịch bản</button>
+    {% elif cur == 4 %}<button form="gate" name="a" value="script_ok">Duyệt kịch bản · chia cảnh</button>
+    {% elif cur == 5 %}<form method="post" action="/videos/{{v.id}}/act">{{ act("storyboard_ok", "Duyệt phân cảnh · dàn diễn viên") }}</form>
+    {% elif cur == 6 %}<form method="post" action="/videos/{{v.id}}/act"><button name="a" value="cast_ok" {{'onclick="return confirm(\'Còn ảnh gốc chưa vẽ — mặt có thể lệch giữa các cảnh. Vẫn đi tiếp?\')"'|safe if refs and refs.missing}}>Duyệt dàn diễn viên · vẽ cảnh</button></form>
+    {% elif cur == 7 %}<form method="post" action="/videos/{{v.id}}/act"><button name="a" value="scenes_ok" {{'disabled' if (sst and sst.missing) or (pst and pst.missing)}}>Sang Giọng</button></form>
+    {% elif cur == 8 %}<form method="post" action="/videos/{{v.id}}/act"><button name="a" value="voice_ok" {{'disabled' if not (v.voice and v.voice.file)}}>Đóng gói · dựng video</button></form>
+    {% elif cur == 9 %}<form method="post" action="/videos/{{v.id}}/act">{{ act("finish", "Xong video này", "ok") }}</form>{% endif %}
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+<rect width="800" height="800" fill="#f1e4c8"/>
+<circle cx="400" cy="470" r="210" fill="#0C7A52" stroke="#1a1410" stroke-width="16"/>
+<circle cx="400" cy="470" r="176" fill="none" stroke="#E8B423" stroke-width="12"/>
+<path d="M322,342 L478,342 C478,420 418,446 412,470 C418,494 478,520 478,598 L322,598 C322,520 382,494 388,470 C382,446 322,420 322,342 Z" fill="#095C3E"/>
+<rect x="300" y="324" width="200" height="20" rx="8" fill="#095C3E"/>
+<rect x="300" y="596" width="200" height="20" rx="8" fill="#095C3E"/>
+<text x="400" y="516" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="132" letter-spacing="-3" fill="#E8B423" stroke="#1a1410" stroke-width="13" paint-order="stroke" stroke-linejoin="round">FCD</text>
+<path d="M275.8,251.1 L265.0,158.7 L337.9,204.9 L400,129 L462.1,204.9 L535.0,158.7 L524.2,251.1 Z" fill="#E8B423" stroke="#1a1410" stroke-width="16" stroke-linejoin="round"/>
+<rect x="270.4" y="251.1" width="259.2" height="42.9" rx="6.4" fill="#E8B423" stroke="#1a1410" stroke-width="16" stroke-linejoin="round"/>
+<circle cx="265.0" cy="146.54999999999998" r="20.25" fill="#E8B423" stroke="#1a1410" stroke-width="16"/>
+<circle cx="400" cy="114.825" r="23.287499999999998" fill="#E8B423" stroke="#1a1410" stroke-width="16"/>
+<circle cx="535.0" cy="146.54999999999998" r="20.25" fill="#E8B423" stroke="#1a1410" stroke-width="16"/>
+<path d="M332.5,257.106 L344.8552,272.55 L332.5,287.994 L320.1448,272.55 Z" fill="#0C7A52" stroke="#1a1410" stroke-width="9.6" stroke-linejoin="round"/>
+<path d="M400,257.106 L412.3552,272.55 L400,287.994 L387.6448,272.55 Z" fill="#0C7A52" stroke="#1a1410" stroke-width="9.6" stroke-linejoin="round"/>
+<path d="M467.5,257.106 L479.8552,272.55 L467.5,287.994 L455.1448,272.55 Z" fill="#0C7A52" stroke="#1a1410" stroke-width="9.6" stroke-linejoin="round"/>
+
+</svg>

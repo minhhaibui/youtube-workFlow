@@ -1,0 +1,44 @@
+[
+ {
+  "old": "so the crown passed to Cuauhtémoc, Moctezuma's nephew, a young warrior in his twenties.",
+  "new": "so the crown passed to Cuauhtémoc, Moctezuma's young cousin and son-in-law, a warrior in his twenties.",
+  "reason": "Cuauhtémoc là con trưởng hợp pháp của Ahuitzotl, mà Ahuitzotl là chú của Moctezuma II, nên Cuauhtémoc là ANH EM HỌ của Moctezuma, không phải cháu (Wikipedia 'Cuauhtémoc': 'a cousin of the late emperor Moctezuma II'; vợ ông, Tecuichpo, là con gái Moctezuma). Bảng fact ghi 'nephew' là sai, cần sửa cả bảng fact.",
+  "severity": "heavy"
+ },
+ {
+  "old": "Tlaxcala was exempted from tribute and forced labor.",
+  "new": "Tlaxcala won special privileges for its help, like being spared the Spanish forced-labor grants.",
+  "reason": "Nói quá: Tlaxcala vẫn nộp cho vua Tây Ban Nha cống nạp bằng ngô (8.000 fanega/năm, theo Actas của Tlaxcala, dẫn ở từ điển Nahuatl wired-humanities; xem thêm Gibson, Tlaxcala in the Sixteenth Century). Chỉ chắc được: có đặc quyền, không bị chia làm encomienda.",
+  "severity": "medium"
+ },
+ {
+  "old": "And no, nobody thought Cortés was a returning god. Historian Camilla Townsend says there's absolutely no evidence for that.",
+  "new": "And no, the Aztecs almost certainly didn't think Cortés was a returning god. Historian Camilla Townsend says there's \"absolutely no evidence\" anyone did.",
+  "reason": "'nobody thought' là khẳng định tuyệt đối, không chứng minh được; Townsend chỉ nói 'không có bằng chứng' (bảng fact). Hạ mức và để cụm của Townsend trong ngoặc kép đúng nguyên văn.",
+  "severity": "medium"
+ },
+ {
+  "old": "Around the same time, Huexotzinco broke with the empire.",
+  "new": "Around the same time, Huexotzinco broke off its alliance with the empire.",
+  "reason": "Huexotzinco chưa bao giờ là thành viên/chư hầu của đế chế, nó chỉ liên minh tạm (bảng fact: 'abandoned its alliance with the empire'). Câu gốc làm người xem hiểu là một tỉnh nổi loạn.",
+  "severity": "light"
+ },
+ {
+  "old": "While Cortés was off beating a Spanish force sent to arrest him, one of his officers attacked",
+  "new": "While Cortés was away dealing with a Spanish force sent to arrest him, one of his officers attacked",
+  "reason": "Sai trình tự: vụ thảm sát Toxcatl (khoảng 20–22/5/1520) xảy ra trước trận đánh úp Narváez ở Cempoala (cuối tháng 5). Lúc đó Cortés mới đi xa, chưa 'beating' ai.",
+  "severity": "light"
+ },
+ {
+  "old": "What really opened the door was a tax visit.",
+  "new": "One of the first doors to open was a tax visit.",
+  "reason": "Nói quá: một vụ thu thuế ở xứ Totonac không phải là 'lý do thật' duy nhất. Nó chỉ là một trong những lần đầu chư hầu bỏ phe. Hạ mức cho khớp với câu tự rào ở chương 35.",
+  "severity": "light"
+ },
+ {
+  "old": "Mexico City is sinking, since so much of it sits on a drained lake bed,",
+  "new": "Mexico City is sinking, partly because so much of it sits on a drained lake bed,",
+  "reason": "Đơn giản hoá nguyên nhân: thành phố lún chủ yếu vì hút nước ngầm làm lớp sét đáy hồ cũ nén lại (Eos), không chỉ vì nằm trên đáy hồ. Thêm 'partly' là đủ.",
+  "severity": "light"
+ }
+]

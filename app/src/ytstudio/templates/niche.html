@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% macro source_form(action, button, hint) %}
+<form method="post" action="{{action}}">
+  <div class="row">
+    <div><label>Link kênh (youtube.com/@tenkenh) {% if not has_yt %}<span class="pill g">chưa có YouTube key → app đọc thẳng tab Videos (không cookie, tới 100 video)</span>{% endif %}</label>
+      <input type="text" name="source" placeholder="https://www.youtube.com/@..."></div>
+    <div><label>Tên kênh (bắt buộc khi dán CSV — chốt chặn dán nhầm)</label><input type="text" name="channel_name"></div>
+  </div>
+  <details><summary>…hoặc dán CSV cào từ Apify (Max shorts = 0, Max streams = 0)</summary>
+    <textarea name="csv" placeholder="title,viewCount,date,duration,channelName,url…"></textarea></details>
+  <p class="small muted">{{hint}}</p>
+  <button>{{button}}</button>
+</form>
+{% endmacro %}
+{% block main %}
+<h2>① Tìm ngách · {{run.name}}</h2>
+<div class="steps">
+  <span class="on">0 · {{run.market}}</span>
+  <span class="{{'on' if run.phrase}}">1 · Kênh chỉ đường</span>
+  <span class="{{'on' if rulers_ok >= 3}}">2 · Kênh làm thước + Kho ({{rulers_ok}})</span>
+  <span class="{{'on' if run.chosen_group}}">3 · Nhóm & cửa gõ</span>
+  <span class="{{'on' if run.done}}">Chốt</span>
+</div>
+<p class="small muted">Bắt đầu lúc {{run.started}}. Hết 2 giờ là DỪNG CHỌN — chốt nhóm tốt nhất đang có. Quy trình chỉ chặn sai, không chọn đúng.</p>
+
+<!-- ===================== BƯỚC 1 ===================== -->
+<div class="card">
+  <h3 style="margin-top:0">Bước 1 · Kênh chỉ đường <span class="small muted">~30 phút · 3 cửa</span></h3>
+  {% if "US" not in run.market %}<p class="flash err" style="background:#fff1c2;color:#7a4b00">Thị trường không phải Mỹ: bước 1 làm ở <b>thị trường Mỹ trước</b> → dịch khuôn → gõ thử ở thị trường mình.</p>{% endif %}
+  <p class="small">Chọn MỘT kênh tự nổi lên trong feed của <b>tài khoản theo dõi</b> (đừng gõ tìm), cùng lĩnh vực bạn định làm.</p>
+  {{ source_form("/niche/%d/step1"|format(run.id), "Đọc khuôn + ANGLE", "Máy đếm cụm mở đầu dài nhất lặp quá nửa 20 tiêu đề mới nhất (bỏ the/a/an, bỏ video dưới 2 phút), rồi AI đọc ANGLE.") }}
+  {% if run.scout %}{% set s = run.scout %}
+  <table style="margin-top:12px">
+    <tr><th>Kênh</th><th>Cụm lặp</th><th>Cửa 1 · khuôn</th><th>Cửa 2 · có video &gt;20.000</th><th>Cửa 3 · video cũ nhất &lt;24 tháng</th></tr>
+    <tr><td>{{s.channel}} {% if s.subs %}<div class="small muted">{{s.subs|num}} sub · {{s.videos}} video</div>{% endif %}</td>
+      <td>{{ '"' ~ s.template.phrase ~ '"' if s.template.phrase else "không có khuôn" }} <span class="muted">{{s.template.count}}/{{s.template.total}}</span></td>
+      <td><span class="pill {{'g' if s.gates.khuon else 'r'}}">{{'QUA' if s.gates.khuon else 'RỚT'}}</span></td>
+      <td>{{s.top_views|num}} <span class="pill {{'g' if s.gates.an_that else 'r'}}">{{'QUA' if s.gates.an_that else 'RỚT'}}</span></td>
+      <td>{% if s.truncated %}dữ liệu bị cắt (100 dòng) — xem trên YouTube{% else %}{{s.oldest_months}} tháng{% endif %}
+        <span class="pill {{'g' if s.gates.moi else 'r'}}">{{'QUA' if s.gates.moi else 'RỚT'}}</span></td></tr>
+  </table>
+  {% for w in s.warnings %}<div class="small" style="color:var(--warn)">⚠️ {{w}}</div>{% endfor %}
+  {% if not s.passed %}<p class="small">Không qua cả 3 cửa → đổi kênh khác (10 phút, đừng tiếc). Gõ 8-10 câu mà không kênh nào có khuôn → <b>đổi lĩnh vực</b>.</p>{% endif %}
+  {% endif %}
+  <form method="post" action="/niche/{{run.id}}/manual" class="card" style="background:#fafbfc">
+    <div class="row">
+      <div><label>KHUÔN (một chỗ trống [X]) — khoá 10 video đầu</label><input type="text" name="template" value="{{run.template}}"></div>
+      <div><label>Cụm cố định để gõ tìm (phần trước [X])</label><input type="text" name="phrase" value="{{run.phrase}}"></div>
+    </div>
+    <label>ANGLE — câu hỏi mọi video đều trả lời · ⛔ khoá vĩnh viễn</label><input type="text" name="angle" value="{{run.angle}}">
+    <p><button class="sec">Lưu / sửa tay</button></p>
+  </form>
+</div>
+
+<!-- ===================== BƯỚC 2 ===================== -->
+{% if run.phrase %}
+<div class="card">
+  <h3 style="margin-top:0">Bước 2 · Kênh làm thước + Kho <span class="small muted">~50 phút · cần ≥ 3 kênh vào kho</span></h3>
+  <p class="small">Gõ đúng cụm <code>{{run.phrase}}</code> lên YouTube (bật lọc Năm nay), nhặt kênh theo TIÊU ĐỀ. Cửa: cụm lặp phải <b>chứa khuôn của bạn</b> · ≥5 video đăng &gt;3 tháng · trung vị ≥ 20.000.</p>
+  {% if has_yt %}<form method="post" action="/niche/{{run.id}}/suggest"><button class="sec">🔎 Gõ khuôn trên YouTube, gom kênh</button></form>{% endif %}
+  {% if run.suggested %}<p class="small">Kênh mang khuôn:
+    {% for c in run.suggested %}<form method="post" action="/niche/{{run.id}}/ruler" style="display:inline"><input type="hidden" name="source" value="{{c.id}}"><button class="sec small" style="padding:2px 8px;margin:2px">+ {{c.title}} ({{c.hits}})</button></form>{% endfor %}</p>{% endif %}
+  {{ source_form("/niche/%d/ruler"|format(run.id), "Chấm kênh này", "Kênh 5 năm tuổi vẫn làm thước tốt — bước này không có cửa tuổi kênh.") }}
+  {% if run.rulers %}
+  <table style="margin-top:12px"><tr><th>Kênh</th><th>Cụm lặp</th><th>Video mang khuôn &gt;3 tháng</th><th>Trung vị</th><th></th><th></th></tr>
+  {% for r in run.rulers %}<tr><td>{{r.channel}}</td><td>{{r.template.phrase or "—"}} <span class="muted">{{r.template.count}}/{{r.template.total}}</span></td>
+    <td>{{r.aged}}</td><td>{{r.median|num}}</td>
+    <td>{% if r.in_kho %}<span class="pill g">VÀO KHO</span>{% else %}<span class="pill r">loại</span> <span class="small">{{r.reason}}</span>{% endif %}
+      {% for w in r.warnings %}<div class="small" style="color:var(--warn)">⚠️ {{w}}</div>{% endfor %}</td>
+    <td><form method="post" action="/niche/{{run.id}}/ruler/remove"><input type="hidden" name="channel" value="{{r.channel}}"><button class="sec small" style="padding:2px 8px">xoá</button></form></td></tr>{% endfor %}
+  </table>
+  <p class="small">Kho: <b>{{run.kho|length}}</b> video từ {{rulers_ok}} kênh. {% if rulers_ok < 3 %}<span style="color:var(--bad)">Chưa đủ 3 kênh làm thước — gom thêm, hoặc đổi KHUÔN làm lại bước 1.</span>{% endif %}</p>
+  {% endif %}
+</div>
+{% endif %}
+
+<!-- ===================== BƯỚC 3 ===================== -->
+{% if rulers_ok >= 3 %}
+<div class="card">
+  <h3 style="margin-top:0">Bước 3 · Nhóm & cửa gõ <span class="small muted">~30 phút · ⭐ chỗ chọn thật</span></h3>
+  <form method="post" action="/niche/{{run.id}}/group"><button>{{ "Chia lại nhóm" if run.groups else "Chia 4-7 nhóm (AI chỉ thấy TÊN chủ đề, không thấy view)" }}</button></form>
+  {% if run.table %}
+  <table style="margin-top:12px"><tr><th>Nhóm</th><th>Video</th><th>MẤY KÊNH</th><th>Bội trung vị</th><th>Đủ 5 video + 3 kênh?</th><th>Gõ thử lần 1</th><th></th></tr>
+  {% for t in run.table %}{% set t1 = run.test1.get(t.group) %}
+  <tr><td><b>{{t.group}}</b><div class="small muted">{{t.channel_names|join(", ")}}</div></td><td>{{t.videos}}</td><td>{{t.channels}}</td><td>{{t.median_multiple|mult}}</td>
+    <td><span class="pill {{'g' if t.eligible else 'r'}}">{{'ĐỦ' if t.eligible else 'thiếu'}}</span></td>
+    <td>{% if t1 %}{{t1.median}}/20 <span class="pill {{'g' if t1.median >= 11 else 'r'}}">{{'có cầu' if t1.median >= 11 else 'đỏ'}}</span>
+        <div class="small muted">{% for q, sc in t1.scores.items() %}{{q}}: {{sc}}/20<br>{% endfor %}</div>{% endif %}
+      {% if t.eligible %}<details><summary class="small">gõ thử</summary>
+        <form method="post" action="/niche/{{run.id}}/test1"><input type="hidden" name="group" value="{{t.group}}">
+          <label>3 chủ đề CÓ SẴN trong nhóm (mỗi dòng một câu gõ)</label>
+          <textarea name="queries" style="min-height:70px">{% for x in t.topics[:3] %}{{x}}
+{% endfor %}</textarea>
+          {% if not has_yt %}<label>Điểm tự đếm __/20 (video &gt;20.000 view trong 20 kết quả đầu)</label>
+          <div class="row"><input type="number" name="s0" min="0" max="20"><input type="number" name="s1" min="0" max="20"><input type="number" name="s2" min="0" max="20"></div>{% endif %}
+          <button class="sec">{{ "Gõ thử trên YouTube" if has_yt else "Lưu điểm" }}</button></form></details>{% endif %}</td>
+    <td>{% if t.eligible %}<form method="post" action="/niche/{{run.id}}/choose"><input type="hidden" name="group" value="{{t.group}}"><button class="{{'ok' if run.chosen_group == t.group else 'sec'}}">Chọn · kê chủ đề</button></form>{% endif %}</td></tr>{% endfor %}
+  </table>
+  {% set el = run.table|selectattr("eligible")|list %}
+  {% if el|length >= 2 and (el[0].median_multiple - el[1].median_multiple)|abs < 0.13 %}<p class="small">⚖️ Hai nhóm đầu cách nhau &lt; 0,13 → HOÀ. Chọn nhóm kê được nhiều chủ đề hơn.</p>{% endif %}
+  {% if not el %}<p class="small" style="color:var(--bad)">Không nhóm nào đủ điều kiện → về bước 2 gom thêm kênh.</p>{% endif %}
+  <details><summary class="small">Soát / sửa nhóm từng dòng ({{run.kho|length}} dòng)</summary>
+    <form method="post" action="/niche/{{run.id}}/groups/edit"><table><tr><th>Kênh</th><th>Chủ đề</th><th>Bội</th><th>Nhóm</th></tr>
+    {% for r in run.kho %}<tr><td class="small">{{r.channel}}</td><td>{{r.topic}}</td><td>{{r.multiple|mult}}</td><td><input type="text" name="g{{loop.index0}}" value="{{run.groups[loop.index0]}}"></td></tr>{% endfor %}
+    </table><button class="sec">Chấm lại</button></form></details>
+  {% endif %}
+
+  {% if run.chosen_group %}
+  <h3>Nhóm chọn: {{run.chosen_group}} — kê được {{run.count_new}} chủ đề chưa ai làm
+    <span class="pill {{ {'rong':'g','sat':'y','can':'r'}[run.land] }}">{{ {'rong':'rộng','sat':'sát','can':'cạn → lấy nhóm số 2'}[run.land] }}</span></h3>
+  <p class="small muted">AI được KÊ, không được QUYẾT: gõ thử lần 2 cho 3 chủ đề đầu bảng (≥ 11/20). Gõ ở mức vừa, đừng gõ nguyên tiêu đề.</p>
+  <form method="post" action="/niche/{{run.id}}/test2">
+    <table><tr><th>#</th><th>Chủ đề</th><th>Vì sao</th><th>Gõ thử __/20</th></tr>
+    {% for t in run.new_topics %}{% set sc = run.test2.get(t.topic) %}<tr><td>{{loop.index}}</td><td>{{t.topic}}</td><td class="small">{{t.why}}</td>
+      <td>{% if loop.index <= 5 %}<input type="hidden" name="topics" value="{{t.topic}}">
+        {% if sc is not none %}{{sc}}/20 <span class="pill {{'g' if sc >= 11 else 'r'}}">{{'qua' if sc >= 11 else 'đỏ'}}</span>{% elif not has_yt %}<input type="number" name="m_{{loop.index0}}" min="0" max="20" style="width:80px">{% endif %}{% endif %}</td></tr>{% endfor %}
+    </table><button class="sec">{{ "Gõ thử 5 chủ đề đầu" if has_yt else "Lưu điểm" }}</button></form>
+
+  <form method="post" action="/niche/{{run.id}}/finalize" class="card" style="background:#f3fbf5">
+    <h3 style="margin-top:0">Chốt</h3>
+    {% set passed = run.new_topics|selectattr("topic", "in", run.test2.keys()|list)|list %}
+    <div class="row">
+      {% for i in range(3) %}<div><label>Chủ đề mở màn {{i+1}}</label><input type="text" name="o{{i+1}}" value="{{ (run.openers or [])[i] if run.openers and run.openers|length > i else (run.new_topics[i].topic if run.new_topics|length > i else '') }}"></div>{% endfor %}
+    </div>
+    <div class="row"><div><label>Tên kênh để dựng luôn (bỏ trống nếu chỉ chốt)</label><input type="text" name="channel_name"></div><div style="flex:0 0 auto"><button class="ok">Chốt & dựng kênh</button></div></div>
+    <p class="small muted">Ra khỏi ô 1 với: thị trường · KHUÔN · ANGLE · 1 nhóm · 3 chủ đề mở màn. Từ đây không chọn nữa — cái mua được là làm xong 10 video.</p>
+  </form>
+  {% endif %}
+</div>
+{% endif %}
+{% if run.log %}<details class="small"><summary>Nhật ký</summary><ul>{% for l in run.log %}<li>{{l}}</li>{% endfor %}</ul></details>{% endif %}
+{% endblock %}

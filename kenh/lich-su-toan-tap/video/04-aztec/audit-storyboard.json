@@ -1,0 +1,242 @@
+[
+ {
+  "n": 1,
+  "new_visual": "Tenochtitlan, November 1519, early morning, two flat layers. Background: a skyline of low flat-roofed houses plastered white, a canal with two dugout canoes, and far behind the stepped Great Temple with its twin shrines on top (one blue-and-white, one red). A single small puff of grey-white cannon smoke hangs in the sky above the roofs, drifting. Foreground: one Mexica crier, a man of about 35 with short black hair cut straight at the brow, bare chin, plain white cotton cloak knotted at the right shoulder and loincloth, stands on a low stone platform with both hands cupped at his mouth. Next to the platform: a basket of white tortillas, a clay bowl of eggs, a bundle of green fodder. No Spaniards, no weapons. Small date card bottom-left: 'Tenochtitlan, November 1519'.",
+  "reason": "Add the date/place card (facts: cannon + crier come right after Moctezuma's seizure, Nov 1519). Add the Great Temple twin shrines so the viewer instantly knows the city. Keep it to 1 figure, 2 layers.",
+  "severity": "low"
+ },
+ {
+  "n": 2,
+  "new_visual": "Dim stone chamber of the palace of Axayacatl, November 1519, torchlight, two layers. Moctezuma II, about 53 but drawn lean and middle-aged (not old): slender, black hair just covering his ears, a scanty thin black beard, a plain white-and-blue cotton cloak knotted at the shoulder, sits on a low woven reed seat. His turquoise diadem rests beside him on the mat, not on his head. In the doorway, in silhouette against torchlight, two Spanish guards: Spanish soldiers of 1519 wear open steel cabasset or sallet helmets with a small brim (NOT the crested comb morion, which comes decades later), breastplates over padded doublets, dark wool hose, each holding a pike upright. Painted plaster walls with faded red and ochre bands. On the last beat, the question appears in white serif text across the lower third: 'How did an empire of millions fall to a few hundred Spaniards?'. Card: 'Palace of Axayacatl, 1519'. If a colonial portrait photo is cut in, caption it as a later imagined portrait.",
+  "reason": "Comb morion helmets are an anachronism for 1519. Fact table: Moctezuma ~52-53, lean, scanty thin beard, hair to the ears (Díaz). Make the collapse question visible inside the first 15 s, with only 'millions' and 'a few hundred' (both in the fact table).",
+  "severity": "medium"
+ },
+ {
+  "n": 5,
+  "new_visual": "Storybook legend style (paler palette, parchment texture, thin ink outlines) to mark it as legend. Two flat layers: a misty island in a lagoon with a few reed houses at left, half hidden; a line of 6 Mexica migrants walking away to the right in white cotton cloaks and loincloths, carrying bundles. At the front, a priest with long black hair tied back, black-painted body, carries a wrapped cloth god bundle on his back, face lifted. Small tag top-left: 'According to legend'. No year.",
+  "reason": "Legend must be visibly hedged (rule f); Aztlan has never been found, so no map location and no date.",
+  "severity": "low"
+ },
+ {
+  "n": 6,
+  "new_visual": "Same legend style. A small rocky islet among reeds in a lake; a prickly pear cactus with red fruit grows from the rock, an eagle with spread wings perched on it, pecking at a fruit (NO snake). A few Mexica settlers kneel in the reeds below. Two snow-capped volcanoes (Popocatépetl and Iztaccíhuatl) on the horizon. Card: 'around 1325 (by tradition)'. Then a small inset elevation graphic slides in: two bars, 'Denver' and 'Lake Texcoco', the second about 2,000 ft taller, labelled 'about 2,000 ft higher than Denver'. If the Codex Mendoza fol. 2r photo is used, crop off the bottom strip (warriors with weapons, burning temple).",
+  "reason": "Fact table: the eagle is 'pecking at a cactus fruit'; the snake belongs only to some versions/the coat of arms. Date is traditional and must be hedged. Codex Mendoza 2r bottom strip shows weapons/burning temple and must be cropped.",
+  "severity": "low"
+ },
+ {
+  "n": 7,
+  "new_visual": "Azcapotzalco palace hall, early 1400s, flat. Tezozomoc, a very old Tepanec king (white hair, deeply lined face), sits on a woven reed throne with a high back, wearing a rich blue-and-white cotton cloak and a gold lip plug. Three Mexica tribute bearers in plain white cloaks kneel and set down baskets of fish, rolled reed mats and a few waterfowl. Two Tepanec guards with spears and round feather shields at the sides. Card: 'Azcapotzalco'. No year.",
+  "reason": "Fact table: Tezozomoc ruled for a very long time and died in 1426, so draw him old. No year because the start of vassalage is disputed.",
+  "severity": "low"
+ },
+ {
+  "n": 8,
+  "new_visual": "Night, full moon over the lake, two layers. A column of about 12 Mexica warriors in white quilted cotton armor with round shields marches in silhouette along the shore behind tall feather back-standards on poles (Mesoamerican back-banners, NOT European cloth flags). Faces grim. No combat shown.",
+  "reason": "'Tepanec banners' would likely be drawn as European flags; Mesoamerican armies used feather standards strapped to the back.",
+  "severity": "low"
+ },
+ {
+  "n": 13,
+  "new_visual": "Split frame, two flat layers. Left: portrait of a young Tepanec woman in a plain white huipil and wrap skirt, hair braided with dark cord, holding the hand of a boy of about 6. Right: a simple parchment map of the lake with two glyph-dots, 'Azcapotzalco' on the western shore and 'Tenochtitlan' on the island; a thin dotted line runs from Azcapotzalco to the boy. Small tag: 'His mother: from Azcapotzalco (so it's said)'.",
+  "reason": "Sources say only that his mother was said to be a Tepanec woman from Azcapotzalco (one account calls her a slave), so an embroidered huipil and a childhood on Azcapotzalco temple terraces invents status and place. The map makes the twist readable.",
+  "severity": "low"
+ },
+ {
+  "n": 14,
+  "new_visual": "Animated parchment map of the Valley of Mexico lakes, 1428, top-down. Four city glyphs light up: Tenochtitlan (island), Texcoco (east shore), Tlacopan (west shore) and a smaller Huexotzinco (off to the southeast, beyond the volcanoes). Four ink arrows sweep from them and converge on Azcapotzalco (west shore, north of Tlacopan). When they meet, Azcapotzalco's glyph cracks and turns grey; a thin wisp of smoke rises from the glyph only. Big card: '1428'. No figures, no fighting.",
+  "reason": "A four-city battle with burning temple and Itzcoatl leading from the front is a crowd/violence scene that can't be drawn well in 1-2 layers; nothing says Itzcoatl fought in front. A map carries the alliance clearly.",
+  "severity": "medium"
+ },
+ {
+  "n": 15,
+  "new_visual": "Low-angle wide from the island landing of Tenochtitlan, late 1420s-1430s, two layers. Foreground: a stone landing with a Mexica official (calpixqui) in a white cloak holding a staff, counting. Background: 6-8 loaded canoes arriving across the calm lake from lakeside towns on the far shore, heavy with tribute baskets, cloth bundles and maize. Volcanoes faint on the horizon.",
+  "reason": "Scene 14 is now a top-down map; a second top-down shot right after would repeat the same type.",
+  "severity": "low"
+ },
+ {
+  "n": 16,
+  "new_visual": "Close, low light, two layers. A large stone brazier in a dark courtyard; folded bark-paper screenfold books with painted figures curl and blacken in the flames. Only the hands and lower robes of 3 Mexica nobles (white and red-bordered cloaks) are visible at the edges of frame; no faces, no identifiable ruler. Tag: 'Nahua accounts, recorded later'. No year.",
+  "reason": "The fact table says who ordered the burning (Itzcoatl or Tlacaelel) is disputed; showing Itzcoatl presiding asserts what the narration says is debated.",
+  "severity": "medium"
+ },
+ {
+  "n": 19,
+  "new_visual": "Code-drawn, two layers: farmers stand knee-deep in shallow lake water driving stakes into a fence and heaping dark mud and plants into long rectangular plots; young willow saplings along the edges; the small island city in the distance with a modest early temple. No photo here (save the Xochimilco photo for scene 70 'today').",
+  "reason": "A modern Xochimilco photo (modern boats, buildings) would be anachronistic for the 1400s narration; it fits scene 70 where the script says 'still'.",
+  "severity": "low"
+ },
+ {
+  "n": 20,
+  "new_visual": "Top-down painted map-view of Tenochtitlan c. 1519: a grid of canals and green chinampas, the walled sacred precinct with the twin-shrine Great Temple at center, Tlatelolco to the north. Three causeways drawn and labelled: north (Tepeyac), south (Iztapalapa, the longest, running for miles), west (Tlacopan), each with small gaps for wooden bridges. Then a quote card: 'as large as Seville' — Cortés, 1520. If the 1524 Nuremberg map is used, caption it 'European woodcut, 1524'.",
+  "reason": "Make the three causeways geographically correct (N/S/W) per the fact table and keep the Seville comparison attributed to Cortés.",
+  "severity": "low"
+ },
+ {
+  "n": 21,
+  "new_visual": "Two parts. (1) Flat illustration of the Tlatelolco market as layers of awnings and stalls with piles of maize, chilies, cotton cloth, feathers, pottery and turkeys; people only as small repeated silhouettes in 2 rows. (2) A counter overlay: 'Tenochtitlan: maybe 200,000? (historians still argue)' then 'Tlatelolco market: tens of thousands a day'. No other numbers (no 60,000, no 'largest city').",
+  "reason": "Tens of thousands of drawn people can't be done in 1-2 layers; use silhouettes + counter. Population is disputed (75k-400k); only the hedged script wording may appear.",
+  "severity": "medium"
+ },
+ {
+  "n": 23,
+  "new_visual": "Mexico City, c. 1541, plain colonial room, two layers. Two Native painters (black hair cut at the jaw, white cotton cloaks) sit on mats bent over sheets of European paper, painting glyphs with fine brushes and small pigment cups. A Spanish interpreter in a dark doublet and cloak (not a friar) stands at the side reading. Card: 'Mexico City, c. 1541'.",
+  "reason": "Codex Mendoza was made c. 1541-42 for Viceroy Mendoza/Charles V; nothing in the facts places a friar watching. Date card from the fact table.",
+  "severity": "low"
+ },
+ {
+  "n": 24,
+  "new_visual": "Codex-style flat tableau on a plain warm background (no crowd): three neat stacks drawn as glyph-like icons with counters ticking up next to them: '16,000 rubber balls — every year', '200 loads of cacao — every year', '1,600 decorated cloaks — every 6 months'. Title tag: 'Tochtepec, Gulf coast'. Optionally cut in the Codex Mendoza Tochtepec page photo (fol. 46r) with credit.",
+  "reason": "A Gulf-coast plaza with a 'huge pile' implies counts the eye can't verify; showing exactly the three numbers from the fact table (fol. 46r) avoids invented intermediate counts.",
+  "severity": "low"
+ },
+ {
+  "n": 30,
+  "new_visual": "Close, soft light from a doorway: an empty clay salt dish and a wooden spindle with a bare whorl and no cotton thread rest on a woven reed mat on a packed-earth floor.",
+  "reason": "Indigenous homes in Tlaxcala did not use European-style wooden tables; objects sat on mats.",
+  "severity": "low"
+ },
+ {
+  "n": 31,
+  "new_visual": "Animated parchment map, late 1470s: an ink arrow labelled 'Aztec army' pushes west from the lake toward a green highland region labelled 'Purépecha'. At the border the arrow stops, shatters into fragments, and only a thin short stub crawls back east. A row of small empty round shields fades to grey to suggest most never returned. Card: 'late 1470s'. Then the main arrows of the empire keep pushing south and east. No people, no bodies.",
+  "reason": "Original shows bodies on the trail and archers firing at a fleeing army — breaks the no-death/no-casualty rule. Year must stay vague (1476/1478/1479).",
+  "severity": "high"
+ },
+ {
+  "n": 32,
+  "new_visual": "Top of the Great Temple steps, 1502, flat. Moctezuma II at about 36: slender, black hair to the ears, thin short black beard, white-and-blue cloak; a priest places the turquoise diadem (xiuhuitzolli) on his head. Two priests in black with long tied hair stand beside, copal smoke rising from a clay brazier. Card: '1502'. Then a small inset map shows the empire's lands roughly doubling under his uncle (shaded area expands, no numbers).",
+  "reason": "Fact table: born c. 1466 → about 36 in 1502; 'more than doubled' needs a visual but no invented area figures.",
+  "severity": "low"
+ },
+ {
+  "n": 33,
+  "new_visual": "Texcoco palace hall, c. 1515, flat. Moctezuma is NOT in the room: instead a Mexica envoy in a fine cloak presents a cord-tied bundle (the decree) while a young noble (Cacamatzin, early 20s, beardless) is seated on the reed throne. At the edge of the hall a rival prince (Ixtlilxochitl, a beardless youth) stands with fists clenched. Behind the envoy, a small painted glyph of Tenochtitlan on the wall-hanging indicates who sent him. Card: 'Texcoco'. No year.",
+  "reason": "Nothing in the fact table puts Moctezuma himself in Texcoco; over-his-shoulder invents presence. The year is disputed (1515/1516), so no year.",
+  "severity": "medium"
+ },
+ {
+  "n": 36,
+  "new_visual": "A Cuban harbour, February 1519, wide, two layers: 11 small wooden sailing ships (carracks and caravels with square and lateen sails) at anchor; a few soldiers wading out and one horse lifted aboard in a sling. On the deck of the lead ship, Cortés, about 34: lean and well built, pale ashen face, dark hair, thin dark beard, dark doublet and cloak. Counter strip at bottom: '11 ships · about 500 men · 16 horses'. Card: 'Cuba, 1519'.",
+  "reason": "Cortés's age and looks from the fact table; only counts from the table may appear on screen.",
+  "severity": "low"
+ },
+ {
+  "n": 37,
+  "new_visual": "Potonchan, Gulf coast (Tabasco), March 1519, medium. A group of a few young Native women stand on a beach in white huipils; one in front, Malintzin, a teenager or barely 20, black hair in braids, calm and watchful. Cortés (34, thin dark beard) turns toward her; 3 Spaniards behind in Spanish soldiers of 1519 wear open steel cabasset or sallet helmets with a small brim (NOT the crested comb morion, which comes decades later), breastplates over padded doublets, dark wool hose. Card: 'Potonchan, 1519'.",
+  "reason": "Fact table: she was one of 20 enslaved women given at Potonchan; age teen-to-barely-20; set place and helmets right.",
+  "severity": "low"
+ },
+ {
+  "n": 39,
+  "new_visual": "Totonac town plaza (Quiahuiztlan), 1519, flat. Five Aztec tribute collectors walk in a line, chins up: glossy black hair combed up on top with red roses tucked in, fine white-and-red cloaks, each carrying a short staff with a hook. A servant walks beside them waving a feather fan at flies. At the side, a young Spanish soldier (Bernal Díaz, about 25, short beard, open steel cabasset or sallet helmets with a small brim (NOT the crested comb morion, which comes decades later), breastplates over padded doublets, dark wool hose) watches. Card: 'Totonac country, 1519'.",
+  "reason": "Add the hooked staffs and place from the fact table (arrest probably at Quiahuiztlan); Díaz was in his mid-20s in 1519.",
+  "severity": "low"
+ },
+ {
+  "n": 41,
+  "new_visual": "Animated relief map of the green Totonac highlands near the Gulf coast: about 30 small town dots, one by one, flip from Aztec red to Totonac green, each giving off a little spark. Counter: 'about 30 towns'. Small quote card: 'almost out of their senses for excessive joy' — Bernal Díaz (written decades later).",
+  "reason": "Celebrating crowds across 30 towns can't be drawn in 1-2 layers; a map with the counted number is clearer and keeps the source caveat on screen.",
+  "severity": "medium"
+ },
+ {
+  "n": 44,
+  "new_visual": "Wide, 8 November 1519, two flat layers: a straight stone causeway about 8 paces wide running across the lake toward the white city. On it, a column of small silhouettes: a short front section of Spaniards (a few horses, steel helmets catching sun) followed by a much longer stream of Native allies with feather shields. Dozens of onlookers' canoes dot the lake on both sides. Card: '8 November 1519'.",
+  "reason": "Crowds as silhouettes only; causeway width/onlooker canoes from the facts; date card from the facts.",
+  "severity": "low"
+ },
+ {
+  "n": 46,
+  "new_visual": "Palace hall, November 1519. Cortés (34, thin dark beard, steel breastplate) stands close to Moctezuma (about 53, lean, thin beard, white-and-blue cloak), one hand on Moctezuma's forearm, speaking firmly; behind Cortés, 3 Spaniards in Spanish soldiers of 1519 wear open steel cabasset or sallet helmets with a small brim (NOT the crested comb morion, which comes decades later), breastplates over padded doublets, dark wool hose; Mexica attendants step back. No drawn weapons. Card: 'About 6 days later'. At the line 'That's our crier', a quick cut back to the scene-1 crier silhouette.",
+  "reason": "Fix helmet anachronism and ages; tie back to the cold open visually.",
+  "severity": "low"
+ },
+ {
+  "n": 47,
+  "new_visual": "Great Temple courtyard, May 1520, AFTER the event, no people: a large upright wooden festival drum (huehuetl) lies on its side on the stone paving, a few feathers and scattered paper banners drift in the wind, the temple steps in the background. Then the frame pulls back to a flat map: a small arrow shows Cortés away at the coast (Cempoala) while the palace in the city is ringed by red marks (besieged). Card: 'May 1520'.",
+  "reason": "Fact table: the Toxcatl attack gets one sentence and NO images; soldiers attacking nobles with swords is a direct violence scene.",
+  "severity": "high"
+ },
+ {
+  "n": 48,
+  "new_visual": "Rainy night, 30 June 1520, two layers: a narrow wet causeway in the dark, cloaked Spaniards and horses in silhouette creeping west, a few carrying a long portable wooden bridge on their shoulders. Rain streaks, no torches. Card: 'The night of 30 June 1520'.",
+  "reason": "Add date card; the portable bridge is in the fact table.",
+  "severity": "low"
+ },
+ {
+  "n": 49,
+  "new_visual": "Same rainy night, from just above the water: dozens of dark canoe silhouettes with raised paddles close in around the causeway; then cut under the surface: a few gold bars and gold ornaments sinking slowly into dark water. No people falling, no drowning shown. Small counter: 'hundreds of Spaniards, thousands of allies — losses disputed'. Optional: photo of the melted gold bar found in 1981 (National Museum of Anthropology) with caption.",
+  "reason": "Soldiers toppling into the lake depicts deaths; sinking gold is the symbol, and the 1981 gold bar is in the fact table.",
+  "severity": "high"
+ },
+ {
+  "n": 51,
+  "new_visual": "Tlaxcala, July 1520, close. The Tlaxcalan lord (grey hair, red-and-white cloak) extends an open hand to Cortés (bandaged arm, dented breastplate, thin beard). Then a slow pan right to a flat map of the Gulf coast: a small grey stain begins to spread inland from the coast where Narváez landed. No coughing or sick figures.",
+  "reason": "Coughing is not the sign of smallpox and invents a person; the spreading stain from the coast matches the facts (it arrived with Narváez's expedition).",
+  "severity": "low"
+ },
+ {
+  "n": 52,
+  "new_visual": "Dim interior of a Tenochtitlan house, autumn 1520: two people lie on reed mats under thick cotton blankets pulled up to the shoulders, faces turned away; a full bowl of maize gruel sits untouched beside them. No sores, no visible skin marks, no motionless/dead appearance; a small chest movement on one figure. Quote card: 'a full sixty days' — Florentine Codex. Do NOT use the Florentine Codex smallpox illustration (it shows sores).",
+  "reason": "Fact table: images = mats, blankets, empty streets; NO sores, NO bodies. 'Motionless' figures read as corpses.",
+  "severity": "high"
+ },
+ {
+  "n": 54,
+  "new_visual": "Close, torchlight, 1521. Cuauhtémoc, early-to-mid twenties, beardless, black hair cut at the brow, eagle-feather headdress, white quilted cotton armor, round feather shield at his side; steady, determined look. Card: 'Cuauhtémoc'. If the Paseo de la Reforma monument photo is used, caption it 'Monument, 1887' so it is not read as a portrait.",
+  "reason": "Age per fact table; the 1887 statue is a later idealized image. NOTE for script/facts check: script says 'cousin', fact table says 'nephew' (he was son of Ahuitzotl, Moctezuma's uncle, so 'cousin' is the usual reading) — the fact table row should be checked, not the scene.",
+  "severity": "low"
+ },
+ {
+  "n": 57,
+  "new_visual": "Wide, February 1521, pine-forested mountain pass, two layers: a long winding column of Tlaxcalan porters as small silhouettes carrying ship timbers, curved ribs, planks, bundled oars and a couple of small cannon on poles; a few Spaniards walk among them. Counter: '13 brigantines'. Card: 'Tlaxcala to Texcoco, 1521'.",
+  "reason": "The ships went in pieces (timbers/planks), not as whole hulls; keep only the number 13 from the facts.",
+  "severity": "low"
+ },
+ {
+  "n": 58,
+  "new_visual": "Top-down: a long straight canal being dug toward the lake shore, laborers shown as tiny repeated dots passing baskets; 13 assembled brigantines waiting at its head. Counter: '8,000+ a day · 50 days — Cortés's numbers'.",
+  "reason": "Keep the 'if you trust his numbers' caveat on screen; no intermediate counts.",
+  "severity": "low"
+ },
+ {
+  "n": 62,
+  "new_visual": "Grey Lake Texcoco, overcast morning, 13 August 1521, wide: a small Spanish brigantine with one mast, oars out, cuts toward a dugout canoe. In the canoe, Cuauhtémoc (early-to-mid 20s, beardless) sits upright in a feathered cloak with two paddlers. The city skyline behind is smoky. No weapons raised. Card: '13 August 1521'. If a 19th-century painting is used, caption it with artist and year.",
+  "reason": "Add date card from the facts and keep his age; avoid presenting a later painting as eyewitness.",
+  "severity": "low"
+ },
+ {
+  "n": 64,
+  "new_visual": "Tlaxcala, a sunlit courtyard, 1530s. A Tlaxcalan lord in a red-and-white cotton cloak receives a folded paper with a plain wax seal from a Spanish royal official in a black civilian doublet and cloak (not armor). Two Tlaxcalan nobles stand behind. Card: 'Tlaxcala, after 1521'.",
+  "reason": "Royal privileges came from the Crown via civil officials, not soldiers in armor.",
+  "severity": "low"
+ },
+ {
+  "n": 67,
+  "new_visual": "21 February 1978, a street trench in central Mexico City at night under work lamps: 3 electric company workers in hard hats and work clothes look down at the edge of a huge round carved stone, only partly uncovered by mud. Show the stone softly lit and partly hidden; do not emphasize the cut limbs on the relief. Card: '1978'. Preferably use the real Coyolxauhqui photo with credit.",
+  "reason": "The relief depicts a dismembered goddess; keep it softly lit and partial for ad safety. Date from the facts.",
+  "severity": "low"
+ },
+ {
+  "n": 68,
+  "new_visual": "Two horizontal timeline bars drawn on dark paper: a short gold bar labelled 'Aztec Empire: barely 90 years' and a long blue bar labelled 'United States: 250 years'. The short bar then glows and small icons (eagle on cactus, chinampa, a word 'tomato') float off it toward the right edge, setting up the next lines.",
+  "reason": "An hourglass with pyramid shapes doesn't show the comparison; bars make 90 vs 250 instantly readable, using only the two fact-table numbers.",
+  "severity": "low"
+ },
+ {
+  "n": 70,
+  "new_visual": "Wide early-morning view of Xochimilco today: a farmer in a straw hat poles a flat wooden boat along a canal beside rectangular raised garden plots (built-up mud beds, not floating) with rows of vegetables and flowers, ahuejote willows along the banks, mist on the water. Small counter: 'Nahuatl: 1.6 million+ speakers'; three words pop up: 'tomato', 'avocado', 'chocolate?'. Use the Xochimilco photo here with credit.",
+  "reason": "Visual said 'floating garden plots' while the script just said they were not floating gardens; show the counted number and the hedged 'probably' for chocolate.",
+  "severity": "low"
+ },
+ {
+  "n": 75,
+  "new_visual": "Exact callback of scene 1 composition: Tenochtitlan, November 1519, the same crier on the same low stone platform calling out, the same basket of tortillas, bowl of eggs and fodder bundle; this time the frame widens to show, in the right background, two Spanish horses tethered by the palace wall waiting for the fodder. Card: 'November 1519'. Warm dusty light.",
+  "reason": "The original placed the crier 'in the siege's aftermath'; the crier came right after Moctezuma's seizure in Nov 1519 (Florentine Codex). The callback should mirror scene 1.",
+  "severity": "medium"
+ },
+ {
+  "n": 76,
+  "new_visual": "End screen. Near-black background (#121212) with a very faint, static parchment texture; almost no motion (only a slow 2% fade-in). One line of small off-white serif text centred in the upper quarter: 'Next: another empire that looked unbeatable'. The entire middle and lower area stays EMPTY for YouTube's two End Screen elements (video tile on the left, round subscribe button on the right). No fake 'SUBSCRIBE' button or text, no characters, no narrator, no map, no fortress silhouette.",
+  "reason": "End-screen rule of the channel: dark static background, one small line in the top quarter, empty middle/bottom for the two End Screen elements.",
+  "severity": "medium"
+ }
+]

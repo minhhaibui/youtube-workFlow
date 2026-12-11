@@ -1,0 +1,816 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root { position: absolute; inset: 0; overflow: hidden; background: #F1DFB2; font-family: "Inter", sans-serif; }
+        #root .scene { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+        #root #s04-b22 { opacity: 1; }
+        #root .cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+        #root .cam > svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+        #root svg .k { stroke: #1d1610; stroke-width: 5px; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+        #root svg .k3 { stroke: #1d1610; stroke-width: 3px; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+        #root svg .k2 { stroke: #1d1610; stroke-width: 2px; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+        #root svg .n { stroke: none; }
+        #root .tag { position: absolute; font: 700 40px/1.15 "Cinzel", serif; color: #1d1610; background: #F6E7C1;
+          border: 4px solid #1d1610; border-radius: 12px; padding: 12px 30px; box-shadow: 6px 6px 0 #1d1610; white-space: nowrap; }
+        #root .chip { position: absolute; font: 600 28px/1.2 "Inter", sans-serif; color: #1d1610; background: #FBF2DA;
+          border: 3px solid #1d1610; border-radius: 999px; padding: 8px 22px; box-shadow: 4px 4px 0 #1d1610; white-space: nowrap; }
+        #root .chip.gold { background: #E8B423; }
+        #root .chip.green { background: #0C7A52; color: #FBF6EA; }
+        #root .tagrow { position: absolute; left: 0; right: 0; display: flex; justify-content: center; }
+        #root .tagrow .tag { position: relative; }
+        #root .odo { display: inline-flex; vertical-align: top; }
+        #root .oc { display: inline-block; height: 1.1em; line-height: 1.1em; overflow: hidden; }
+        #root .oc > span { display: block; }
+        #root .oc > span > span { display: block; height: 1.1em; line-height: 1.1em; }
+        #root .row { position: absolute; left: 470px; width: 700px; }
+        #root .row .num { font: 800 84px/1.1 "Playfair Display", serif; color: #1d1610; }
+        #root .row .lab { font: 600 32px/1.25 "Inter", sans-serif; color: #3a2a18; margin-top: 4px; }
+        #root .row .lab b { color: #C2412B; font-weight: 800; }
+        #root #s04-photo { position: absolute; left: 1236px; top: 118px; width: 506px; height: 702px; background: #FBF5E6;
+          border: 5px solid #1d1610; box-shadow: 8px 8px 0 #1d1610; padding: 16px; }
+        #root .phclip { position: relative; width: 464px; height: 660px; overflow: hidden; background: #F4E8CC; }
+        #root .phmove { position: absolute; inset: 0; }
+        #root .phmove img { position: absolute; left: 0; top: 0; width: 464px; height: 660px; object-fit: contain; }
+        #root .ring { position: absolute; border: 6px solid #E8B423; border-radius: 50%; opacity: 0;
+          box-shadow: 0 0 0 3px #1d1610, inset 0 0 0 3px #1d1610; }
+        #root #s04-credit { position: absolute; left: 1060px; width: 690px; top: 836px; text-align: right;
+          font: 500 15px/1.3 "Inter", sans-serif; color: #3a2c1c; }
+        #root .quote { position: absolute; left: 1060px; top: 180px; width: 760px; background: #F6E7C1; border: 4px solid #1d1610;
+          border-radius: 16px; box-shadow: 8px 8px 0 #1d1610; padding: 34px 44px; }
+        #root .quote .q { font: 600 56px/1.2 "Playfair Display", serif; color: #1d1610; }
+        #root .quote .who { font: 600 26px/1.3 "Inter", sans-serif; color: #6a4a2a; margin-top: 18px; }
+        #root .big { position: absolute; font: 700 92px/1 "Cinzel", serif; color: #FBF6EA; letter-spacing: 6px;
+          -webkit-text-stroke: 3px #1d1610; paint-order: stroke fill; text-shadow: 6px 6px 0 #1d1610; }
+      </style>
+
+      <div id="root" data-composition-id="seg-04" data-width="1920" data-height="1080">
+        <!-- beat 22 · codex ledger -->
+        <div class="scene" id="s04-b22"><div class="cam" id="s04-cam22">
+          <svg viewBox="0 0 1920 1080" id="s04-svg22"></svg>
+          <div class="tagrow" style="top: 34px"><div class="tag" id="s04-tag22">~<span id="s04-o40"></span> provinces · ~<span id="s04-o400"></span> towns</div></div>
+        </div></div>
+
+        <!-- beat 23 · painters' room -->
+        <div class="scene" id="s04-b23"><div class="cam" id="s04-cam23">
+          <svg viewBox="0 0 1920 1080" id="s04-svg23"></svg>
+          <div class="tag" id="s04-card23" style="left: 80px; top: 120px">Mexico City, c. 1541</div>
+          <div class="chip gold" id="s04-chip23" style="left: 84px; top: 214px">Codex Mendoza · now in Oxford</div>
+        </div></div>
+
+        <!-- beat 24 · Tochtepec tribute -->
+        <div class="scene" id="s04-b24"><div class="cam" id="s04-cam24">
+          <svg viewBox="0 0 1920 1080" id="s04-svg24"></svg>
+          <div class="tag" id="s04-tag24" style="left: 110px; top: 84px">Tochtepec, Gulf coast</div>
+          <div class="row" id="s04-r1" style="top: 214px"><div class="num" id="s04-o16000"></div><div class="lab">rubber balls — <b>every year</b></div></div>
+          <div class="row" id="s04-r2" style="top: 424px"><div class="num" id="s04-o200"></div><div class="lab">loads of cacao — <b>every year</b></div></div>
+          <div class="row" id="s04-r3" style="top: 634px"><div class="num" id="s04-o1600"></div><div class="lab">decorated cloaks — <b>every 6 months</b></div></div>
+          <div id="s04-photo"><div class="phclip"><div class="phmove" id="s04-phmove">
+            <img src="assets/photo-024.jpg" alt="Codex Mendoza folio 46r, tribute of Tochtepec" />
+            <div class="ring" id="s04-ring1" style="left: 356px; top: 364px; width: 98px; height: 98px"></div>
+            <div class="ring" id="s04-ring2" style="left: 262px; top: 472px; width: 136px; height: 136px"></div>
+            <div class="ring" id="s04-ring3" style="left: 66px; top: 38px; width: 356px; height: 74px; border-radius: 20px"></div>
+          </div></div></div>
+          <div id="s04-credit">Unknown Nahua painter, Codex Mendoza fol. 46r – tribute of Tochtepec (c. 1541).<br>Bodleian Library via Wikimedia Commons / Public domain</div>
+        </div></div>
+
+        <!-- beat 25 · arrows to the lake -->
+        <div class="scene" id="s04-b25"><div class="cam" id="s04-cam25">
+          <svg viewBox="0 0 1920 1080" id="s04-svg25"></svg>
+          <div class="chip gold" id="s04-chip25" style="left: 90px; top: 70px">Local kings kept their thrones</div>
+        </div></div>
+
+        <!-- beat 26 · provincial lord -->
+        <div class="scene" id="s04-b26"><div class="cam" id="s04-cam26">
+          <svg viewBox="0 0 1920 1080" id="s04-svg26"></svg>
+          <div class="tag" id="s04-tag26" style="left: 90px; top: 70px">No garrisons · No governors</div>
+          <div class="chip gold" id="s04-chip26" style="left: 94px; top: 168px">Power as perception</div>
+        </div></div>
+
+        <!-- beat 27 · over the shoulder -->
+        <div class="scene" id="s04-b27"><div class="cam" id="s04-cam27">
+          <svg viewBox="0 0 1920 1080" id="s04-svg27"></svg>
+        </div></div>
+
+        <!-- beat 28 · Tlaxcala ridge -->
+        <div class="scene" id="s04-b28"><div class="cam" id="s04-cam28">
+          <svg viewBox="0 0 1920 1080" id="s04-svg28"></svg>
+          <div class="tagrow" style="top: 60px"><div class="big" id="s04-big28" style="position: relative">TLAXCALA</div></div>
+          <div class="tagrow" style="top: 178px"><div class="chip gold" id="s04-chip28" style="position: relative">Never conquered</div></div>
+          <div class="chip green" id="s04-ah1" style="left: 150px; top: 330px">Aztec-held</div>
+          <div class="chip green" id="s04-ah2" style="left: 1560px; top: 330px">Aztec-held</div>
+        </div></div>
+
+        <!-- beat 29 · Tlaxcalan lord -->
+        <div class="scene" id="s04-b29"><div class="cam" id="s04-cam29">
+          <svg viewBox="0 0 1920 1080" id="s04-svg29"></svg>
+          <div class="quote" id="s04-quote"><div class="q">“…shut up within our own territory…”</div><div class="who">— Tlaxcalan lords, to the Spaniards</div></div>
+          <div class="chip" id="s04-ns" style="left: 1064px; top: 560px">no salt</div>
+          <div class="chip" id="s04-nc" style="left: 1230px; top: 560px">no cotton</div>
+        </div></div>
+
+        <!-- beat 30 · empty dish, bare spindle -->
+        <div class="scene" id="s04-b30"><div class="cam" id="s04-cam30">
+          <svg viewBox="0 0 1920 1080" id="s04-svg30"></svg>
+          <div class="tag" id="s04-tag30" style="left: 90px; top: 70px">How tight was the blockade?</div>
+          <div class="chip gold" id="s04-chip30" style="left: 94px; top: 168px">Not forgotten</div>
+        </div></div>
+
+        <!-- beat 31 · Purépecha defeat -->
+        <div class="scene" id="s04-b31"><div class="cam" id="s04-cam31">
+          <svg viewBox="0 0 1920 1080" id="s04-svg31"></svg>
+          <div class="tag" id="s04-card31" style="left: 90px; top: 64px">late 1470s</div>
+          <div class="chip" id="s04-army" style="left: 800px; top: 352px">Aztec army</div>
+          <div class="chip gold" id="s04-chip31" style="left: 94px; top: 160px">Biggest defeat yet</div>
+        </div></div>
+      </div>
+
+      <script>
+        (function () {
+          const K = "#1d1610", PAR = "#F1DFB2", RED = "#C2412B", RED2 = "#9A2F1E", GOLD = "#E8B423", GOLD2 = "#C4921A",
+            GRN = "#0C7A52", GRN2 = "#08603F", TEAL = "#3FA7A0", TEAL2 = "#2E8580", SKIN = "#B87A4B", SKIN2 = "#97603A",
+            WHITE = "#FBF6EA", WHITE2 = "#DCD3BE", SKY = "#9FD6E6", WOOD = "#7A4A26";
+          const $ = (id) => document.getElementById(id);
+
+          // seeded random (mulberry32)
+          let seed = 404;
+          function rnd() { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+
+          const P = (d, fill, cls = "k", extra = "") => `<path d="${d}" fill="${fill}" class="${cls}" ${extra}/>`;
+          const L = (d, color, w) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+          const G = (tr, inner, id = "") => `<g ${id ? `id="${id}"` : ""} transform="${tr}">${inner}</g>`;
+
+          // ---------- odometer counters (pure y tweens, seek-safe) ----------
+          const odoCols = {};
+          function odo(id, str) {
+            const total = str.replace(/\D/g, "").length; let di = 0, html = ""; const cols = [];
+            for (const ch of str) {
+              if (/\d/.test(ch)) {
+                const idx = Math.min(di, 2) * 10 + Number(ch); di++;
+                let strip = ""; for (let i = 0; i <= idx; i++) strip += `<span>${i % 10}</span>`;
+                const cid = `${id}-c${cols.length}`;
+                html += `<span class="oc"><span id="${cid}">${strip}</span></span>`;
+                cols.push({ cid, idx });
+              } else html += `<span>${ch}</span>`;
+            }
+            $(id).innerHTML = `<span class="odo">${html}</span>`; odoCols[id] = cols; void total;
+          }
+
+          // ---------- figure helpers ----------
+          function headR(o) {
+            const skin = o.skin || SKIN, shade = o.shade || SKIN2; let s = "";
+            if (o.hair === "grey") s += P("M-52 -6 C-64 -56 -10 -66 22 -56 C44 -48 52 -30 48 -18 L-4 -20 L-18 70 L-66 62 Z", "#D3D1C9");
+            s += `<circle r="46" fill="${skin}" class="k"/>`;
+            s += P("M-30 34 C-6 50 24 46 40 26 C30 50 -6 56 -30 34Z", shade, "n");
+            s += P("M43 -10 L58 8 L44 13", skin);
+            if (o.hair === "bob") s += P("M-50 22 C-60 -34 -22 -60 10 -57 C36 -55 52 -40 48 -20 C34 -24 20 -20 14 -10 L-16 -8 L-18 24 Z", K);
+            if (o.hair === "spanish") {
+              s += P("M-48 0 C-56 -40 -20 -58 10 -56 C34 -55 50 -42 46 -24 C30 -28 10 -24 -4 -18 L-22 -14 L-30 6Z", "#4A2E1C");
+              s += P("M-24 20 C-8 54 30 58 46 24 L42 16 C30 30 6 32 -12 22Z", "#4A2E1C");
+            }
+            if (o.hair === "grey") s += P("M-50 4 C-58 -40 -20 -58 10 -56 C34 -55 50 -42 46 -24 C30 -28 12 -26 0 -18 L-20 -14 Z", "#D3D1C9");
+            if (o.eye === "down") s += L("M18 -2 H31", K, 4);
+            else s += `<circle cx="26" cy="-4" r="5.5" fill="${K}"/>`;
+            if (o.eye === "hard") s += L("M14 -20 L38 -12", K, 6);
+            if (o.hair !== "spanish") s += L("M30 24 H42", K, 3);
+            if (o.band) {
+              s += P("M-30 -40 C-56 -96 -40 -128 -20 -140 C-20 -100 -14 -70 -16 -42Z", GRN);
+              s += P("M-8 -46 C-20 -104 -2 -136 16 -146 C10 -104 10 -76 8 -48Z", GRN2);
+              s += P("M-48 -20 C-20 -34 20 -36 48 -24 L47 -10 C20 -22 -20 -20 -48 -6Z", RED, "k3");
+              s += `<circle cx="-2" cy="-24" r="8" fill="${GOLD}" class="k3"/>`;
+            }
+            return s;
+          }
+
+          function seatedR(o) {
+            let s = "";
+            s += P("M-95 0 C-105 -90 -70 -160 -6 -168 C50 -168 84 -120 92 -50 L100 0 Z", o.cloak);
+            s += P("M-92 -4 C-100 -86 -72 -150 -40 -162 C-62 -110 -66 -50 -54 -4Z", o.shade, "n");
+            if (o.trim) s += P("M-97 -2 L100 -2 L97 -20 L-99 -20Z", o.trim, "k3");
+            s += G(`translate(46,-196) rotate(${o.lean || 0})`, headR(o));
+            let arm = P("M-8 -10 C40 0 86 40 110 70 L96 84 C70 56 30 24 -10 14Z", o.sleeve || SKIN);
+            arm += `<circle cx="104" cy="80" r="15" fill="${SKIN}" class="k3"/>`;
+            if (o.item === "brush") arm += L("M104 80 L130 126", WOOD, 6) + L("M128 122 L134 134", K, 8);
+            if (o.item === "fan") arm += L("M104 80 L116 26", WOOD, 7) + P("M116 30 C94 -6 102 -46 128 -56 C150 -36 150 2 120 30Z", GOLD, "k3") + L("M118 24 L126 -40", GOLD2, 3);
+            s += G("translate(40,-120)", `<g id="${o.armId}">${arm}</g>`);
+            return s;
+          }
+
+          function standR(o) {
+            let s = "";
+            if (o.staff) s += L("M96 -600 V0", K, 18) + L("M96 -600 V0", WOOD, 9) +
+              P("M96 -600 C70 -650 76 -690 96 -712 C116 -690 122 -650 96 -600Z", GRN, "k3") + `<circle cx="96" cy="-600" r="10" fill="${GOLD}" class="k3"/>`;
+            s += `<rect x="-34" y="-210" width="26" height="200" rx="10" fill="${SKIN}" class="k"/><rect x="8" y="-210" width="26" height="200" rx="10" fill="${SKIN}" class="k"/>`;
+            s += P("M-40 -16 H-4 L0 0 H-46Z", WOOD, "k3") + P("M6 -16 H42 L48 0 H4Z", WOOD, "k3");
+            s += P("M-46 -250 H46 L36 -170 L0 -140 L-36 -170Z", WHITE);
+            s += P("M-60 -410 L56 -410 C76 -320 82 -220 80 -150 L-72 -130 C-82 -230 -78 -330 -60 -410Z", o.cloak);
+            s += P("M-60 -406 L-30 -408 C-40 -320 -44 -230 -40 -136 L-72 -132 C-82 -230 -78 -330 -60 -406Z", o.shade, "n");
+            s += P("M-72 -130 L80 -150 L80 -172 L-74 -152Z", o.trim, "k3");
+            s += `<circle cx="40" cy="-404" r="13" fill="${o.cloak}" class="k3"/>`;
+            s += G("translate(8,-458)", headR(o));
+            let arm = P("M-12 -6 C20 10 50 50 64 90 L48 98 C34 62 10 30 -16 18Z", SKIN) + `<circle cx="58" cy="96" r="14" fill="${SKIN}" class="k3"/>`;
+            s += G("translate(38,-380)", `<g id="${o.armId}">${arm}</g>`);
+            return s;
+          }
+
+          function spaniard() {
+            let s = "";
+            s += P("M-64 -460 C-112 -420 -128 -300 -108 -190 L-60 -196 L-62 -440Z", "#15131C");
+            s += P("M-40 -60 H-8 V0 H-48 Z", K) + P("M8 -60 H40 V0 H4Z", K);
+            s += `<rect x="-36" y="-232" width="26" height="176" fill="#3A3040" class="k"/><rect x="10" y="-232" width="26" height="176" fill="#3A3040" class="k"/>`;
+            // QA r2: plain dark knee breeches (no striped paned trunk hose) + small gathered shirt collar (no starched ruff — later fashion), same as seg-09
+            s += P("M-54 -302 C-60 -262 -56 -228 -40 -216 H40 C56 -228 60 -262 54 -302Z", "#2C2A3A");
+            s += P("M-58 -452 H58 L64 -300 L0 -272 L-64 -300Z", "#2C2A3A");
+            s += P("M-58 -452 H-24 L-26 -286 L-64 -300Z", "#1F1D2A", "n");
+            for (let i = 0; i < 6; i++) s += `<circle cx="0" cy="${-430 + i * 26}" r="4.5" fill="${GOLD}" class="k3"/>`;
+            s += `<rect x="-14" y="-480" width="30" height="32" fill="#EBC29A" class="k3"/>`;
+            s += P("M-24 -458 Q0 -446 26 -458 L24 -446 Q0 -436 -22 -446Z", WHITE, "k3") + L("M-10 -452 L-9 -444 M2 -450 L2 -442 M14 -452 L13 -444", K, 2);
+            s += G("translate(4,-514)", headR({ skin: "#EBC29A", shade: "#D3A57C", hair: "spanish", eye: "open" }) +
+              P("M-56 -26 C-62 -60 -22 -80 14 -76 C46 -72 62 -54 58 -30 C30 -42 -22 -42 -56 -26Z", "#1F1D2A") + L("M-52 -30 C-20 -40 30 -40 56 -32", "#3A3446", 4));
+            let arm = P("M-10 -6 C20 20 46 50 60 70 L44 84 C30 64 4 40 -18 18Z", "#2C2A3A") + `<circle cx="56" cy="80" r="13" fill="#EBC29A" class="k3"/>`;
+            arm += G("translate(60,40) rotate(-12)", `<rect x="0" y="0" width="74" height="96" fill="${WHITE}" class="k3"/>` + L("M12 18H62M12 34H62M12 50H56M12 66H60", "#8A7A60", 3));
+            s += G("translate(40,-430)", `<g id="s04-ipaper">${arm}</g>`);
+            return s;
+          }
+
+          function warrior() {
+            let s = "";
+            s += L("M70 -600 V0", K, 14) + L("M70 -598 V0", "#8A5A30", 7) + P("M70 -664 L86 -602 H54Z", "#2A2A33", "k3");
+            s += `<rect x="-32" y="-200" width="24" height="190" rx="9" fill="${SKIN}" class="k"/><rect x="8" y="-200" width="24" height="190" rx="9" fill="${SKIN}" class="k"/>`;
+            s += `<rect x="-34" y="-70" width="28" height="26" fill="${WHITE}" class="k3"/><rect x="6" y="-70" width="28" height="26" fill="${WHITE}" class="k3"/>`;
+            s += P("M-50 -380 H50 L56 -190 H-56Z", RED);
+            s += P("M20 -378 H50 L56 -192 H28Z", RED2, "n");
+            s += P("M-52 -300 L54 -332 L55 -306 L-53 -274Z", WHITE, "k3");
+            s += P("M44 -370 C64 -330 70 -290 68 -250 L52 -250 C52 -290 46 -320 32 -350Z", RED) + `<circle cx="64" cy="-250" r="13" fill="${SKIN}" class="k3"/>`;
+            s += `<circle cx="0" cy="-424" r="42" fill="${SKIN}" class="k"/>`;
+            s += P("M18 -390 C34 -398 42 -414 42 -428 C46 -400 30 -384 18 -390Z", SKIN2, "n");
+            s += P("M-44 -430 C-46 -470 -20 -486 0 -486 C20 -486 46 -470 44 -430 C30 -446 -30 -446 -44 -430Z", K);
+            s += `<rect x="-44" y="-458" width="88" height="13" fill="${WHITE}" class="k3"/>`;
+            s += P("M-12 -470 C-34 -520 -22 -560 -8 -574 C-6 -532 -2 -502 -2 -472Z", WHITE, "k3") + P("M12 -470 C34 -520 22 -560 8 -574 C6 -532 2 -502 2 -472Z", RED, "k3");
+            s += `<circle cx="-14" cy="-426" r="4.5" fill="${K}"/><circle cx="14" cy="-426" r="4.5" fill="${K}"/>` + L("M-24 -440 L-6 -434M24 -440 L6 -434", K, 4) + L("M-10 -402 H10", K, 3);
+            s += L("M-92 -236 l-6 44 M-72 -228 l-4 48 M-52 -224 v50 M-32 -228 l4 48 M-12 -236 l6 44", K, 13) + L("M-92 -236 l-6 44 M-72 -228 l-4 48 M-52 -224 v50 M-32 -228 l4 48 M-12 -236 l6 44", WHITE, 8);
+            s += `<circle cx="-52" cy="-284" r="56" fill="${WHITE}" class="k"/>` + P("M-108 -284 A56 56 0 0 0 4 -284Z", RED, "k3") + `<circle cx="-52" cy="-284" r="14" fill="${GOLD}" class="k3"/>`;
+            return s;
+          }
+
+          function porter() {
+            let s = "";
+            s += `<rect x="-18" y="-112" width="14" height="108" fill="${SKIN}" class="k2"/><rect x="4" y="-112" width="14" height="108" fill="${SKIN}" class="k2"/>`;
+            s += P("M-34 -222 H34 L40 -100 H-40Z", WHITE, "k2");
+            s += `<circle cx="0" cy="-248" r="26" fill="${K}" class="k2"/>`;
+            s += L("M-36 -228 L-18 -262 M36 -228 L18 -262", "#6B4226", 3);
+            s += P("M-48 -232 H48 L38 -110 H-38Z", GOLD, "k2") + L("M-44 -190H44M-40 -150H40M-16 -232L-12 -110M16 -232L12 -110", GOLD2, 4);
+            s += `<ellipse cx="0" cy="-234" rx="48" ry="12" fill="#7A3F1E" class="k2"/>`;
+            return s;
+          }
+
+          function handOpen() {
+            let s = ""; const hs = [96, 110, 106, 90];
+            for (let i = 0; i < 4; i++) s += `<rect x="${-56 + i * 28}" y="${-100 - hs[i]}" width="28" height="${hs[i] + 24}" rx="14" fill="${SKIN}" class="k"/>`;
+            s += P("M-62 -12 C-70 -60 -64 -100 -50 -112 L54 -112 C66 -100 70 -60 62 -12Z", SKIN);
+            s += P("M30 -110 L54 -112 C66 -100 70 -60 62 -12 L40 -12 C46 -50 44 -90 30 -110Z", SKIN2, "n");
+            s += P("M-58 -50 C-96 -68 -116 -104 -104 -122 C-92 -134 -76 -120 -66 -100 L-44 -76Z", SKIN);
+            s += `<rect x="-74" y="-10" width="148" height="330" fill="${WHITE}" class="k"/><rect x="-78" y="-16" width="156" height="34" rx="6" fill="${WHITE2}" class="k"/>`;
+            return s;
+          }
+
+          function handPoint() {
+            let s = "";
+            s += `<rect x="-14" y="-6" width="28" height="150" rx="14" fill="${SKIN}" class="k"/>`;
+            s += P("M-30 120 C-34 170 -24 230 0 250 L80 250 C96 220 96 170 88 128 L12 112 Z", SKIN);
+            s += P("M60 124 L88 128 C96 170 96 220 80 250 L56 250 C70 210 70 160 60 124Z", SKIN2, "n");
+            for (let i = 0; i < 3; i++) s += `<rect x="${12 + i * 24}" y="${108 + i * 6}" width="26" height="44" rx="13" fill="${SKIN}" class="k"/>`;
+            s += P("M-28 150 C-50 140 -56 116 -42 104 C-30 98 -14 116 -10 132Z", SKIN);
+            s += `<rect x="-26" y="242" width="126" height="700" fill="${WHITE}" class="k"/><rect x="-30" y="236" width="134" height="32" rx="6" fill="${WHITE2}" class="k"/>`;
+            return s;
+          }
+
+          // codex glyphs
+          const gCloak = (c1, c2) => `<rect x="-46" y="-38" width="92" height="76" fill="${c1}" class="k"/><rect x="-46" y="-38" width="92" height="14" fill="${c2}" class="k3"/>` +
+            L("M-24 -22V36M0 -22V36M24 -22V36", c2, 7) + L("M-40 40v10M-26 40v10M-12 40v10M2 40v10M16 40v10M30 40v10M42 40v10", K, 3);
+          const gShield = (c1, c2) => L("M-30 30 v24 M-15 34 v28 M0 34 v30 M15 34 v28 M30 30 v24", GRN, 10) +
+            `<circle r="40" fill="${c1}" class="k"/>` + L("M-20 18 V-6 H6 V10 H-6 V-20 H22", c2, 8);
+          const gSuit = (c) => P("M-20 -46 H20 L46 -18 L36 -8 L22 -20 V46 H4 L0 8 L-4 46 H-22 V-20 L-36 -8 L-46 -18 Z", c) + `<circle cy="-50" r="10" fill="${RED}" class="k3"/>`;
+          const gBasket = () => P("M-44 -14 H44 L34 38 H-34 Z", GOLD) + L("M-40 4H40M-37 20H37M-20 -14L-16 38M0 -14V38M20 -14L16 38", GOLD2, 4) +
+            [-24, -8, 8, 24].map((x) => `<ellipse cx="${x}" cy="-20" rx="10" ry="8" fill="#7A3F1E" class="k3"/>`).join("");
+          const gFlag = () => L("M0 22V-22", K, 3) + P("M0 -22H24V-8H0Z", WHITE, "k3");
+          const gFeather = () => P("M0 26 C-12 0 -9 -24 0 -34 C9 -24 12 0 0 26Z", GRN, "k3") + L("M0 20V-26", WHITE, 2);
+          const gHill = () => P("M-34 26 C-38 -8 -24 -38 0 -40 C24 -38 38 -8 34 26 Z", GRN) + P("M-31 22 C-34 -8 -22 -34 -6 -38 C-18 -18 -20 4 -16 22Z", GRN2, "n") +
+            `<rect x="-38" y="22" width="76" height="12" rx="3" fill="${RED}" class="k3"/>`;
+          const temple = () => P("M-46 20 H46 L34 -12 H-34Z", "#D9C9A3") + L("M-40 8H40M-36 -2H36", "#A8946A", 3) +
+            `<rect x="-30" y="-30" width="24" height="18" fill="${RED}" class="k3"/><rect x="6" y="-30" width="24" height="18" fill="#3E7FB8" class="k3"/>`;
+
+          // ================= BEAT 22 · codex =================
+          (function () {
+            let s = "";
+            const planks = ["#9A6438", "#8C5A31", "#9A6438", "#8C5A31", "#9A6438"];
+            planks.forEach((c, i) => { s += `<rect x="0" y="${i * 220}" width="1920" height="220" fill="${c}"/>`; });
+            for (let i = 1; i < 5; i++) s += L(`M0 ${i * 220} H1920`, "#5E3A1E", 5);
+            for (let i = 0; i < 14; i++) { const y = 30 + rnd() * 1020, x = rnd() * 1800; s += L(`M${x} ${y} h${60 + rnd() * 160}`, "#6E4424", 3); }
+            s += `<rect x="262" y="160" width="1450" height="760" rx="18" fill="#4A2C16" opacity="0.55"/>`;
+            s += `<rect x="236" y="128" width="1448" height="764" rx="16" fill="#7A2E1E" class="k"/>`;
+            s += P("M270 168 Q614 150 958 176 L958 866 Q614 846 270 864 Z", "#F4E4BC");
+            s += P("M962 176 Q1306 150 1650 168 L1650 864 Q1306 846 962 866 Z", "#F4E4BC");
+            s += P("M900 172 L958 176 L958 866 L900 862Z", "#E2CC9A", "n") + P("M962 176 L1020 172 L1020 862 L962 866Z", "#E2CC9A", "n");
+            s += L("M960 176 V866", K, 5);
+            s += `<rect x="300" y="200" width="620" height="630" fill="none" stroke="${RED}" stroke-width="4"/><rect x="1000" y="200" width="620" height="630" fill="none" stroke="${RED}" stroke-width="4"/>`;
+            const left = [[gCloak(WHITE, RED), gCloak(GOLD, RED), gCloak(RED, WHITE)], [gSuit(GOLD), gShield(GOLD, GRN), gSuit(TEAL)], [gCloak(WHITE, GRN), gCloak(TEAL, WHITE), gShield(WHITE, RED)]];
+            const right = [[gShield(GOLD, RED), gSuit(RED), gShield(TEAL, GOLD)], [gBasket(), gBasket(), gBasket()], [gCloak(GOLD, GRN), gBasket(), gCloak(WHITE, TEAL)]];
+            const xs = [[420, 614, 808], [1112, 1306, 1500]], ys = [330, 530, 730];
+            [left, right].forEach((page, pi) => page.forEach((row, ri) => row.forEach((g, ci) => {
+              const x = xs[pi][ci], y = ys[ri];
+              s += G(`translate(${x},${y}) scale(1.05)`, g);
+              const cnt = (ri + ci + pi) % 2 ? gFeather() : gFlag();
+              s += G(`translate(${x - 58},${y - 78}) scale(0.8)`, cnt) + G(`translate(${x - 30},${y - 78}) scale(0.8)`, cnt);
+            })));
+            s += G("translate(250,1070)", `<g id="s04-lhand">${G("rotate(30) scale(1.1)", handOpen())}</g>`);
+            s += G("translate(1670,1070)", `<g id="s04-rhand">${G("rotate(-30) scale(-1.1,1.1)", handOpen())}</g>`);
+            $("s04-svg22").innerHTML = s;
+          })();
+
+          // ================= BEAT 23 · painters' room =================
+          (function () {
+            let s = "";
+            s += `<rect width="1920" height="780" fill="#EAD5A8"/><rect y="600" width="1920" height="180" fill="#DCC08C"/>`;
+            s += L("M0 600 H1920", "#B9965E", 4);
+            s += `<rect x="-10" y="-10" width="1940" height="80" fill="#6B4226" class="k"/>`;
+            for (let x = 120; x < 1920; x += 300) s += `<rect x="${x}" y="40" width="44" height="60" fill="#5A361E" class="k"/>`;
+            // QA r2: unglazed window opening with wooden shutters folded back (no glass panes / cross muntins — glazing was rare in 1540s New Spain)
+            s += P("M1220 520 V260 C1220 196 1400 196 1400 260 V520Z", "#9FD6E6");
+            s += P("M1220 520 V260 C1220 226 1250 206 1280 200 V520Z", "#86C3D6", "n");
+            s += P("M1300 520 C1330 470 1380 460 1400 470 V520Z", "#C9B27A", "n");
+            s += P("M1220 520 V260 C1220 196 1400 196 1400 260 V520Z", "none");
+            s += P("M1220 262 L1138 276 L1138 528 L1220 520Z", "#7A4A28") + L("M1150 340 L1210 334 M1150 420 L1210 416", "#5A361E", 6);
+            s += P("M1400 262 L1482 276 L1482 528 L1400 520Z", "#7A4A28") + L("M1410 334 L1470 340 M1410 416 L1470 420", "#5A361E", 6);
+            s += `<rect x="1196" y="516" width="228" height="22" fill="#6B4226" class="k"/>`;
+            // chest
+            s += `<rect x="110" y="560" width="250" height="220" fill="#8A5530" class="k"/><rect x="100" y="540" width="270" height="40" fill="#6B4226" class="k"/>` + L("M170 580V780M300 580V780", "#4E3018", 8);
+            // floor
+            s += `<rect y="780" width="1920" height="300" fill="#B98653"/>` + L("M0 780 H1920", K, 5);
+            s += P("M1150 790 L1450 790 L1640 1080 L1000 1080Z", "#C99766", "n");
+            // mat
+            s += P("M150 840 L1250 840 L1310 1010 L90 1010 Z", "#E2BE6A");
+            for (let i = 1; i < 9; i++) { const t = i / 9; s += L(`M${150 + 1100 * t} 840 L${90 + 1220 * t} 1010`, "#C29B48", 3); }
+            for (let i = 1; i < 4; i++) { const y = 840 + i * 42.5, sh = (i / 4) * 60; s += L(`M${150 - sh} ${y} H${1250 + sh}`, "#C29B48", 3); }
+            // papers + glyphs
+            s += P("M470 900 L660 900 L676 970 L456 970Z", WHITE, "k3") + P("M760 900 L950 900 L964 970 L744 970Z", WHITE, "k3");
+            s += `<rect x="500" y="912" width="40" height="22" fill="${RED}" class="k2"/><circle cx="580" cy="934" r="14" fill="${GOLD}" class="k2"/><rect x="610" y="914" width="30" height="40" fill="${GRN}" class="k2"/>`;
+            s += `<rect x="790" y="914" width="44" height="26" fill="${TEAL}" class="k2"/><circle cx="880" cy="940" r="15" fill="${RED}" class="k2"/>`;
+            [[420, 980, RED], [700, 990, "#2F7FB8"], [990, 985, GOLD], [1030, 960, K]].forEach(([x, y, c]) => {
+              s += `<ellipse cx="${x}" cy="${y}" rx="24" ry="12" fill="#C9763E" class="k3"/><ellipse cx="${x}" cy="${y - 3}" rx="16" ry="6" fill="${c}"/>`; });
+            // painters
+            s += G("translate(330,900)", seatedR({ cloak: WHITE, shade: WHITE2, hair: "bob", eye: "down", lean: 18, item: "brush", armId: "s04-armA" }));
+            s += G("translate(1100,900) scale(-1,1)", seatedR({ cloak: WHITE, shade: WHITE2, hair: "bob", eye: "down", lean: 20, item: "brush", armId: "s04-armB" }));
+            // interpreter
+            s += G("translate(1560,930) scale(-1,1)", spaniard());
+            // foreground layer
+            s += P("M1640 960 L1920 920 L1920 1080 L1600 1080Z", "#5B3A22") + P("M-20 980 C40 930 120 930 170 980 L190 1080 L-20 1080Z", "#A0522D");
+            $("s04-svg23").innerHTML = s;
+          })();
+
+          // ================= BEAT 24 · tableau =================
+          (function () {
+            let s = `<rect width="1920" height="1080" fill="${PAR}"/>`;
+            for (let i = 0; i < 70; i++) s += `<circle cx="${rnd() * 1920}" cy="${rnd() * 1080}" r="${2 + rnd() * 4}" fill="#E2CB92"/>`;
+            s += `<rect x="40" y="40" width="1840" height="1000" fill="none" stroke="${RED}" stroke-width="6"/><rect x="56" y="56" width="1808" height="968" fill="none" stroke="${K}" stroke-width="3"/>`;
+            // rubber balls
+            let b = ""; [[0, 0], [1, 0], [2, 0], [0.5, 1], [1.5, 1], [1, 2]].forEach(([cx, r]) => {
+              const x = -60 + cx * 60, y = -r * 52; b += `<circle cx="${x}" cy="${y}" r="28" fill="#2A2522" class="k"/>` + P(`M${x - 14} ${y - 12} C${x - 8} ${y - 22} ${x + 6} ${y - 22} ${x + 12} ${y - 14}`, "none", "n", `stroke="#8C8378" stroke-width="5" stroke-linecap="round"`); });
+            s += G("translate(300,326)", `<g id="s04-ic1">${b}</g>`);
+            // cacao loads
+            let c = "";
+            [-50, 50].forEach((x) => {
+              c += P(`M${x - 46} 30 C${x - 52} -20 ${x - 40} -50 ${x} -56 C${x + 40} -50 ${x + 52} -20 ${x + 46} 30Z`, "#C9893F");
+              c += P(`M${x + 20} -52 C${x + 40} -46 ${x + 50} -18 ${x + 44} 28 L${x + 26} 28 C${x + 30} -10 ${x + 28} -36 ${x + 20} -52Z`, "#A86E2E", "n");
+              c += L(`M${x - 40} -10 H${x + 40}`, "#7A4A20", 4);
+              c += `<ellipse cx="${x}" cy="-62" rx="18" ry="30" transform="rotate(-20 ${x} -62)" fill="#8B2E1C" class="k3"/>` + L(`M${x - 4} -88 L${x + 4} -36`, "#5E1C10", 3);
+            });
+            s += G("translate(300,560)", `<g id="s04-ic2">${c}</g>`);
+            // cloaks stack
+            let k = "";
+            [[RED, WHITE, 24], [GOLD, RED, 12], [WHITE, RED, 0]].forEach(([c1, c2, o]) => { k += G(`translate(${-o},${-o * 1.2})`, gCloak(c1, c2)); });
+            s += G("translate(310,740) scale(1.25)", `<g id="s04-ic3">${k}</g>`);
+            $("s04-svg24").innerHTML = s;
+            // QA r1: plain numbers that fade in on the voice beat (no rolling digits, no intermediate values)
+            $("s04-o16000").textContent = "16,000"; $("s04-o200").textContent = "200"; $("s04-o1600").textContent = "1,600";
+          })();
+          $("s04-o40").textContent = "40"; $("s04-o400").textContent = "400";
+
+          // ================= BEAT 25 · top-down map =================
+          const LAKE = "M-320 0 C-320 -170 -140 -240 20 -230 C200 -220 330 -140 330 0 C330 140 190 230 0 230 C-180 230 -320 160 -320 0Z";
+          function parchment() {
+            let s = `<rect width="1920" height="1080" fill="#EBD3A0"/>`;
+            for (let i = 0; i < 160; i++) s += `<circle cx="${rnd() * 1920}" cy="${rnd() * 1080}" r="${1.5 + rnd() * 4}" fill="#D9BC84"/>`;
+            s += `<rect x="0" y="0" width="1920" height="1080" fill="none" stroke="#D2B377" stroke-width="70"/>`;
+            return s;
+          }
+          const map25 = { arrows: [], heads: [], crowns: [] };
+          (function () {
+            let s = parchment();
+            const cx = 960, cy = 470;
+            s += G(`translate(${cx},${cy})`, P(LAKE, "#6FBFCB", "k") + P("M-300 60 C-280 150 -160 220 0 222 C-140 200 -250 140 -300 60Z", "#57A9B6", "n") +
+              L("M-200 -80 h60 M140 -120 h70 M-120 120 h80 M160 90 h60", "#4B97A6", 4));
+            s += L(`M${cx - 70} ${cy} H${cx - 220} M${cx + 70} ${cy} H${cx + 230} M${cx} ${cy + 50} V${cy + 200}`, "#A8763E", 9);
+            s += `<ellipse cx="${cx}" cy="${cy}" rx="80" ry="56" fill="#E8C77E" class="k"/>` + G(`translate(${cx},${cy - 4}) scale(0.9)`, temple());
+            const angs = [-160, -125, -90, -55, -20, 15, 50, 90, 130, 165];
+            let arrows = "", towns = "", crowns = "";
+            angs.forEach((a, i) => {
+              const r = (a * Math.PI) / 180, px = cx + 720 * Math.cos(r), py = cy + 330 * Math.sin(r);
+              let dx = cx - px, dy = cy - py; const d = Math.hypot(dx, dy); dx /= d; dy /= d;
+              const sx = px + dx * 64, sy = py + dy * 64, ex = cx - dx * 128, ey = cy - dy * 92, len = Math.hypot(ex - sx, ey - sy);
+              const da = `stroke-dasharray="${len}" stroke-dashoffset="${len}"`;
+              arrows += `<path id="s04-ak${i}" d="M${sx} ${sy} L${ex} ${ey}" stroke="${K}" stroke-width="18" stroke-linecap="butt" fill="none" ${da}/>`;
+              arrows += `<path id="s04-ar${i}" d="M${sx} ${sy} L${ex} ${ey}" stroke="${RED}" stroke-width="10" stroke-linecap="butt" fill="none" ${da}/>`;
+              const tx = ex + dx * 24, ty = ey + dy * 24, bx = ex - dx * 8, by = ey - dy * 8;
+              arrows += `<polygon id="s04-ah${i}" points="${tx},${ty} ${bx - dy * 22},${by + dx * 22} ${bx + dy * 22},${by - dx * 22}" fill="${RED}" class="k" opacity="0"/>`;
+              towns += G(`translate(${px},${py}) scale(1.1)`, gHill() + `<rect x="-14" y="-62" width="28" height="22" fill="${WHITE}" class="k3"/>` + P("M-18 -60 L0 -76 L18 -60Z", RED, "k3"));
+              crowns += G(`translate(${px + 44},${py - 64})`, `<g id="s04-cr${i}">` + P("M-24 12 L-24 -6 L8 -24 L24 -6 L24 12 Z", GOLD) + `<circle cx="8" cy="-24" r="5" fill="${RED}" class="k3"/></g>`);
+              map25.arrows.push({ i, sx, sy, ex, ey, len });
+            });
+            s += arrows + towns + crowns;
+            s += `<rect x="${cx - 118}" y="${cy + 66}" width="236" height="44" rx="10" fill="#F6E7C1" class="k3"/>`;
+            s += `<text x="${cx}" y="${cy + 98}" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="28" fill="${K}">Tenochtitlan</text>`;
+            const tr = map25.arrows[6];
+            const ang = (Math.atan2(tr.ey - tr.sy, tr.ex - tr.sx) * 180) / Math.PI + 90;
+            s += `<g id="s04-finger">${G(`rotate(${ang})`, handPoint())}</g>`;
+            $("s04-svg25").innerHTML = s;
+          })();
+
+          // ================= BEAT 26 · hilltop lord =================
+          function sky(col) {
+            let s = `<rect width="1920" height="1080" fill="${col}"/>`;
+            s += `<circle cx="1650" cy="170" r="70" fill="${GOLD}" class="k"/>`;
+            return s;
+          }
+          const cloud = (x, y, s, id) => G(`translate(${x},${y}) scale(${s})`, `<g id="${id}">` + P("M-120 30 C-130 -10 -90 -30 -60 -16 C-50 -56 10 -64 30 -26 C60 -46 110 -30 104 6 C140 10 140 30 120 30Z", WHITE) + `</g>`);
+          (function () {
+            let s = sky(SKY);
+            s += cloud(420, 170, 1, "s04-cl1") + cloud(1180, 120, 0.8, "s04-cl2");
+            s += P("M0 640 L180 470 L340 560 L520 420 L760 560 L980 450 L1200 560 L1420 430 L1640 540 L1820 470 L1920 520 L1920 760 L0 760Z", "#8FA0C8");
+            s += P("M520 420 L600 520 L560 560 L760 560Z M1420 430 L1500 540 L1640 540Z M980 450 L1060 560 L1200 560Z", "#7686B2", "n");
+            s += P("M0 1080 L0 640 C300 560 700 540 1000 580 C1300 620 1700 640 1920 700 L1920 1080Z", "#6FAE4E");
+            s += P("M1100 600 C1400 640 1700 650 1920 700 L1920 1080 L1500 1080 C1500 900 1350 720 1100 600Z", "#5A9440", "n");
+            [[160, 616], [300, 594], [1330, 628], [1480, 640], [1640, 654], [1790, 682]].forEach(([x, y], i) => {
+              const w = 104 - (i % 2) * 18;
+              s += `<rect x="${x - w / 2}" y="${y - 68}" width="${w}" height="68" fill="#F4EBD8" class="k"/><rect x="${x - w / 2 - 6}" y="${y - 78}" width="${w + 12}" height="14" fill="#C9A878" class="k3"/><rect x="${x - 12}" y="${y - 38}" width="24" height="38" fill="#4E3420" class="k3"/>`;
+            });
+            s += G("translate(1560,560) scale(1.2)", temple());
+            // terrace + throne
+            s += `<rect x="360" y="800" width="560" height="56" fill="#C9B48E" class="k"/>` + L("M480 800V856M640 800V856M800 800V856", "#A8946A", 4);
+            s += `<rect x="470" y="460" width="190" height="344" rx="10" fill="${GOLD}" class="k"/>`;
+            for (let y = 490; y < 800; y += 30) s += L(`M478 ${y} H652`, GOLD2, 4);
+            s += `<rect x="470" y="460" width="40" height="344" fill="${GOLD2}" opacity="0.6"/>`;
+            s += G("translate(610,804)", seatedR({ cloak: TEAL, shade: TEAL2, trim: WHITE, hair: "bob", eye: "open", band: true, item: "fan", armId: "s04-lordarm" }));
+            s += G("translate(1210,860) scale(-1,1)", `<g id="s04-coll">${standR({ cloak: "#E58A3A", shade: "#C66E25", trim: WHITE, hair: "bob", eye: "open", staff: true, armId: "s04-collarm" })}</g>`);
+            s += P("M0 1080 L0 940 C200 900 400 920 520 1080Z", "#5A9440");
+            $("s04-svg26").innerHTML = s;
+          })();
+
+          // ================= BEAT 27 · over the shoulder =================
+          const road = { pts: [] };
+          (function () {
+            let s = sky("#A8DCEA");
+            s += cloud(1320, 150, 0.9, "s04-cl3");
+            s += P("M300 400 L480 300 L620 360 L820 270 L1040 360 L1260 290 L1480 370 L1700 300 L1920 360 L1920 420 L300 420Z", "#8FA0C8");
+            s += `<rect x="0" y="410" width="1920" height="670" fill="#8CC56A"/>` + L("M0 410 H1920", K, 4);
+            s += P("M0 600 C400 560 900 620 1920 560 L1920 1080 L0 1080Z", "#7DB65C", "n");
+            s += `<ellipse cx="760" cy="420" rx="290" ry="40" fill="#6FBFCB" class="k"/>` + G("translate(720,416) scale(0.32)", temple());
+            const cp = [[1580, 1140, 280], [1470, 960, 210], [1220, 830, 140], [1340, 700, 90], [1170, 600, 56], [1030, 520, 30], [950, 468, 16], [905, 446, 8]];
+            const samp = [];
+            for (let i = 0; i < cp.length - 1; i++) {
+              const p0 = cp[Math.max(0, i - 1)], p1 = cp[i], p2 = cp[i + 1], p3 = cp[Math.min(cp.length - 1, i + 2)];
+              for (let j = 0; j < 20; j++) {
+                const t = j / 20, t2 = t * t, t3 = t2 * t;
+                const f = (k) => 0.5 * (2 * p1[k] + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2 + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3);
+                samp.push([f(0), f(1), p1[2] + (p2[2] - p1[2]) * t]);
+              }
+            }
+            samp.push(cp[cp.length - 1]);
+            let lft = [], rgt = [];
+            samp.forEach((p, i) => {
+              const a = samp[Math.max(0, i - 1)], b = samp[Math.min(samp.length - 1, i + 1)];
+              let tx = b[0] - a[0], ty = b[1] - a[1]; const d = Math.hypot(tx, ty) || 1; tx /= d; ty /= d;
+              lft.push(`${p[0] - ty * p[2]},${p[1] + tx * p[2]}`); rgt.unshift(`${p[0] + ty * p[2]},${p[1] - tx * p[2]}`);
+            });
+            s += `<polygon points="${lft.concat(rgt).join(" ")}" fill="#E0BF85" class="k"/>`;
+            road.pts = samp;
+            let por = "";
+            for (let i = 0; i < 7; i++) por += `<g id="s04-po${i}">${porter()}</g>`;
+            s += `<g id="s04-porters">${por}</g>`;
+            // foreground: lord's shoulder + head
+            s += P("M230 380 C200 250 250 140 300 90 C300 200 310 300 290 400Z", GRN) + P("M300 390 C320 240 400 160 470 130 C430 230 380 320 350 410Z", GRN2) + P("M180 420 C130 320 120 220 150 160 C190 260 220 330 240 420Z", GRN);
+            s += `<circle cx="250" cy="560" r="168" fill="${K}" class="k"/>`;
+            s += P("M84 520 C150 470 350 470 418 520 L414 556 C350 510 150 510 86 556Z", RED);
+            s += `<circle cx="250" cy="500" r="16" fill="${GOLD}" class="k3"/>`;
+            s += P("M-40 1080 L-40 780 C40 700 200 680 330 690 C480 690 600 730 660 800 C700 860 720 960 730 1080Z", TEAL);
+            s += P("M480 694 C590 720 660 790 690 860 C710 930 722 1000 730 1080 L600 1080 C600 940 560 790 480 694Z", TEAL2, "n");
+            s += L("M40 740 C150 700 300 690 400 700", WHITE, 10);
+            // throne arm + gripping hand
+            s += `<rect x="560" y="930" width="620" height="60" rx="30" fill="${GOLD}" class="k"/>` + L("M620 934V986M680 934V986M1000 934V986M1060 934V986M1120 934V986", GOLD2, 4);
+            s += P("M600 1090 L690 910 L800 930 L740 1090Z", TEAL);
+            let fing = ""; for (let i = 0; i < 4; i++) fing += `<rect x="${786 + i * 38}" y="938" width="36" height="66" rx="17" fill="${SKIN}" class="k"/>`;
+            s += `<g id="s04-grip">` + P("M760 900 C800 868 900 866 950 900 L952 966 L770 966Z", SKIN) + P("M900 878 C930 884 948 896 950 912 L952 966 L912 966Z", SKIN2, "n") + fing + `</g>`;
+            $("s04-svg27").innerHTML = s;
+          })();
+
+          // ================= BEAT 28 · Tlaxcala =================
+          (function () {
+            let s = sky("#A6D7E6");
+            s += cloud(330, 230, 0.8, "s04-cl4") + cloud(1500, 250, 0.7, "s04-cl5");
+            s += P("M0 520 L200 400 L380 470 L600 360 L860 460 L1080 380 L1320 470 L1560 370 L1760 450 L1920 400 L1920 640 L0 640Z", "#8FA0C8");
+            s += P("M600 360 L680 440 L640 470 L860 460Z M1560 370 L1640 450 L1760 450Z", "#7686B2", "n");
+            s += P("M0 560 C300 520 600 560 960 540 C1320 520 1600 560 1920 540 L1920 1080 L0 1080Z", "#C9D27A");
+            s += P("M0 680 C300 640 520 700 760 720 L760 1080 L0 1080Z M1160 720 C1400 690 1650 650 1920 680 L1920 1080 L1160 1080Z", "#B4BF63", "n");
+            for (let i = 0; i < 9; i++) { const y = 600 + i * 34; s += L(`M${40 + i * 10} ${y} C200 ${y - 10} 360 ${y + 6} 520 ${y}`, "#A9B45A", 3) + L(`M${1400 - i * 6} ${y} C1560 ${y - 8} 1720 ${y + 6} 1880 ${y}`, "#A9B45A", 3); }
+            const marks = [[190, 560], [430, 640], [760, 520], [1170, 520], [1500, 640], [1740, 560]];
+            marks.forEach(([x, y], i) => {
+              s += G(`translate(${x},${y})`, `<g id="s04-mk${i}">` + G("translate(0,10) scale(0.6)", temple()) + L("M30 0 V-110", K, 7) +
+                `<g id="s04-fl${i}">` + P("M30 -110 H96 L84 -88 L96 -66 H30Z", GRN) + P("M30 -110 H96 L92 -103 H30Z", GOLD, "k3") + `</g></g>`);
+            });
+            s += P("M0 1080 L0 870 C300 810 600 740 960 696 C1320 740 1620 810 1920 870 L1920 1080Z", "#6B7A3A");
+            s += P("M960 696 C1320 740 1620 810 1920 870 L1920 1080 L1300 1080 C1260 920 1120 780 960 696Z", "#556230", "n");
+            s += L("M300 900 l60 30 M520 830 l50 40 M1400 860 l-40 40 M1650 900 l-60 30", "#45502A", 5);
+            [[730, 712], [845, 702], [960, 698], [1075, 702], [1190, 712]].forEach(([x, y], i) => {
+              s += G(`translate(${x},${y}) scale(0.44)`, `<g id="s04-w${i}">${warrior()}</g>`);
+            });
+            $("s04-svg28").innerHTML = s;
+          })();
+
+          // ================= BEAT 29 · portrait =================
+          (function () {
+            let s = `<rect width="1920" height="1080" fill="#D9A86C"/>`;
+            for (let y = 60; y < 1080; y += 70) { let x = ((y / 70) % 2) * 90 - 90; while (x < 1920) { const w = 150 + rnd() * 60; s += L(`M${x} ${y} H${x + w - 14}`, "#C28F55", 4); x += w; } }
+            s += `<rect x="60" y="150" width="220" height="940" fill="#4E3420" class="k"/>` + P("M60 150 H130 V1090 H60Z", "#3C2716", "n");
+            // cloak
+            s += P("M180 1090 C200 900 300 800 460 770 L780 770 C940 800 1040 900 1060 1090Z", "#CDB68A");
+            s += P("M820 775 C950 810 1040 900 1060 1090 L900 1090 C900 950 880 860 820 775Z", "#B39C6E", "n");
+            for (let i = 0; i < 90; i++) { const x = 250 + rnd() * 760, y = 820 + rnd() * 240, a = -0.4 + rnd() * 0.8; s += L(`M${x} ${y} l${Math.sin(a) * 26} ${Math.cos(a) * 26}`, "#9C8458", 3); }
+            s += `<circle cx="850" cy="808" r="34" fill="#CDB68A" class="k"/>` + P("M850 830 L880 930 L846 924Z M856 832 L820 920 L800 900Z", "#CDB68A", "k3");
+            // hair back, neck, ears
+            // QA r1: grey hair cut straight at shoulder height (Nahua noble style), not a hood/veil
+            s += P("M442 450 C440 310 520 266 620 266 C720 266 800 310 798 450 L830 650 L806 638 L786 654 L764 640 L772 470 L468 470 L476 640 L454 654 L434 638 L410 650 Z", "#D3D1C9");
+            s += L("M436 520 L428 630 M806 520 L816 630 M452 560 L448 640 M790 560 L796 640", "#A3A39A", 4);
+            s += `<rect x="540" y="620" width="160" height="180" fill="${SKIN}" class="k"/>` + P("M620 640 H700 V800 H650Z", SKIN2, "n");
+            s += `<ellipse cx="446" cy="480" rx="30" ry="46" fill="${SKIN}" class="k"/><ellipse cx="794" cy="480" rx="30" ry="46" fill="${SKIN}" class="k"/>`;
+            s += `<ellipse cx="620" cy="470" rx="172" ry="200" fill="${SKIN}" class="k"/>`;
+            s += `<circle cx="432" cy="514" r="14" fill="${GOLD}" class="k3"/><circle cx="808" cy="514" r="14" fill="${GOLD}" class="k3"/>`;
+            s += P("M700 290 C780 330 800 420 790 500 C780 580 730 640 660 664 C720 600 750 520 740 440 C734 380 720 330 700 290Z", SKIN2, "n");
+            s += P("M450 440 C440 310 520 262 620 262 C720 262 800 310 790 440 L772 440 L766 372 L700 366 L690 378 L600 368 L586 380 L474 372 L468 440 Z", "#D3D1C9");
+            s += L("M520 296 C560 280 600 278 640 284 M560 316 C620 300 680 304 730 326", "#A3A39A", 4);
+            // red-and-white twisted headband (Tlaxcalan colours) + gold ear ornaments
+            s += P("M452 348 C540 318 700 318 788 348 L786 370 C700 342 540 342 454 370 Z", WHITE, "k3");
+            s += `<path d="M454 359 C540 330 700 330 787 359" fill="none" stroke="${RED}" stroke-width="18" stroke-dasharray="20 18"/>`;
+            s += P("M454 348 C540 318 700 318 788 348 L786 370 C700 342 540 342 454 370 Z", "none", "k3");
+            s += `<circle cx="792" cy="360" r="15" fill="${RED}" class="k3"/>`;
+            // face
+            s += L("M540 386 C590 376 650 376 700 386 M556 404 C600 398 640 398 684 404", "#8A5634", 3);
+            s += `<ellipse cx="560" cy="478" rx="28" ry="15" fill="${WHITE}" class="k3"/><ellipse cx="680" cy="478" rx="28" ry="15" fill="${WHITE}" class="k3"/>`;
+            s += `<circle cx="566" cy="480" r="9" fill="${K}"/><circle cx="674" cy="480" r="9" fill="${K}"/>`;
+            s += `<ellipse id="s04-lidL" cx="560" cy="478" rx="31" ry="18" fill="${SKIN}" class="k3"/><ellipse id="s04-lidR" cx="680" cy="478" rx="31" ry="18" fill="${SKIN}" class="k3"/>`;
+            s += L("M530 468 H592 M648 468 H710", K, 5);
+            s += L("M516 430 L596 456 M724 430 L644 456", "#5A5A55", 15);
+            s += L("M512 486 l-20 8 M512 498 l-18 16 M728 486 l20 8 M728 498 l18 16", "#8A5634", 3);
+            s += P("M612 480 C600 530 588 558 600 568 C618 578 646 574 658 562", "none", "k");
+            s += L("M556 560 C548 590 556 616 570 630 M684 560 C692 590 684 616 670 630", "#8A5634", 3);
+            s += `<ellipse id="s04-mouth" cx="620" cy="612" rx="42" ry="16" fill="#5A2418" class="k3"/>`;
+            s += L("M574 610 C600 602 640 602 666 610", K, 6);
+            $("s04-svg29").innerHTML = s;
+          })();
+
+          // ================= BEAT 30 · salt dish & spindle =================
+          (function () {
+            let s = `<rect width="1920" height="1080" fill="#A97448"/>`;
+            for (let i = 0; i < 220; i++) s += `<ellipse cx="${rnd() * 1920}" cy="${rnd() * 1080}" rx="${2 + rnd() * 6}" ry="${1.5 + rnd() * 3}" fill="${rnd() > 0.5 ? "#8E5E38" : "#BD8A5A"}"/>`;
+            s += `<defs><clipPath id="s04-matclip"><path d="M360 300 L1600 270 L1780 1000 L170 1020 Z"/></clipPath></defs>`;
+            s += P("M360 300 L1600 270 L1780 1000 L170 1020 Z", "#D9B867");
+            let w = ""; for (let i = -12; i < 30; i++) { w += L(`M${i * 70} 250 L${i * 70 + 760} 1050`, "#C29B48", 4) + L(`M${i * 70 + 760} 250 L${i * 70} 1050`, "#C8A452", 3); }
+            s += `<g clip-path="url(#s04-matclip)">${w}</g>` + P("M360 300 L1600 270 L1780 1000 L170 1020 Z", "none");
+            s += P("M170 1020 L1780 1000 L1774 976 L176 996Z", "#B8953F", "k3");
+            // salt dish
+            s += `<ellipse cx="740" cy="700" rx="236" ry="90" fill="#7A5226" opacity="0.45"/>`;
+            s += `<ellipse cx="720" cy="660" rx="220" ry="96" fill="#B9603A" class="k"/>`;
+            s += P("M500 660 C520 740 640 760 720 756 C820 756 920 730 940 660 C930 720 820 744 720 744 C620 744 520 720 500 660Z", "#97492A", "n");
+            s += `<ellipse cx="720" cy="640" rx="176" ry="68" fill="#8E4527" class="k3"/><ellipse cx="720" cy="652" rx="130" ry="44" fill="#7A3A20"/>`;
+            s += L("M620 616 C660 604 720 600 780 606", "#C9774C", 5);
+            // spindle
+            s += `<ellipse cx="1260" cy="700" rx="290" ry="40" transform="rotate(-34 1260 700)" fill="#7A5226" opacity="0.4"/>`;
+            s += L("M1010 830 L1520 470", K, 26) + L("M1010 830 L1520 470", "#A0703C", 14) + L("M1030 812 L1500 480", "#C48D52", 4);
+            s += `<ellipse cx="1110" cy="760" rx="62" ry="34" transform="rotate(-34 1110 760)" fill="#C9763E" class="k"/>`;
+            s += `<ellipse cx="1110" cy="760" rx="62" ry="34" transform="rotate(-34 1110 760)" fill="none" stroke="#A35A2A" stroke-width="10" stroke-dasharray="40 200"/>`;
+            s += `<ellipse cx="1110" cy="760" rx="14" ry="8" transform="rotate(-34 1110 760)" fill="#5E3A1E" class="k3"/>`;
+            // doorway light + motes
+            s += `<g id="s04-light"><path d="M-200 -40 L820 -40 L1640 1120 L240 1120Z" fill="#FFE6B0" opacity="0.2"/></g>`;
+            let m = ""; for (let i = 0; i < 26; i++) m += `<circle cx="${200 + rnd() * 900}" cy="${120 + rnd() * 700}" r="${2 + rnd() * 3}" fill="#FFF3D0" opacity="${0.4 + rnd() * 0.4}"/>`;
+            s += `<g id="s04-motes">${m}</g>`;
+            $("s04-svg30").innerHTML = s;
+          })();
+
+          // ================= BEAT 31 · Purépecha map =================
+          const m31 = { frags: [] };
+          (function () {
+            let s = parchment();
+            s += P("M140 260 C240 180 460 190 560 260 C640 320 660 430 620 520 C590 610 640 700 540 760 C420 820 220 800 150 700 C90 600 80 360 140 260Z", "#5BAF5F");
+            s += P("M150 700 C90 600 80 360 140 260 C170 230 200 214 230 206 C160 300 150 520 230 760 C200 744 168 724 150 700Z", "#3F8E4A", "n");
+            [[300, 340], [460, 300], [380, 600], [520, 640], [250, 520]].forEach(([x, y]) => { s += P(`M${x - 40} ${y + 26} L${x} ${y - 30} L${x + 40} ${y + 26}Z`, "#3F8E4A", "k3") + P(`M${x} ${y - 30} L${x + 40} ${y + 26} L${x + 12} ${y + 26}Z`, "#2F7038", "n"); });
+            s += `<text x="380" y="480" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="44" fill="${K}" stroke="${PAR}" stroke-width="6" paint-order="stroke">Purépecha</text>`;
+            s += G("translate(1260,470) scale(0.55)", P(LAKE, "#6FBFCB", "k"));
+            s += `<ellipse cx="1260" cy="470" rx="58" ry="40" fill="#E8C77E" class="k"/>` + G("translate(1260,466) scale(0.7)", temple());
+            s += `<text x="1260" y="414" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="28" fill="${K}">Tenochtitlan</text>`;
+            s += `<path id="s04-armyk" d="M1180 474 C1020 430 840 430 668 470" stroke="${K}" stroke-width="22" stroke-linecap="butt" fill="none"/>`;
+            s += `<g id="s04-armyhead">` + P("M-30 -28 L22 0 L-30 28 Z", K, "k") + `</g>`;
+            s += `<g id="s04-frags"></g>`;
+            s += `<g id="s04-stub">` + L("M700 540 H800", K, 8) + P("M800 524 L830 540 L800 556Z", K, "k3") + `</g>`;
+            let sh = "";
+            for (let i = 0; i < 10; i++) {
+              const x = 610 + i * 82, y = 776;
+              sh += G(`translate(${x},${y})`, `<g id="s04-sh${i}"><circle r="30" fill="${GOLD}" class="k"/>` + P("M-30 0 A30 30 0 0 0 30 0Z", GRN, "k3") +
+                `<circle r="30" id="s04-shg${i}" fill="#A8A296" class="k" opacity="0"/></g>`);
+            }
+            s += sh;
+            const mains = ["M1300 556 C1320 660 1380 740 1480 800", "M1420 470 C1560 450 1680 430 1810 392", "M1400 530 C1520 590 1640 630 1780 650"];
+            mains.forEach((d, i) => {
+              s += `<path id="s04-mk31k${i}" d="${d}" stroke="${K}" stroke-width="20" stroke-linecap="butt" fill="none"/><path id="s04-mk31r${i}" d="${d}" stroke="${RED}" stroke-width="12" stroke-linecap="butt" fill="none"/>`;
+              s += `<g id="s04-mh${i}" opacity="0">` + P("M-26 -24 L22 0 L-26 24 Z", RED, "k") + `</g>`;
+            });
+            $("s04-svg31").innerHTML = s;
+          })();
+
+          // ================= TIMELINE =================
+          const tl = gsap.timeline({ paused: true });
+          const B = [0, 7.52, 15.64, 26.54, 38.24, 45.8, 52.9, 61.58, 68.16, 74.68, 85.56];
+          const sc = (n) => $("s04-b" + n);
+          const IN = (el, t, o = {}) => tl.fromTo(el, { opacity: 0, y: o.y ?? 22 }, { opacity: 1, y: 0, duration: o.d ?? 0.6, ease: "power2.out" }, t);
+          const roll = (id, t) => tl.fromTo($(id), { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, transformOrigin: "0% 60%", duration: 0.5, ease: "power2.out" }, t);
+          const drift = (n, s0, s1, extra = {}) => tl.fromTo($("s04-cam" + n), { scale: 1, x: 0, y: 0 }, { scale: 1.06, ...extra, duration: s1 - s0, ease: "none" }, s0);
+
+          // transitions (start 0.3s before boundary)
+          function tPush(a, b, t, axis) {
+            const k = axis === "y" ? "yPercent" : "xPercent";
+            tl.fromTo(sc(a), { [k]: 0 }, { [k]: -18, duration: 0.8, ease: "power2.inOut" }, t);
+            tl.fromTo(sc(b), { [k]: 18, opacity: 0 }, { [k]: 0, opacity: 1, duration: 0.8, ease: "power2.inOut" }, t);
+            tl.set(sc(a), { opacity: 0 }, t + 0.85);
+          }
+          function tZoom(a, b, t) {
+            tl.fromTo(sc(a), { scale: 1 }, { scale: 1.2, duration: 0.8, ease: "power2.inOut" }, t);
+            tl.fromTo(sc(b), { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, ease: "power2.inOut" }, t);
+            tl.set(sc(a), { opacity: 0 }, t + 0.85);
+          }
+          function tBlur(a, b, t) {
+            tl.fromTo(sc(a), { filter: "blur(0px)" }, { filter: "blur(14px)", duration: 0.8, ease: "sine.inOut" }, t);
+            tl.fromTo(sc(b), { filter: "blur(14px)", opacity: 0 }, { filter: "blur(0px)", opacity: 1, duration: 0.8, ease: "sine.inOut" }, t);
+            tl.set(sc(a), { opacity: 0 }, t + 0.85);
+          }
+          function tFade(a, b, t) {
+            tl.fromTo(sc(b), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "sine.inOut" }, t);
+            tl.set(sc(a), { opacity: 0 }, t + 0.85);
+          }
+
+          // --- beat 22
+          drift(22, 0, 8.4, { y: -10 });
+          tl.fromTo("#s04-lhand", { x: 0, y: 0 }, { x: -22, y: 6, duration: 2.6, ease: "sine.inOut" }, 0);
+          tl.fromTo("#s04-rhand", { x: 0, y: 0 }, { x: 22, y: 6, duration: 2.6, ease: "sine.inOut" }, 0);
+          IN("#s04-tag22", 1.0, { y: -20 });
+          roll("s04-o40", 1.6); roll("s04-o400", 2.8);
+          tPush(22, 23, B[1] - 0.3, "x");
+
+          // --- beat 23
+          drift(23, B[1] - 0.3, B[2] + 0.6, { x: -30 });
+          tl.fromTo("#s04-armA", { rotation: 0 }, { rotation: -7, svgOrigin: "0 0", duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 8 }, B[1] - 0.3);
+          tl.fromTo("#s04-armB", { rotation: 0 }, { rotation: -6, svgOrigin: "0 0", duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: 6 }, B[1] - 0.2);
+          tl.fromTo("#s04-ipaper", { rotation: 0 }, { rotation: 4, svgOrigin: "0 0", duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 4 }, B[1] - 0.3);
+          IN("#s04-card23", 7.9); IN("#s04-chip23", 13.0);
+          tZoom(23, 24, B[2] - 0.3);
+
+          // --- beat 24
+          drift(24, B[2] - 0.3, B[3] + 0.6, { scale: 1.04 });
+          IN("#s04-tag24", 15.9);
+          tl.fromTo("#s04-photo", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, 16.3);
+          IN("#s04-credit", 16.6, { y: 10 });
+          tl.fromTo("#s04-phmove", { scale: 1 }, { scale: 1.07, transformOrigin: "50% 60%", duration: 10.6, ease: "none" }, 16.3);
+          [["#s04-r1", "#s04-ic1", "s04-o16000", 17.9, 1.8, "#s04-ring1"], ["#s04-r2", "#s04-ic2", "s04-o200", 20.2, 1.3, "#s04-ring2"], ["#s04-r3", "#s04-ic3", "s04-o1600", 22.3, 1.7, "#s04-ring3"]].forEach(([r, ic, o, t, d, ring], i) => {
+            tl.fromTo(r, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" }, t);
+            tl.fromTo(ic, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, t);
+            roll(o, t + 0.3);
+            tl.fromTo(ring, { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" }, t + 0.4);
+            if (i < 2) tl.to(ring, { opacity: 0, duration: 0.5, ease: "sine.inOut" }, t + 2.2);
+          });
+          tBlur(24, 25, B[3] - 0.3);
+
+          // --- beat 25
+          drift(25, B[3] - 0.3, B[4] + 0.6, { x: -20 });
+          const tr6 = map25.arrows[6];
+          tl.fromTo("#s04-finger", { x: tr6.sx + 260, y: tr6.sy + 260, opacity: 0 }, { x: tr6.sx, y: tr6.sy, opacity: 1, duration: 0.75, ease: "power2.out" }, 26.6);
+          tl.to("#s04-finger", { x: tr6.ex, y: tr6.ey, duration: 2.6, ease: "sine.inOut" }, 27.4);
+          tl.to("#s04-finger", { x: tr6.ex + 380, y: tr6.ey + 420, opacity: 0, duration: 0.9, ease: "power2.inOut" }, 30.6);
+          let order = [6, 5, 7, 4, 8, 3, 9, 2, 0, 1];
+          order.forEach((idx, k) => {
+            const a = map25.arrows[idx], t = idx === 6 ? 27.4 : 27.9 + k * 0.32, d = idx === 6 ? 2.6 : 1.4, ease = idx === 6 ? "sine.inOut" : "power1.inOut";
+            tl.fromTo([`#s04-ak${idx}`, `#s04-ar${idx}`], { strokeDashoffset: a.len }, { strokeDashoffset: 0, duration: d, ease }, t);
+            tl.fromTo(`#s04-ah${idx}`, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, transformOrigin: "50% 50%", duration: 0.4, ease: "power2.out" }, t + d - 0.15);
+          });
+          for (let i = 0; i < 10; i++) tl.fromTo(`#s04-cr${i}`, { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 33.6 + i * 0.12);
+          IN("#s04-chip25", 33.9);
+          tPush(25, 26, B[4] - 0.3, "y");
+
+          // --- beat 26
+          drift(26, B[4] - 0.3, B[5] + 0.6, { x: -24 });
+          tl.fromTo("#s04-cl1", { x: 0 }, { x: 70, duration: 8.4, ease: "none" }, B[4] - 0.3);
+          tl.fromTo("#s04-cl2", { x: 0 }, { x: 50, duration: 8.4, ease: "none" }, B[4] - 0.3);
+          tl.fromTo("#s04-lordarm", { rotation: 0 }, { rotation: -8, svgOrigin: "0 0", duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 5 }, B[4] - 0.3);
+          tl.fromTo("#s04-collarm", { rotation: 0 }, { rotation: 4, svgOrigin: "0 0", duration: 2, ease: "sine.inOut", yoyo: true, repeat: 3 }, B[4] - 0.3);
+          IN("#s04-tag26", 38.6); IN("#s04-chip26", 42.4);
+          tFade(26, 27, B[5] - 0.3);
+
+          // --- beat 27
+          drift(27, B[5] - 0.3, B[6] + 0.6, { x: 16 });
+          tl.fromTo("#s04-cl3", { x: 0 }, { x: -60, duration: 8, ease: "none" }, B[5] - 0.3);
+          const rp = road.pts, nP = rp.length - 1;
+          for (let i = 0; i < 7; i++) {
+            const u0 = 0.2 + i * 0.105, u1 = Math.min(u0 + 0.1, 0.98);
+            const at = (u) => { const p = rp[Math.round(u * nP)]; return { x: p[0], y: p[1] + 4, scale: Math.max(0.06, p[2] / 210) }; };
+            const kf = []; for (let j = 1; j <= 8; j++) kf.push({ ...at(u0 + ((u1 - u0) * j) / 8), duration: 8.4 / 8, ease: "none" });
+            tl.fromTo(`#s04-po${i}`, { ...at(u0), svgOrigin: "0 0" }, { keyframes: kf }, B[5] - 0.3);
+          }
+          tl.fromTo("#s04-grip", { scaleY: 1, y: 0 }, { scaleY: 0.93, y: 6, svgOrigin: "860 960", duration: 0.8, ease: "power2.inOut" }, 50.9);
+          tZoom(27, 28, B[6] - 0.3);
+
+          // --- beat 28
+          drift(28, B[6] - 0.3, B[7] + 0.6, { x: -20 });
+          tl.fromTo("#s04-cl4", { x: 0 }, { x: 60, duration: 9.3, ease: "none" }, B[6] - 0.3);
+          tl.fromTo("#s04-cl5", { x: 0 }, { x: -50, duration: 9.3, ease: "none" }, B[6] - 0.3);
+          IN("#s04-big28", 53.4);
+          for (let i = 0; i < 6; i++) {
+            tl.fromTo(`#s04-mk${i}`, { opacity: 0.0, y: -16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 55.6 + i * 0.18);
+            tl.fromTo(`#s04-fl${i}`, { scaleX: 1 }, { scaleX: 0.88, svgOrigin: "30 -88", duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 5 }, 55.6 + i * 0.18);
+          }
+          IN("#s04-ah1", 56.8); IN("#s04-ah2", 57.0);
+          IN("#s04-chip28", 58.3);
+          for (let i = 0; i < 5; i++) tl.fromTo(`#s04-w${i}`, { rotation: 0 }, { rotation: i % 2 ? 1.5 : -1.5, svgOrigin: "0 0", duration: 1.8, ease: "sine.inOut", yoyo: true, repeat: 4 }, B[6] - 0.3);
+          tPush(28, 29, B[7] - 0.3, "x");
+
+          // --- beat 29
+          drift(29, B[7] - 0.3, B[8] + 0.6, { y: -14 });
+          IN("#s04-quote", 62.1);
+          tl.fromTo("#s04-mouth", { scaleY: 0.25 }, { scaleY: 1, svgOrigin: "620 604", duration: 0.32, ease: "sine.inOut", yoyo: true, repeat: 13 }, 62.0);
+          tl.fromTo(["#s04-lidL", "#s04-lidR"], { scaleY: 0 }, { scaleY: 1, transformOrigin: "50% 0%", duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 1 }, 64.9);
+          IN("#s04-ns", 66.0); IN("#s04-nc", 66.3);
+          tFade(29, 30, B[8] - 0.3);
+
+          // --- beat 30
+          tl.fromTo("#s04-cam30", { scale: 1 }, { scale: 1.07, duration: 7.6, ease: "none" }, B[8] - 0.3);
+          tl.fromTo("#s04-light", { x: 0, opacity: 0.85 }, { x: 70, opacity: 1, duration: 7.6, ease: "sine.inOut" }, B[8] - 0.3);
+          tl.fromTo("#s04-motes", { y: 0, x: 0 }, { y: -50, x: 30, duration: 7.6, ease: "none" }, B[8] - 0.3);
+          IN("#s04-tag30", 68.6); IN("#s04-chip30", 72.2);
+          tBlur(30, 31, B[9] - 0.3);
+
+          // --- beat 31
+          drift(31, B[9] - 0.3, B[10], { x: -18 });
+          IN("#s04-card31", 75.0);
+          const army = $("s04-armyk"), aLen = army.getTotalLength();
+          tl.fromTo(army, { strokeDasharray: aLen, strokeDashoffset: aLen }, { strokeDashoffset: 0, duration: 2.4, ease: "power1.inOut" }, 75.4);
+          const hk = []; let p0 = army.getPointAtLength(0);
+          for (let j = 1; j <= 12; j++) {
+            const p = army.getPointAtLength((aLen * j) / 12), q = army.getPointAtLength(Math.max(0, (aLen * j) / 12 - 4));
+            hk.push({ x: p.x, y: p.y, rotation: (Math.atan2(p.y - q.y, p.x - q.x) * 180) / Math.PI, duration: 2.4 / 12, ease: "none" });
+          }
+          tl.fromTo("#s04-armyhead", { x: p0.x, y: p0.y, rotation: 195, svgOrigin: "0 0", opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.out" }, 75.4);
+          tl.to("#s04-armyhead", { keyframes: hk }, 75.4);
+          IN("#s04-army", 75.9);
+          // shatter
+          let fr = "";
+          for (let i = 0; i < 14; i++) {
+            const p = army.getPointAtLength(aLen - 10 - rnd() * 230), r = 10 + rnd() * 12;
+            fr += `<polygon id="s04-fr${i}" points="${p.x - r},${p.y - r * 0.4} ${p.x + r * 0.6},${p.y - r * 0.7} ${p.x + r * 0.3},${p.y + r * 0.8}" fill="${K}" opacity="0"/>`;
+            m31.frags.push({ dx: -40 - rnd() * 120, dy: -90 + rnd() * 180, rot: -60 + rnd() * 120 });
+          }
+          $("s04-frags").innerHTML = fr;
+          tl.to(["#s04-armyk", "#s04-armyhead"], { opacity: 0, duration: 0.4, ease: "power1.in" }, 78.2);
+          tl.to("#s04-army", { opacity: 0.45, duration: 0.6, ease: "sine.inOut" }, 78.4);
+          m31.frags.forEach((f, i) => {
+            tl.fromTo(`#s04-fr${i}`, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.out" }, 78.05);
+            tl.fromTo(`#s04-fr${i}`, { x: 0, y: 0, rotation: 0 }, { x: f.dx, y: f.dy, rotation: f.rot, transformOrigin: "50% 50%", duration: 2.0, ease: "power2.out" }, 78.2);
+            tl.to(`#s04-fr${i}`, { opacity: 0, duration: 0.8, ease: "sine.inOut" }, 79.4 + (i % 4) * 0.1);
+          });
+          IN("#s04-chip31", 78.6);
+          tl.fromTo("#s04-stub", { opacity: 0, x: 0 }, { opacity: 1, x: 70, duration: 0.6, ease: "power1.out" }, 79.0);
+          tl.to("#s04-stub", { x: 300, duration: 2.6, ease: "power1.inOut" }, 79.6);
+          for (let i = 0; i < 10; i++) tl.fromTo(`#s04-sh${i}`, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 79.6 + i * 0.05);
+          [0, 1, 2, 3, 5, 6, 8, 9].forEach((i, k) => tl.fromTo(`#s04-shg${i}`, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.inOut" }, 80.6 + k * 0.18));
+          [0, 1, 2].forEach((i) => {
+            const pk = $(`s04-mk31k${i}`), pr = $(`s04-mk31r${i}`), len = pk.getTotalLength(), t = 82.3 + i * 0.3;
+            tl.fromTo([pk, pr], { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.6, ease: "power1.inOut" }, t);
+            const e = pk.getPointAtLength(len), q = pk.getPointAtLength(len - 6);
+            tl.fromTo(`#s04-mh${i}`, { x: e.x, y: e.y, rotation: (Math.atan2(e.y - q.y, e.x - q.x) * 180) / Math.PI, svgOrigin: "0 0", opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, t + 1.45);
+          });
+
+          window.__timelines["seg-04"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

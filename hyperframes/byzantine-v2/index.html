@@ -1,0 +1,1735 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>The Entire History of the Byzantine Empire</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600;700;800&display=block"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #1a1220; }
+      body { font-family: "Inter", sans-serif; color: #efe3c8; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #1a1220; }
+      .clip { position: absolute; }
+      .scene { inset: 0; overflow: hidden; background: #1a1220; }
+      .tr, .cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      .stage { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+      .coin { position: absolute; }
+      .coin svg { display: block; width: 100%; height: 100%; overflow: visible; }
+      .dr { stroke-dasharray: 1; stroke-dashoffset: 1; }
+      .t { position: absolute; white-space: nowrap; }
+      .kicker { font: 700 24px/1 "Inter", sans-serif; letter-spacing: 0.32em; text-transform: uppercase; color: #d4a64a; }
+      .head { font: 700 60px/1.08 "Cinzel", serif; color: #efe3c8; text-shadow: 0 4px 22px rgba(10, 4, 16, 0.6); }
+      .head em { font-style: normal; color: #f0cd72; }
+      .num { font-family: "Cinzel", serif; font-weight: 900; color: #f0cd72; font-variant-numeric: tabular-nums; text-shadow: 0 4px 26px rgba(212, 166, 74, 0.35); line-height: 1.3 !important; }
+      .sub { font: 500 28px/1.35 "Inter", sans-serif; color: rgba(239, 227, 200, 0.88); }
+      .ink { color: #1a1220; text-shadow: none; }
+      .hdr { position: absolute; left: 110px; top: 84px; display: flex; flex-direction: column; gap: 16px; }
+      .plate { background: rgba(20, 11, 26, 0.78); border: 1px solid rgba(212, 166, 74, 0.5); border-radius: 12px; padding: 22px 30px; }
+
+      /* word morph */
+      .word { position: absolute; display: flex; }
+      .slot { position: relative; width: 104px; height: 150px; perspective: 800px; }
+      .slot span { position: absolute; inset: 0; display: block; text-align: center; font: 700 130px/150px "Cinzel", serif; backface-visibility: hidden; }
+      .slot .a { color: #efe3c8; text-shadow: 0 6px 24px rgba(0, 0, 0, 0.5); }
+      .slot .b { color: #f0cd72; text-shadow: 0 0 34px rgba(212, 166, 74, 0.55); }
+
+      /* film look */
+      .vignette { position: absolute; inset: 0; z-index: 50; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(14, 6, 20, 0) 55%, rgba(14, 6, 20, 0.6) 100%); }
+      .grain { position: absolute; inset: 0; z-index: 51; pointer-events: none; opacity: 0.07; mix-blend-mode: overlay; }
+      .flash { position: absolute; inset: 0; z-index: 45; pointer-events: none; background: #fff4d6; opacity: 0; }
+
+      /* hook title */
+      .title-card { inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .title-back { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(20, 10, 28, 0.86) 0%, rgba(20, 10, 28, 0.6) 45%, rgba(20, 10, 28, 0) 82%); }
+      .title-kicker { position: relative; font: 700 26px/1 "Inter", sans-serif; letter-spacing: 0.36em; text-transform: uppercase; color: #d4a64a; margin-bottom: 28px; }
+      .title-main { position: relative; font: 700 94px/1.1 "Cinzel", serif; color: #efe3c8; text-shadow: 0 6px 30px rgba(0, 0, 0, 0.6); }
+      .title-main span { display: inline-block; }
+      .title-main em { font-style: normal; color: #f0cd72; }
+      .title-rule { position: relative; width: 560px; height: 3px; margin-top: 34px; background: linear-gradient(90deg, rgba(212, 166, 74, 0), #d4a64a, rgba(212, 166, 74, 0)); }
+
+      /* year ribbon (persistent) */
+      .ribbon { z-index: 40; right: 56px; top: 44px; width: 540px; height: 92px; }
+      .rib-win { position: absolute; inset: 0; overflow: hidden; border-radius: 10px; background: rgba(20, 11, 26, 0.72); border: 1px solid rgba(212, 166, 74, 0.45); }
+      .rib-strip { position: absolute; left: 0; top: 0; width: 6000px; height: 92px; }
+      .rib-mark { position: absolute; left: 269px; top: -8px; width: 2px; height: 108px; background: #f0cd72; box-shadow: 0 0 12px rgba(240, 205, 114, 0.8); }
+
+      /* captions */
+      .cap { z-index: 70; left: 160px; width: 1600px; bottom: 54px; text-align: center; }
+      .cap span { display: inline-block; max-width: 1600px; padding: 12px 30px 14px; border-radius: 12px; background: rgba(14, 8, 18, 0.72); font: 600 40px/1.3 "Inter", sans-serif; color: #fbf6ea; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="92.12" data-width="1920" data-height="1080">
+      <audio id="voice" src="assets/voice.mp3" data-start="0" data-duration="92.12" data-volume="1" data-track-index="0"></audio>
+
+      <!-- ============ Shared vector library — every visual is drawn in code ============ -->
+      <svg id="lib" width="0" height="0" style="position: absolute; left: 0; top: 0" aria-hidden="true">
+        <defs>
+          <radialGradient id="gGold" cx="38%" cy="32%" r="75%">
+            <stop offset="0" stop-color="#fff1c2" /><stop offset=".25" stop-color="#f0cd72" /><stop offset=".6" stop-color="#d4a64a" /><stop offset=".85" stop-color="#a8741f" /><stop offset="1" stop-color="#7a4c10" />
+          </radialGradient>
+          <radialGradient id="gField" cx="40%" cy="35%" r="80%">
+            <stop offset="0" stop-color="#f3d27f" /><stop offset=".5" stop-color="#d9ae52" /><stop offset="1" stop-color="#b8862e" />
+          </radialGradient>
+          <linearGradient id="gRelief" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fbe39a" /><stop offset=".45" stop-color="#d4a64a" /><stop offset="1" stop-color="#9c6a1c" />
+          </linearGradient>
+          <linearGradient id="gShine" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset=".5" stop-color="#fff" stop-opacity=".85" /><stop offset="1" stop-color="#fff" stop-opacity="0" />
+          </linearGradient>
+          <radialGradient id="gGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#f6d27a" stop-opacity=".9" /><stop offset=".45" stop-color="#d4a64a" stop-opacity=".35" /><stop offset="1" stop-color="#d4a64a" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="gFireGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#ffd27a" stop-opacity=".95" /><stop offset=".4" stop-color="#e0682a" stop-opacity=".55" /><stop offset="1" stop-color="#a0301a" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="gNimbus" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#f6dc8c" /><stop offset=".7" stop-color="#d4a64a" /><stop offset="1" stop-color="#b8862e" />
+          </radialGradient>
+          <radialGradient id="gBgPurple" cx="50%" cy="45%" r="75%">
+            <stop offset="0" stop-color="#4c2a5e" /><stop offset=".55" stop-color="#2a1636" /><stop offset="1" stop-color="#140c1a" />
+          </radialGradient>
+          <linearGradient id="gSkyCamp" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1c1030" /><stop offset=".45" stop-color="#4a2552" /><stop offset=".75" stop-color="#a24e52" /><stop offset="1" stop-color="#e59a52" />
+          </linearGradient>
+          <linearGradient id="gSkyDusk" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#140c1c" /><stop offset=".4" stop-color="#3b1f4a" /><stop offset=".72" stop-color="#8a4660" /><stop offset="1" stop-color="#e2944e" />
+          </linearGradient>
+          <linearGradient id="gSkyFire" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#160810" /><stop offset=".45" stop-color="#5a1a22" /><stop offset=".8" stop-color="#b4472a" /><stop offset="1" stop-color="#f09a3e" />
+          </linearGradient>
+          <linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#07050c" /><stop offset=".6" stop-color="#1a1030" /><stop offset="1" stop-color="#3b1f4a" />
+          </linearGradient>
+          <linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4a2a50" /><stop offset=".35" stop-color="#2a1838" /><stop offset="1" stop-color="#0e0816" />
+          </linearGradient>
+          <linearGradient id="gStone" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7a5a6e" /><stop offset="1" stop-color="#3d2848" />
+          </linearGradient>
+          <linearGradient id="gStoneWarm" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#b08a6a" /><stop offset="1" stop-color="#6a4a44" />
+          </linearGradient>
+          <linearGradient id="gPorph" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#4a1530" /><stop offset=".35" stop-color="#8a3456" /><stop offset=".6" stop-color="#6a2244" /><stop offset="1" stop-color="#3a0f26" />
+          </linearGradient>
+          <linearGradient id="gRobe" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#6e3a8a" /><stop offset=".6" stop-color="#4a2266" /><stop offset="1" stop-color="#2a1040" />
+          </linearGradient>
+          <linearGradient id="gCrimson" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#c24a3a" /><stop offset="1" stop-color="#6e1a22" />
+          </linearGradient>
+          <linearGradient id="gBronze" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#d4a56a" /><stop offset=".45" stop-color="#9a7040" /><stop offset="1" stop-color="#4a3420" />
+          </linearGradient>
+          <linearGradient id="gParch" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f3e7cc" /><stop offset=".6" stop-color="#e8d7b0" /><stop offset="1" stop-color="#d6bf8e" />
+          </linearGradient>
+          <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7a4e2e" /><stop offset="1" stop-color="#3e2616" />
+          </linearGradient>
+          <linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#6e6a78" /><stop offset=".5" stop-color="#c9c4cf" /><stop offset="1" stop-color="#5a5664" />
+          </linearGradient>
+          <linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3a2238" /><stop offset="1" stop-color="#170c18" />
+          </linearGradient>
+          <linearGradient id="gGauge" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="#6d6258" /><stop offset=".5" stop-color="#a07a3c" /><stop offset="1" stop-color="#f0cd72" />
+          </linearGradient>
+          <filter id="fBlur30" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30" /></filter>
+          <filter id="fBlur12" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12" /></filter>
+          <filter id="fBlur4" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" /></filter>
+          <filter id="fParch" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="4" seed="7" />
+            <feColorMatrix values="0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .15  0 0 0 .55 0" />
+          </filter>
+          <clipPath id="coinClip"><circle r="190" /></clipPath>
+          <clipPath id="fieldCircle"><circle r="156" /></clipPath>
+          <clipPath id="fieldCut"><rect x="-160" y="-170" width="320" height="295" /></clipPath>
+          <path id="coinTP" d="M -114.7 80.3 A 140 140 0 1 1 114.7 80.3" />
+
+          <!-- The hero: a gold solidus (emperor profile, rim lettering) -->
+          <g id="coinArt">
+            <circle r="196" fill="#6e4510" />
+            <circle r="190" fill="url(#gGold)" />
+            <circle r="177" fill="none" stroke="#9c6a1c" stroke-width="2" opacity=".7" />
+            <circle r="168" fill="none" stroke="#fbe7a6" stroke-width="7" stroke-dasharray="0 15.08" stroke-linecap="round" opacity=".9" />
+            <circle r="158" fill="url(#gField)" />
+            <text font-family="Cinzel" font-weight="700" font-size="24" letter-spacing="3" fill="#fbe7a6" opacity=".55" transform="translate(1 1)"><textPath href="#coinTP" startOffset="50%" text-anchor="middle">D N CONSTANTINVS P F AVG</textPath></text>
+            <text font-family="Cinzel" font-weight="700" font-size="24" letter-spacing="3" fill="#7a4c10"><textPath href="#coinTP" startOffset="50%" text-anchor="middle">D N CONSTANTINVS P F AVG</textPath></text>
+            <g clip-path="url(#fieldCircle)">
+              <g clip-path="url(#fieldCut)">
+                <path d="M -105 118 C -100 80, -70 62, -48 55 C -44 40, -52 20, -60 0 C -72 -30, -66 -70, -40 -92 C -15 -112, 30 -110, 50 -88 C 60 -76, 62 -62, 60 -50 L 64 -40 C 66 -34, 64 -30, 72 -18 L 76 -10 C 72 -6, 66 -6, 62 -4 C 64 0, 66 4, 62 8 C 66 12, 64 16, 60 18 C 60 28, 58 36, 48 42 C 38 46, 28 46, 22 50 C 22 60, 30 66, 44 72 C 70 84, 96 98, 105 118 Z" fill="#8a5a14" transform="translate(3 3)" opacity=".6" />
+                <path d="M -105 118 C -100 80, -70 62, -48 55 C -44 40, -52 20, -60 0 C -72 -30, -66 -70, -40 -92 C -15 -112, 30 -110, 50 -88 C 60 -76, 62 -62, 60 -50 L 64 -40 C 66 -34, 64 -30, 72 -18 L 76 -10 C 72 -6, 66 -6, 62 -4 C 64 0, 66 4, 62 8 C 66 12, 64 16, 60 18 C 60 28, 58 36, 48 42 C 38 46, 28 46, 22 50 C 22 60, 30 66, 44 72 C 70 84, 96 98, 105 118 Z" fill="url(#gRelief)" stroke="#fbe7a6" stroke-width="1.5" stroke-opacity=".6" />
+                <path d="M -62 -52 C -30 -64, 20 -70, 56 -62" fill="none" stroke="#7a4c10" stroke-width="9" stroke-linecap="round" />
+                <path d="M -62 -52 C -30 -64, 20 -70, 56 -62" fill="none" stroke="#fbe7a6" stroke-width="7" stroke-dasharray="0 11" stroke-linecap="round" />
+                <path d="M -62 -52 C -80 -44, -86 -30, -92 -14 M -62 -50 C -74 -36, -76 -24, -80 -6" fill="none" stroke="#8a5a14" stroke-width="4" stroke-linecap="round" />
+                <path d="M 40 -38 q 6 -4 13 0" fill="none" stroke="#7a4c10" stroke-width="3" stroke-linecap="round" />
+                <path d="M -8 -32 c -10 0 -14 12 -6 20 c 4 4 9 2 9 -3" fill="none" stroke="#7a4c10" stroke-width="3" />
+                <path d="M -40 -80 c 8 -6 16 -6 22 0 M -52 -60 c 6 -6 14 -6 18 0 M -56 -30 c 5 -5 11 -5 15 0" fill="none" stroke="#9c6a1c" stroke-width="3" stroke-linecap="round" />
+                <path d="M -84 100 C -44 76, 10 76, 56 96 M -70 112 C -30 94, 20 94, 70 112" fill="none" stroke="#8a5a14" stroke-width="3" />
+                <circle cx="-38" cy="84" r="8" fill="#fbe7a6" stroke="#8a5a14" stroke-width="2" />
+              </g>
+            </g>
+            <path d="M -112 128 L 112 128" stroke="#8a5a14" stroke-width="3" />
+            <text y="157" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="22" letter-spacing="4" fill="#7a4c10">CONOB</text>
+          </g>
+
+          <!-- small coin for piles / routes (r = 20) -->
+          <g id="coinSm">
+            <circle r="20" fill="#7a4c10" />
+            <circle r="18.5" fill="url(#gGold)" />
+            <circle r="13" fill="none" stroke="#fbe7a6" stroke-width="1.6" stroke-dasharray="0 4" stroke-linecap="round" />
+            <path d="M -6 9 C -6 2 -8 -2 -7 -6 C -5 -11 3 -11 5 -6 L 7 -2 L 5 0 L 5 4 C 3 6 0 6 -1 9 Z" fill="#b8862e" />
+          </g>
+          <!-- coin seen edge-on in a stack (rx 34, ry 10) -->
+          <g id="coinEdge">
+            <ellipse cy="5" rx="34" ry="10" fill="#8a5a14" />
+            <rect x="-34" y="-1" width="68" height="6" fill="#a8741f" />
+            <ellipse rx="34" ry="10" fill="url(#gGold)" />
+            <ellipse rx="24" ry="6" fill="none" stroke="#fbe7a6" stroke-width="1.5" opacity=".7" />
+          </g>
+        </defs>
+      </svg>
+
+      <!-- 1 · "soldier" comes from a coin — army camp at dusk -->
+      <div id="s1" class="clip scene" data-start="0" data-duration="7.067" data-track-index="1" style="z-index: 1">
+        <div class="tr"><div class="cam">
+          <svg class="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+            <rect width="1920" height="1080" fill="url(#gSkyCamp)" />
+            <g id="s1stars" fill="#efe3c8"></g>
+            <circle cx="1520" cy="780" r="520" fill="url(#gGlow)" opacity=".75" />
+            <circle id="s1sun" cx="1520" cy="800" r="92" fill="#f8cf78" />
+            <g id="s1far"></g>
+            <g id="s1mid"></g>
+            <g id="s1near"></g>
+            <g id="s1sol"></g>
+            <g id="s1fg"></g>
+          </svg>
+          <div id="s1k1" class="t kicker" style="left: 918px; top: 214px">In English</div>
+          <div id="s1k2" class="t kicker" style="left: 918px; top: 214px; opacity: 0">In Latin — the gold coin</div>
+          <div id="w1" class="word" style="left: 900px; top: 250px" data-layout-allow-overlap></div>
+          <div id="s1gloss" class="t sub" style="left: 918px; top: 428px; font-size: 30px">Latin <b style="color: #f0cd72">solidus</b> → Old French <i>soudier</i> → <b>soldier</b></div>
+          <div id="s1gloss2" class="t sub" style="left: 918px; top: 478px; font-size: 30px; font-style: italic; color: #f0cd72">“one who is paid in solidi”</div>
+          <div id="coin1" class="coin" style="left: 605px; top: 408px; width: 150px; height: 150px"></div>
+        </div></div>
+      </div>
+
+      <!-- 2 · A gold one — the hero coin -->
+      <div id="s2" class="clip scene" data-start="6.467" data-duration="1.666" data-track-index="2" style="z-index: 2">
+        <div class="tr"><div class="cam">
+          <svg class="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+            <rect width="1920" height="1080" fill="#2a1636" />
+            <g id="s2tess"></g>
+            <rect width="1920" height="1080" fill="url(#gBgPurple)" opacity=".72" />
+            <g transform="translate(960 500)"><g id="s2rays" fill="#f6d27a" opacity=".2"></g></g>
+            <circle cx="960" cy="500" r="470" fill="url(#gGlow)" />
+            <g id="s2spark" fill="#fff4cf"></g>
+          </svg>
+          <div id="coin2" class="coin" style="left: 650px; top: 190px; width: 620px; height: 620px"></div>
+          <div id="s2lbl" class="t kicker" style="left: 0; width: 1920px; text-align: center; top: 104px; font-size: 30px">The solidus</div>
+          <div id="s2sub" class="t sub" style="left: 0; width: 1920px; text-align: center; top: 842px">≈ 4.5 grams of nearly pure gold</div>
+        </div></div>
+      </div>
+
+      <!-- 3 · follow that coin — Constantinople at dusk, the coin as the setting sun -->
+      <div id="s3" class="clip scene" data-start="7.533" data-duration="9.867" data-track-index="1" style="z-index: 3">
+        <div class="tr"><div class="cam">
+          <svg class="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+            <rect width="1920" height="1080" fill="url(#gSkyDusk)" />
+            <rect id="s3red" width="1920" height="1080" fill="url(#gSkyFire)" opacity="0" />
+            <g id="s3stars" fill="#efe3c8"></g>
+            <g id="s3clouds"></g>
+            <path id="s3trail" class="dr" pathLength="1" d="M 180 700 C 420 180, 1180 60, 1560 740" fill="none" stroke="#f6d27a" stroke-width="3" stroke-dasharray="1" stroke-linecap="round" opacity=".55" />
+            <g id="s3sunG"><g id="s3sun">
+              <circle r="330" fill="url(#gGlow)" />
+              <g transform="scale(.42)"><use href="#coinArt" /><circle id="s3dull" r="192" fill="#3a2230" opacity="0" /><g id="s3crack" fill="none" stroke="#1a0c10" stroke-width="9" stroke-linecap="round"><path class="dr" pathLength="1" d="M -30 -196 L -10 -110 L -40 -40 L 10 20 L -16 90 L 20 196" /></g></g>
+            </g></g>
+            <g id="s3far"></g>
+            <g id="s3sea"></g>
+            <g id="s3city"></g>
+            <g id="s3ships"></g>
+            <rect id="s3dim" width="1920" height="1080" fill="#2a0810" opacity="0" style="mix-blend-mode: multiply" />
+          </svg>
+          <div class="hdr">
+            <div id="s3k" class="kicker">Follow the coin…</div>
+            <div id="s3h" class="head">…to what brought the<br /><em>Byzantine Empire</em> down</div>
+            <div id="s3d" class="kicker" style="color: #efe3c8; opacity: 0.8">AD 330 — 1453</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- 4 · But first — rewind the timeline -->
+      <div id="s4" class="clip scene" data-start="16.8" data-duration="3.8" data-track-index="2" style="z-index: 4">
+        <div class="tr"><div class="cam">
+          <svg class="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+            <rect width="1920" height="1080" fill="url(#gParch)" />
+            <rect width="1920" height="1080" filter="url(#fParch)" opacity=".5" />
+            <g id="s4map" fill="none" stroke="#8a6a3a" stroke-width="2" opacity=".22"></g>
+            <path d="M 0 0 H 1920 V 70 C 1400 96, 500 96, 0 70 Z M 0 1080 H 1920 V 1010 C 1400 984, 500 984, 0 1010 Z" fill="#b8955c" opacity=".55" />
+            <g id="s4rib"></g>
+            <path d="M 960 360 L 960 700" stroke="#9e2a3a" stroke-width="5" />
+            <path d="M 936 350 L 984 350 L 960 386 Z" fill="#9e2a3a" />
+          </svg>
+          <div id="s4k" class="t kicker" style="left: 0; width: 1920px; text-align: center; top: 132px; color: #9e2a3a">◀◀ Rewind</div>
+          <div id="s4h" class="t head ink" style="left: 0; width: 1920px; text-align: center; top: 180px; font-size: 72px">But first — how good was it?</div>
+          <div id="s4yr" class="t num" style="left: 0; width: 1920px; text-align: center; top: 730px; font-size: 96px; color: #7a4c10; text-shadow: none">AD <span id="s4n">1453</span></div>
+        </div></div>
+      </div>
+
+      <!-- 5 · AD 312 — Constantine revives the solidus; 72 to the Roman pound (wide hall, camera pans) -->
+      <div id="s5" class="clip scene" data-start="20" data-duration="9.1" data-track-index="1" style="z-index: 5">
+        <div class="tr"><div class="cam" id="s5cam">
+          <svg class="stage" viewBox="0 0 3040 1080" style="width: 3040px; height: 1080px">
+            <rect width="3040" height="1080" fill="#241230" />
+            <g id="s5hall"></g>
+            <circle cx="560" cy="430" r="420" fill="url(#gGlow)" opacity=".55" />
+            <g id="s5const"></g>
+            <g id="s5mint"></g>
+            <g id="s5scale"></g>
+          </svg>
+          <div id="s5plate" class="t plate" style="left: 1000px; top: 170px; padding: 26px 36px">
+            <div id="s5k" class="kicker">AD 312</div>
+            <div id="s5h" class="head" style="font-size: 76px; margin-top: 14px">Constantine I</div>
+            <div id="s5s" class="sub" style="margin-top: 14px; font-size: 32px">brings back the <b style="color: #f0cd72">gold solidus</b></div>
+          </div>
+          <div id="coin5" class="coin" style="left: 1190px; top: 490px; width: 220px; height: 220px"></div>
+          <div id="s5nb" class="t" style="left: 1900px; width: 800px; top: 60px; text-align: center">
+            <div id="s5n" class="num" style="font-size: 170px; line-height: 1">0</div>
+            <div id="s5nl" class="kicker" style="margin-top: 10px; font-size: 28px">solidi = 1 Roman pound</div>
+          </div>
+          <div id="s5each" class="t sub" style="left: 2450px; width: 300px; text-align: center; top: 880px; font-size: 26px">≈ 4.5 g each</div>
+          <div id="s5lb" class="t sub" style="left: 1850px; width: 300px; text-align: center; top: 880px; font-size: 26px">1 Roman pound ≈ 327 g</div>
+        </div></div>
+      </div>
+
+      <!-- 6 · it just holds, for about 700 years -->
+      <div id="s6" class="clip scene" data-start="28.5" data-duration="4.567" data-track-index="2" style="z-index: 6">
+        <div class="tr"><div class="cam">
+          <svg class="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+            <rect width="1920" height="1080" fill="url(#gBgPurple)" />
+            <g id="s6arches"></g>
+            <g id="s6bar"></g>
+          </svg>
+          <div class="t" style="left: 0; width: 1920px; top: 120px; text-align: center">
+            <div class="kicker">Stable for</div>
+            <div class="num" style="font-size: 150px; margin-top: 16px">~<span id="s6n">0</span> years</div>
+          </div>
+          <div id="s6sub" class="t sub" style="left: 0; width: 1920px; top: 800px; text-align: center">Same weight. Same gold. Century after century.</div>
+        </div></div>
+      </div>
+
+      <!-- 7 · the empire's real superpower — trusted money on the map -->
+      <div id="s7" class="clip scene" data-start="32.467" data-duration="5.533" data-track-index="1" style="z-index: 7">
+        <div class="tr"><div class="cam" id="s7cam">
+          <svg class="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+            <g id="m7"></g>
+            <g id="s7routes" fill="none" stroke="#f0cd72" stroke-width="4" stroke-linecap="round"></g>
+            <g id="s7cities"></g>
+            <g id="s7coins"></g>
+          </svg>
+          <div class="hdr plate" style="top: 70px">
+            <div class="kicker">The real superpower</div>
+            <div class="head" style="font-size: 54px">Money the world trusted</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- 8 · AD 1025 — Basil II leaves ~90 tonnes of gold -->
+      <div id="s8" class="clip scene" data-start="37.4" data-duration="6.1" data-track-index="2" style="z-index: 8">
+        <div class="tr"><div class="cam">
+          <svg class="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+            <g id="s8vault"></g>
+            <circle cx="1250" cy="760" r="520" fill="url(#gGlow)" opacity=".5" id="s8glow" />
+            <g id="s8pile"></g>
+            <g id="s8basil"></g>
+          </svg>
+          <div class="hdr">
+            <div id="s8k" class="kicker">AD 1025</div>
+            <div id="s8h" class="head">Basil II</div>
+          </div>
+          <div class="t" style="left: 900px; width: 700px; top: 170px; text-align: center">
+            <div class="num" style="font-size: 150px; line-height: 1">~<span id="s8n">0</span></div>
+            <div class="kicker" style="margin-top: 8px; font-size: 28px">tonnes of gold</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- 9 · then, well, it slips -->
+      <div id="s9" class="clip scene" data-start="42.9" data-duration="2.833" data-track-index="1" style="z-index: 9">
+        <div class="tr"><div class="cam" id="s9cam">
+          <svg class="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+            <rect width="1920" height="1080" fill="#1c1024" />
+            <g id="s9bg"></g>
+            <rect id="s9cold" width="1920" height="1080" fill="#1a2436" opacity="0" style="mix-blend-mode: color" />
+            <g id="s9tilt"></g>
+          </svg>
+          <div id="s9txt" class="t head" style="left: 0; width: 1920px; top: 150px; text-align: center; font-size: 80px">Then… it slips.</div>
+        </div></div>
+      </div>
+
+      <!-- 10 · 11th century — purity falls 87.5% → 33% -->
+      <div id="s10" class="clip scene" data-start="45.133" data-duration="8.434" data-track-index="2" style="z-index: 10">
+        <div class="tr"><div class="cam">
+          <svg class="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+            <g id="s10shop"></g>
+            <g id="s10gauge"></g>
+          </svg>
+          <div id="coin10" class="coin" style="left: 380px; top: 300px; width: 440px; height: 440px"></div>
+          <div class="hdr">
+            <div class="kicker">The 11th century</div>
+            <div class="head">The coin is debased</div>
+          </div>
+          <div class="t" style="left: 1080px; width: 600px; top: 676px; text-align: center">
+            <div id="s10n" class="num" style="font-size: 110px; line-height: 1">87.5%</div>
+            <div class="kicker" style="margin-top: 12px">gold content</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- 11 · AD 1092 — Alexios I scraps it -->
+      <div id="s11" class="clip scene" data-start="52.967" data-duration="5.133" data-track-index="1" style="z-index: 11">
+        <div class="tr"><div class="cam">
+          <svg class="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+            <g id="s11hall"></g>
+            <g id="s11alex"></g>
+            <g id="s11coin"></g>
+          </svg>
+          <div class="hdr" style="left: 380px">
+            <div class="kicker">AD 1092</div>
+            <div class="head">Alexios I Komnenos</div>
+            <div id="s11s" class="sub">scraps the old coinage</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- 12 · 1204 — Crusaders sack the city -->
+      <div id="s12" class="clip scene" data-start="57.5" data-duration="3.7" data-track-index="2" style="z-index: 12">
+        <div class="tr"><div class="cam" id="s12cam">
+          <svg class="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+            <rect width="1920" height="1080" fill="url(#gSkyFire)" />
+            <g id="s12smoke"></g>
+            <g id="s12city"></g>
+            <g id="s12fire"></g>
+            <g id="s12sea"></g>
+            <g id="s12ships"></g>
+            <g id="s12embers" fill="#ffc46a"></g>
+          </svg>
+          <div class="t" style="left: 110px; top: 110px">
+            <div class="kicker" style="color: #ffd27a">The Fourth Crusade</div>
+            <div id="s12y" class="num" style="font-size: 190px; line-height: 1; margin-top: 8px; color: #ffe0a0; text-shadow: 0 0 40px rgba(255, 140, 60, 0.7)">1204</div>
+            <div class="sub" style="font-size: 32px">Crusaders sack Constantinople</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- 13 · 1348 — the empire shrinks; only ~13% of the Bosporus customs -->
+      <div id="s13" class="clip scene" data-start="60.6" data-duration="8.033" data-track-index="1" style="z-index: 13">
+        <div class="tr">
+          <div class="cam" id="s13A">
+            <svg class="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+              <g id="m13"></g>
+              <g id="s13cpl"></g>
+            </svg>
+            <div class="hdr plate" style="top: 70px">
+              <div class="kicker">The empire shrinks</div>
+              <div class="head" style="font-size: 54px"><span id="s13yr">1025</span></div>
+            </div>
+          </div>
+          <div class="cam" id="s13B">
+            <svg class="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+              <rect width="1180" height="1080" fill="#2c3b5a" />
+              <g id="bos"></g>
+              <g id="bosShips"></g>
+              <g id="bosToll"></g>
+              <rect x="1180" y="0" width="740" height="1080" fill="#1f1428" />
+              <rect x="1180" y="0" width="4" height="1080" fill="#d4a64a" />
+              <g id="donut"></g>
+            </svg>
+            <div class="t" style="left: 1184px; width: 736px; top: 170px; text-align: center">
+              <div class="kicker">Bosporus customs · 1348</div>
+            </div>
+            <div class="t" style="left: 1184px; width: 736px; top: 392px; text-align: center">
+              <div id="s13n" class="num" style="font-size: 110px; line-height: 1">0%</div>
+              <div class="kicker" style="font-size: 20px; margin-top: 10px">to the empire</div>
+            </div>
+            <div class="t sub" style="left: 1290px; top: 790px; font-size: 27px; line-height: 1.7">
+              <div><span style="display: inline-block; width: 22px; height: 22px; background: #f0cd72; border-radius: 4px; margin-right: 14px; vertical-align: -2px"></span>Byzantine Empire — 13%</div>
+              <div><span style="display: inline-block; width: 22px; height: 22px; background: #c24a3a; border-radius: 4px; margin-right: 14px; vertical-align: -2px"></span>Genoese Galata — 87%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 14 · now, the part that gets me — 1453, the land walls at night -->
+      <div id="s14" class="clip scene" data-start="68.033" data-duration="3.4" data-track-index="2" style="z-index: 14">
+        <div class="tr"><div class="cam" id="s14cam">
+          <svg class="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+            <rect width="1920" height="1080" fill="url(#gNight)" />
+            <g id="s14stars" fill="#efe3c8"></g>
+            <circle cx="1480" cy="250" r="260" fill="url(#gGlow)" opacity=".35" />
+            <circle cx="1480" cy="250" r="78" fill="#f3e7cc" />
+            <circle cx="1502" cy="236" r="74" fill="#1a1030" opacity=".18" />
+            <g id="s14walls"></g>
+            <g id="s14mist"></g>
+          </svg>
+          <div class="t" style="left: 0; width: 1920px; top: 200px; text-align: center">
+            <div id="s14k" class="kicker">Constantinople</div>
+            <div id="s14y" class="num" style="font-size: 200px; margin-top: 24px">1453</div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- 15 · Orban offers his services to Constantine XI, who can't pay him -->
+      <div id="s15" class="clip scene" data-start="70.833" data-duration="8.734" data-track-index="1" style="z-index: 15">
+        <div class="tr"><div class="cam" id="s15cam">
+          <svg class="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+            <g id="s15hall"></g>
+            <g id="s15chest"></g>
+            <g id="s15const"></g>
+            <g id="s15orban"></g>
+          </svg>
+          <div class="hdr">
+            <div class="kicker">1452 · Constantinople</div>
+            <div id="s15h1" class="head" style="font-size: 54px">Orban, a cannon-maker,<br />offers his services</div>
+          </div>
+          <div id="s15h2" class="t head" style="left: 110px; top: 110px; font-size: 64px; color: #f0cd72">The emperor can't pay.</div>
+          <div id="s15nm2" class="t kicker" style="left: 1169px; width: 400px; text-align: center; top: 222px; font-size: 20px; color: #efe3c8">Constantine XI</div>
+        </div></div>
+      </div>
+
+      <!-- 16 · So Orban builds cannon for Mehmed II instead (wide camp, camera pans to the gun) -->
+      <div id="s16" class="clip scene" data-start="78.967" data-duration="5.733" data-track-index="2" style="z-index: 16">
+        <div class="tr"><div class="cam" id="s16cam">
+          <svg class="stage" viewBox="0 0 3040 1080" style="width: 3040px; height: 1080px">
+            <g id="s16camp"></g>
+            <g id="s16gun"></g>
+            <g id="s16smoke"></g>
+            <g id="s16mehmed"></g>
+            <g id="s16orban"></g>
+            <g id="s16coins"></g>
+          </svg>
+          <div id="s16hdr" class="t" style="left: 1210px; top: 56px">
+            <div class="kicker">Instead…</div>
+            <div class="head" style="margin-top: 16px">Orban builds cannon<br />for <em>Mehmed II</em></div>
+          </div>
+          <div id="s16nm1" class="t kicker" style="left: 1611px; width: 400px; text-align: center; top: 250px; font-size: 20px; color: #efe3c8">Orban</div>
+          <div id="s16nm2" class="t kicker" style="left: 2188px; width: 400px; text-align: center; top: 205px; font-size: 20px; color: #efe3c8">Sultan Mehmed II</div>
+        </div></div>
+      </div>
+
+      <!-- 17 · the fall in one scene — an empire that lost control of its money -->
+      <div id="s17" class="clip scene" data-start="84.1" data-duration="8.02" data-track-index="1" style="z-index: 17">
+        <div class="tr"><div class="cam" id="s17cam">
+          <svg class="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+            <rect width="1920" height="1080" fill="url(#gSkyDusk)" />
+            <rect id="s17red" width="1920" height="1080" fill="url(#gSkyFire)" opacity=".4" />
+            <g id="s17stars" fill="#efe3c8"></g>
+            <g id="s17coin"></g>
+            <g id="s17city"></g>
+            <rect x="0" y="880" width="1920" height="200" fill="#0e0816" />
+          </svg>
+          <div class="t" style="left: 0; width: 1920px; top: 120px; text-align: center">
+            <div id="s17k" class="kicker">312 — 1453</div>
+            <div id="s17h" class="head" style="font-size: 76px; margin-top: 20px">An empire that lost<br />control of its <em>money</em></div>
+          </div>
+          <div id="s17black" style="position: absolute; inset: 0; background: #07040a; opacity: 0"></div>
+        </div></div>
+      </div>
+
+      <div class="flash" id="flash"></div>
+      <div class="vignette"></div>
+      <svg class="grain" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+        <filter id="fGrain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" /><feColorMatrix type="saturate" values="0" /></filter>
+        <rect width="1920" height="1080" filter="url(#fGrain)" />
+      </svg>
+
+      <!-- hook title over beat 1 -->
+      <div id="title" class="clip title-card" data-start="0" data-duration="2.5" data-track-index="3">
+        <div id="titleBack" class="title-back"></div>
+        <div id="tK" class="title-kicker">The Byzantine Empire</div>
+        <div class="title-main"><span id="tA">The coin that <em>built</em></span></div>
+        <div class="title-main"><span id="tB">— and <em>broke</em> — an empire</span></div>
+        <div id="tR" class="title-rule"></div>
+      </div>
+
+      <!-- persistent year ribbon -->
+      <div id="ribbon" class="clip ribbon" data-start="20.3" data-duration="64.1" data-track-index="3">
+        <div id="ribIn" style="position: absolute; inset: 0">
+          <div class="rib-win"><div id="ribStrip" class="rib-strip" data-layout-allow-overflow data-layout-allow-occlusion></div></div>
+          <div class="rib-mark"></div>
+        </div>
+      </div>
+
+      <!-- burned-in captions (exact voice.srt cue timings) -->
+      <div id="cap1" class="clip cap" data-start="0" data-duration="2.03" data-track-index="4"><span>Here's something odd.</span></div>
+      <div id="cap2" class="clip cap" data-start="2.03" data-duration="4.736" data-track-index="4"><span>The word 'soldier'... actually comes from a coin.</span></div>
+      <div id="cap3" class="clip cap" data-start="6.766" data-duration="1.064" data-track-index="4"><span>A gold one.</span></div>
+      <div id="cap4" class="clip cap" data-start="7.83" data-duration="9.279" data-track-index="4"><span>And honestly... follow that coin, and you'll find what really brought the Byzantine Empire down.</span></div>
+      <div id="cap5" class="clip cap" data-start="17.109" data-duration="3.19" data-track-index="4"><span>But first... see how good it was.</span></div>
+      <div id="cap6" class="clip cap" data-start="20.299" data-duration="5.51" data-track-index="4"><span>So, around 312, Constantine brings back the gold solidus.</span></div>
+      <div id="cap7" class="clip cap" data-start="25.809" data-duration="2.997" data-track-index="4"><span>Seventy-two to the Roman pound.</span></div>
+      <div id="cap8" class="clip cap" data-start="28.806" data-duration="3.963" data-track-index="4"><span>And it just holds... for about 700 years.</span></div>
+      <div id="cap9" class="clip cap" data-start="32.769" data-duration="4.93" data-track-index="4"><span>That's the empire's real superpower, if you ask me.</span></div>
+      <div id="cap10" class="clip cap" data-start="37.699" data-duration="5.509" data-track-index="4"><span>By 1025, Basil the Second leaves about 90 tonnes of gold.</span></div>
+      <div id="cap11" class="clip cap" data-start="43.208" data-duration="2.224" data-track-index="4"><span>Then, well... it slips.</span></div>
+      <div id="cap12" class="clip cap" data-start="45.432" data-duration="7.829" data-track-index="4"><span>In the 11th century, the coin falls... from about 87.5 percent gold, to about 33.</span></div>
+      <div id="cap13" class="clip cap" data-start="53.261" data-duration="4.544" data-track-index="4"><span>By 1092, Alexios the First basically scraps it.</span></div>
+      <div id="cap14" class="clip cap" data-start="57.805" data-duration="3.093" data-track-index="4"><span>Crusaders sack the city in 1204.</span></div>
+      <div id="cap15" class="clip cap" data-start="60.898" data-duration="7.443" data-track-index="4"><span>And by 1348... the empire gets only about 13 percent of the Bosporus customs.</span></div>
+      <div id="cap16" class="clip cap" data-start="68.341" data-duration="2.803" data-track-index="4"><span>Now... the part that gets me.</span></div>
+      <div id="cap17" class="clip cap" data-start="71.144" data-duration="6.38" data-track-index="4"><span>A man named Orban offers his services to Constantine the Eleventh.</span></div>
+      <div id="cap18" class="clip cap" data-start="77.524" data-duration="1.74" data-track-index="4"><span>Who can't pay him.</span></div>
+      <div id="cap19" class="clip cap" data-start="79.264" data-duration="5.123" data-track-index="4"><span>So Orban builds cannon for Mehmed the Second instead.</span></div>
+      <div id="cap20" class="clip cap" data-start="84.387" data-duration="7.733" data-track-index="4"><span>To me, that's the fall in one scene... an empire that lost control of its money.</span></div>
+    </div>
+
+    <script>
+      // ======================= helpers =======================
+      const q = (s) => document.querySelector(s);
+      const qa = (s) => Array.from(document.querySelectorAll(s));
+      const put = (s, h) => { q(s).innerHTML = h; };
+      const f1 = (n) => (+n).toFixed(1);
+      function rng(seed) {
+        return function () {
+          seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+          let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      // extra patterns in the shared library
+      q("#lib defs").insertAdjacentHTML("beforeend", `
+        <pattern id="pLamS" width="18" height="14" patternUnits="userSpaceOnUse"><path d="M 0 0 L 0 9 Q 9 15 18 9 L 18 0" fill="none" stroke="#3e3a4a" stroke-width="1.6"/></pattern>
+        <pattern id="pLamG" width="18" height="14" patternUnits="userSpaceOnUse"><path d="M 0 0 L 0 9 Q 9 15 18 9 L 18 0" fill="none" stroke="#7a4c10" stroke-width="1.6"/></pattern>
+        <pattern id="pBrick" width="96" height="44" patternUnits="userSpaceOnUse"><rect width="96" height="44" fill="#40222a"/><path d="M 0 1 H 96 M 0 23 H 96 M 48 1 V 23 M 1 23 V 44 M 95 23 V 44" stroke="#22101a" stroke-width="3"/><rect x="6" y="6" width="30" height="5" fill="#5a3238" opacity=".5"/></pattern>
+        <pattern id="pStone" width="140" height="70" patternUnits="userSpaceOnUse"><rect width="140" height="70" fill="#3a2440"/><path d="M 0 1 H 140 M 0 35 H 140 M 70 1 V 35 M 1 35 V 70 M 139 35 V 70" stroke="#241428" stroke-width="3"/><rect x="8" y="8" width="44" height="6" fill="#4e3456" opacity=".6"/><rect x="80" y="42" width="40" height="6" fill="#4e3456" opacity=".6"/></pattern>
+        <pattern id="pMosaic" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#8a6420"/><rect x="1" y="1" width="9" height="9" fill="#e0b252"/><rect x="12" y="1" width="9" height="9" fill="#c99a3e"/><rect x="1" y="12" width="9" height="9" fill="#d4a64a"/><rect x="12" y="12" width="9" height="9" fill="#f0cd72"/></pattern>
+        <pattern id="pFloor" width="120" height="60" patternUnits="userSpaceOnUse"><rect width="120" height="60" fill="#2e1a30"/><path d="M 0 0 L 60 30 L 0 60 M 120 0 L 60 30 L 120 60" stroke="#4a2c46" stroke-width="2" fill="none"/></pattern>
+      `);
+
+      // ======================= characters (all vector, facing right) =======================
+      const HEAD = "M -52 -30 C -54 -75 -15 -98 22 -92 C 55 -86 72 -58 70 -25 L 71 -12 C 76 -2 84 8 82 14 C 80 18 74 18 72 20 L 73 30 C 74 36 70 38 68 42 C 70 52 66 62 56 68 C 40 78 6 76 -18 62 C -42 48 -52 20 -52 -30 Z";
+      const BEARDS = {
+        short: "M -22 14 C -20 50 0 80 32 84 C 58 86 74 70 72 50 C 64 56 54 57 46 52 C 36 58 20 52 8 40 C 0 32 -10 24 -22 14 Z",
+        full: "M -28 4 C -30 54 -8 104 34 110 C 66 112 84 88 79 48 C 70 56 58 58 48 53 C 36 60 18 52 6 40 C -4 30 -14 16 -28 4 Z",
+        long: "M -28 4 C -34 64 -8 150 34 178 C 58 150 82 108 79 48 C 70 56 58 58 48 53 C 36 60 18 52 6 40 C -4 30 -14 16 -28 4 Z",
+      };
+      function face(o) {
+        const sk = o.skin, sh = o.shade, hr = o.hair || "#2a1a14", bc = o.beardC || hr, p = o.id, lx = o.look || 0, ly = o.lookY || 0;
+        let s = "";
+        s += `<path d="M -24 36 L 30 36 L 38 118 L -32 118 Z" fill="${sh}"/>`;
+        s += `<path d="${HEAD}" fill="${sk}"/>`;
+        s += `<path d="M -52 -30 C -52 20 -42 50 -20 64 C -8 70 4 72 14 72 C -14 58 -30 30 -32 -10 C -34 -40 -24 -70 -2 -90 C -30 -84 -52 -64 -52 -30 Z" fill="${sh}" opacity=".5"/>`;
+        s += `<path d="M 44 -72 C 60 -62 68 -46 68 -28" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".22"/>`;
+        if (o.hook) s += `<path d="M 66 -14 C 84 -2 94 14 82 22 L 70 22 Z" fill="${sk}"/>`;
+        s += `<ellipse cx="44" cy="24" rx="13" ry="8" fill="#d0705a" opacity=".3"/>`;
+        s += `<ellipse cx="-8" cy="6" rx="11" ry="17" fill="${sh}"/><path d="M -10 -4 C -2 0 -2 12 -8 16" stroke="#7a4630" stroke-width="3" fill="none"/>`;
+        s += `<g id="${p}Eye"><path d="M 36 -6 C 42 -14 56 -14 62 -6 C 56 0 42 0 36 -6 Z" fill="#fbf3e6"/><circle cx="${51 + lx}" cy="${-6 + ly}" r="5" fill="#2a1a14"/><circle cx="${52.5 + lx}" cy="${-7.5 + ly}" r="1.6" fill="#fff"/><path d="M 34 -8 C 42 -17 56 -17 64 -8" stroke="#3a2418" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+        s += `<path d="${o.frown ? "M 30 -20 Q 46 -22 64 -13" : "M 30 -24 Q 46 -32 64 -24"}" stroke="${o.brow || hr}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+        s += `<path d="M 72 8 C 76 12 78 16 74 19" stroke="${sh}" stroke-width="3" fill="none"/>`;
+        if (o.beard && o.beard !== "none") {
+          s += `<path d="${BEARDS[o.beard]}" fill="${bc}"/>`;
+          s += `<path d="M 0 40 C 8 60 16 74 26 84 M 20 52 C 26 66 34 78 44 86 M -12 30 C -8 50 0 66 8 78" stroke="#000" stroke-width="2.5" fill="none" opacity=".18"/>`;
+        }
+        s += `<path d="M 54 46 L 68 45" stroke="#6a2a22" stroke-width="3.5" stroke-linecap="round"/>`;
+        if (o.stache === "bushy") s += `<path d="M 38 36 C 56 24 78 30 96 56 C 78 46 58 46 38 42 Z" fill="${bc}"/>`;
+        else if (o.beard && o.beard !== "none") s += `<path d="M 44 38 C 54 30 70 30 80 40 C 70 44 56 46 44 38 Z" fill="${bc}"/>`;
+        s += `<path d="M -56 -24 C -58 10 -50 36 -36 52 L -22 40 C -30 20 -32 0 -30 -14 Z" fill="${hr}"/>`;
+        if (o.hairCap) s += `<path d="M -56 -24 C -62 -84 -12 -106 30 -96 C 58 -88 72 -66 68 -46 C 54 -56 30 -62 6 -60 C -6 -48 -14 -30 -18 -8 C -30 -6 -44 -10 -56 -24 Z" fill="${hr}"/><path d="M 20 -80 C 36 -78 50 -70 58 -58" stroke="#fff" stroke-width="3" opacity=".15" fill="none"/>`;
+        return s;
+      }
+      function crown() {
+        return `<path d="M -48 -104 C -40 -150 56 -154 66 -104 Z" fill="#5a2e72"/>` +
+          `<path d="M -58 -110 L 72 -110 L 74 -60 C 30 -68 -20 -68 -58 -58 Z" fill="url(#gRelief)"/>` +
+          `<path d="M -58 -110 L 72 -110" stroke="#fbe7a6" stroke-width="6" stroke-dasharray="0 11" stroke-linecap="round"/>` +
+          `<path d="M -58 -60 C -20 -68 30 -68 74 -60" stroke="#fbe7a6" stroke-width="6" stroke-dasharray="0 11" stroke-linecap="round" fill="none"/>` +
+          `<rect x="-30" y="-98" width="16" height="24" rx="3" fill="#9e2a3a"/><circle cx="8" cy="-86" r="9" fill="#2a7a8a"/><rect x="30" y="-98" width="16" height="24" rx="3" fill="#9e2a3a"/><circle cx="62" cy="-86" r="7" fill="#2a7a8a"/>` +
+          `<rect x="4" y="-178" width="9" height="36" fill="#e0b252"/><rect x="-6" y="-167" width="29" height="8" fill="#e0b252"/>` +
+          `<path d="M -34 -62 L -38 36" stroke="#fbe7a6" stroke-width="7" stroke-dasharray="0 12" stroke-linecap="round"/><path d="M -38 36 l -8 14 l 8 10 l 8 -10 Z" fill="#9e2a3a"/>`;
+      }
+      function diadem() {
+        return `<path d="M -56 -52 C -74 -30 -80 10 -70 40 M -54 -50 C -66 -20 -64 20 -52 50" stroke="#e0b252" stroke-width="7" fill="none" stroke-linecap="round"/>` +
+          `<path d="M -56 -52 C -30 -70 20 -76 68 -66" stroke="#7a4c10" stroke-width="16" fill="none" stroke-linecap="round"/>` +
+          `<path d="M -56 -52 C -30 -70 20 -76 68 -66" stroke="#fbf0d0" stroke-width="10" stroke-dasharray="0 14" stroke-linecap="round" fill="none"/>` +
+          `<circle cx="66" cy="-66" r="11" fill="#9e2a3a" stroke="#e0b252" stroke-width="4"/>`;
+      }
+      function helmet() {
+        return `<path d="M -60 -30 C -60 12 -54 46 -42 72 L -18 76 C -28 40 -32 8 -30 -26 Z" fill="#5a5664"/>` +
+          `<path d="M -58 -20 C -58 10 -52 40 -42 64" stroke="#8a8694" stroke-width="3" stroke-dasharray="3 5" fill="none"/>` +
+          `<path d="M -62 -40 C -66 -112 -12 -136 28 -126 C 66 -116 80 -84 76 -40 C 40 -50 -24 -52 -62 -40 Z" fill="url(#gSteel)"/>` +
+          `<path d="M -64 -44 C -24 -56 40 -56 78 -44 L 78 -30 C 40 -42 -24 -42 -64 -30 Z" fill="#d4a64a"/>` +
+          `<path d="M 64 -34 L 68 18 L 76 18 L 76 -34 Z" fill="url(#gSteel)"/>` +
+          `<path d="M -44 -116 C -20 -170 50 -172 86 -120 C 60 -134 0 -140 -44 -116 Z" fill="#b02a2a"/><path d="M -30 -124 C -6 -156 40 -158 70 -128" stroke="#7a1a1a" stroke-width="3" fill="none"/>`;
+      }
+      function turban() {
+        return `<path d="M -66 -44 C -96 -110 -54 -176 12 -178 C 76 -176 100 -112 80 -44 C 40 -60 -30 -60 -66 -44 Z" fill="#f3ead8"/>` +
+          `<path d="M -74 -70 C -30 -100 40 -104 88 -72 M -70 -104 C -26 -134 40 -138 84 -106 M -54 -140 C -20 -160 36 -162 66 -142" stroke="#cdbf9f" stroke-width="5" fill="none"/>` +
+          `<path d="M -20 -170 C -18 -212 40 -212 44 -170 Z" fill="#b02a2a"/>` +
+          `<circle cx="60" cy="-92" r="12" fill="#e0b252" stroke="#7a4c10" stroke-width="3"/><path d="M 60 -102 C 50 -140 64 -170 84 -192 C 74 -150 72 -126 66 -102 Z" fill="#1a1220"/>`;
+      }
+      function furHat() {
+        return `<path d="M -56 -70 C -62 -126 -20 -150 22 -148 C 64 -144 80 -118 74 -70 Z" fill="#7a2e22"/><path d="M 22 -148 C 40 -172 70 -170 86 -150 C 64 -150 46 -140 36 -132 Z" fill="#7a2e22"/>` +
+          `<path d="M -64 -80 C -26 -94 44 -96 82 -78 L 84 -50 C 44 -66 -26 -66 -64 -52 Z" fill="#9a7a56"/>` +
+          `<path d="M -60 -74 l 6 18 M -46 -78 l 6 18 M -32 -80 l 6 18 M -18 -82 l 6 18 M -4 -82 l 6 18 M 10 -83 l 6 18 M 24 -83 l 6 18 M 38 -82 l 6 18 M 52 -80 l 6 18 M 66 -78 l 6 18" stroke="#5a4028" stroke-width="3"/>`;
+      }
+      const hand = (x, y, sk) => `<path d="M ${x - 8} ${y - 12} C ${x + 8} ${y - 20} ${x + 30} ${y - 14} ${x + 36} ${y - 2} C ${x + 30} ${y + 4} ${x + 14} ${y + 10} ${x - 4} ${y + 16} Z" fill="${sk}"/><path d="M ${x - 4} ${y - 10} C ${x} ${y - 26} ${x + 12} ${y - 30} ${x + 18} ${y - 22} L ${x + 6} ${y - 10} Z" fill="${sk}"/>`;
+
+      function soldier(id) {
+        const sk = "#d6a07a";
+        let s = "";
+        s += `<line x1="-150" y1="-820" x2="-150" y2="0" stroke="#5a3a22" stroke-width="9"/><path d="M -150 -872 L -135 -812 L -165 -812 Z" fill="url(#gSteel)"/>`;
+        s += `<path d="M -60 -520 C -150 -420 -176 -220 -150 -140 L -30 -160 L -10 -500 Z" fill="#6e1a26"/>`;
+        s += `<path d="M -34 -300 L -58 -30 L -18 -30 L 6 -290 Z" fill="#3a2430"/><path d="M -62 -120 L -62 -4 L 4 -4 C 4 -22 -12 -28 -22 -32 L -20 -120 Z" fill="#3a2418"/>`;
+        s += `<path d="M 14 -300 L 42 -30 L 82 -30 L 54 -300 Z" fill="#4a2c38"/><path d="M 38 -120 L 38 -4 L 108 -4 C 108 -22 90 -30 78 -34 L 78 -120 Z" fill="#4a2c1c"/><path d="M 38 -118 L 78 -118" stroke="#d4a64a" stroke-width="4"/>`;
+        s += `<path d="M -80 -372 L 88 -372 L 106 -228 C 40 -214 -40 -214 -98 -228 Z" fill="url(#gCrimson)"/><path d="M -98 -232 C -40 -218 40 -218 106 -232" stroke="#e0b252" stroke-width="7" fill="none"/>`;
+        for (let i = 0; i < 7; i++) s += `<rect x="${-74 + i * 23}" y="-372" width="19" height="88" rx="4" fill="#6a3a22" stroke="#3a2016" stroke-width="2"/><rect x="${-74 + i * 23}" y="-296" width="19" height="10" rx="3" fill="#d4a64a"/>`;
+        const torso = "M -84 -532 C -96 -470 -90 -410 -80 -364 L 88 -364 C 98 -410 102 -470 90 -532 C 40 -554 -34 -554 -84 -532 Z";
+        s += `<g id="${id}Torso"><path d="${torso}" fill="url(#gSteel)"/><path d="${torso}" fill="url(#pLamS)" opacity=".85"/><path d="M 34 -540 C 72 -520 86 -450 80 -372" stroke="#fff" stroke-width="6" fill="none" opacity=".25"/>`;
+        s += `<rect x="-86" y="-386" width="178" height="22" rx="4" fill="#3a2016"/><rect x="-6" y="-390" width="30" height="30" rx="4" fill="#e0b252"/></g>`;
+        s += `<g transform="translate(-104 -404)"><circle r="116" fill="#7a1a26"/><circle r="104" fill="#2e3f6e"/><circle r="104" fill="none" stroke="#e0b252" stroke-width="10"/><circle r="84" fill="none" stroke="#e0b252" stroke-width="2" stroke-dasharray="4 8"/>` +
+          `<g stroke="#e0b252" stroke-width="11" fill="none" stroke-linecap="round"><path d="M 0 -62 L 0 62 M 0 -62 C 36 -62 36 -12 0 -12"/><path d="M -40 -30 L 40 40 M 40 -30 L -40 40"/></g><circle r="14" fill="#e0b252"/><path d="M -60 -70 C -30 -96 30 -96 60 -70" stroke="#fff" stroke-width="6" opacity=".2" fill="none"/></g>`;
+        s += `<g id="${id}Head" transform="translate(18 -618) scale(.84)">${face({ id, skin: sk, shade: "#b27650", hair: "#3a2418", beard: "short", beardC: "#3a2418" })}${helmet()}</g>`;
+        s += `<g id="${id}Arm"><ellipse cx="78" cy="-518" rx="40" ry="26" fill="url(#gSteel)"/><ellipse cx="78" cy="-518" rx="40" ry="26" fill="url(#pLamS)"/>` +
+          `<path d="M 58 -530 C 96 -536 118 -512 118 -480 L 122 -420 L 90 -414 L 82 -476 Z" fill="url(#gCrimson)"/>` +
+          `<path d="M 92 -430 C 120 -440 150 -446 176 -446 L 178 -418 C 150 -416 124 -410 100 -400 Z" fill="${sk}"/><path d="M 104 -436 L 142 -444 L 144 -416 L 106 -406 Z" fill="url(#gSteel)"/>` +
+          hand(182, -434, sk) + `</g>`;
+        return s;
+      }
+
+      function constantineI() {
+        let s = "";
+        s += `<path d="M -230 620 C -236 420 -200 250 -120 176 C -70 132 -20 116 16 116 C 70 116 120 134 160 176 C 226 250 250 420 250 620 Z" fill="url(#gRelief)"/>`;
+        s += `<path d="M -40 300 C 0 330 60 330 110 300 M -20 420 C 20 440 70 440 110 420 M 36 200 L 36 600" stroke="#9c6a1c" stroke-width="6" fill="none" opacity=".7"/>`;
+        s += `<path d="M -60 210 C 0 184 90 184 150 214" stroke="#fbe7a6" stroke-width="5" fill="none" opacity=".6"/>`;
+        s += `<path d="M -240 620 C -250 400 -214 236 -130 166 C -70 124 10 124 100 170 L 150 206 C 70 250 10 360 -10 620 Z" fill="url(#gRobe)"/>`;
+        s += `<path d="M -150 300 C -120 400 -90 500 -80 620 M -200 360 C -180 450 -170 540 -168 620 M -60 240 C -40 320 -30 420 -36 620" stroke="#2a1040" stroke-width="8" fill="none" opacity=".6"/>`;
+        s += `<path d="M -130 166 C -70 124 10 124 100 170" stroke="#e0b252" stroke-width="8" fill="none"/>`;
+        s += `<circle cx="128" cy="196" r="30" fill="url(#gGold)" stroke="#7a4c10" stroke-width="4"/><circle cx="128" cy="196" r="11" fill="#9e2a3a"/>`;
+        s += `<g id="c1Head" transform="rotate(-8)">${face({ id: "c1", skin: "#dca47c", shade: "#b57a52", hair: "#3a2418", beard: "none", hairCap: true, lookY: -3, look: 2 })}${diadem()}</g>`;
+        return s;
+      }
+
+      function basil() {
+        const sk = "#cf9a72";
+        let s = "";
+        s += `<line x1="-140" y1="-690" x2="-140" y2="0" stroke="#5a3a22" stroke-width="10"/><path d="M -140 -750 L -124 -690 L -156 -690 Z" fill="url(#gSteel)"/>`;
+        s += `<path d="M -100 -500 C -180 -380 -206 -160 -196 0 L 150 0 C 172 -200 160 -380 110 -500 Z" fill="url(#gRobe)"/>`;
+        s += `<path d="M -150 -300 C -140 -200 -150 -100 -160 0 M -110 -380 C -100 -260 -110 -120 -120 0 M 120 -300 C 130 -200 128 -100 120 0" stroke="#2a1040" stroke-width="8" fill="none" opacity=".55"/>`;
+        s += `<path d="M -196 -4 L 150 -4" stroke="#e0b252" stroke-width="8"/>`;
+        s += `<circle cx="-140" cy="-420" r="17" fill="${sk}"/>`;
+        s += `<path d="M -50 -230 L -56 -30 L -10 -30 L -8 -230 Z" fill="#d8c9a8"/><path d="M 14 -230 L 18 -30 L 60 -30 L 54 -230 Z" fill="#e6d8b8"/>`;
+        s += `<path d="M -58 -100 L -58 -4 L 4 -4 C 4 -20 -10 -26 -18 -28 L -12 -100 Z" fill="#9e2a3a"/><path d="M 16 -100 L 16 -4 L 86 -4 C 86 -22 68 -28 58 -30 L 58 -100 Z" fill="#b8323f"/>`;
+        s += `<path d="M -92 -330 L 96 -330 L 112 -206 C 40 -192 -40 -192 -110 -206 Z" fill="#e8dcc0"/><path d="M -110 -212 C -40 -198 40 -198 112 -212" stroke="#d4a64a" stroke-width="10" fill="none"/>`;
+        for (let i = 0; i < 8; i++) s += `<rect x="${-86 + i * 23}" y="-332" width="19" height="84" rx="4" fill="#9e2a3a" stroke="#5a1420" stroke-width="2"/><rect x="${-86 + i * 23}" y="-258" width="19" height="10" rx="3" fill="#e0b252"/>`;
+        const torso = "M -96 -482 C -108 -420 -100 -360 -90 -326 L 98 -326 C 108 -366 112 -430 100 -482 C 40 -504 -40 -504 -96 -482 Z";
+        s += `<g id="b2Torso"><path d="${torso}" fill="url(#gRelief)"/><path d="${torso}" fill="url(#pLamG)" opacity=".9"/><rect x="-94" y="-348" width="194" height="24" rx="5" fill="#7a1a26"/>`;
+        for (let i = 0; i < 7; i++) s += `<circle cx="${-76 + i * 28}" cy="-336" r="5" fill="#fbe7a6"/>`;
+        s += `<ellipse cx="-74" cy="-472" rx="46" ry="28" fill="url(#gRelief)"/></g>`;
+        s += `<path d="M 100 -500 C 140 -440 150 -380 146 -330 L 120 -330 C 118 -390 110 -440 90 -490 Z" fill="#4a2266"/><rect x="104" y="-430" width="40" height="54" fill="#e0b252" stroke="#7a4c10" stroke-width="3" transform="rotate(6 124 -403)"/>`;
+        s += `<g id="b2Head" transform="translate(10 -596) scale(.9)">${face({ id: "b2", skin: sk, shade: "#a8704c", hair: "#2a1c18", beard: "full", beardC: "#2e2420", frown: true })}${crown()}</g>`;
+        s += `<g id="b2Arm"><ellipse cx="86" cy="-470" rx="44" ry="28" fill="url(#gRelief)"/><ellipse cx="86" cy="-470" rx="44" ry="28" fill="url(#pLamG)"/><path d="M 64 -484 C 104 -490 126 -466 126 -436 L 128 -372 L 94 -366 L 88 -430 Z" fill="#9e2a3a"/>` +
+          `<path d="M 96 -384 C 130 -396 170 -414 200 -426 L 210 -398 C 180 -386 140 -366 106 -352 Z" fill="url(#gRelief)"/>` + hand(212, -414, sk) + `</g>`;
+        return s;
+      }
+
+      function orban(id, pose) {
+        const sk = "#e0aa84";
+        let s = "";
+        s += `<path d="M -40 -240 L -50 -30 L -10 -30 L 0 -240 Z" fill="#3a2a22"/><path d="M 14 -240 L 24 -30 L 64 -30 L 54 -240 Z" fill="#4a3428"/>`;
+        s += `<path d="M -54 -130 L -54 -4 L 8 -4 C 8 -20 -8 -26 -16 -28 L -12 -130 Z" fill="#2a1a12"/><path d="M 20 -130 L 20 -4 L 90 -4 C 90 -22 72 -28 62 -30 L 62 -130 Z" fill="#35221a"/>`;
+        const coat = "M -96 -500 C -110 -400 -118 -300 -124 -200 L 128 -200 C 124 -300 116 -400 104 -500 C 50 -526 -44 -526 -96 -500 Z";
+        s += `<g id="${id}Torso"><path d="${coat}" fill="#2e4a4a"/><path d="M -96 -500 C -110 -400 -118 -300 -124 -200 L -60 -200 C -64 -300 -60 -400 -50 -500 Z" fill="#1e3434" opacity=".6"/><path d="M 4 -510 L 8 -200" stroke="#1e3232" stroke-width="4"/>`;
+        for (let i = 0; i < 6; i++) s += `<path d="M -40 ${-470 + i * 30} L 50 ${-468 + i * 30}" stroke="#e0b252" stroke-width="5" stroke-linecap="round"/><circle cx="4" cy="${-469 + i * 30}" r="6" fill="#e0b252"/>`;
+        s += `<path d="M -106 -330 L 114 -330 L 116 -300 L -108 -300 Z" fill="#9e2a3a"/><path d="M -124 -202 L 128 -202" stroke="#9a7a56" stroke-width="14"/>`;
+        s += `<path d="M -96 -500 C -40 -480 50 -480 104 -500 L 100 -466 C 50 -448 -40 -448 -94 -466 Z" fill="#9a7a56"/></g>`;
+        s += `<g id="${id}Head" transform="translate(12 -604) scale(.9)">${face({ id, skin: sk, shade: "#b87c58", hair: "#7a4a2a", beard: "full", beardC: "#8a5230", stache: "bushy", brow: "#6a3a20" })}${furHat()}</g>`;
+        if (pose === "scroll") {
+          s += `<g id="${id}Scroll"><rect x="176" y="-486" width="250" height="196" fill="url(#gParch)"/><rect x="176" y="-486" width="250" height="196" filter="url(#fParch)" opacity=".4"/>` +
+            `<g stroke="#5a3a22" fill="none" stroke-width="3"><path d="M 206 -400 L 380 -420 L 384 -366 L 206 -380 Z"/><path d="M 240 -406 L 240 -376 M 280 -410 L 280 -372 M 330 -414 L 330 -368"/><path d="M 380 -420 C 398 -420 398 -366 384 -366"/><path d="M 214 -350 L 370 -350 M 214 -356 L 214 -344 M 370 -356 L 370 -344" stroke-width="2"/><circle cx="250" cy="-338" r="12"/><circle cx="330" cy="-338" r="12"/></g>` +
+            `<text x="292" y="-446" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="20" fill="#5a3a22">BOMBARDA</text></g>` +
+            `<rect id="${id}RollR" x="416" y="-496" width="22" height="216" rx="10" fill="#c9b184" stroke="#8a6a3a" stroke-width="2"/>`;
+          s += `<rect x="166" y="-496" width="22" height="216" rx="10" fill="#c9b184" stroke="#8a6a3a" stroke-width="2"/>`;
+          s += `<g id="${id}Arm"><ellipse cx="80" cy="-484" rx="36" ry="24" fill="#2e4a4a"/><path d="M 60 -494 C 100 -498 120 -474 118 -444 L 122 -392 L 88 -386 L 84 -444 Z" fill="#2e4a4a"/><path d="M 94 -402 L 162 -402 L 164 -376 L 98 -372 Z" fill="#2e4a4a"/><circle cx="174" cy="-388" r="17" fill="${sk}"/></g>`;
+        } else {
+          s += `<g id="${id}Arm"><ellipse cx="80" cy="-484" rx="36" ry="24" fill="#2e4a4a"/><path d="M 60 -494 C 100 -498 120 -474 118 -444 L 122 -392 L 88 -386 L 84 -444 Z" fill="#2e4a4a"/><path d="M 94 -402 C 124 -410 156 -420 184 -430 L 190 -402 C 160 -392 130 -382 100 -374 Z" fill="#2e4a4a"/>` + hand(194, -418, sk) + `</g>`;
+        }
+        return s;
+      }
+
+      function constantineXI() {
+        const sk = "#d9a27c";
+        let s = "";
+        const robe = "M -100 -500 C -120 -360 -140 -180 -150 0 L 150 0 C 140 -180 124 -360 104 -500 C 50 -526 -44 -526 -100 -500 Z";
+        s += `<path d="${robe}" fill="url(#gRobe)"/>`;
+        s += `<path d="M -150 -8 L 150 -8" stroke="#e0b252" stroke-width="14"/><path d="M -146 -44 L 146 -44" stroke="#e0b252" stroke-width="4"/>`;
+        s += `<path d="M -60 -300 C -70 -200 -80 -100 -90 0 M 70 -300 C 80 -200 90 -100 96 0" stroke="#2a1040" stroke-width="8" fill="none" opacity=".5"/>`;
+        s += `<path d="M -20 -500 L 30 -500 L 44 -14 L -10 -14 Z" fill="url(#gRelief)"/>`;
+        for (let y = -470; y < -30; y += 38) s += `<circle cx="${f1(10 + (y + 470) * 0.028)}" cy="${y}" r="7" fill="#9e2a3a"/><rect x="${f1(4 + (y + 470) * 0.028)}" y="${y + 14}" width="12" height="12" fill="#2a7a8a"/>`;
+        s += `<path d="M -100 -500 C -40 -470 50 -470 104 -500 L 100 -452 C 50 -424 -40 -424 -96 -452 Z" fill="url(#gRelief)"/>`;
+        for (let i = 0; i < 7; i++) s += `<circle cx="${-70 + i * 26}" cy="${-458 + Math.abs(i - 3) * -3}" r="6" fill="${i % 2 ? "#2a7a8a" : "#9e2a3a"}"/>`;
+        s += `<g id="c11Head" transform="translate(12 -600) scale(.9)">${face({ id: "c11", skin: sk, shade: "#b07650", hair: "#2a1c18", beard: "short", beardC: "#2a1c18" })}${crown()}</g>`;
+        s += `<g id="c11Arm"><ellipse cx="80" cy="-484" rx="38" ry="24" fill="#5a2e72"/><path d="M 60 -490 C 100 -494 120 -470 120 -440 L 124 -360 L 90 -356 L 86 -430 Z" fill="#5a2e72"/><path d="M 92 -372 C 110 -370 130 -372 150 -376 L 152 -348 C 130 -344 110 -342 94 -342 Z" fill="#5a2e72"/><path d="M 90 -360 L 124 -362" stroke="#e0b252" stroke-width="6"/>` + hand(156, -364, sk) + `</g>`;
+        return s;
+      }
+
+      function mehmed() {
+        const sk = "#d49c74";
+        let s = "";
+        const kaftan = "M -104 -500 C -130 -360 -156 -180 -170 0 L 170 0 C 156 -180 130 -360 108 -500 C 50 -526 -46 -526 -104 -500 Z";
+        s += `<path d="${kaftan}" fill="url(#gCrimson)"/>`;
+        const r = rng(44);
+        for (let i = 0; i < 30; i++) {
+          const y = -460 + r() * 440, spread = 96 + (y + 500) * 0.12, x = -spread + r() * spread * 2;
+          s += `<g transform="translate(${f1(x)} ${f1(y)})"><circle r="10" fill="none" stroke="#e0b252" stroke-width="2.5" opacity=".75"/><circle r="3.5" fill="#e0b252" opacity=".85"/></g>`;
+        }
+        s += `<path d="M -10 -500 L 10 -500 L 34 -4 L -34 -4 Z" fill="#2a5a3a"/><path d="M -12 -500 L -36 -4 M 12 -500 L 36 -4" stroke="#e0b252" stroke-width="6"/>`;
+        s += `<path d="M -108 -330 L 112 -330 L 114 -294 L -110 -294 Z" fill="#e8d9b8"/><path d="M -170 -6 L 170 -6" stroke="#e0b252" stroke-width="8"/>`;
+        s += `<g id="m2Head" transform="translate(12 -604) scale(.9)">${face({ id: "m2", skin: sk, shade: "#aa7250", hair: "#2a1c18", beard: "full", beardC: "#3a2a20", hook: true })}${turban()}</g>`;
+        s += `<g id="m2Arm"><ellipse cx="80" cy="-484" rx="38" ry="24" fill="#a8323a"/><path d="M 60 -490 C 104 -494 124 -470 124 -440 L 128 -390 L 94 -384 L 88 -440 Z" fill="#a8323a"/><path d="M 96 -400 C 140 -412 180 -420 214 -424 L 216 -396 C 180 -390 140 -382 100 -372 Z" fill="#a8323a"/><path d="M 206 -426 L 230 -428 L 232 -396 L 208 -394 Z" fill="#e0b252"/>` +
+          `<circle cx="244" cy="-410" r="16" fill="${sk}"/><path d="M 236 -420 C 240 -440 270 -444 276 -420 C 290 -400 286 -360 256 -352 C 226 -350 222 -380 236 -420 Z" fill="#6a3a22"/><path d="M 238 -416 C 250 -424 264 -424 274 -418" stroke="#e0b252" stroke-width="4" fill="none"/></g>`;
+        return s;
+      }
+
+      function alexios() {
+        let s = "";
+        s += `<path d="M -240 620 C -246 420 -210 250 -130 176 C -76 132 -24 116 14 116 C 70 116 124 134 164 176 C 230 250 254 420 256 620 Z" fill="url(#gRobe)"/>`;
+        s += `<path d="M -170 210 L -104 176 L 214 560 L 160 620 Z" fill="url(#gRelief)"/>`;
+        for (let i = 0; i < 9; i++) {
+          const x = -120 + i * 36, y = 214 + i * 44;
+          s += `<rect x="${x - 9}" y="${y - 9}" width="18" height="18" fill="${i % 2 ? "#2a7a8a" : "#9e2a3a"}" transform="rotate(45 ${x} ${y})"/><circle cx="${x + 18}" cy="${y + 22}" r="5" fill="#fbe7a6"/>`;
+        }
+        s += `<path d="M -130 176 C -70 136 70 136 164 176 L 150 240 C 70 200 -60 200 -120 240 Z" fill="url(#gRelief)"/>`;
+        for (let i = 0; i < 9; i++) s += `<circle cx="${-100 + i * 30}" cy="${204 - Math.sin((i / 8) * Math.PI) * 12}" r="7" fill="${i % 2 ? "#2a7a8a" : "#9e2a3a"}"/>`;
+        s += `<g id="a1Head">${face({ id: "a1", skin: "#d6a07a", shade: "#ae7450", hair: "#3a2a22", beard: "long", beardC: "#4a3428", frown: true })}${crown()}</g>`;
+        return s;
+      }
+
+      // ======================= environment builders =======================
+      function hillY(y0, amp, seed, x) {
+        const r = rng(seed), a = r() * 6, b = r() * 6, c = r() * 6;
+        return y0 - amp * (0.55 * Math.sin(x / 260 + a) + 0.3 * Math.sin(x / 120 + b) + 0.15 * Math.sin(x / 53 + c));
+      }
+      function hill(y0, amp, seed, w = 1920) {
+        let d = `M 0 1080 L 0 ${f1(hillY(y0, amp, seed, 0))}`;
+        for (let x = 30; x <= w; x += 30) d += ` L ${x} ${f1(hillY(y0, amp, seed, x))}`;
+        return d + ` L ${w} 1080 Z`;
+      }
+      function stars(n, maxY, seed, w = 1920) {
+        const r = rng(seed); let h = "";
+        for (let i = 0; i < n; i++) h += `<circle class="star" cx="${f1(r() * w)}" cy="${f1(r() * maxY)}" r="${f1(0.8 + r() * 1.8)}" opacity="${f1(0.3 + r() * 0.6)}"/>`;
+        return h;
+      }
+      function tent(x, y, s, fill, lit) {
+        return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${s})"><path d="M -70 0 L -46 -52 L 0 -92 L 46 -52 L 70 0 Z" fill="${fill}"/><path d="M 0 -92 L 46 -52 L 70 0 L 20 0 Z" fill="#000" opacity=".18"/><path d="M -14 0 L 0 -40 L 14 0 Z" fill="${lit ? "#f5a452" : "#1a0c1c"}"/><line x1="0" y1="-92" x2="0" y2="-120" stroke="#1a0c1c" stroke-width="3"/><path d="M 0 -120 L 24 -113 L 0 -106 Z" fill="#9e2a3a"/></g>`;
+      }
+      function labarum(x, y, s) {
+        return `<g transform="translate(${x} ${y}) scale(${s})"><line x1="0" y1="0" x2="0" y2="-260" stroke="#2a1420" stroke-width="6"/><line x1="-44" y1="-214" x2="44" y2="-214" stroke="#2a1420" stroke-width="5"/><path d="M -40 -212 L 40 -212 L 40 -130 L 0 -118 L -40 -130 Z" fill="#8e2432"/><g stroke="#e8b85a" stroke-width="5" fill="none" stroke-linecap="round"><path d="M 0 -200 L 0 -134 M 0 -200 C 18 -200 18 -176 0 -176"/><path d="M -16 -182 L 16 -150 M 16 -182 L -16 -150"/></g><circle cx="0" cy="-268" r="10" fill="#e8b85a"/></g>`;
+      }
+      function flame(s = 1, cls = "fl") {
+        return `<g class="${cls}"><path d="M ${-26 * s} ${-4 * s} C ${-34 * s} ${-40 * s} ${-8 * s} ${-54 * s} ${-6 * s} ${-90 * s} C ${10 * s} ${-60 * s} ${30 * s} ${-50 * s} ${26 * s} ${-4 * s} Z" fill="#e0682a"/><path d="M ${-14 * s} ${-4 * s} C ${-18 * s} ${-30 * s} 0 ${-40 * s} ${2 * s} ${-64 * s} C ${12 * s} ${-44 * s} ${20 * s} ${-30 * s} ${14 * s} ${-4 * s} Z" fill="#ffc15a"/></g>`;
+      }
+      function campfire(x, y, s) {
+        return `<g transform="translate(${x} ${y}) scale(${s})"><circle class="fglow" cy="-30" r="190" fill="url(#gFireGlow)" opacity=".7"/><path d="M -44 0 L 44 -14 M -44 -14 L 44 0" stroke="#3a2016" stroke-width="11" stroke-linecap="round"/>${flame(1)}</g>`;
+      }
+      function torch(x, y, s) {
+        return `<g transform="translate(${x} ${y}) scale(${s})"><circle class="fglow" cy="-40" r="170" fill="url(#gFireGlow)" opacity=".55"/><path d="M -8 0 L 8 0 L 5 70 L -5 70 Z" fill="#3a2016"/><path d="M -16 0 L 16 0 L 12 -12 L -12 -12 Z" fill="#6a4a2a"/><g transform="translate(0 -8)">${flame(0.7)}</g></g>`;
+      }
+      function hagia(x, y, s, fill, win) {
+        let h = `<g transform="translate(${x} ${y}) scale(${s})" fill="${fill}">`;
+        h += `<rect x="-270" y="-150" width="540" height="152"/><rect x="-205" y="-215" width="52" height="217"/><rect x="153" y="-215" width="52" height="217"/>`;
+        h += `<path d="M -270 -150 A 40 30 0 0 1 -200 -150 Z M 200 -150 A 40 30 0 0 1 270 -150 Z"/>`;
+        h += `<path d="M -250 -150 A 80 62 0 0 1 -100 -150 Z M 100 -150 A 80 62 0 0 1 250 -150 Z"/>`;
+        h += `<rect x="-112" y="-214" width="224" height="66"/><path d="M -124 -212 A 124 80 0 0 1 124 -212 Z"/>`;
+        h += `<rect x="-3" y="-322" width="6" height="34"/><rect x="-13" y="-312" width="26" height="6"/>`;
+        let w = "";
+        for (let i = 0; i < 14; i++) w += `<rect class="win" x="${-101 + i * 15}" y="-207" width="7" height="20" rx="3.5" fill="${win}"/>`;
+        for (let i = 0; i < 5; i++) w += `<rect class="win" x="${-90 + i * 40}" y="-120" width="14" height="30" rx="7" fill="${win}" opacity=".8"/>`;
+        return h + w + `</g>`;
+      }
+      function church(x, y, s, fill, win) {
+        return `<g transform="translate(${x} ${y}) scale(${s})" fill="${fill}"><rect x="-70" y="-80" width="140" height="82"/><rect x="-30" y="-120" width="60" height="44"/><path d="M -36 -118 A 36 30 0 0 1 36 -118 Z"/><rect x="-2" y="-168" width="4" height="22"/><rect x="-9" y="-160" width="18" height="4"/><rect class="win" x="-16" y="-110" width="6" height="14" rx="3" fill="${win}"/><rect class="win" x="10" y="-110" width="6" height="14" rx="3" fill="${win}"/><rect class="win" x="-6" y="-56" width="12" height="22" rx="6" fill="${win}" opacity=".8"/></g>`;
+      }
+      function houses(seed, x0, x1, yG, fill, win, hMin = 30, hMax = 90) {
+        const r = rng(seed); let h = "", x = x0;
+        while (x < x1) {
+          const w = 38 + r() * 50, hh = hMin + r() * (hMax - hMin), top = yG - hh;
+          h += `<rect x="${f1(x)}" y="${f1(top)}" width="${f1(w)}" height="${f1(hh + 4)}" fill="${fill}"/>`;
+          const k = r();
+          if (k < 0.4) h += `<path d="M ${f1(x - 4)} ${f1(top)} L ${f1(x + w / 2)} ${f1(top - 16)} L ${f1(x + w + 4)} ${f1(top)} Z" fill="${fill}"/>`;
+          else if (k < 0.55) h += `<path d="M ${f1(x + w * 0.18)} ${f1(top)} A ${f1(w * 0.32)} ${f1(w * 0.28)} 0 0 1 ${f1(x + w * 0.82)} ${f1(top)} Z" fill="${fill}"/>`;
+          const nw = Math.floor(r() * 3);
+          for (let i = 0; i < nw; i++) h += `<rect class="win" x="${f1(x + 6 + r() * (w - 14))}" y="${f1(top + 8 + r() * Math.max(4, hh - 20))}" width="5" height="8" rx="1" fill="${win}"/>`;
+          x += w + r() * 6;
+        }
+        return h;
+      }
+      function cypress(x, y, h, fill) {
+        return `<path d="M ${x} ${y} C ${x - h * 0.16} ${y - h * 0.4} ${x - h * 0.08} ${y - h * 0.85} ${x} ${y - h} C ${x + h * 0.08} ${y - h * 0.85} ${x + h * 0.16} ${y - h * 0.4} ${x} ${y} Z" fill="${fill}"/>`;
+      }
+      function walls(x0, x1, y, fill, lit, step = 170, hi = "#000") {
+        let s = `<rect x="${x0}" y="${y}" width="${x1 - x0}" height="70" fill="${fill}"/><rect x="${x0}" y="${y}" width="${x1 - x0}" height="4" fill="${hi}" opacity=".25"/>`;
+        for (let x = x0; x < x1; x += 24) s += `<rect x="${x}" y="${y - 12}" width="13" height="13" fill="${fill}"/>`;
+        for (let tx = x0 + 30; tx < x1; tx += step) {
+          s += `<rect x="${tx}" y="${y - 56}" width="58" height="126" fill="${fill}"/><rect x="${tx}" y="${y - 56}" width="58" height="4" fill="${hi}" opacity=".25"/>`;
+          for (let c = 0; c < 4; c++) s += `<rect x="${tx + c * 16}" y="${y - 68}" width="10" height="13" fill="${fill}"/>`;
+          if (lit) s += `<rect class="win" x="${tx + 25}" y="${y - 32}" width="8" height="16" rx="4" fill="#f0cd72" opacity=".75"/>`;
+        }
+        return s;
+      }
+      function ship(x, y, s, o = {}) {
+        const hull = o.hull || "#2a1420", sail = o.sail || "#e8d9b8";
+        let g = `<g ${o.id ? `id="${o.id}"` : ""} transform="translate(${x} ${y}) scale(${s})"><g class="bob">`;
+        g += `<path d="M -130 -22 L 140 -22 C 128 10 96 28 64 32 L -84 32 C -110 22 -124 4 -130 -22 Z" fill="${hull}"/><path d="M -130 -22 L 140 -22" stroke="#d4a64a" stroke-width="3" opacity=".6"/>`;
+        for (let i = 0; i < 7; i++) g += `<line x1="${-86 + i * 28}" y1="6" x2="${-98 + i * 28}" y2="44" stroke="${hull}" stroke-width="3"/>`;
+        g += `<line x1="0" y1="-22" x2="0" y2="-214" stroke="${hull}" stroke-width="6"/>`;
+        if (o.square) {
+          g += `<path d="M -84 -196 C -60 -182 60 -182 84 -196 L 90 -62 C 50 -48 -50 -48 -90 -62 Z" fill="${sail}"/><path d="M -84 -196 C -60 -182 60 -182 84 -196" stroke="#8a7a5a" stroke-width="4" fill="none"/>`;
+          if (o.cross) g += `<path d="M 0 -180 L 0 -58 M -60 -128 L 60 -128" stroke="#b02a2a" stroke-width="18"/>`;
+        } else {
+          g += `<path d="M -10 -204 L 116 -40 L -64 -40 Z" fill="${sail}"/><path d="M -10 -204 L 116 -40 L 40 -40 Z" fill="#000" opacity=".12"/><line x1="-84" y1="-30" x2="40" y2="-218" stroke="${hull}" stroke-width="4"/>`;
+        }
+        g += `<path d="M 0 -214 L 26 -206 L 0 -198 Z" fill="${o.flag || "#9e2a3a"}"/>`;
+        return g + `</g></g>`;
+      }
+      function waves(seed, n, y0, y1, color, op) {
+        const r = rng(seed); let w = "";
+        for (let i = 0; i < n; i++) { const x = r() * 2100 - 100, y = y0 + r() * (y1 - y0), l = 30 + r() * 90; w += `<line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(x + l)}" y2="${f1(y)}"/>`; }
+        return `<g class="wv" stroke="${color}" stroke-width="2" opacity="${op}" stroke-linecap="round">${w}</g>`;
+      }
+      function sparkle(x, y, s) {
+        return `<g transform="translate(${x} ${y})"><path class="spk" d="M 0 ${-34 * s} L ${7 * s} ${-7 * s} L ${34 * s} 0 L ${7 * s} ${7 * s} L 0 ${34 * s} L ${-7 * s} ${7 * s} L ${-34 * s} 0 L ${-7 * s} ${-7 * s} Z"/></g>`;
+      }
+      function lamp(x, y, s) {
+        return `<g transform="translate(${x} ${y}) scale(${s})"><line x1="0" y1="-400" x2="0" y2="0" stroke="#8a6a3a" stroke-width="3"/><circle cy="30" r="80" fill="url(#gGlow)" opacity=".5"/><ellipse cy="10" rx="46" ry="10" fill="none" stroke="#d4a64a" stroke-width="5"/><path d="M -40 10 L 0 -30 L 40 10" stroke="#8a6a3a" stroke-width="2" fill="none"/>${[-30, -10, 10, 30].map((dx) => `<g transform="translate(${dx} 6)">${flame(0.18)}</g>`).join("")}</g>`;
+      }
+      function colonnade(x0, x1, step, yTop, yBot, archFill) {
+        let s = "";
+        for (let x = x0; x <= x1; x += step) {
+          if (x + step <= x1 + 1) s += `<path d="M ${x + 30} ${yTop + 80} L ${x + 30} ${yBot} L ${x + step - 30} ${yBot} L ${x + step - 30} ${yTop + 80} A ${(step - 60) / 2} ${(step - 60) / 2} 0 0 0 ${x + 30} ${yTop + 80} Z" fill="${archFill}"/><path d="M ${x + 30} ${yTop + 80} A ${(step - 60) / 2} ${(step - 60) / 2} 0 0 1 ${x + step - 30} ${yTop + 80}" stroke="#d4a64a" stroke-width="4" fill="none" opacity=".45"/>`;
+        }
+        for (let x = x0; x <= x1; x += step) {
+          s += `<rect x="${x - 26}" y="${yTop}" width="52" height="${yBot - yTop}" fill="url(#gPorph)"/><path d="M ${x - 40} ${yTop} L ${x + 40} ${yTop} L ${x + 28} ${yTop + 34} L ${x - 28} ${yTop + 34} Z" fill="url(#gRelief)"/><rect x="${x - 38}" y="${yBot - 26}" width="76" height="26" fill="#6a4a3a"/><rect x="${x - 10}" y="${yTop + 40}" width="6" height="${yBot - yTop - 70}" fill="#fff" opacity=".12"/>`;
+        }
+        return s;
+      }
+
+      // coin: an HTML wrapper around an inline SVG — shine sweep, dulling layer, cracks
+      const CRACKS = `<g class="cracks" clip-path="url(#coinClip)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path class="dr" pathLength="1" d="M -20 -200 L -8 -120 L -34 -60 L 6 -10 L -12 50 L 20 110 L 4 200" stroke="#1e120c" stroke-width="8"/>
+        <path class="dr" pathLength="1" d="M -34 -60 L -110 -40 L -160 -95" stroke="#1e120c" stroke-width="5"/>
+        <path class="dr" pathLength="1" d="M 6 -10 L 90 20 L 170 -12" stroke="#1e120c" stroke-width="5"/>
+        <path class="dr" pathLength="1" d="M 20 110 L 96 146" stroke="#1e120c" stroke-width="4"/></g>`;
+      function coinSVG(cracks) {
+        return `<svg viewBox="-200 -200 400 400"><use href="#coinArt"/><circle class="dull" r="196" fill="#5d5650" opacity="0" style="mix-blend-mode: color"/><circle class="dark" r="196" fill="#2a2420" opacity="0"/>
+          <g clip-path="url(#coinClip)"><g transform="rotate(22)"><rect class="shine" x="-460" y="-320" width="120" height="640" fill="url(#gShine)"/></g></g>${cracks ? CRACKS : ""}</svg>`;
+      }
+      ["#coin1", "#coin2", "#coin5"].forEach((s) => put(s, coinSVG(false)));
+      put("#coin10", coinSVG(true));
+
+      // ---------- 1 · camp ----------
+      put("#s1stars", stars(70, 460, 5));
+      {
+        let far = `<path d="${hill(725, 50, 3)}" fill="#6a3456"/>`;
+        [70, 190, 1030, 1160, 1300, 1720, 1850].forEach((x, i) => (far += tent(x, hillY(725, 50, 3, x) + 8, 0.42, "#55284a", i % 3 === 0)));
+        put("#s1far", far);
+        let mid = `<path d="${hill(805, 26, 8)}" fill="#46203f"/>`;
+        [40, 250, 990, 1170, 1480, 1670, 1860].forEach((x, i) => (mid += tent(x, hillY(805, 26, 8, x) + 10, 0.8, "#3a1a38", i % 2 === 0)));
+        mid += labarum(1060, hillY(805, 26, 8, 1060) + 14, 0.9) + labarum(1590, hillY(805, 26, 8, 1590) + 14, 0.8);
+        put("#s1mid", mid);
+        let near = `<path d="${hill(895, 12, 12)}" fill="#26122a"/>`;
+        near += campfire(1300, 912, 1.1);
+        near += `<g fill="#1a0c1a"><path d="M 1170 912 C 1168 862 1180 838 1204 834 C 1226 838 1236 862 1236 912 Z"/><circle cx="1204" cy="816" r="18"/><path d="M 1370 912 C 1370 866 1382 846 1404 842 C 1424 846 1434 866 1434 912 Z"/><circle cx="1402" cy="824" r="17"/></g>`;
+        near += `<path d="M 1236 880 C 1232 860 1222 846 1210 840" stroke="#e0883a" stroke-width="4" fill="none" opacity=".6"/><path d="M 1370 880 C 1374 862 1384 850 1396 846" stroke="#e0883a" stroke-width="4" fill="none" opacity=".6"/>`;
+        put("#s1near", near);
+        put("#s1sol", `<g transform="translate(470 1010) scale(1.05)">${soldier("sol")}</g>`);
+        const r = rng(31); let fg = "";
+        for (let x = -20; x < 1940; x += 18) { const h = 20 + r() * 50; fg += `<path d="M ${x} 1080 L ${f1(x + 6 + r() * 6)} ${f1(1060 - h)} L ${x + 16} 1080 Z"/>`; }
+        put("#s1fg", `<g fill="#120814">${fg}</g>`);
+        const w1 = "SOLDIER", w2 = "SOLIDUS";
+        const SW = [94, 114, 92, 102, 102, 100, 96];
+        q("#w1").innerHTML = w1.split("").map((c, i) => `<div class="slot" style="width: ${SW[i]}px"><span class="a" id="la${i}">${c}</span><span class="b" id="lb${i}">${w2[i]}</span></div>`).join("");
+      }
+
+      // ---------- 2 · hero coin ----------
+      {
+        const r = rng(9); let t = "";
+        const golds = ["#c99a3e", "#d4a64a", "#b8862e", "#e0b252", "#a8741f", "#8a6420"];
+        for (let y = 0; y < 1080; y += 36) for (let x = 0; x < 1920; x += 36) t += `<rect x="${f1(x + r() * 4)}" y="${f1(y + r() * 4)}" width="30" height="30" fill="${golds[Math.floor(r() * golds.length)]}" transform="rotate(${f1(r() * 6 - 3)} ${x + 15} ${y + 15})"/>`;
+        put("#s2tess", t);
+        let rays = "";
+        for (let i = 0; i < 24; i++) rays += `<path d="M 0 0 L -44 -1200 L 44 -1200 Z" transform="rotate(${i * 15})"/>`;
+        put("#s2rays", `<g id="s2rot">${rays}</g>`);
+        put("#s2spark", [[600, 240, 1], [1330, 290, 0.8], [650, 720, 0.7], [1290, 700, 1], [960, 140, 0.6], [1420, 520, 0.7], [500, 480, 0.6]].map(([x, y, s]) => sparkle(x, y, s)).join(""));
+      }
+
+      // ---------- 3 · Constantinople at dusk ----------
+      {
+        put("#s3stars", stars(55, 380, 15));
+        const r = rng(4); let cl = "";
+        for (let i = 0; i < 7; i++) { const x = r() * 1900, y = 120 + r() * 400, w = 200 + r() * 320; cl += `<g class="cl"><ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(w)}" ry="${f1(18 + r() * 16)}" fill="${i % 2 ? "#c0707e" : "#6a3a62"}" opacity="${i % 2 ? 0.35 : 0.55}"/></g>`; }
+        put("#s3clouds", cl);
+        put("#s3far", `<path d="M 1000 800 C 1200 730 1400 752 1560 744 C 1700 736 1820 704 1920 694 L 1920 800 Z" fill="#4e2850"/>` + `<g opacity=".8">${houses(71, 1560, 1920, 742, "#3e1f44", "#f0cd72", 10, 26)}</g>`);
+        let sea = `<rect x="0" y="788" width="1920" height="292" fill="url(#gSea)"/>`;
+        let refl = "";
+        for (let i = 0; i < 16; i++) refl += `<rect x="${f1(1560 - (30 + i * 9) / 2)}" y="${800 + i * 17}" width="${30 + i * 9}" height="4" rx="2" fill="#f6c26a" opacity="${f1(0.55 - i * 0.03)}"/>`;
+        sea += `<g id="s3refl">${refl}</g>` + waves(21, 46, 800, 1070, "#d4a64a", 0.25);
+        put("#s3sea", sea);
+        let city = `<path d="M 0 700 C 200 690 400 662 600 652 C 800 642 1000 662 1200 692 C 1300 707 1360 742 1400 800 L 0 800 Z" fill="#2e1838"/>`;
+        city += houses(33, 0, 1330, 742, "#3a2046", "#f0cd72", 30, 80);
+        city += church(300, 730, 0.9, "#321a3e", "#f0cd72") + church(1120, 742, 0.75, "#321a3e", "#f0cd72");
+        city += `<rect x="930" y="520" width="16" height="200" fill="#321a3e"/><rect x="922" y="512" width="32" height="12" fill="#321a3e"/><path d="M 930 512 L 938 488 L 946 512 Z" fill="#321a3e"/>`;
+        city += hagia(680, 742, 1.05, "#2a1634", "#f0cd72");
+        city += cypress(460, 760, 110, "#1e0e24") + cypress(484, 764, 80, "#1e0e24") + cypress(1010, 760, 96, "#1e0e24") + cypress(1240, 770, 90, "#1e0e24");
+        city += houses(57, 0, 1360, 780, "#231130", "#f0cd72", 20, 50);
+        city += walls(0, 1390, 774, "#1c0f24", true, 170, "#e2944e");
+        put("#s3city", city);
+        put("#s3ships", ship(1500, 880, 0.5, { id: "s3sh0", hull: "#1a0c1a", sail: "#d9c6a0" }) + ship(1180, 965, 0.78, { id: "s3sh1", hull: "#1a0c1a", sail: "#e8d9b8" }) + ship(1800, 835, 0.32, { id: "s3sh2", hull: "#1a0c1a", sail: "#c9b690" }));
+      }
+
+      // ---------- 4 · rewind ribbon ----------
+      const RX = (y) => 960 + (y - 300) * 3.2;
+      {
+        let rb = `<rect x="-200" y="520" width="${RX(1560) + 400}" height="100" fill="#3b1f4a"/><rect x="-200" y="520" width="${RX(1560) + 400}" height="6" fill="#d4a64a"/><rect x="-200" y="614" width="${RX(1560) + 400}" height="6" fill="#d4a64a"/>`;
+        for (let y = 300; y <= 1500; y += 10) {
+          const x = RX(y), major = y % 100 === 0, mid = y % 50 === 0;
+          rb += `<line x1="${x}" y1="526" x2="${x}" y2="${major ? 566 : mid ? 552 : 540}" stroke="#d4a64a" stroke-opacity="${major ? 0.9 : 0.45}" stroke-width="${major ? 3 : 1.5}"/>`;
+          if (major) rb += `<text x="${x}" y="600" text-anchor="middle" font-family="Inter" font-weight="600" font-size="24" fill="#efe3c8" opacity=".75">${y}</text>`;
+        }
+        [[312, "Constantine"], [537, "Hagia Sophia"], [1025, "Basil II"], [1204, "Sack of the city"], [1453, "The fall"]].forEach(([y, l]) => {
+          const x = RX(y);
+          rb += `<line x1="${x}" y1="520" x2="${x}" y2="470" stroke="#7a4c10" stroke-width="3"/><circle cx="${x}" cy="462" r="11" fill="#d4a64a" stroke="#7a4c10" stroke-width="3"/>`;
+          rb += `<text x="${x}" y="436" text-anchor="middle" font-family="Cinzel" font-weight="900" font-size="44" fill="#3b1f4a">${y}</text><text x="${x}" y="392" text-anchor="middle" font-family="Inter" font-weight="700" font-size="21" letter-spacing="3" fill="#7a4c10">${l.toUpperCase()}</text>`;
+        });
+        put("#s4rib", `<g id="s4ribG">${rb}</g>`);
+        let m = "";
+        for (let i = 0; i < 9; i++) m += `<path d="M ${-100 + i * 260} 700 C ${40 + i * 260} ${640 - (i % 3) * 30}, ${120 + i * 260} ${760 + (i % 2) * 40}, ${260 + i * 260} 690"/>`;
+        m += `<circle cx="1640" cy="880" r="70"/><path d="M 1640 800 L 1640 960 M 1560 880 L 1720 880 M 1590 830 L 1690 930 M 1690 830 L 1590 930"/>`;
+        put("#s4map", m);
+      }
+
+      // ---------- 5 · Constantine's hall, mint and balance ----------
+      {
+        let h = `<rect x="0" y="0" width="3040" height="880" fill="url(#pStone)" opacity=".55"/>`;
+        h += `<path d="M 180 880 L 180 430 A 380 380 0 0 1 940 430 L 940 880 Z" fill="url(#pMosaic)"/><path d="M 180 880 L 180 430 A 380 380 0 0 1 940 430 L 940 880 Z" fill="#2a1030" opacity=".45"/>`;
+        h += `<path d="M 180 430 A 380 380 0 0 1 940 430" stroke="#f0cd72" stroke-width="10" fill="none"/>`;
+        let st = "";
+        for (let i = 0; i < 16; i++) { const a = Math.PI + (i / 15) * Math.PI; st += `<line x1="560" y1="430" x2="${f1(560 + Math.cos(a) * 360)}" y2="${f1(430 + Math.sin(a) * 360)}"/>`; }
+        h += `<g stroke="#fbe7a6" stroke-width="3" opacity=".25">${st}</g>`;
+        h += colonnade(1060, 3040, 330, 200, 880, "#1c0c24");
+        h += `<rect x="0" y="860" width="3040" height="220" fill="url(#pFloor)"/><rect x="0" y="860" width="3040" height="220" fill="url(#gFloor)" opacity=".6"/><rect x="0" y="856" width="3040" height="8" fill="#d4a64a" opacity=".6"/>`;
+        h += `<g id="s5lamps">${[1225, 1885, 2545, 2875].map((x) => `<g class="lampSw">${lamp(x, 420, 1)}</g>`).join("")}</g>`;
+        put("#s5hall", h);
+        put("#s5const", `<g transform="translate(560 470) scale(1.62)">${constantineI()}</g>`);
+        let m = `<g transform="translate(1700 0)"><rect x="-110" y="540" width="26" height="320" fill="url(#gWood)"/><rect x="84" y="540" width="26" height="320" fill="url(#gWood)"/><rect x="-130" y="514" width="260" height="34" rx="6" fill="url(#gWood)"/>`;
+        m += `<path d="M -80 800 L 80 800 L 100 862 L -100 862 Z" fill="#3a3440"/><rect x="-34" y="770" width="68" height="32" fill="url(#gSteel)"/>`;
+        m += `<g id="s5die"><rect x="-8" y="548" width="16" height="100" fill="url(#gSteel)"/><rect x="-34" y="640" width="68" height="60" rx="4" fill="url(#gSteel)"/></g>`;
+        m += `<circle id="s5flash" cx="0" cy="760" r="120" fill="url(#gGlow)" opacity="0"/><g id="s5sparks" stroke="#ffe7a0" stroke-width="4" stroke-linecap="round" opacity="0">${[0, 40, 80, 120, 160, 200, 240, 280, 320].map((a) => `<line x1="${f1(Math.cos((a * Math.PI) / 180) * 50)}" y1="${f1(760 + Math.sin((a * Math.PI) / 180) * 30)}" x2="${f1(Math.cos((a * Math.PI) / 180) * 110)}" y2="${f1(760 + Math.sin((a * Math.PI) / 180) * 70)}"/>`).join("")}</g></g>`;
+        put("#s5mint", m);
+        // balance
+        let b = `<rect x="2286" y="400" width="28" height="460" fill="url(#gBronze)"/><path d="M 2200 862 L 2400 862 L 2360 820 L 2240 820 Z" fill="url(#gBronze)"/><circle cx="2300" cy="398" r="20" fill="url(#gGold)"/><path d="M 2300 352 L 2300 378" stroke="#d4a64a" stroke-width="8"/><circle cx="2300" cy="348" r="10" fill="#d4a64a"/>`;
+        b += `<g id="s5beam"><rect x="-310" y="-9" width="620" height="18" rx="9" fill="url(#gBronze)"/><circle cx="-300" r="10" fill="#d4a64a"/><circle cx="300" r="10" fill="#d4a64a"/></g>`;
+        const pan = (id, inner) => `<g id="${id}"><path d="M 0 0 L -140 230 M 0 0 L 140 230 M 0 0 L 0 230" stroke="#8a6a3a" stroke-width="3"/><path d="M -150 228 L 150 228 C 130 262 -130 262 -150 228 Z" fill="url(#gBronze)"/>${inner}</g>`;
+        const weight = `<path d="M -70 228 C -74 170 -40 150 0 150 C 40 150 74 170 70 228 Z" fill="url(#gBronze)"/><text x="0" y="206" text-anchor="middle" font-family="Cinzel" font-weight="900" font-size="30" fill="#fff0c8" paint-order="stroke" stroke="#2a1808" stroke-width="5">LIBRA</text><path d="M -40 168 C -20 158 20 158 40 168" stroke="#f0d8a0" stroke-width="3" fill="none" opacity=".6"/>`;
+        let stacks = "";
+        for (let c = 0; c < 72; c++) { const col = Math.floor(c / 12), k = c % 12; stacks += `<g transform="translate(${-110 + col * 44} ${222 - k * 6.2}) scale(.6)"><g class="pc"><use href="#coinEdge"/></g></g>`; }
+        b += pan("s5panL", weight) + pan("s5panR", stacks);
+        put("#s5scale", b);
+      }
+
+      // ---------- 6 · 700 years ----------
+      {
+        let a = "";
+        for (let i = 0; i < 6; i++) { const x = -80 + i * 360; a += `<path d="M ${x + 40} 1080 L ${x + 40} 420 A 140 140 0 0 1 ${x + 320} 420 L ${x + 320} 1080 Z" fill="#2e1838"/><path d="M ${x + 40} 420 A 140 140 0 0 1 ${x + 320} 420" stroke="#d4a64a" stroke-width="3" fill="none" opacity=".35"/>`; }
+        for (let i = 0; i < 7; i++) { const x = -80 + i * 360; a += `<rect x="${x}" y="300" width="80" height="780" fill="#3a2046"/><rect x="${x - 10}" y="290" width="100" height="24" fill="#4a2a56"/>`; }
+        a += `<rect x="0" y="900" width="1920" height="180" fill="url(#pMosaic)" opacity=".35"/><rect x="0" y="900" width="1920" height="180" fill="url(#gFloor)" opacity=".7"/>`;
+        put("#s6arches", `<g id="s6par">${a}</g>`);
+        const BX = (yr) => 240 + ((yr - 312) / 713) * 1440;
+        let b = `<rect x="240" y="540" width="1440" height="44" rx="22" fill="#1e1028" stroke="#d4a64a" stroke-width="2" stroke-opacity=".6"/>`;
+        b += `<g id="s6fill"><rect x="240" y="540" width="1440" height="44" rx="22" fill="url(#gGauge)"/></g>`;
+        [[312, "Constantine I"], [527, "Justinian I"], [610, "Heraclius"], [717, "Leo III"], [867, "Basil I"], [1025, "Basil II"]].forEach(([yr, n], i) => {
+          const x = BX(yr);
+          b += `<g class="s6c" id="s6c${i}"><g transform="translate(${f1(x)} 452) scale(.2)"><use href="#coinArt"/></g><text x="${f1(x)}" y="636" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="30" fill="#f0cd72">${yr}</text><text x="${f1(x)}" y="668" text-anchor="middle" font-family="Inter" font-weight="600" font-size="20" fill="#efe3c8" opacity=".8">${n}</text></g>`;
+        });
+        put("#s6bar", b);
+      }
+
+      // ---------- maps (Eastern Mediterranean) ----------
+      const P = (lo, la) => [(lo - 8) * 51.89, (48 - la) * 54];
+      const ring = (a) => "M " + a.map(([lo, la]) => P(lo, la).map(f1).join(" ")).join(" L ") + " Z";
+      const lineD = (a) => "M " + a.map(([lo, la]) => P(lo, la).map(f1).join(" ")).join(" L ");
+      const MED = [[4,43.4],[6.5,43.1],[8,43.9],[8.9,44.4],[9.8,44.1],[10.3,43.7],[10.5,43],[11.1,42.4],[12.2,41.8],[13,41.2],[14,40.9],[14.4,40.6],[15,40.4],[15.7,40],[15.7,39],[16,38.3],[15.65,37.95],[16.1,37.93],[16.6,38.4],[17.1,38.9],[17.2,39.4],[16.5,39.7],[16.8,40.4],[17.3,40.5],[18,40.2],[18.5,40.1],[18.5,40.4],[17.9,40.7],[16.9,41.2],[16,41.4],[16.2,41.9],[15.2,41.95],[14.2,42.4],[13.6,43.3],[12.6,44.1],[12.3,44.8],[12.4,45.4],[13.1,45.7],[13.7,45.6],[13.6,45.1],[14.3,45.3],[14.9,44.7],[15.4,44],[16.4,43.5],[17.5,43],[18.6,42.4],[19.4,41.8],[19.5,41],[19.4,40.4],[20.1,39.6],[20.7,39],[21.1,38.4],[21.5,38.3],[21.1,37.8],[21.7,36.9],[21.9,36.75],[22.4,36.45],[22.7,36.8],[23.1,36.45],[23.2,36.9],[22.8,37.6],[23.2,37.6],[23.5,38],[24,37.7],[24.05,38.2],[23.5,38.5],[22.9,38.9],[22.9,39.4],[22.6,40],[22.9,40.6],[23.7,40.3],[24.1,40.7],[24.9,40.9],[25.9,40.85],[26.3,40.6],[26.7,40.62],[26.5,40.4],[26.2,40.05],[26.2,39.95],[26.1,39.5],[26.8,39.2],[26.9,38.4],[27.2,37.8],[27.3,37],[28,36.8],[28.6,36.7],[29.6,36.2],[30.5,36.5],[30.6,36.9],[31.5,36.7],[32.5,36.1],[33.5,36.2],[34.6,36.8],[35.6,36.6],[36.1,36.6],[35.8,36.3],[35.9,35.4],[35.9,34.6],[35.5,33.9],[35.2,33.1],[34.9,32.4],[34.5,31.6],[34.2,31.3],[33,31.1],[32.3,31.3],[31.9,31.5],[31,31.6],[30.3,31.5],[29.9,31.2],[29,30.9],[28,31.1],[27,31.4],[25.2,31.6],[24,32],[23.1,32.6],[22.4,32.9],[21,32.8],[20.1,32.3],[19.9,31.3],[19,30.3],[18.2,30.8],[16,31.3],[15.2,32.3],[13.2,32.9],[11.6,33.1],[10.9,33.8],[10.1,34.4],[10.8,35.5],[11.1,36.8],[10.2,37.2],[9.8,37.3],[8,36.9],[4,36.8]];
+      const BLACK = [[29.1,41.25],[28.1,41.6],[27.9,42.1],[27.9,42.8],[28.6,43.8],[28.7,44.4],[29.7,45.1],[30.3,45.9],[30.8,46.5],[31.7,46.6],[32.6,46.1],[33.4,45.9],[32.5,45.4],[33.4,44.6],[34.4,44.5],[35.4,45],[36.4,45.2],[37.3,44.9],[38.1,44.3],[39.3,43.8],[40.2,43.3],[41.4,42.6],[41.7,41.6],[40.3,41],[39.5,41.1],[38.2,40.95],[37.1,41.2],[36.2,41.7],[35.1,42.1],[34,41.98],[33,42],[32.2,41.7],[31.3,41.2],[30.2,41.2]];
+      const AZOV = [[35.1,45.6],[35.6,45.4],[36.6,45.4],[37.6,46.1],[38.4,46.6],[39.2,47.2],[37.6,47.1],[36.2,46.6],[35.2,46.1]];
+      const MARMARA = [[26.65,40.4],[27,40.62],[27.5,40.97],[28.6,40.98],[29,41.02],[29.3,40.85],[29.9,40.73],[29.3,40.65],[28.9,40.38],[28,40.38],[27.4,40.35],[26.9,40.25]];
+      const SUEZ = [[32.4,30],[32.7,29.7],[33.6,28],[34.4,28],[34.9,29.5],[34.6,28.4],[33.3,28],[32.6,29.4]];
+      const ISLANDS = [
+        [[12.4,38.1],[13.3,38.2],[15.6,38.3],[15.1,37.3],[15.1,36.7],[14.4,36.8],[12.4,37.6]],
+        [[8.4,39],[9.6,39.1],[9.8,40.5],[9.3,41.2],[8.2,40.9],[8.4,40]],
+        [[8.6,41.4],[9.4,41.4],[9.5,42.9],[9.2,43],[8.6,42.3]],
+        [[23.5,35.3],[24,35.6],[25,35.4],[26.3,35.3],[26.1,35],[25,35],[24,35.2]],
+        [[32.3,35.1],[33,35.4],[34.6,35.7],[34,35],[33,34.6],[32.4,34.7]],
+        [[27.7,36.1],[28.2,36.45],[28.25,36.1],[27.8,35.9]],
+        [[25.9,39.3],[26.6,39.4],[26.4,39],[25.9,39.1]],
+        [[22.9,38.9],[23.6,38.7],[24.6,38.1],[24.2,38.2],[23.2,38.6]],
+      ];
+      const T867 = [[19.6,41],[20.5,40.6],[22,40.8],[23.5,41.1],[26,41.6],[27.7,42.2],[28.2,42.4],[30,41.8],[35,42.3],[38.5,41.3],[39.5,40.4],[39,39.2],[37.8,38.5],[36.6,37.8],[35.5,37.2],[34.6,36.6],[33.5,35.9],[27.5,36],[24.5,36.1],[20.5,37.3],[17,37.8],[16.1,38.5],[15.5,39.6],[16,40.2],[16.8,40.6],[17.6,41],[19,41.2]];
+      const T1025 = [[19.4,42],[19.2,44],[20.5,44.9],[22.7,44.6],[25.5,43.7],[28,44.1],[29.7,45.2],[31,43.5],[35,42.3],[41.6,41.6],[43.6,41],[44.6,39.7],[43.2,38.3],[40.2,37.3],[38.2,36.7],[36.6,35.6],[35.6,35],[30,33.8],[22,34.8],[19.5,37],[16.6,37.6],[15.9,38.6],[15.5,39.6],[15.3,40.6],[15.2,41.5],[15.8,42.1],[18.5,42.3]];
+      const T1204 = [[20,40.2],[21,40.8],[22.8,41.3],[24.5,41.6],[26.5,42],[27.9,42.4],[28.3,42.5],[29.5,41.8],[31,41.5],[33,41.4],[33.5,40.2],[32,38.6],[30.6,37.8],[29.4,37.2],[28,36.6],[27,37],[26,38.5],[25,38.3],[24.2,37.2],[23.4,36.2],[22.3,36.3],[21.4,36.9],[21.7,37.6],[22.3,37.9],[22.9,38.6],[21.8,39.3],[20.3,39.6]];
+      const T1348 = [[22.6,40.4],[22.8,40.9],[24,41.2],[25.5,41.2],[26.6,41.5],[27.8,42],[28.2,41.9],[28.9,41.4],[29.3,41.25],[29.1,41.1],[29.05,40.95],[28.6,40.9],[27.8,40.85],[27.3,40.8],[26.9,40.55],[26.5,40.3],[26.1,40.4],[25.6,40.7],[24.8,40.75],[24,40.6],[23.8,40.3],[23.4,40.1],[23,40.2],[22.9,40.4],[22.7,40.5],[22.6,40.5],[22.5,40.45]];
+      const MOREA = [[21.9,37.9],[23.2,37.7],[23.3,36.4],[22.4,36.3],[21.6,36.9]];
+      const CITIES = { Constantinople: [28.97, 41.01], Rome: [12.5, 41.9], Carthage: [10.3, 36.85], Alexandria: [29.9, 31.2], Antioch: [36.2, 36.2], Cherson: [33.5, 44.6], Trebizond: [39.7, 41.0] };
+      const CPL = P(...CITIES.Constantinople);
+      function mapSVG(p, terrs) {
+        let s = `<rect x="-400" y="-400" width="2800" height="1900" fill="#dccaa2"/><rect x="-400" y="-400" width="2800" height="1900" filter="url(#fParch)" opacity=".45"/>`;
+        const r = rng(61); let mt = "";
+        const zones = [[31, 39, 38, 40], [20, 26, 41, 43.5], [36, 43, 37.5, 40.5], [13.5, 16, 41, 43], [26, 30, 38, 39.5]];
+        zones.forEach(([a, b, c, d]) => { for (let i = 0; i < 9; i++) { const [x, y] = P(a + r() * (b - a), c + r() * (d - c)); mt += `<path d="M ${f1(x - 14)} ${f1(y + 8)} L ${f1(x)} ${f1(y - 10)} L ${f1(x + 14)} ${f1(y + 8)}"/>`; } });
+        s += `<g stroke="#8a6a3a" stroke-width="3" fill="none" opacity=".5">${mt}</g>`;
+        terrs.forEach(([id, t, op]) => (s += `<path id="${p}${id}" d="${ring(t)}" fill="#6b3a7e" fill-opacity=".82" stroke="#d4a64a" stroke-width="5" stroke-linejoin="round" opacity="${op}"/>`));
+        const seas = ring(MED) + " " + ring(BLACK) + " " + ring(AZOV) + " " + ring(MARMARA) + " " + ring(SUEZ);
+        s += `<path d="${seas}" fill="none" stroke="#9fb0c8" stroke-width="16" stroke-linejoin="round" opacity=".35"/>`;
+        s += `<path d="${seas}" fill="#26314f" stroke="#6a5a42" stroke-width="2.5" stroke-linejoin="round"/>`;
+        s += `<path d="${ISLANDS.map(ring).join(" ")}" fill="#dccaa2" stroke="#6a5a42" stroke-width="2.5" stroke-linejoin="round"/>`;
+        s += `<path d="${lineD([[26.2,40.02],[26.45,40.2],[26.7,40.42]])} M ${P(29, 41.02).map(f1).join(" ")} L ${P(29.06, 41.12).map(f1).join(" ")} L ${P(29.12, 41.25).map(f1).join(" ")}" stroke="#26314f" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+        let g = "";
+        for (let lo = 10; lo <= 45; lo += 5) g += `<line x1="${f1(P(lo, 0)[0])}" y1="-100" x2="${f1(P(lo, 0)[0])}" y2="1200"/>`;
+        for (let la = 30; la <= 48; la += 5) g += `<line x1="-200" y1="${f1(P(0, la)[1])}" x2="2200" y2="${f1(P(0, la)[1])}"/>`;
+        s += `<g stroke="#efe3c8" stroke-width="1" opacity=".12">${g}</g>`;
+        s += `<g transform="translate(1740 880)" opacity=".75"><circle r="70" fill="none" stroke="#6a5a42" stroke-width="2"/><path d="M 0 -84 L 12 0 L 0 84 L -12 0 Z" fill="#6a5a42"/><path d="M -84 0 L 0 -12 L 84 0 L 0 12 Z" fill="#8a7a5a"/><path d="M 0 -84 L 12 0 L -12 0 Z" fill="#9e2a3a"/><text y="-94" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="24" fill="#6a5a42">N</text></g>`;
+        return s;
+      }
+      function cityMarks(list) {
+        let s = "";
+        list.forEach((n) => {
+          const [x, y] = P(...CITIES[n]); const main = n === "Constantinople";
+          const dy = main ? -26 : n === "Alexandria" ? -18 : 34;
+          s += `<g class="city" id="city${n}"><circle cx="${f1(x)}" cy="${f1(y)}" r="${main ? 13 : 8}" fill="${main ? "#f0cd72" : "#efe3c8"}" stroke="#1a1220" stroke-width="3"/>`;
+          s += `<text x="${f1(x)}" y="${f1(y + dy)}" text-anchor="middle" font-family="${main ? "Cinzel" : "Inter"}" font-weight="700" font-size="${main ? 34 : 24}" fill="${main ? "#1a1220" : "#efe3c8"}" paint-order="stroke" stroke="${main ? "#efe3c8" : "#1a1220"}" stroke-width="${main ? 6 : 5}">${n}</text></g>`;
+        });
+        return s;
+      }
+      put("#m7", mapSVG("m7", [["t", T1025, 1]]));
+      q("#lib defs").insertAdjacentHTML("beforeend", `<clipPath id="m7grow"><circle id="m7growC" cx="${f1(CPL[0])}" cy="${f1(CPL[1])}" r="0"/></clipPath>`);
+      q("#m7t").setAttribute("clip-path", "url(#m7grow)");
+      put("#s7cities", cityMarks(Object.keys(CITIES)));
+      const ROUTES = [];
+      {
+        let routes = "", rc = "";
+        Object.keys(CITIES).filter((n) => n !== "Constantinople").forEach((n, i) => {
+          const [x, y] = P(...CITIES[n]); const mx = (CPL[0] + x) / 2, my = (CPL[1] + y) / 2;
+          const nx = -(y - CPL[1]), ny = x - CPL[0], bend = 0.16 * (i % 2 ? 1 : -1);
+          const c = [mx + nx * bend, my + ny * bend];
+          ROUTES.push([CPL, c, [x, y]]);
+          routes += `<path class="dr" pathLength="1" d="M ${f1(CPL[0])} ${f1(CPL[1])} Q ${f1(c[0])} ${f1(c[1])} ${f1(x)} ${f1(y)}" stroke-dasharray="1"/>`;
+          rc += `<g id="rc${i}a" opacity="0"><use href="#coinSm" transform="scale(.75)"/></g><g id="rc${i}b" opacity="0"><use href="#coinSm" transform="scale(.75)"/></g>`;
+        });
+        put("#s7routes", routes);
+        put("#s7coins", rc);
+      }
+      put("#m13", mapSVG("m13", [["t1025", T1025, 1], ["t1204", T1204, 0], ["t1348", T1348, 0], ["tmor", MOREA, 0]]));
+      put("#s13cpl", cityMarks(["Constantinople"]));
+
+      // ---------- 8 · treasury ----------
+      {
+        let v = `<rect width="1920" height="1080" fill="url(#pStone)"/><rect width="1920" height="1080" fill="#1a0c1e" opacity=".45"/>`;
+        v += `<path d="M 0 0 L 1920 0 L 1920 240 C 1500 120 420 120 0 240 Z" fill="#241430"/>`;
+        [260, 960, 1660].forEach((x) => (v += `<path d="M ${x - 330} 1080 L ${x - 330} 420 A 330 260 0 0 1 ${x + 330} 420 L ${x + 330} 1080" fill="none" stroke="#1a0c1e" stroke-width="60"/><path d="M ${x - 330} 420 A 330 260 0 0 1 ${x + 330} 420" fill="none" stroke="#5a3a56" stroke-width="8"/>`));
+        v += `<rect x="0" y="900" width="1920" height="180" fill="url(#gFloor)"/><rect x="0" y="896" width="1920" height="6" fill="#5a3a56"/>`;
+        v += `<g transform="translate(1690 900)"><rect x="-120" y="-120" width="240" height="120" rx="8" fill="url(#gWood)"/><path d="M -120 -120 C -120 -170 120 -170 120 -120 Z" fill="#6a4228"/><rect x="-90" y="-160" width="16" height="160" fill="#3a3440"/><rect x="74" y="-160" width="16" height="160" fill="#3a3440"/><rect x="-14" y="-110" width="28" height="30" rx="4" fill="#e0b252"/></g>`;
+        v += `<g transform="translate(1480 930) scale(.7)"><rect x="-120" y="-120" width="240" height="120" rx="8" fill="url(#gWood)"/><path d="M -120 -120 C -120 -170 120 -170 120 -120 Z" fill="#5a3820"/><rect x="-90" y="-160" width="16" height="160" fill="#3a3440"/><rect x="74" y="-160" width="16" height="160" fill="#3a3440"/></g>`;
+        [[1840, 900, 1], [1800, 910, 0.8]].forEach(([x, y, s]) => (v += `<g transform="translate(${x} ${y}) scale(${s})"><path d="M -30 0 C -60 -40 -50 -120 -16 -140 L -16 -160 L 16 -160 L 16 -140 C 50 -120 60 -40 30 0 Z" fill="#8a4a2a"/><path d="M -40 -80 C -10 -70 10 -70 40 -80" stroke="#e0b252" stroke-width="4" fill="none"/></g>`));
+        v += `<g id="s8torches">${torch(120, 420, 1) + torch(960, 330, 0.8) + torch(1800, 420, 1)}</g>`;
+        put("#s8vault", v);
+        const r = rng(17); const coins = [];
+        for (let i = 0; i < 190; i++) { const dx = r() * 2 - 1, x = 1250 + dx * 380, top = 900 - 330 * (1 - dx * dx); coins.push([x, top + r() * (900 - top) * 0.9, r() * 40 - 20]); }
+        coins.sort((a, b) => b[1] - a[1]);
+        let pile = `<g id="s8heap"><path d="M 850 902 C 950 700 1100 570 1250 570 C 1400 570 1550 700 1650 902 Z" fill="url(#gGold)"/><path d="M 1000 760 C 1080 660 1160 620 1250 610" stroke="#fff4cf" stroke-width="10" fill="none" opacity=".35" stroke-linecap="round"/></g>`;
+        pile += coins.map(([x, y, a]) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})"><g class="tc"><ellipse rx="26" ry="9" fill="url(#gGold)" stroke="#7a4c10" stroke-width="2"/><ellipse rx="17" ry="5" fill="none" stroke="#fbe7a6" stroke-width="1.5" opacity=".7"/></g></g>`).join("");
+        let stk = "";
+        [[820, 16], [880, 22], [1640, 20], [1700, 14], [1590, 10]].forEach(([x, n], j) => { for (let k = 0; k < n; k++) stk += `<g transform="translate(${x} ${900 - k * 6.5})"><g class="sc${j}"><use href="#coinEdge" transform="scale(.9)"/></g></g>`; });
+        pile += stk;
+        put("#s8pile", pile);
+        put("#s8basil", `<g transform="translate(450 1000) scale(.97)">${basil()}</g>`);
+      }
+
+      // ---------- 9 · the slip ----------
+      {
+        let bg = `<circle cx="600" cy="500" r="500" fill="url(#gGlow)" opacity=".35" filter="url(#fBlur30)"/><circle cx="1400" cy="600" r="420" fill="url(#gGlow)" opacity=".25" filter="url(#fBlur30)"/>`;
+        [180, 520, 1400, 1740].forEach((x, i) => (bg += `<rect x="${x - 50}" y="0" width="100" height="1080" fill="#2a1834" opacity="${i % 2 ? 0.8 : 0.6}" filter="url(#fBlur4)"/>`));
+        put("#s9bg", bg);
+        put("#s9tilt", `<g id="s9ledge"><rect x="520" y="660" width="880" height="44" rx="6" fill="#d9ccb4"/><rect x="520" y="660" width="880" height="10" fill="#fff" opacity=".35"/><path d="M 600 704 L 1320 704 L 1260 760 L 660 760 Z" fill="#b7a78c"/><rect x="760" y="760" width="400" height="320" fill="#a8987e"/><path d="M 800 760 L 800 1080 M 880 760 L 880 1080 M 960 760 L 960 1080 M 1040 760 L 1040 1080 M 1120 760 L 1120 1080" stroke="#8a7a62" stroke-width="6"/></g><g id="s9coin" transform="translate(960 510)"><g id="s9spin"><g transform="scale(.78)"><use href="#coinArt"/></g></g></g>`);
+      }
+
+      // ---------- 10 · workshop + gauge ----------
+      {
+        let w = `<rect width="1920" height="1080" fill="url(#pBrick)"/><rect width="1920" height="1080" fill="#140a14" opacity=".35"/>`;
+        w += `<circle cx="260" cy="650" r="620" fill="url(#gFireGlow)" opacity=".45" class="fglow"/>`;
+        w += `<path d="M 40 900 L 40 520 C 40 380 480 380 480 520 L 480 900 Z" fill="#4a2a2a"/><path d="M 60 900 L 60 530 C 60 410 460 410 460 530" fill="none" stroke="#2a1416" stroke-width="10"/>`;
+        w += `<path d="M 180 900 L 180 690 C 180 610 340 610 340 690 L 340 900 Z" fill="#1a0806"/><circle cx="260" cy="800" r="110" fill="url(#gFireGlow)" class="fglow"/>`;
+        w += `<g transform="translate(260 900)">${flame(1.6)}</g><g transform="translate(222 900)">${flame(1)}</g><g transform="translate(300 900)">${flame(1.1)}</g>`;
+        w += `<rect x="210" y="200" width="60" height="240" fill="#3a2020"/><g id="s10smoke" fill="#6a5a5e" opacity=".35">${[0, 1, 2, 3].map((i) => `<circle class="smk" cx="${240 + i * 8}" cy="${200 - i * 22}" r="${22 + i * 7}"/>`).join("")}</g>`;
+        w += `<rect x="0" y="900" width="1920" height="180" fill="#1a0e14"/><rect x="0" y="896" width="1920" height="6" fill="#5a3a3a"/>`;
+        put("#s10shop", w);
+        const GX = 1380, GY = 640, GR = 330;
+        const pt = (p, r) => { const a = Math.PI - (p / 100) * Math.PI; return [GX + Math.cos(a) * r, GY - Math.sin(a) * r]; };
+        let g = `<path d="M ${GX - GR - 40} ${GY} A ${GR + 40} ${GR + 40} 0 0 1 ${GX + GR + 40} ${GY} Z" fill="#1c1018"/><path d="M ${GX - GR - 40} ${GY} A ${GR + 40} ${GR + 40} 0 0 1 ${GX + GR + 40} ${GY}" fill="none" stroke="#d4a64a" stroke-width="5"/>`;
+        g += `<path d="M ${GX - GR} ${GY} A ${GR} ${GR} 0 0 1 ${GX + GR} ${GY}" fill="none" stroke="url(#gGauge)" stroke-width="34"/>`;
+        let tk = "";
+        for (let p = 0; p <= 100; p += 5) { const [x1, y1] = pt(p, GR - 26), [x2, y2] = pt(p, GR - (p % 25 ? 40 : 52)); tk += `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke-width="${p % 25 ? 2 : 4}"/>`; }
+        g += `<g stroke="#efe3c8" opacity=".75">${tk}</g>`;
+        [0, 25, 50, 75, 100].forEach((p) => { const [x, y] = pt(p, GR - 78); g += `<text x="${f1(x)}" y="${f1(y + 9)}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="24" fill="#efe3c8" opacity=".7">${p}</text>`; });
+        const [ax, ay] = pt(87.5, GR + 58), [bx, by] = pt(33, GR + 58);
+        g += `<text x="${f1(ax + 10)}" y="${f1(ay)}" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="30" fill="#f0cd72">87.5%</text><text id="s10m33" x="${f1(bx - 10)}" y="${f1(by)}" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="30" fill="#c9a0a0" opacity="0">33%</text>`;
+        g += `<g id="s10needle" transform="translate(${GX} ${GY})"><g id="s10nr"><path d="M -12 0 L 0 ${-GR + 20} L 12 0 Z" fill="#9e2a3a"/><path d="M 0 0 L 0 ${-GR + 20} L 12 0 Z" fill="#6e1a22"/></g><circle r="24" fill="#d4a64a"/><circle r="10" fill="#7a4c10"/></g>`;
+        put("#s10gauge", g);
+      }
+
+      // ---------- 11 · Alexios, the shattering coin ----------
+      {
+        let h = `<rect width="1920" height="1080" fill="#241026"/>`;
+        h += `<path d="M 1000 900 L 1000 380 A 400 400 0 0 1 1800 380 L 1800 900 Z" fill="url(#pMosaic)"/><path d="M 1000 900 L 1000 380 A 400 400 0 0 1 1800 380 L 1800 900 Z" fill="#200a24" opacity=".55"/><path d="M 1000 380 A 400 400 0 0 1 1800 380" stroke="#f0cd72" stroke-width="10" fill="none"/>`;
+        h += `<circle cx="1400" cy="380" r="330" fill="url(#gGlow)" opacity=".45"/>`;
+        const curtain = (x, dir) => { let c = `<path d="M ${x} 0 L ${x + dir * 330} 0 C ${x + dir * 250} 300 ${x + dir * 200} 600 ${x + dir * 240} 1080 L ${x} 1080 Z" fill="url(#gCrimson)"/>`; for (let i = 1; i < 6; i++) c += `<path d="M ${x + dir * i * 50} 0 C ${x + dir * (i * 42)} 300 ${x + dir * (i * 36)} 700 ${x + dir * (i * 40)} 1080" stroke="#4a0e18" stroke-width="10" fill="none" opacity=".5"/>`; return c + `<path d="M ${x} 0 L ${x + dir * 340} 0 L ${x + dir * 340} 60 C ${x + dir * 200} 90 ${x + dir * 100} 90 ${x} 60 Z" fill="#e0b252"/>`; };
+        h += curtain(0, 1) + curtain(1920, -1);
+        h += `<rect x="0" y="900" width="1920" height="180" fill="url(#pFloor)"/><rect x="0" y="900" width="1920" height="180" fill="url(#gFloor)" opacity=".6"/>`;
+        put("#s11hall", h);
+        put("#s11alex", `<g transform="translate(1420 520) scale(-1.5 1.5)">${alexios()}</g>`);
+        const SH = [
+          "-230,-230 20,-230 -10,-40 -230,-10",
+          "20,-230 230,-230 230,40 10,20 -10,-40",
+          "-230,-10 -10,-40 10,20 -30,230 -230,230",
+          "10,20 230,40 230,230 -30,230",
+        ];
+        q("#lib defs").insertAdjacentHTML("beforeend", SH.map((p, i) => `<clipPath id="sh${i}"><polygon points="${p}"/></clipPath>`).join(""));
+        let c = `<g transform="translate(640 560)">`;
+        SH.forEach((_, i) => (c += `<g id="s11sh${i}"><g clip-path="url(#sh${i})"><use href="#coinArt"/><circle r="196" fill="#5d5650" opacity=".7" style="mix-blend-mode: color"/><circle r="196" fill="#2a2420" opacity=".25"/></g></g>`));
+        c += `<g id="s11cr" fill="none" stroke="#1e120c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path class="dr" pathLength="1" d="M 20 -196 L -10 -40 L 10 20 L -30 196"/><path class="dr" pathLength="1" d="M -196 -12 L -10 -40"/><path class="dr" pathLength="1" d="M 10 20 L 196 36"/></g></g>`;
+        put("#s11coin", c);
+      }
+
+      // ---------- 12 · 1204 fire ----------
+      {
+        const r = rng(12); let sm = "";
+        for (let i = 0; i < 9; i++) sm += `<ellipse class="smk" cx="${f1(200 + r() * 1600)}" cy="${f1(250 + r() * 300)}" rx="${f1(260 + r() * 200)}" ry="${f1(110 + r() * 80)}" fill="#1e0a10" opacity="${f1(0.22 + r() * 0.18)}" filter="url(#fBlur30)"/>`;
+        put("#s12smoke", sm);
+        let c = `<path d="M 0 720 C 300 700 700 690 1000 700 C 1300 710 1600 720 1920 730 L 1920 820 L 0 820 Z" fill="#1a080e"/>`;
+        c += houses(13, 0, 1920, 760, "#16060c", "#ff9a4a", 30, 90) + hagia(900, 760, 1.05, "#12050a", "#ff8a3a") + church(420, 760, 0.8, "#12050a", "#ff8a3a") + church(1500, 760, 0.8, "#12050a", "#ff8a3a");
+        c += walls(0, 1920, 790, "#0e0408", false, 190);
+        put("#s12city", c);
+        let f = "";
+        [[120, 740, 1.2], [330, 700, 1.6], [560, 730, 1.1], [700, 690, 1.8], [1120, 700, 1.7], [1300, 720, 1.2], [1600, 700, 1.5], [1800, 730, 1.3]].forEach(([x, y, s]) => (f += `<g transform="translate(${x} ${y})"><circle class="fglow" cy="-40" r="${160 * s}" fill="url(#gFireGlow)" opacity=".6"/>${flame(s * 1.3)}<g transform="translate(${28 * s} 4)">${flame(s * 0.8)}</g></g>`));
+        put("#s12fire", f);
+        let sea = `<rect x="0" y="850" width="1920" height="230" fill="#1a0810"/>`;
+        for (let i = 0; i < 26; i++) sea += `<rect x="${f1(r() * 1900)}" y="${f1(860 + r() * 200)}" width="${f1(40 + r() * 120)}" height="4" rx="2" fill="#ff8a3a" opacity="${f1(0.2 + r() * 0.35)}"/>`;
+        put("#s12sea", sea);
+        put("#s12ships", ship(1380, 930, 0.95, { square: true, cross: true, hull: "#140608", sail: "#e8dcc0", flag: "#b02a2a", id: "s12sh0" }) + ship(1720, 880, 0.6, { square: true, cross: true, hull: "#140608", sail: "#d8ccb0", id: "s12sh1" }) + ship(1020, 990, 1.2, { square: true, cross: true, hull: "#100406", sail: "#efe3c8", id: "s12sh2" }));
+        let e = "";
+        for (let i = 0; i < 60; i++) e += `<circle class="emb" cx="${f1(r() * 1920)}" cy="${f1(500 + r() * 500)}" r="${f1(1.5 + r() * 3)}" opacity="${f1(0.5 + r() * 0.5)}"/>`;
+        put("#s12embers", e);
+      }
+
+      // ---------- 13B · the Bosporus, Galata and the customs ----------
+      {
+        let b = `<rect x="0" y="0" width="1180" height="1080" fill="#2c3b5a"/>`;
+        b += `<g stroke="#4a5c80" stroke-width="2" opacity=".5">${waves(77, 40, 0, 1080, "#6a7ca0", 0.5)}</g>`;
+        const eu = "M 0 0 L 560 0 C 600 120 640 240 650 330 C 656 420 662 500 690 560 L 704 600 C 640 612 560 602 480 586 C 400 568 320 534 240 514 C 160 498 80 484 0 474 Z";
+        const cityLand = "M 0 548 C 120 548 200 556 300 574 C 400 602 500 632 600 652 C 660 660 720 674 762 700 C 750 740 710 770 660 800 C 560 822 440 834 320 850 C 200 862 100 880 0 900 Z";
+        const asia = "M 720 0 L 1180 0 L 1180 830 C 1080 812 1000 800 910 766 C 880 706 850 626 816 530 C 796 440 800 340 790 240 C 780 140 750 70 720 0 Z";
+        b += `<path d="${eu}" fill="#e6d3a8" stroke="#8a7a5a" stroke-width="3"/><path d="${cityLand}" fill="#e6d3a8" stroke="#8a7a5a" stroke-width="3"/><path d="${asia}" fill="#d9c496" stroke="#8a7a5a" stroke-width="3"/>`;
+        b += `<rect x="0" y="0" width="1180" height="1080" filter="url(#fParch)" opacity=".25"/>`;
+        b += `<path d="M 196 560 C 300 574 400 604 500 634 C 600 654 700 670 760 702 C 748 742 708 772 658 800 C 560 822 440 834 320 850 C 260 856 220 860 176 866 Z" fill="#cdb07a" opacity=".8"/>`;
+        const r = rng(88); let dots = "";
+        for (let i = 0; i < 170; i++) { const x = 210 + r() * 540, y = 580 + r() * 270; if (y < 580 + (x - 200) * 0.2 || y > 860 - (x - 200) * 0.12) continue; dots += `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(5 + r() * 8)}" height="${f1(5 + r() * 6)}" fill="#8a6a44" opacity=".55"/>`; }
+        b += dots;
+        b += `<path d="M 196 558 L 176 868" stroke="#5a3a22" stroke-width="10"/><path d="M 186 560 L 166 868" stroke="#8a6a44" stroke-width="4"/>`;
+        for (let i = 0; i < 8; i++) b += `<rect x="${f1(184 - i * 2.6 - 9)}" y="${568 + i * 40}" width="18" height="18" fill="#5a3a22"/>`;
+        b += `<path d="${cityLand}" fill="none" stroke="#5a3a22" stroke-width="5" stroke-dasharray="14 6" opacity=".7"/>`;
+        b += `<g transform="translate(690 712) scale(.13)" fill="#6a3a7e">${hagia(0, 0, 1, "#6b3a7e", "#efe3c8").replace(/^<g[^>]*>/, "<g>")}</g>`;
+        b += `<path d="M 540 596 L 690 588 L 668 470 L 590 462 Z" fill="#e8b0a0" opacity=".55" stroke="#9e2a3a" stroke-width="5" stroke-linejoin="round"/>`;
+        b += `<g transform="translate(624 506)"><rect x="-12" y="-44" width="24" height="44" fill="#6a4a3a"/><path d="M -16 -44 L 0 -72 L 16 -44 Z" fill="#9e2a3a"/><line x1="0" y1="-72" x2="0" y2="-104" stroke="#3a2418" stroke-width="3"/><rect x="0" y="-104" width="34" height="22" fill="#fff"/><path d="M 17 -104 L 17 -82 M 0 -93 L 34 -93" stroke="#c0282a" stroke-width="5"/></g>`;
+        const lbl = (x, y, t, o = {}) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="${o.serif ? "Cinzel" : "Inter"}" font-weight="${o.w || 700}" font-size="${o.fs || 22}" letter-spacing="${o.ls || 3}" fill="${o.fill || "#3a2418"}" ${o.rot ? `transform="rotate(${o.rot} ${x} ${y})"` : ""} ${o.it ? 'font-style="italic"' : ""}>${t}</text>`;
+        b += lbl(470, 745, "CONSTANTINOPLE", { serif: true, fs: 36, fill: "#2a1420", ls: 4, w: 900 });
+        b += lbl(470, 780, "the Byzantine capital", { fs: 19, ls: 1, w: 600, fill: "#5a3a22" });
+        b += lbl(470, 420, "GALATA", { serif: true, fs: 34, fill: "#8e1a26", ls: 4, w: 900 }) + lbl(470, 450, "Genoese colony", { fs: 19, ls: 1, w: 600, fill: "#8e1a26" });
+        b += lbl(362, 578, "GOLDEN HORN", { fs: 16, fill: "#eef2f8", rot: 17, it: true, ls: 4 });
+        b += lbl(735, 300, "BOSPORUS", { fs: 22, fill: "#dfe6f2", rot: -80, it: true, ls: 8 });
+        b += lbl(430, 930, "SEA OF MARMARA", { fs: 24, fill: "#dfe6f2", it: true, ls: 8 });
+        b += lbl(640, 40, "↑ TO THE BLACK SEA", { fs: 18, fill: "#dfe6f2", ls: 4 });
+        b += lbl(1000, 420, "ASIA", { serif: true, fs: 40, fill: "#6a5634", ls: 10 }) + lbl(250, 250, "EUROPE", { serif: true, fs: 40, fill: "#6a5634", ls: 10 });
+        put("#bos", `<g transform="translate(0 -10)">${b}</g>`);
+        put("#bosShips", [0, 1, 2].map((i) => `<g id="bsh${i}" opacity="0"><g transform="scale(.2)">${ship(0, 0, 1, { hull: "#1a1220", sail: "#efe3c8" })}</g></g>`).join(""));
+        let tl2 = "";
+        for (let i = 0; i < 16; i++) tl2 += `<g id="tc${i}" opacity="0"><use href="#coinSm" transform="scale(.6)"/></g>`;
+        put("#bosToll", tl2);
+        const DC = [1552, 470], DR = 170, C = 2 * Math.PI * DR;
+        put("#donut", `<circle cx="${DC[0]}" cy="${DC[1]}" r="${DR}" fill="none" stroke="#2e2238" stroke-width="64"/>` +
+          `<circle id="dRed" cx="${DC[0]}" cy="${DC[1]}" r="${DR}" fill="none" stroke="#c24a3a" stroke-width="64" stroke-dasharray="0 ${f1(C)}" transform="rotate(${-90 + 360 * 0.13} ${DC[0]} ${DC[1]})"/>` +
+          `<circle id="dGold" cx="${DC[0]}" cy="${DC[1]}" r="${DR}" fill="none" stroke="#f0cd72" stroke-width="72" stroke-dasharray="0 ${f1(C)}" transform="rotate(-90 ${DC[0]} ${DC[1]})"/>`);
+        window.__DONUT_C = C;
+      }
+
+      // ---------- 14 · the land walls at night ----------
+      {
+        put("#s14stars", stars(120, 560, 9));
+        let w = `<path d="M 0 640 C 400 620 900 610 1400 624 C 1600 630 1800 640 1920 646 L 1920 1080 L 0 1080 Z" fill="#1c1230"/>`;
+        w += `<g opacity=".9">${houses(141, 0, 1920, 640, "#1e1432", "#f0cd72", 16, 44)}${hagia(1180, 640, 0.6, "#1e1432", "#f0cd72")}${church(560, 640, 0.5, "#1e1432", "#f0cd72")}</g>`;
+        w += `<rect x="0" y="650" width="1920" height="190" fill="#2a1c3c"/>`;
+        for (let x = 0; x < 1920; x += 26) w += `<rect x="${x}" y="636" width="14" height="16" fill="#2a1c3c"/>`;
+        for (let i = 0; i < 9; i++) { const tx = 40 + i * 225; w += `<rect x="${tx}" y="560" width="96" height="280" fill="#342446"/><rect x="${tx}" y="560" width="96" height="6" fill="#6a5a8a" opacity=".5"/>`; for (let c = 0; c < 5; c++) w += `<rect x="${tx + c * 21}" y="544" width="12" height="18" fill="#342446"/>`; w += `<rect class="win" x="${tx + 40}" y="610" width="14" height="26" rx="7" fill="#f0cd72" opacity=".8"/>`; }
+        w += `<rect x="0" y="760" width="1920" height="120" fill="#22163a"/>`;
+        for (let x = 0; x < 1920; x += 22) w += `<rect x="${x}" y="748" width="12" height="14" fill="#22163a"/>`;
+        for (let i = 0; i < 12; i++) { const tx = 10 + i * 170; w += `<rect x="${tx}" y="716" width="62" height="164" fill="#281a40"/>`; }
+        w += `<rect x="0" y="880" width="1920" height="60" fill="#0e0a1c"/><rect x="0" y="880" width="1920" height="3" fill="#6a5a8a" opacity=".4"/><rect x="0" y="940" width="1920" height="140" fill="#140e22"/>`;
+        [[88, 548], [538, 548], [988, 548], [1438, 548], [1888, 548]].forEach(([x, y]) => (w += torch(x, y, 0.55)));
+        put("#s14walls", w);
+        put("#s14mist", [0, 1, 2, 3].map((i) => `<ellipse class="mist" cx="${300 + i * 480}" cy="${900 + (i % 2) * 30}" rx="420" ry="40" fill="#8a7aa8" opacity=".14" filter="url(#fBlur12)"/>`).join(""));
+      }
+
+      // ---------- 15 · throne room ----------
+      {
+        let h = `<rect width="1920" height="1080" fill="#1e0e24"/><rect width="1920" height="900" fill="url(#pStone)" opacity=".5"/>`;
+        h += `<path d="M 1280 900 L 1280 400 A 360 360 0 0 1 2000 400 L 2000 900 Z" fill="url(#pMosaic)"/><path d="M 1280 900 L 1280 400 A 360 360 0 0 1 2000 400 L 2000 900 Z" fill="#1e0a24" opacity=".6"/>`;
+        h += colonnade(-100, 1300, 350, 180, 900, "#170a1c");
+        h += `<rect x="0" y="900" width="1920" height="180" fill="url(#pFloor)"/><rect x="0" y="900" width="1920" height="180" fill="url(#gFloor)" opacity=".6"/><rect x="0" y="896" width="1920" height="6" fill="#d4a64a" opacity=".5"/>`;
+        h += `<path d="M 1480 900 L 1920 900 L 1920 860 L 1520 860 Z" fill="#5a2e3a"/><rect x="1500" y="846" width="420" height="16" fill="#e0b252" opacity=".7"/>`;
+        h += `<g transform="translate(1680 846)"><rect x="-110" y="-380" width="220" height="380" rx="16" fill="#6a2244"/><path d="M -110 -380 C -110 -440 110 -440 110 -380 Z" fill="#e0b252"/><rect x="-126" y="-150" width="252" height="40" rx="8" fill="#e0b252"/><rect x="-126" y="-110" width="30" height="110" fill="#b8862e"/><rect x="96" y="-110" width="30" height="110" fill="#b8862e"/><circle cy="-300" r="36" fill="#9e2a3a" stroke="#e0b252" stroke-width="6"/></g>`;
+        h += `<g class="lampSw">${lamp(600, 380, 0.9)}</g><g class="lampSw">${lamp(1100, 360, 0.9)}</g>`;
+        put("#s15hall", h);
+        let c = `<g transform="translate(960 900)"><rect x="-130" y="-120" width="260" height="120" rx="8" fill="url(#gWood)"/><rect x="-100" y="-120" width="18" height="120" fill="#3a3440"/><rect x="82" y="-120" width="18" height="120" fill="#3a3440"/><rect x="-12" y="-100" width="24" height="26" rx="4" fill="#9a8a70"/>`;
+        c += `<path d="M -120 -110 L 120 -110 L 110 -60 L -110 -60 Z" fill="#140a0e"/><g id="s15dust" fill="#b8a898" opacity="0">${[-60, -20, 20, 60, 0].map((x, i) => `<circle cx="${x}" cy="${-130 - (i % 2) * 20}" r="${14 + i * 3}"/>`).join("")}</g>`;
+        c += `<g id="s15moth" opacity="0"><path d="M 0 -130 C -20 -150 -30 -130 -4 -124 Z M 0 -130 C 20 -150 30 -130 4 -124 Z" fill="#cfc2b0"/></g>`;
+        c += `<g id="s15lid"><path d="M -130 -120 C -130 -176 130 -176 130 -120 Z" fill="#6a4228"/><rect x="-100" y="-166" width="18" height="46" fill="#3a3440"/><rect x="82" y="-166" width="18" height="46" fill="#3a3440"/></g></g>`;
+        put("#s15chest", c);
+        put("#s15orban", `<g transform="translate(520 1000) scale(.95)"><g id="s15ob">${orban("ob1", "scroll")}</g></g>`);
+        put("#s15const", `<g transform="translate(1380 1000) scale(-.95 .95)"><g id="s15cx">${constantineXI()}</g></g>`);
+      }
+
+      // ---------- 16 · Ottoman camp, Orban's cannon ----------
+      {
+        let c = `<defs><linearGradient id="gDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e0e22"/><stop offset=".5" stop-color="#6a2a3a"/><stop offset=".85" stop-color="#d06a3a"/><stop offset="1" stop-color="#f0a04a"/></linearGradient></defs>`;
+        c += `<rect width="3040" height="1080" fill="url(#gDawn)"/><circle cx="1600" cy="760" r="600" fill="url(#gGlow)" opacity=".5"/>`;
+        c += `<g opacity=".9"><path d="M 0 700 L 760 700 L 760 760 L 0 760 Z" fill="#4a2440"/>${walls(0, 760, 690, "#4a2440", false, 110)}${hagia(380, 690, 0.35, "#4a2440", "#4a2440")}</g>`;
+        c += `<path d="${hill(770, 20, 5, 3040)}" fill="#5a2a3a"/>`;
+        const tentO = (x, y, s, col) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M -90 0 L -70 -70 C -40 -100 40 -100 70 -70 L 90 0 Z" fill="${col}"/><path d="M -70 -70 C -40 -100 40 -100 70 -70 L 0 -150 Z" fill="#efe3c8"/><path d="M -60 0 L -46 -76 M -20 0 L -14 -90 M 20 0 L 14 -90 M 60 0 L 46 -76" stroke="#efe3c8" stroke-width="10" opacity=".7"/><line x1="0" y1="-150" x2="0" y2="-190" stroke="#3a1a1a" stroke-width="4"/><circle cy="-194" r="7" fill="#e0b252"/></g>`;
+        [[900, 800, 0.8, "#9e2a3a"], [1150, 790, 0.7, "#7a2230"], [1420, 800, 0.9, "#9e2a3a"], [2000, 800, 0.8, "#7a2230"], [2700, 800, 1, "#9e2a3a"], [2950, 790, 0.8, "#7a2230"]].forEach((a) => (c += tentO(...a)));
+        [[1300, 800], [2150, 800], [2850, 800]].forEach(([x, y]) => (c += `<g transform="translate(${x} ${y})"><line x1="0" y1="0" x2="0" y2="-240" stroke="#2a1420" stroke-width="6"/><path class="flag" d="M 0 -236 C 40 -226 80 -246 120 -232 L 120 -176 C 80 -190 40 -170 0 -180 Z" fill="#b02a2a"/></g>`));
+        c += `<rect x="0" y="880" width="3040" height="200" fill="#2a1418"/><path d="${hill(890, 10, 9, 3040)}" fill="#2a1418"/>`;
+        c += `<g transform="translate(1180 900)"><circle class="fglow" cy="-40" r="200" fill="url(#gFireGlow)" opacity=".6"/><path d="M -110 0 L -80 -60 L 80 -60 L 110 0 Z" fill="#3a2420"/>${flame(1.2)}</g>`;
+        put("#s16camp", c);
+        let g = `<g id="s16gunG" transform="translate(0 0)">`;
+        g += `<path d="M 300 880 L 1000 880 L 980 820 L 320 820 Z" fill="url(#gWood)"/><rect x="340" y="860" width="640" height="24" fill="#3a2416"/>`;
+        g += `<path d="M 250 700 L 960 660 C 1010 660 1030 700 1030 740 C 1030 780 1010 820 960 820 L 250 780 Z" fill="url(#gBronze)"/>`;
+        for (let i = 0; i < 6; i++) { const x = 320 + i * 120; g += `<rect x="${x}" y="${f1(690 - i * 5)}" width="18" height="${f1(100 + i * 10)}" rx="4" fill="#6a4a2a"/>`; }
+        g += `<path d="M 260 710 L 960 674" stroke="#f0d8a0" stroke-width="6" opacity=".45"/><ellipse cx="250" cy="740" rx="18" ry="42" fill="#2a1a10"/><ellipse cx="250" cy="740" rx="10" ry="28" fill="#000"/>`;
+        g += `<g transform="translate(560 880)" fill="#6a6470"><circle cx="0" cy="-26" r="26"/><circle cx="56" cy="-26" r="26"/><circle cx="28" cy="-70" r="26"/></g></g>`;
+        g += `<g id="s16flash" opacity="0" transform="translate(236 740)"><circle r="160" fill="url(#gFireGlow)"/><path d="M 0 0 L -220 -40 L -160 0 L -240 40 Z M 0 0 L -120 -110 L -100 -20 Z M 0 0 L -130 110 L -90 20 Z" fill="#ffd27a"/></g>`;
+        put("#s16gun", g);
+        put("#s16smoke", [0, 1, 2, 3, 4].map((i) => `<circle class="gs" id="gs${i}" cx="${200 - i * 30}" cy="${740 - i * 10}" r="${60 + i * 20}" fill="#b8a8a8" opacity="0"/>`).join(""));
+        put("#s16mehmed", `<g transform="translate(2400 1000) scale(-.95 .95)">${mehmed()}</g>`);
+        put("#s16orban", `<g transform="translate(1800 1000) scale(.95)"><g id="s16ob">${orban("ob2", "receive")}</g></g>`);
+        let cc = "";
+        for (let i = 0; i < 14; i++) cc += `<g id="fc${i}" opacity="0"><use href="#coinSm" transform="scale(.7)"/></g>`;
+        put("#s16coins", cc);
+      }
+
+      // ---------- 17 · the cracked coin sets over the city ----------
+      {
+        put("#s17stars", stars(80, 500, 23));
+        q("#lib defs").insertAdjacentHTML("beforeend", `<clipPath id="halfL"><polygon points="-240,-240 20,-240 -10,-110 22,-20 -14,60 18,150 -4,240 -240,240"/></clipPath><clipPath id="halfR"><polygon points="20,-240 240,-240 240,240 -4,240 18,150 -14,60 22,-20 -10,-110"/></clipPath>`);
+        const half = (id, cp) => `<g id="${id}"><g clip-path="url(#${cp})"><use href="#coinArt"/><circle class="s17dull" r="196" fill="#5d5650" opacity="0" style="mix-blend-mode: color"/></g></g>`;
+        put("#s17coin", `<g transform="translate(960 585)"><circle r="520" fill="url(#gGlow)" opacity=".6" id="s17glow"/><g id="s17c" transform="scale(1.3)">${half("s17L", "halfL")}${half("s17R", "halfR")}<path id="s17crack" class="dr" pathLength="1" d="M 20 -196 L -10 -110 L 22 -20 L -14 60 L 18 150 L -4 196" fill="none" stroke="#1e120c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></g>`);
+        let c = houses(171, 0, 1920, 880, "#0e0816", "#f0cd72", 30, 90) + hagia(960, 880, 1.1, "#0e0816", "#f0cd72") + church(420, 880, 0.9, "#0e0816", "#f0cd72") + church(1500, 880, 0.85, "#0e0816", "#f0cd72");
+        c += cypress(640, 880, 120, "#0a0610") + cypress(1280, 880, 110, "#0a0610") + walls(0, 1920, 860, "#0a0610", true, 200);
+        put("#s17city", c);
+      }
+
+      // year ribbon strip (3 px / year, year 300 at x=0)
+      {
+        let s = `<svg width="3700" height="92" viewBox="0 0 3700 92" style="position:absolute;left:0;top:0"><rect x="0" y="56" width="3700" height="3" fill="#d4a64a" opacity=".6"/>`;
+        for (let y = 300; y <= 1500; y += 10) { const x = (y - 300) * 3, major = y % 100 === 0; s += `<line x1="${x}" y1="${major ? 44 : 50}" x2="${x}" y2="59" stroke="#d4a64a" stroke-width="${major ? 2 : 1}" opacity="${major ? 0.8 : 0.4}"/>`; if (major) s += `<text class="rl" data-yr="${y}" x="${x}" y="80" text-anchor="middle" font-family="Inter" font-weight="600" font-size="15" fill="#efe3c8" opacity="0">${y}</text>`; }
+        [312, 1025, 1092, 1204, 1348, 1453].forEach((y) => { const x = (y - 300) * 3; s += `<circle cx="${x}" cy="57" r="6" fill="#f0cd72"/><text class="rl" data-yr="${y}" x="${x}" y="34" text-anchor="middle" font-family="Cinzel" font-weight="900" font-size="26" fill="#f0cd72" opacity="0">${y}</text>`; });
+        put("#ribStrip", s + `</svg>`);
+      }
+
+      // ======================= timeline =======================
+      const tl = gsap.timeline({ paused: true });
+      const S = { 2: 6.467, 3: 7.533, 4: 16.8, 5: 20, 6: 28.5, 7: 32.467, 8: 37.4, 9: 42.9, 10: 45.133, 11: 52.967, 12: 57.5, 13: 60.6, 14: 68.033, 15: 70.833, 16: 78.967, 17: 84.1 };
+
+      function trans(n, type, o = {}) {
+        const t = S[n], d = o.d || 0.6, inn = `#s${n} > .tr`, out = `#s${n - 1} > .tr`, NI = { immediateRender: false };
+        if (type === "fade") tl.fromTo(inn, { opacity: 0 }, { opacity: 1, duration: d, ease: "sine.inOut" }, t);
+        if (type === "blur") {
+          tl.fromTo(inn, { opacity: 0, filter: "blur(18px)" }, { opacity: 1, filter: "blur(0px)", duration: d + 0.1, ease: "sine.inOut" }, t);
+          tl.fromTo(out, { filter: "blur(0px)" }, { filter: "blur(18px)", duration: d + 0.1, ease: "sine.in", ...NI }, t);
+        }
+        if (type === "wipe") tl.fromTo(inn, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: d, ease: "power3.inOut" }, t);
+        if (type === "wipeUp") tl.fromTo(inn, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: d, ease: "power3.inOut" }, t);
+        if (type === "diag") tl.fromTo(inn, { clipPath: "polygon(0% 0%, 0% 0%, -40% 100%, -40% 100%)" }, { clipPath: "polygon(0% 0%, 140% 0%, 100% 100%, -40% 100%)", duration: d + 0.1, ease: "power2.inOut" }, t);
+        if (type === "iris") tl.fromTo(inn, { clipPath: `circle(0% at ${o.x}px ${o.y}px)` }, { clipPath: `circle(150% at ${o.x}px ${o.y}px)`, duration: d, ease: "power2.in" }, t);
+        if (type === "push") {
+          tl.fromTo(inn, { xPercent: 100 * o.dir }, { xPercent: 0, duration: d, ease: "power3.inOut" }, t);
+          tl.fromTo(out, { xPercent: 0 }, { xPercent: -100 * o.dir, duration: d, ease: "power3.inOut", ...NI }, t);
+        }
+        if (type === "zoom") {
+          tl.fromTo(inn, { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: d, ease: "power2.out" }, t);
+          tl.fromTo(out, { scale: 1 }, { scale: 1.12, duration: d, ease: "power2.in", ...NI }, t);
+        }
+        if (type === "zoomthru") {
+          tl.fromTo(out, { scale: 1 }, { scale: 3.4, transformOrigin: `${o.x}px ${o.y}px`, duration: d, ease: "power2.in", ...NI }, t);
+          tl.fromTo(inn, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: d * 0.8, ease: "power2.out" }, t + d * 0.2);
+        }
+        if (type === "drop") {
+          tl.fromTo(inn, { yPercent: -100 }, { yPercent: 0, duration: d, ease: "power3.out" }, t);
+          tl.fromTo(out, { yPercent: 0 }, { yPercent: 25, duration: d, ease: "power3.out", ...NI }, t);
+        }
+        if (type === "flash") {
+          tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.95, duration: d * 0.45, ease: "power2.in", immediateRender: false }, t);
+          tl.fromTo(inn, { opacity: 0 }, { opacity: 1, duration: 0.05 }, t + d * 0.45);
+          tl.to("#flash", { opacity: 0, duration: d * 0.8, ease: "power2.out" }, t + d * 0.5);
+        }
+      }
+      function count(sel, from, to, t, d, fmt = (v) => Math.round(v), ease = "power2.out") {
+        const o = { v: from }, el = q(sel);
+        tl.to(o, { v: to, duration: d, ease, onUpdate: () => (el.textContent = fmt(o.v)) }, t);
+      }
+      function inUp(sel, t, d = 0.6, dy = 24) { tl.fromTo(sel, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t); }
+      function breathe(sel, t0, t1, amp = 3, per = 1.8) {
+        const halves = 2 * Math.floor((t1 - t0) / per);
+        if (halves > 0) tl.to(sel, { y: `-=${amp}`, duration: per / 2, ease: "sine.inOut", yoyo: true, repeat: halves - 1 }, t0);
+      }
+      function blink(sel, t) { tl.to(sel, { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.06, yoyo: true, repeat: 1 }, t); }
+      function flicker(scope, t0, t1) {
+        qa(`${scope} .fl`).forEach((el, i) => {
+          const per = 0.22 + (i % 4) * 0.05, n = 2 * Math.floor((t1 - t0) / (per * 2));
+          if (n > 0) tl.fromTo(el, { scaleY: 1, scaleX: 1 }, { scaleY: 1.18, scaleX: 0.9, transformOrigin: "50% 100%", duration: per, ease: "sine.inOut", yoyo: true, repeat: n - 1 }, t0);
+        });
+        qa(`${scope} .fglow`).forEach((el, i) => {
+          const per = 0.3 + (i % 3) * 0.07, n = 2 * Math.floor((t1 - t0) / (per * 2));
+          if (n > 0) tl.to(el, { opacity: "-=0.18", duration: per, ease: "sine.inOut", yoyo: true, repeat: n - 1 }, t0);
+        });
+      }
+      function twinkle(scope, t0, t1) {
+        qa(`${scope} .star`).forEach((el, i) => {
+          if (i % 3) return;
+          const per = 0.7 + (i % 5) * 0.2, n = 2 * Math.floor((t1 - t0) / (per * 2));
+          if (n > 0) tl.to(el, { opacity: 0.08, duration: per, ease: "sine.inOut", yoyo: true, repeat: n - 1 }, t0 + (i % 7) * 0.1);
+        });
+      }
+      function bob(scope, t0, t1) {
+        qa(`${scope} .bob`).forEach((el, i) => {
+          const per = 1.4 + i * 0.3, n = 2 * Math.floor((t1 - t0) / (per * 2));
+          if (n > 0) tl.to(el, { y: 5, rotation: 1.2, transformOrigin: "50% 100%", duration: per, ease: "sine.inOut", yoyo: true, repeat: n - 1 }, t0);
+        });
+      }
+      function fly(el, a, b, h, t, d) {
+        const o = { p: 0 };
+        tl.to(o, { p: 1, duration: d, ease: "none", onUpdate() {
+          const p = o.p, x = a[0] + (b[0] - a[0]) * p, y = a[1] + (b[1] - a[1]) * p - h * 4 * p * (1 - p);
+          el.setAttribute("transform", `translate(${f1(x)} ${f1(y)})`);
+          el.setAttribute("opacity", p > 0.001 && p < 0.999 ? 1 : 0);
+        } }, t);
+      }
+      function along(el, pts, t, d, ease = "none", fadeEnds = true) {
+        const o = { p: 0 }, segs = [];
+        let total = 0;
+        for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push(l); total += l; }
+        tl.to(o, { p: 1, duration: d, ease, onUpdate() {
+          let dist = o.p * total, i = 0;
+          while (i < segs.length - 1 && dist > segs[i]) { dist -= segs[i]; i++; }
+          const k = Math.min(1, dist / segs[i]), x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k, y = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k;
+          el.setAttribute("transform", `translate(${f1(x)} ${f1(y)})`);
+          if (fadeEnds) el.setAttribute("opacity", o.p > 0.001 && o.p < 0.999 ? Math.min(1, o.p * 8, (1 - o.p) * 8).toFixed(2) : 0);
+        } }, t);
+      }
+
+      // ---------- title + 1 ----------
+      tl.fromTo("#titleBack", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
+      tl.fromTo("#tK", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+      tl.fromTo("#tA", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.25);
+      tl.fromTo("#tB", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.55);
+      tl.fromTo("#tR", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power2.inOut" }, 0.7);
+      tl.to("#title > *", { opacity: 0, duration: 0.35, ease: "power1.in" }, 2.1);
+      tl.fromTo("#s1 .cam", { scale: 1 }, { scale: 1.06, x: -24, duration: 7.1, ease: "none" }, 0);
+      tl.to("#s1sun", { attr: { cy: 836 }, duration: 7.1, ease: "none" }, 0);
+      twinkle("#s1", 0, 7); flicker("#s1", 0, 7);
+      breathe("#solTorso", 0, 7, 2.5, 2); breathe("#solHead", 0, 7, 2.5, 2);
+      blink("#solEye", 1.9); blink("#solEye", 4.1); blink("#solEye", 6.3);
+      inUp("#s1k1", 2.4, 0.5, 14);
+      qa("#w1 .slot").forEach((el, i) => tl.fromTo(el, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 2.5 + i * 0.06));
+      for (let i = 0; i < 7; i++) tl.set(`#lb${i}`, i < 3 ? { rotationX: 0, opacity: 0 } : { rotationX: -90 }, 0);
+      [3, 4, 5, 6].forEach((i, k) => {
+        tl.to(`#la${i}`, { rotationX: 90, duration: 0.25, ease: "power2.in" }, 4.7 + k * 0.08);
+        tl.to(`#lb${i}`, { rotationX: 0, duration: 0.3, ease: "power2.out" }, 4.95 + k * 0.08);
+      });
+      [0, 1, 2].forEach((i) => { tl.to(`#la${i}`, { opacity: 0, duration: 0.35 }, 5.05); tl.to(`#lb${i}`, { opacity: 1, duration: 0.35 }, 5.05); });
+      tl.to("#s1k1", { opacity: 0, duration: 0.3 }, 4.8);
+      tl.fromTo("#s1k2", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.45 }, 5.05);
+      inUp("#s1gloss", 5.35, 0.5, 16); inUp("#s1gloss2", 5.8, 0.5, 16);
+      tl.fromTo("#coin1", { x: 900, y: -560, rotation: -400, scale: 0.5, opacity: 0 }, { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1, duration: 0.8, ease: "power3.out" }, 4.85);
+      tl.to("#solArm", { y: 8, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.out" }, 5.55);
+      tl.fromTo("#coin1 .shine", { x: 0 }, { x: 800, duration: 0.8, ease: "power2.inOut" }, 5.9);
+
+      // ---------- 2 ----------
+      trans(2, "zoomthru", { x: 680, y: 482, d: 0.6 });
+      tl.fromTo("#coin2", { scale: 0.72, rotation: -30 }, { scale: 1, rotation: 0, duration: 0.9, ease: "back.out(1.4)" }, 6.6);
+      tl.fromTo("#s2rot", { rotation: 0 }, { rotation: 22, transformOrigin: "50% 50%", duration: 1.7, ease: "none" }, 6.467);
+      qa("#s2 .spk").forEach((el, i) => tl.fromTo(el, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.28, yoyo: true, repeat: 1, ease: "power2.out" }, 6.75 + i * 0.1));
+      tl.fromTo("#coin2 .shine", { x: 0 }, { x: 800, duration: 0.7, ease: "power2.inOut" }, 7.0);
+      inUp("#s2lbl", 6.75, 0.5, 14); inUp("#s2sub", 6.95, 0.5, 14);
+
+      // ---------- 3 ----------
+      const SUN = [[900, 430], [1150, 120], [1450, 300], [1560, 745]];
+      q("#s3trail").setAttribute("d", `M ${SUN[0].join(" ")} C ${SUN[1].join(" ")}, ${SUN[2].join(" ")}, ${SUN[3].join(" ")}`);
+      trans(3, "iris", { x: 900, y: 430, d: 0.7 });
+      {
+        const o = { p: 0, s: 3.4, sink: 0 }, g = q("#s3sunG");
+        const setSun = () => { const t = o.p, u = 1 - t; const x = u * u * u * SUN[0][0] + 3 * u * u * t * SUN[1][0] + 3 * u * t * t * SUN[2][0] + t * t * t * SUN[3][0]; const y = u * u * u * SUN[0][1] + 3 * u * u * t * SUN[1][1] + 3 * u * t * t * SUN[2][1] + t * t * t * SUN[3][1]; g.setAttribute("transform", `translate(${f1(x)} ${f1(y + o.sink)}) scale(${o.s.toFixed(3)})`); };
+        setSun();
+        tl.to(o, { p: 1, duration: 9.0, ease: "sine.inOut", onUpdate: setSun }, 7.6);
+        tl.to(o, { s: 1, duration: 1.5, ease: "power2.out", onUpdate: setSun }, 7.533);
+        tl.to(o, { sink: 70, duration: 1.2, ease: "power1.in", onUpdate: setSun }, 16.2);
+      }
+      tl.fromTo("#s3trail", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 9.0, ease: "sine.inOut" }, 7.6);
+      tl.fromTo("#s3 .cam", { scale: 1 }, { scale: 1.05, duration: 9.9, ease: "none" }, 7.533);
+      qa("#s3 .cl").forEach((el, i) => tl.to(el, { x: i % 2 ? 70 : -50, duration: 9.9, ease: "none" }, 7.533));
+      qa("#s3 .wv").forEach((el) => tl.to(el, { x: -50, duration: 9.9, ease: "none" }, 7.533));
+      qa("#s3 .bob").forEach((el, i) => tl.to(el, { x: -40 - i * 20, duration: 9.9, ease: "none" }, 7.533));
+      twinkle("#s3", 7.6, 17.4);
+      inUp("#s3k", 9.0); inUp("#s3h", 12.7, 0.8); inUp("#s3d", 15.3);
+      tl.to("#s3red", { opacity: 0.85, duration: 3, ease: "sine.inOut" }, 12.6);
+      tl.to("#s3dim", { opacity: 0.4, duration: 3 }, 12.8);
+      tl.to("#s3dull", { opacity: 0.55, duration: 2.5 }, 13.2);
+      tl.to("#s3refl", { opacity: 0.2, duration: 2 }, 13.5);
+      tl.to("#s3crack path", { strokeDashoffset: 0, duration: 0.9, ease: "power2.in" }, 14.2);
+      tl.to(qa("#s3 .win"), { opacity: 0.12, duration: 1.2, stagger: 0.008 }, 13.4);
+
+      // ---------- 4 ----------
+      trans(4, "push", { dir: -1, d: 0.6 });
+      inUp("#s4k", 17.0, 0.5, 14); inUp("#s4h", 17.15); inUp("#s4yr", 17.2);
+      tl.fromTo("#s4ribG", { x: -(1453 - 300) * 3.2 }, { x: -(312 - 300) * 3.2, duration: 2.5, ease: "power2.inOut" }, 17.3);
+      count("#s4n", 1453, 312, 17.3, 2.5, Math.round, "power2.inOut");
+
+      // ---------- 5 ----------
+      trans(5, "blur", { d: 0.6 });
+      tl.fromTo("#s5const", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1, ease: "power2.out" }, 20.1);
+      blink("#c1Eye", 22.4); blink("#c1Eye", 24.9);
+      inUp("#s5k", 20.6, 0.5, 14); inUp("#s5h", 20.8, 0.7); inUp("#s5s", 21.4);
+      qa("#s5 .lampSw").forEach((el, i) => tl.fromTo(el, { rotation: -1.5 }, { rotation: 1.5, transformOrigin: "50% 0%", duration: 1.5 + i * 0.2, yoyo: true, repeat: 3, ease: "sine.inOut" }, 20));
+      flicker("#s5", 20, 29.1);
+      [22.5, 23.15].forEach((t) => {
+        tl.to("#s5die", { y: 70, duration: 0.12, ease: "power2.in" }, t);
+        tl.to("#s5die", { y: 0, duration: 0.3, ease: "power2.out" }, t + 0.14);
+        tl.fromTo("#s5flash", { opacity: 0 }, { opacity: 1, duration: 0.06, yoyo: true, repeat: 1, immediateRender: false }, t + 0.12);
+        tl.fromTo("#s5sparks", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1.2, duration: 0.18, yoyo: true, repeat: 1, immediateRender: false }, t + 0.12);
+      });
+      tl.fromTo("#coin5", { x: 400, y: 186, scale: 0.15, opacity: 0, rotation: -200 }, { x: 0, y: 0, scale: 1, opacity: 1, rotation: 0, duration: 0.8, ease: "power3.out" }, 23.5);
+      tl.fromTo("#coin5 .shine", { x: 0 }, { x: 800, duration: 0.8, ease: "power2.inOut" }, 24.4);
+      tl.to("#s5cam", { x: -1100, duration: 1.1, ease: "power2.inOut" }, 25.3);
+      tl.to("#s5plate", { opacity: 0.2, duration: 0.6 }, 25.4);
+      {
+        const bm = { a: -12 }, beam = q("#s5beam"), pl = q("#s5panL"), pr = q("#s5panR");
+        const setBeam = () => { const a = (bm.a * Math.PI) / 180, c = Math.cos(a) * 300, s = Math.sin(a) * 300; beam.setAttribute("transform", `translate(2300 400) rotate(${f1(bm.a)})`); pl.setAttribute("transform", `translate(${f1(2300 - c)} ${f1(400 - s)})`); pr.setAttribute("transform", `translate(${f1(2300 + c)} ${f1(400 + s)})`); };
+        setBeam();
+        tl.to(bm, { a: 0, duration: 2.2, ease: "power1.inOut", onUpdate: setBeam }, 26.1);
+      }
+      tl.fromTo(qa("#s5 .pc"), { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.16, stagger: 2.1 / 72, ease: "power2.out" }, 26.1);
+      inUp("#s5nb", 25.9);
+      count("#s5n", 0, 72, 26.1, 2.2, Math.round, "none");
+      inUp("#s5lb", 26.5, 0.5, 12); inUp("#s5each", 27.2, 0.5, 12);
+
+      // ---------- 6 ----------
+      trans(6, "wipe", { d: 0.6 });
+      tl.fromTo("#s6fill", { scaleX: 0 }, { scaleX: 1, transformOrigin: "0% 50%", duration: 2.8, ease: "none" }, 28.9);
+      count("#s6n", 0, 700, 28.9, 2.8, Math.round, "none");
+      [312, 527, 610, 717, 867, 1025].forEach((yr, i) => tl.fromTo(`#s6c${i}`, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, 28.85 + ((yr - 312) / 713) * 2.8));
+      inUp("#s6sub", 31.3);
+      tl.fromTo("#s6par", { x: 0 }, { x: -60, duration: 4.6, ease: "none" }, 28.5);
+
+      // ---------- 7 ----------
+      trans(7, "zoom", { d: 0.6 });
+      tl.to("#m7growC", { attr: { r: 1500 }, duration: 1.6, ease: "power2.inOut" }, 32.8);
+      tl.fromTo(qa("#s7 .city"), { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.4, stagger: 0.08, ease: "back.out(2)" }, 33.2);
+      tl.to(qa("#s7routes path"), { strokeDashoffset: 0, duration: 0.8, stagger: 0.15, ease: "power2.inOut" }, 33.6);
+      ROUTES.forEach(([a, c, b], i) => {
+        const quad = (p) => { const u = 1 - p; return [u * u * a[0] + 2 * u * p * c[0] + p * p * b[0], u * u * a[1] + 2 * u * p * c[1] + p * p * b[1]]; };
+        ["a", "b"].forEach((k, j) => {
+          const el = q(`#rc${i}${k}`), o = { p: 0 };
+          tl.to(o, { p: 1, duration: 1.5, ease: "power1.inOut", onUpdate() { const [x, y] = quad(o.p); el.setAttribute("transform", `translate(${f1(x)} ${f1(y)})`); el.setAttribute("opacity", o.p > 0.001 && o.p < 0.999 ? 1 : 0); } }, 34.3 + i * 0.12 + j * 1.5);
+        });
+      });
+      tl.fromTo("#s7cam", { scale: 1 }, { scale: 1.1, transformOrigin: `${f1(CPL[0])}px ${f1(CPL[1])}px`, duration: 5.5, ease: "none" }, 32.467);
+      inUp("#s7 .hdr", 32.9);
+
+      // ---------- 8 ----------
+      trans(8, "diag", { d: 0.6 });
+      tl.fromTo("#s8basil", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.9, ease: "power3.out" }, 37.6);
+      breathe("#b2Torso", 37.6, 43.4, 2.5, 2); breathe("#b2Head", 37.6, 43.4, 2.5, 2);
+      blink("#b2Eye", 39.3); blink("#b2Eye", 41.7);
+      tl.fromTo("#b2Arm", { rotation: 12 }, { rotation: -4, transformOrigin: "12% 20%", duration: 0.8, ease: "power2.inOut" }, 38.7);
+      tl.fromTo("#s8heap", { scaleY: 0.05, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 3.6, ease: "power2.out" }, 38.2);
+      tl.fromTo(qa("#s8 .tc"), { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.25, stagger: 3.3 / 190, ease: "power2.out" }, 38.3);
+      for (let j = 0; j < 5; j++) tl.fromTo(qa(`#s8 .sc${j}`), { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.15, stagger: 0.12, ease: "power2.out" }, 38.6 + j * 0.3);
+      tl.fromTo("#s8glow", { opacity: 0.15 }, { opacity: 0.7, duration: 3.6 }, 38.2);
+      count("#s8n", 0, 90, 38.4, 3.6, Math.round, "power2.out");
+      inUp("#s8k", 37.8, 0.5, 14); inUp("#s8h", 38.0);
+      flicker("#s8", 37.4, 43.5);
+      tl.fromTo("#s8 .cam", { scale: 1.04 }, { scale: 1, duration: 6.1, ease: "none" }, 37.4);
+
+      // ---------- 9 ----------
+      trans(9, "drop", { d: 0.6 });
+      inUp("#s9txt", 43.2, 0.6);
+      tl.to("#s9tilt", { rotation: 10, svgOrigin: "960 680", duration: 0.7, ease: "power2.in" }, 43.7);
+      tl.to("#s9spin", { x: 560, rotation: 320, transformOrigin: "50% 50%", duration: 0.9, ease: "power2.in" }, 44.0);
+      tl.to("#s9spin", { y: 760, duration: 0.6, ease: "power2.in" }, 44.75);
+      tl.to("#s9cold", { opacity: 0.85, duration: 1.2 }, 43.8);
+      tl.fromTo("#s9cam", { rotation: 0, scale: 1 }, { rotation: -2, scale: 1.05, duration: 2.8, ease: "sine.inOut" }, 42.9);
+
+      // ---------- 10 ----------
+      trans(10, "fade", { d: 0.6 });
+      tl.fromTo("#coin10", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" }, 45.4);
+      tl.fromTo("#s10gauge", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 45.6);
+      tl.fromTo("#s10nr", { rotation: 67.5, transformOrigin: "50% 100%" }, { rotation: -30.6, duration: 5.2, ease: "power1.inOut" }, 47.0);
+      count("#s10n", 87.5, 33, 47.0, 5.2, (v) => (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, "") + "%", "power1.inOut");
+      tl.to("#coin10 .dull", { opacity: 0.85, duration: 5.2, ease: "power1.inOut" }, 47.0);
+      tl.to("#coin10 .dark", { opacity: 0.3, duration: 5.2, ease: "power1.inOut" }, 47.0);
+      tl.to("#coin10 .cracks path", { strokeDashoffset: 0, duration: 0.45, stagger: 0.15, ease: "power2.in" }, 51.9);
+      tl.to("#s10m33", { opacity: 1, duration: 0.4 }, 52.0);
+      tl.to("#s10n", { color: "#c9a0a0", duration: 3 }, 48.5);
+      flicker("#s10", 45.133, 53.567);
+      qa("#s10 .smk").forEach((el, i) => tl.fromTo(el, { y: 60, opacity: 0.6 }, { y: -40, opacity: 0, duration: 2.6, repeat: 2, ease: "none" }, 45.2 + i * 0.6));
+      tl.fromTo("#s10 .cam", { scale: 1 }, { scale: 1.05, duration: 8.4, ease: "none" }, 45.133);
+
+      // ---------- 11 ----------
+      trans(11, "wipeUp", { d: 0.6 });
+      tl.fromTo("#s11alex", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.9, ease: "power3.out" }, 53.2);
+      blink("#a1Eye", 54.6); blink("#a1Eye", 56.9);
+      tl.fromTo("#s11coin", { opacity: 0, scale: 0.85, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 53.3);
+      tl.to(qa("#s11cr path"), { strokeDashoffset: 0, duration: 0.4, stagger: 0.12, ease: "power2.in" }, 54.3);
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([dx, dy], i) => tl.to(`#s11sh${i}`, { x: dx * 170, y: 520 + dy * 60, rotation: (i % 2 ? 1 : -1) * 45, opacity: 0, transformOrigin: "50% 50%", duration: 1.4, ease: "power2.in" }, 55.3 + i * 0.04));
+      tl.to("#s11cr", { opacity: 0, duration: 0.2 }, 55.3);
+      inUp("#s11 .hdr .kicker", 53.4, 0.5, 14); inUp("#s11 .hdr .head", 53.6); inUp("#s11s", 55.1);
+
+      // ---------- 12 ----------
+      trans(12, "flash", { d: 0.6 });
+      tl.fromTo("#s12y", { scale: 1.5, opacity: 0, transformOrigin: "0% 50%" }, { scale: 1, opacity: 1, duration: 0.5, ease: "power3.out" }, 57.85);
+      tl.fromTo("#s12cam", { scale: 1 }, { scale: 1.08, duration: 3.7, ease: "none" }, 57.5);
+      flicker("#s12", 57.5, 61.2); bob("#s12", 57.5, 61.2);
+      qa("#s12 .emb").forEach((el, i) => tl.fromTo(el, { y: 0, x: 0 }, { y: -260 - (i % 5) * 70, x: (i % 3) * 20 - 20, opacity: 0, duration: 3.6, ease: "none" }, 57.5 + (i % 6) * 0.05));
+      qa("#s12 .smk").forEach((el, i) => tl.to(el, { y: -80 - i * 6, x: 30, duration: 3.7, ease: "none" }, 57.5));
+
+      // ---------- 13 ----------
+      trans(13, "fade", { d: 0.6 });
+      inUp("#s13A .hdr", 60.9);
+      count("#s13yr", 1025, 1348, 61.2, 1.3, Math.round, "power1.inOut");
+      tl.to("#m13t1025", { opacity: 0, duration: 0.6 }, 61.3);
+      tl.to("#m13t1204", { opacity: 1, duration: 0.6 }, 61.3);
+      tl.to("#m13t1204", { opacity: 0, duration: 0.6 }, 61.95);
+      tl.to(["#m13t1348", "#m13tmor"], { opacity: 1, duration: 0.6 }, 61.95);
+      tl.to("#s13cpl", { opacity: 0, duration: 0.3 }, 62.7);
+      tl.to("#s13A", { scale: 5, transformOrigin: `${f1(CPL[0])}px ${f1(CPL[1])}px`, duration: 1.1, ease: "power2.in" }, 62.7);
+      tl.fromTo("#s13B", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.8, ease: "power2.out" }, 63.3);
+      tl.to("#s13A", { opacity: 0, duration: 0.2 }, 64.1);
+      const LANE = [[660, -60], [700, 110], [732, 230], [742, 330], [740, 420], [756, 500], [780, 580], [828, 680], [830, 800], [770, 1000]];
+      [0, 1, 2].forEach((i) => along(q(`#bsh${i}`), LANE, 63.5 + i * 1.1, 4.6));
+      for (let i = 0; i < 16; i++) {
+        const toCity = i % 7 === 3, t = 64.4 + i * 0.2;
+        fly(q(`#tc${i}`), [780 + (i % 3) * 10, 560], toCity ? [560, 700] : [634, 496], toCity ? 60 : 80, t, 0.7);
+      }
+      tl.to("#dRed", { attr: { "stroke-dasharray": `${f1(0.87 * window.__DONUT_C)} ${f1(window.__DONUT_C)}` }, duration: 1.2, ease: "power2.out" }, 64.0);
+      tl.to("#dGold", { attr: { "stroke-dasharray": `${f1(0.13 * window.__DONUT_C)} ${f1(window.__DONUT_C)}` }, duration: 0.8, ease: "power2.out" }, 65.3);
+      count("#s13n", 0, 13, 65.3, 0.8, (v) => Math.round(v) + "%");
+
+      // ---------- 14 ----------
+      trans(14, "blur", { d: 0.6 });
+      inUp("#s14k", 68.4, 0.5, 14);
+      tl.fromTo("#s14y", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 1.6, ease: "power2.out" }, 68.5);
+      tl.fromTo("#s14cam", { scale: 1 }, { scale: 1.08, duration: 3.4, ease: "none" }, 68.033);
+      qa("#s14 .mist").forEach((el, i) => tl.to(el, { x: i % 2 ? 80 : -80, duration: 3.4, ease: "none" }, 68.033));
+      twinkle("#s14", 68.033, 71.4); flicker("#s14", 68.033, 71.4);
+
+      // ---------- 15 ----------
+      trans(15, "fade", { d: 0.6 });
+      tl.fromTo("#s15ob", { x: -300, opacity: 0 }, { x: 0, opacity: 1, duration: 1.2, ease: "power2.out" }, 71.0);
+      tl.to("#s15ob", { y: -8, duration: 0.2, yoyo: true, repeat: 5, ease: "sine.inOut" }, 71.0);
+      tl.fromTo("#s15cx", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 71.1);
+      inUp("#s15 .hdr", 71.2);
+      inUp("#s15nm2", 73.3, 0.5, 10);
+      tl.fromTo("#ob1Scroll", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.9, ease: "power2.out" }, 72.4);
+      tl.fromTo("#ob1RollR", { x: -250 }, { x: 0, duration: 0.9, ease: "power2.out" }, 72.4);
+      breathe("#ob1Torso", 72.3, 79.5, 2, 2); breathe("#c11Head", 71.5, 79.5, 2, 2.2);
+      blink("#ob1Eye", 73.5); blink("#ob1Eye", 76.2); blink("#c11Eye", 74.1); blink("#c11Eye", 76.9);
+      tl.to("#s15 .hdr", { opacity: 0, duration: 0.3 }, 77.3);
+      tl.fromTo("#s15h2", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 77.55);
+      tl.to("#s15lid", { rotation: -75, transformOrigin: "0% 100%", duration: 0.5, ease: "back.out(1.5)" }, 77.6);
+      tl.fromTo("#s15dust", { opacity: 0, y: 0, scale: 0.6, transformOrigin: "50% 100%" }, { opacity: 0.7, y: -40, scale: 1.2, duration: 0.8 }, 77.8);
+      tl.to("#s15dust", { opacity: 0, duration: 0.6 }, 78.6);
+      tl.fromTo("#s15moth", { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: 70, y: -220, duration: 1.6, ease: "sine.inOut" }, 77.9);
+      tl.fromTo("#s15moth path", { scaleX: 1 }, { scaleX: 0.3, transformOrigin: "50% 50%", duration: 0.08, yoyo: true, repeat: 17 }, 77.9);
+      tl.to("#c11Arm", { rotation: -32, transformOrigin: "15% 12%", duration: 0.5, ease: "power2.out" }, 77.7);
+      tl.to("#ob1Scroll", { scaleX: 0, duration: 0.6, ease: "power2.in" }, 78.6);
+      tl.to("#ob1RollR", { x: -250, duration: 0.6, ease: "power2.in" }, 78.6);
+      tl.fromTo("#s15cam", { scale: 1 }, { scale: 1.05, duration: 8.7, ease: "none" }, 70.833);
+      flicker("#s15", 70.833, 79.6);
+
+      // ---------- 16 ----------
+      trans(16, "push", { dir: 1, d: 0.6 });
+      tl.fromTo("#s16cam", { x: -1100 }, { x: 0, duration: 1.1, ease: "power2.inOut" }, 82.0);
+      inUp("#s16hdr", 79.3);
+      tl.to(["#s16hdr", "#s16nm1", "#s16nm2"], { opacity: 0, duration: 0.35 }, 81.75);
+      inUp("#s16nm1", 79.8, 0.5, 10); inUp("#s16nm2", 80.0, 0.5, 10);
+      for (let i = 0; i < 14; i++) fly(q(`#fc${i}`), [2150, 640], [1996 + (i % 3) * 8, 596], 70 + (i % 4) * 12, 79.8 + i * 0.14, 0.55);
+      tl.fromTo("#ob2Arm", { y: 0 }, { y: 6, duration: 0.14, yoyo: true, repeat: 11, ease: "sine.inOut" }, 79.9);
+      tl.fromTo("#m2Arm", { rotation: 0 }, { rotation: -6, transformOrigin: "10% 20%", duration: 0.3, yoyo: true, repeat: 5, ease: "sine.inOut" }, 79.8);
+      breathe("#m2Head", 79, 84.6, 2, 2); blink("#m2Eye", 80.6); blink("#ob2Eye", 81.2);
+      qa("#s16 .flag").forEach((el, i) => tl.fromTo(el, { skewY: -3 }, { skewY: 3, transformOrigin: "0% 50%", duration: 0.6 + i * 0.1, yoyo: true, repeat: 7, ease: "sine.inOut" }, 79));
+      flicker("#s16", 78.967, 84.7);
+      tl.fromTo("#s16flash", { opacity: 0, scale: 0.4, transformOrigin: "100% 50%" }, { opacity: 1, scale: 1.2, duration: 0.08, immediateRender: false }, 83.5);
+      tl.to("#s16flash", { opacity: 0, duration: 0.35 }, 83.6);
+      tl.fromTo("#s16gunG", { x: 0 }, { x: 40, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.out" }, 83.5);
+      qa("#s16 .gs").forEach((el, i) => tl.fromTo(el, { opacity: 0, scale: 0.3, x: 0, transformOrigin: "50% 50%" }, { opacity: 0.8, scale: 1.6, x: -120 - i * 40, y: -30 - i * 12, duration: 1.1, ease: "power2.out", immediateRender: false }, 83.55 + i * 0.05));
+      tl.fromTo("#s16cam", { y: 0 }, { y: 10, duration: 0.05, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, 83.5);
+
+      // ---------- 17 ----------
+      trans(17, "fade", { d: 0.9 });
+      tl.fromTo("#s17coin", { y: 60 }, { y: 0, duration: 3, ease: "power2.out" }, 84.1);
+      tl.to("#s17crack", { strokeDashoffset: 0, duration: 0.9, ease: "power2.in" }, 85.3);
+      tl.to("#s17crack", { opacity: 0, duration: 0.3 }, 86.6);
+      tl.to("#s17L", { x: -130, y: 40, rotation: -14, transformOrigin: "100% 50%", duration: 2.4, ease: "power2.inOut" }, 86.6);
+      tl.to("#s17R", { x: 130, y: 40, rotation: 14, transformOrigin: "0% 50%", duration: 2.4, ease: "power2.inOut" }, 86.6);
+      tl.to(qa("#s17 .s17dull"), { opacity: 0.8, duration: 2.5 }, 86.4);
+      tl.to("#s17glow", { opacity: 0.15, duration: 2.5 }, 86.6);
+      tl.to("#s17red", { opacity: 0.9, duration: 3 }, 86.0);
+      tl.to(qa("#s17 .win"), { opacity: 0.1, duration: 1, stagger: 0.01 }, 88.0);
+      inUp("#s17k", 84.8, 0.5, 14); inUp("#s17h", 87.6, 0.9);
+      tl.fromTo("#s17cam", { scale: 1 }, { scale: 1.06, duration: 8, ease: "none" }, 84.1);
+      twinkle("#s17", 84.1, 92);
+      tl.to("#s17black", { opacity: 1, duration: 0.8, ease: "power1.in" }, 91.3);
+
+      // ---------- year ribbon ----------
+      // the strip is driven by one "current year" value; labels outside the window are hidden
+      {
+        const RY = { y: 312 }, strip = q("#ribStrip"), labels = qa("#ribStrip .rl").map((el) => ({ el, yr: +el.dataset.yr, major: el.getAttribute("font-family") === "Cinzel" }));
+        const setRib = () => {
+          strip.style.transform = `translateX(${f1(269 - (RY.y - 300) * 3)}px)`;
+          labels.forEach((l) => { const d = Math.abs(l.yr - RY.y) * 3, a = d < 150 ? 1 : d < 240 ? 1 - (d - 150) / 90 : 0; l.el.setAttribute("opacity", (a * (l.major ? 1 : 0.85)).toFixed(2)); });
+        };
+        setRib();
+        [[1025, 28.9, 2.8, "none"], [1050, 45.6, 0.8, "power2.inOut"], [1092, 53.4, 0.6, "power2.inOut"], [1204, 57.9, 0.6, "power2.inOut"], [1348, 61.2, 1.3, "power1.inOut"], [1453, 68.4, 1.0, "power2.inOut"]].forEach(([y, t, d, ease]) => tl.to(RY, { y, duration: d, ease, onUpdate: setRib }, t));
+      }
+      tl.fromTo("#ribIn", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 20.4);
+      tl.to("#ribIn", { opacity: 0, duration: 0.4 }, 81.8);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

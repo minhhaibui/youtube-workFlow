@@ -1,0 +1,548 @@
+[
+ {
+  "kind": "timeline",
+  "text": "LEGEND (must hedge): the Mexica's ancestors left Aztlan, an island in a lagoon in the north, guided by the god Huitzilopochtli. Nobody has ever located Aztlan.",
+  "source": "https://www.mesoweb.com/features/aztecs/migration_text.html ; https://en.wikipedia.org/wiki/Tenochtitlan",
+  "confidence": "high"
+ },
+ {
+  "kind": "sensory",
+  "text": "LEGEND: the god told them to look for a cactus standing among the reeds with an eagle perched on it. In the Crónica Mexicayotl the eagle is 'pecking at a cactus fruit'. The snake appears only in some versions and on the coat of arms. Script: 'According to legend, an eagle perched on a cactus.'",
+  "source": "https://www.mesoweb.com/features/aztecs/migration_text.html ; https://en.wikipedia.org/wiki/Tenochtitlan",
+  "confidence": "medium"
+ },
+ {
+  "kind": "timeline",
+  "text": "Founding of Tenochtitlan: traditionally 1325, but the exact date is unclear (World History Encyclopedia gives 1345 as the traditional date). Script: 'around 1325' / 'tradition says 1325'.",
+  "source": "https://education.nationalgeographic.org/resource/aztec-civilization/ ; https://www.nationalgeographic.com/history/history-magazine/article/who-were-the-aztec ; https://www.worldhistory.org/Tenochtitlan/ ; https://en.wikipedia.org/wiki/Tenochtitlan",
+  "confidence": "medium"
+ },
+ {
+  "kind": "sensory",
+  "text": "The city began on 'a small swampy island' in Lake Texcoco. The Mexica kept enlarging it by building up land in the lake (chinampas and fill).",
+  "source": "https://en.wikipedia.org/wiki/Tenochtitlan ; https://en.wikipedia.org/wiki/Chinampa",
+  "confidence": "high"
+ },
+ {
+  "kind": "timeline",
+  "text": "Before founding the city, the Mexica were pushed from place to place for decades. They worked as mercenaries for Culhuacan, whose king let them settle on barren land at Tizaapan. Don't give years (they are disputed).",
+  "source": "https://en.wikipedia.org/wiki/Colhuacan_(altepetl) ; https://en.wikipedia.org/wiki/History_of_the_Aztecs",
+  "confidence": "medium"
+ },
+ {
+  "kind": "timeline",
+  "text": "The Mexica themselves were tributaries of the Tepanecs of Azcapotzalco for generations. Their first three kings (Acamapichtli, Huitzilihuitl, Chimalpopoca) were vassals of Tezozomoc. Script: 'for generations'; the start year is disputed.",
+  "source": "https://en.wikipedia.org/wiki/History_of_the_Aztecs ; https://en.wikipedia.org/wiki/Acamapichtli ; https://education.nationalgeographic.org/resource/aztec-civilization/",
+  "confidence": "high"
+ },
+ {
+  "kind": "number",
+  "text": "The tribute owed to the Tepanec rulers was due every full moon and was 'said to be oppressive and capricious'. Mexica warriors also had to fight Azcapotzalco's wars before they won permission to wage their own.",
+  "source": "https://en.wikipedia.org/wiki/Acamapichtli (citing Handbook of Middle American Indians vol.10–11, p.379) ; https://en.wikipedia.org/wiki/Colhuacan_(altepetl)",
+  "confidence": "medium"
+ },
+ {
+  "kind": "sensory",
+  "text": "LEGEND (Durán, chronicle c. 1580): Tezozomoc raised the tribute and demanded a raft on the water planted with maize, chili, beans, squash and amaranth. Must hedge: 'The story goes…'. Do NOT use the 'ducks/herons on their eggs' detail (no source found).",
+  "source": "Leicht, Anales del Instituto de Biología UNAM — https://anales.ib.unam.mx/index.php/anales/article/download/335/309 ; ICOMOS Jardines históricos 2001 — https://icomos.org/public/publications/jardines_historicos_buenos_aires_2001/conferencia8.pdf",
+  "confidence": "medium"
+ },
+ {
+  "kind": "timeline",
+  "text": "After Tezozomoc died (1426), Maxtla seized the throne of Azcapotzalco and raised Tenochtitlan's tribute as punishment. The young Mexica king Chimalpopoca (about 30) died in 1427; the details are unclear. Script: 'most sources blame Maxtla.'",
+  "source": "https://en.wikipedia.org/wiki/Chimalpopoca (Townsend 2019; Hicks 2008) ; https://en.wikipedia.org/wiki/Azcapotzalco_(altepetl)",
+  "confidence": "medium"
+ },
+ {
+  "kind": "character",
+  "text": "Itzcoatl ('Obsidian Serpent'), 4th king, ruled 1427–1440. He was born around 1380, so he was in his mid-to-late 40s in 1428 (draw him middle-aged). His mother is said to have been a Tepanec woman from Azcapotzalco — one account calls her 'apparently a slave' — the very city he went on to crush.",
+  "source": "https://en.wikipedia.org/wiki/Itzcoatl (Townsend 2019; Aguilar-Moreno 2007) ; https://www.ebsco.com/research-starters/biography/itzcoatl",
+  "confidence": "medium"
+ },
+ {
+  "kind": "timeline",
+  "text": "1428: Tenochtitlan, Texcoco and Tlacopan (a dissident Tepanec city that backed the Mexica), with Huexotzinco's help, defeated and sacked Azcapotzalco. The Triple Alliance treaty was formalized in 1430. Saying 1428 is enough for narration.",
+  "source": "https://en.wikipedia.org/wiki/Aztec_Empire (Smith 2009) ; https://en.wikipedia.org/wiki/Azcapotzalco_(altepetl) ; https://www.nationalgeographic.com/history/history-magazine/article/who-were-the-aztec",
+  "confidence": "high"
+ },
+ {
+  "kind": "number",
+  "text": "The spoils of conquest were split, with Tlacopan getting the smallest cut. The well-known 2/5–2/5–1/5 ratio may have applied only to part of the conquests. Do NOT say 'every tribute everywhere was split 2-2-1'.",
+  "source": "https://en.wikipedia.org/wiki/History_of_the_Aztecs ; Nielsen 1996, 'The 2:2:1 tribute distribution in the Triple Alliance', Ancient Mesoamerica 7(2) — https://resolve.cambridge.org/core/journals/ancient-mesoamerica/article/abs/221-tribute-distribution-in-the-triple-alliance/1AE693381BEED204C1A27A20D141B0D7",
+  "confidence": "medium"
+ },
+ {
+  "kind": "timeline",
+  "text": "Within a few years of the victory, Itzcoatl conquered the southern lakeside chinampa towns (Xochimilco, Mixquic, Cuitlahuac). Script: 'within a few years, the old tribute-payers were collecting tribute around the lake.'",
+  "source": "https://en.wikipedia.org/wiki/Itzcoatl (Hassig 1988) ; https://en.wikipedia.org/wiki/History_of_the_Aztecs ; https://www.ebsco.com/research-starters/biography/itzcoatl",
+  "confidence": "medium"
+ },
+ {
+  "kind": "timeline",
+  "text": "According to Nahua accounts recorded after the conquest, under Itzcoatl the rulers burned the old history paintings because 'it was not wise that all the people should know the paintings.' Who gave the order (Itzcoatl or Tlacaelel) is disputed. They burned only local histories, not 'every book'. Do not give a year.",
+  "source": "Códice Matritense VIII fol. 192v via León-Portilla 1963 p.155 — https://en.wikipedia.org/wiki/Itzcoatl ; https://www.ebsco.com/research-starters/biography/itzcoatl",
+  "confidence": "medium"
+ },
+ {
+  "kind": "number",
+  "text": "The empire lasted from 1428 to 1521, about 93 years. Script: 'less than a century' / 'barely 90 years' (the start date varies: 1427/1428/1430). The US is 250 years old (1776→2026).",
+  "source": "https://en.wikipedia.org/wiki/Aztec_Empire ; https://www.nationalgeographic.com/history/history-magazine/article/who-were-the-aztec ; https://seshat-db.com/core/polity/16",
+  "confidence": "high"
+ },
+ {
+  "kind": "number",
+  "text": "The Valley of Mexico lakes sat at about 2,240 m (~7,350 ft), roughly 2,000 ft higher than Denver (our own calculation). The north was salty and the south (Chalco, Xochimilco) fresh; Lake Texcoco itself was salty.",
+  "source": "https://en.wikipedia.org/wiki/Lake_Texcoco ; https://en.wikipedia.org/wiki/Valley_of_Mexico",
+  "confidence": "high"
+ },
+ {
+  "kind": "sensory",
+  "text": "Chinampas were not 'floating gardens'. Farmers fenced a plot in the shallow lake with stakes, piled up mud and plant matter, and planted ahuejote willows along the edges. They gave several harvests a year (up to seven). The Mexica did not invent them; they expanded them on a huge scale.",
+  "source": "https://en.wikipedia.org/wiki/Chinampa ; https://hilo.hawaii.edu/nihopeku/2018/02/02/chinampa-an-ancient-agricultural-system/",
+  "confidence": "medium"
+ },
+ {
+  "kind": "sensory",
+  "text": "Three main causeways linked the island to the mainland (Tepeyac to the north, Iztapalapa to the south, Tlacopan to the west), with removable wooden bridges for canoes and for defense. The southern causeway ran for miles across the water. Streets were 'half land and half water' (Cortés).",
+  "source": "https://en.wikipedia.org/wiki/Tenochtitlan ; https://www.historians.org/resource/cortes-describes-tenochtitlan/ ; https://www.worldhistory.org/Tenochtitlan/",
+  "confidence": "high"
+ },
+ {
+  "kind": "sensory",
+  "text": "Templo Mayor had seven construction stages, each new layer wrapped over the old one like Russian dolls. Phase I was earth and perishable wood. Its height in 1519 is uncertain: estimates run from about 90 ft to about 200 ft (incl. the twin shrines). Script: 'it towered over the city' — no exact height.",
+  "source": "https://en.wikipedia.org/wiki/Templo_Mayor (Matos Moctezuma 1988) ; INAH https://lugares.inah.gob.mx/en/pagina-de-elemento/2777 ; Met https://www.metmuseum.org/toah/hd/teno_2/teno_4.htm",
+  "confidence": "medium"
+ },
+ {
+  "kind": "number",
+  "text": "Tenochtitlan's population in 1519 is strongly DISPUTED: a 2022 study gives 75,000–95,000; NatGeo 150,000–300,000; Seshat 150,000–300,000; Britannica ~400,000. Script: 'maybe 200,000 people — historians still argue'. Do NOT say 'largest city in the world'.",
+  "source": "https://www.nationalgeographic.com/history/history-magazine/article/who-were-the-aztec ; https://seshat-db.com/core/polity/16 ; https://core.ac.uk/works/126868942 ; https://www.britannica.com/place/Tenochtitlan ; https://en.wikipedia.org/wiki/Tenochtitlan",
+  "confidence": "medium"
+ },
+ {
+  "kind": "number",
+  "text": "Cortés himself wrote that the city was 'as large as Seville or Cordova' (2nd letter, 1520). This is an eyewitness impression, not a census.",
+  "source": "https://www.historians.org/resource/cortes-describes-tenochtitlan/",
+  "confidence": "high"
+ },
+ {
+  "kind": "number",
+  "text": "Empire population: 'millions of people' (estimates range from 3–4 million to about 6 million). Do NOT state '5–6 million' as fact.",
+  "source": "https://seshat-db.com/core/polity/16 ; https://en.wikipedia.org/wiki/Aztec_Empire ; https://users.pop.umn.edu/~rmccaa/vircatas/virtab3.htm",
+  "confidence": "medium"
+ },
+ {
+  "kind": "number",
+  "text": "Area of ~220,000 km², about the size of Utah, comes from a single estimate (Taagepera). Seshat gives a far smaller figure (~28,000 km²). If used, say 'by one estimate'.",
+  "source": "https://en.wikipedia.org/wiki/Aztec_Empire ; https://seshat-db.com/core/polity/16",
+  "confidence": "low"
+ },
+ {
+  "kind": "number",
+  "text": "Tribute came from nearly 40 provinces (38 or 39 depending on how they are divided) and about 400 towns.",
+  "source": "https://uknowledge.uky.edu/world_mexico_codices/11 ; https://en.wikipedia.org/wiki/Aztec_Empire ; https://www.nationalgeographic.com/history/history-magazine/article/who-were-the-aztec",
+  "confidence": "medium"
+ },
+ {
+  "kind": "character",
+  "text": "Indirect ('hegemonic') rule: local kings were kept if they paid tribute and supplied troops; the empire did not reorganize conquered societies. Its power rested on 'perception of power' as much as on coercion (Hassig). Mostly no garrisons and no governors, though rebellious kings were sometimes replaced and border outposts existed. Script: 'mostly'.",
+  "source": "https://en.wikipedia.org/wiki/Aztec_Empire (Smith 2001) ; https://historicaltextarchive.org/sections/article/101-review-of-ross-hassig-aztec-warfare-imperial-expansion-political-control ; Berdan 2007 https://revistas.ucm.es/index.php/REAA/article/view/REAA0707220119A",
+  "confidence": "high"
+ },
+ {
+  "kind": "character",
+  "text": "Calpixque were the tribute collectors/stewards. Under Moctezuma I there were two per tributary province: one in the province, one in Tenochtitlan overseeing storage.",
+  "source": "https://en.wikipedia.org/wiki/Aztec_Empire ; https://nahuatl.wired-humanities.org/",
+  "confidence": "medium"
+ },
+ {
+  "kind": "number",
+  "text": "One study found that about 80% of provincial tribute was cloth and clothing — every year, large quantities (perhaps millions) of decorated cotton textiles.",
+  "source": "https://www.oerproject.com/blog/aztec-power-revealed-mexica-tribute-lists ; https://uknowledge.uky.edu/world_mexico_codices/11",
+  "confidence": "medium"
+ },
+ {
+  "kind": "number",
+  "text": "Tochtepec province (22 towns, Gulf coast), Codex Mendoza fol. 46r. Every 6 months: 1,600 decorated cloaks, 800 striped cloaks and 400 sets of women's tunics and skirts. Every year: 16,000 rubber balls, 200 loads of cacao, 8,000 handfuls of feathers in each of three colors (blue, red, green), 80 handfuls of quetzal feathers, plus gold items (a diadem, a headband, bead necklaces). Payments were semi-annual or annual; do NOT use 'every 80 days'.",
+  "source": "https://uknowledge.uky.edu/world_mexico_codices/11",
+  "confidence": "high"
+ },
+ {
+  "kind": "sensory",
+  "text": "How numbers were written in the tribute books (base 20): a flag = 20, a feather-like sign (also read as a fir tree) = 400, a pouch/bag = 8,000.",
+  "source": "https://en.wikipedia.org/wiki/Matr%C3%ADcula_de_Tributos ; https://uknowledge.uky.edu/world_mexico_codices/11",
+  "confidence": "high"
+ },
+ {
+  "kind": "timeline",
+  "text": "Codex Mendoza was painted c. 1541–42 by Native artists, about 20 years after the fall, for the Spanish king (Charles V). The ship carrying it was seized by French privateers; the book passed through Thévet, Hakluyt, Purchas and Selden, and has been at the Bodleian in Oxford since 1659. Fol. 2r: crop off the bottom strip (warriors with weapons, burning temple).",
+  "source": "https://en.wikipedia.org/wiki/Codex_Mendoza ; https://publicdomainreview.org/collections/codex-mendoza-1542/",
+  "confidence": "high"
+ },
+ {
+  "kind": "sensory",
+  "text": "Five of Moctezuma's tax collectors arrived in Totonac lands (Díaz, 1519) and walked past 'with such reserve and so haughtily', hair combed up glossy with 'sweet scented roses' tucked in, each carrying a stick with a hook, with a slave fanning flies away. The local chiefs 'turned quite pale with fear'. Díaz wrote about 50 years later.",
+  "source": "Bernal Díaz, trans. Lockhart, Project Gutenberg #32474 — https://www.gutenberg.org/ebooks/32474",
+  "confidence": "high"
+ },
+ {
+  "kind": "character",
+  "text": "Tlaxcala was never conquered by the Aztecs. Surrounded by Aztec-dominated lands, it lived in a state of near-constant war with them, and it was governed by a council (often called a 'republic') of roughly 50–200 officials.",
+  "source": "https://en.wikipedia.org/wiki/Tlaxcallan (Fargher et al. 2010, 2011) ; https://www.historians.org/resource/divisions-and-conflicts-between-the-tlaxacalans-and-the-mexicas/",
+  "confidence": "high"
+ },
+ {
+  "kind": "sensory",
+  "text": "Tlaxcalan leaders told the Spaniards they had been 'shut up within our own territory' and couldn't get 'salt for our victuals, nor cotton for our clothing'. Historians still debate how effective the Aztec embargo really was. Script: 'The Tlaxcalans later told the Spaniards…'",
+  "source": "https://www.gutenberg.org/ebooks/32474 (Díaz, Lockhart transl., ch. LXVII) ; https://en.wikipedia.org/wiki/Tlaxcallan (Gentil, Castellanos & Hirth 2021, 'Blockade or Interregional Exchange?')",
+  "confidence": "high"
+ },
+ {
+  "kind": "timeline",
+  "text": "The Flower Wars against Tlaxcala, Huexotzinco and Cholula really happened, but historians still argue about their purpose (capturing sacrifice victims, propaganda, or a cheap way to keep a costly war going). Mention sacrifice in at most one neutral sentence, with no numbers.",
+  "source": "https://en.wikipedia.org/wiki/Flower_war (Hicks; Hassig)",
+  "confidence": "high"
+ },
+ {
+  "kind": "timeline",
+  "text": "The Aztecs' biggest defeat before 1519 came at the hands of the Purépecha (Tarascans) in the late 1470s (sources give 1476, 1478 or 1479). The Purépecha were the top metalworkers in pre-conquest Mexico and made bronze tools. Script: 'most of the army never came home'. The '90% killed or captured' figure (32,000 Aztecs vs 50,000 Purépecha) comes from one scholar (Pollard 1993); estimates vary, so don't use it on screen.",
+  "source": "https://en.wikipedia.org/wiki/Aztec_Empire (Pollard 1993 p.169) ; https://en.wikipedia.org/wiki/Axayacatl ; https://en.wikipedia.org/wiki/Pur%C3%A9pecha_Empire",
+  "confidence": "high"
+ },
+ {
+  "kind": "timeline",
+  "text": "Ahuitzotl (ruled 1486–1502) 'swiftly more than doubled' the lands under Aztec control, pushing all the way to the Pacific coast and into western Guatemala.",
+  "source": "https://en.wikipedia.org/wiki/Ahuitzotl",
+  "confidence": "medium"
+ },
+ {
+  "kind": "character",
+  "text": "Moctezuma II took the throne in 1502, succeeding his uncle Ahuitzotl. He was born around 1466 and had served as a priest of Huitzilopochtli. He dismissed commoners from his court, raised taxes on merchants and demanded heavier tribute from conquered peoples.",
+  "source": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/montezuma-ii ; https://en.wikipedia.org/wiki/Moctezuma_II",
+  "confidence": "high"
+ },
+ {
+  "kind": "character",
+  "text": "Britannica: Moctezuma inherited an empire weakened by 'the resentment of the subject tribes to the increasing demands for tribute and victims for the religious sacrifices.' This is the strongest support for the 'tribute' throughline.",
+  "source": "https://www.britannica.com/biography/Montezuma-II ; https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/montezuma-ii",
+  "confidence": "high"
+ },
+ {
+  "kind": "timeline",
+  "text": "Moctezuma II squeezed even his ally Texcoco. When its king died (1515 or 1516; sources differ), Moctezuma pushed through the election of his nephew Cacamatzin, leaving rival Ixtlilxochitl resentful; Ixtlilxochitl rebelled and later sided with the Spanish. Around 1516, Huexotzinco abandoned its alliance with the empire.",
+  "source": "https://en.wikipedia.org/wiki/Cacamatzin ; https://en.wikipedia.org/wiki/Moctezuma_II",
+  "confidence": "medium"
+ },
+ {
+  "kind": "sensory",
+  "text": "Moctezuma II in 1519, as Díaz described him: 'about forty', of good height, slender and well proportioned, hair just covering his ears, a 'scanty black beard… well shaped and thin'. He bathed every day toward evening, and his cooks prepared 'over thirty different dishes' for each meal. If he was born c. 1466 he was really about 52–53, so draw him lean and middle-aged, not old.",
+  "source": "https://www.historians.org/resource/diaz-del-castillo-describes-moctezuma-and-his-customs/ (Díaz ch. XCI) ; https://www.gutenberg.org/ebooks/32474 (Lockhart transl.)",
+  "confidence": "high"
+ },
+ {
+  "kind": "timeline",
+  "text": "Cortés sailed from Cuba in February 1519, even though Governor Velázquez had cancelled his command.",
+  "source": "https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Aztec_Empire ; https://www.laphamsquarterly.org/contributors/cortes",
+  "confidence": "high"
+ },
+ {
+  "kind": "number",
+  "text": "Cortés's expedition: 11 ships, about 500 Spanish soldiers (counts range from about 508 to 580, depending on whether sailors are included), 16 horses and a handful of small cannon. Script: 'about five hundred men'.",
+  "source": "https://www.pbs.org/conquistadors/cortes/cortes_b01.html ; https://www.laphamsquarterly.org/contributors/cortes",
+  "confidence": "high"
+ },
+ {
+  "kind": "character",
+  "text": "Almost every number from this period comes from the Spanish side (Cortés's letters to the king; Díaz's memoir, written decades later and first printed in Madrid in 1632), so treat them as accounts that favor the Spanish.",
+  "source": "https://www.gutenberg.org/ebooks/32474 (translator's preface: 'old edition printed at Madrid in 1632') ; https://www.historians.org/resource/diaz-del-castillo-describes-moctezuma-and-his-customs/",
+  "confidence": "high"
+ },
+ {
+  "kind": "character",
+  "text": "Historian Camilla Townsend (Fifth Sun, 2019; Cundill Prize 2020): 'there is absolutely no evidence that anyone thought Cortés, or any other Spaniard, was a god returning from the east.' The idea comes from Spanish writings later in the century. Use only to debunk the Quetzalcoatl myth.",
+  "source": "https://www.rutgers.edu/news/rutgers-scholar-receives-prize-revolutionizing-how-we-look-aztec-society ; Townsend, 'Burying the White Gods', American Historical Review 2003",
+  "confidence": "high"
+ },
+ {
+  "kind": "character",
+  "text": "Malintzin (Doña Marina / La Malinche) was given to the Spaniards at Potonchan in March 1519, one of 20 enslaved women. Her birth year is unknown (c. 1500–1505), so she was probably a teenager or barely 20. Translation chain: Spanish → Aguilar (Maya) → Malintzin (Nahuatl). The Spaniards called her 'la lengua' ('the tongue').",
+  "source": "https://en.wikipedia.org/wiki/La_Malinche ; https://www.worldhistory.org/article/2796/la-malinche/",
+  "confidence": "high"
+ },
+ {
+  "kind": "timeline",
+  "text": "Cempoala, the Totonac capital, paid tribute to the Aztecs and allied with Cortés in mid-1519. The Totonacs complained about Moctezuma's tribute collectors, and Cortés had them arrest the collectors (5 according to Díaz, 20 according to Gómara). Then he secretly freed two at night and sent friendly word to Moctezuma. The arrest probably happened at Quiahuiztlan, not Cempoala itself.",
+  "source": "https://en.wikipedia.org/wiki/Xicomecoatl ; https://www.gutenberg.org/ebooks/32474 (Díaz ch. XLVI–XLVII)",
+  "confidence": "medium"
+ },
+ {
+  "kind": "sensory",
+  "text": "Díaz: once the tax collectors stopped coming, the Totonacs were 'almost out of their senses for excessive joy in having shaken off the Mexican yoke.' He says about 30 Totonac mountain towns broke with Moctezuma. Eyewitness, biased toward the Spanish.",
+  "source": "https://www.gutenberg.org/ebooks/32474 (Díaz ch. XLVII end; ch. XLVIII 'thirty townships of the Totonaque mountains')",
+  "confidence": "high"
+ },
+ {
+  "kind": "timeline",
+  "text": "September 1519: Tlaxcala fought Cortés in several battles, then made peace and became the Spaniards' most loyal ally against its old enemy. Tlaxcala itself was split, and Xicotencatl the Younger opposed the alliance.",
+  "source": "https://www.historians.org/resource/divisions-and-conflicts-between-the-tlaxacalans-and-the-mexicas/ ; https://en.wikipedia.org/wiki/Xicotencatl_II ; https://www.britannica.com/topic/Tlaxcalan",
+  "confidence": "high"
+ },
+ {
+  "kind": "timeline",
+  "text": "Cholula, October 1519: the Spaniards and their allies massacred Cholulans. The death toll (3,000–30,000 in different accounts) and the reasons are disputed. Ad-safety: at most one sentence, no numbers, no images.",
+  "source": "https://en.wikipedia.org/wiki/Cholula_massacre",
+  "confidence": "high"
+ },
+ {
+  "kind": "timeline",
+  "text": "November 8, 1519: the expedition entered the city along the southern (Iztapalapa) causeway, and Cortés met Moctezuma on the causeway just outside the city.",
+  "source": "https://www.mexicolore.co.uk/aztecs/spanish-invasion/road-cortes-followed-to-reach-tenochtitln ; https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Aztec_Empire",
+  "confidence": "high"
+ },
+ {
+  "kind": "number",
+  "text": "No scholarly figure exists for how many Spaniards entered the city, only eyewitness counts: Díaz writes 'we did not even number four hundred soldiers' (Maudslay translation), and another translation has 'in all 450'. Script: 'a few hundred Spaniards'. They came with large numbers of Native allies, mostly Tlaxcalans; estimates vary widely, so don't give a number.",
+  "source": "https://www.historians.org/resource/cortes-meets-moctezuma/ ; https://www.gutenberg.org/ebooks/32474 (Lockhart transl., ch. LXXXVIII: 'a mere handful of men, in all 450')",
+  "confidence": "high"
+ },
+ {
+  "kind": "sensory",
+  "text": "The meeting, as Díaz told it: a causeway 'eight paces' wide, packed with people, with the lake crowded with canoes full of onlookers. Moctezuma came under 'a marvelously rich canopy of green colored feathers' worked with gold and silver, wearing sandals with soles of gold.",
+  "source": "https://www.historians.org/resource/cortes-meets-moctezuma/ (Díaz ch. LXXXVIII) ; https://www.gutenberg.org/ebooks/32474",
+  "confidence": "high"
+ },
+ {
+  "kind": "sensory",
+  "text": "Díaz: from the Iztapalapa road the temples, towers and houses seemed to 'rise up out of the midst of the lake' like 'the fairy castles we read of in Amadis de Gaul', and 'many of our men believed what they saw was a mere dream.'",
+  "source": "https://www.gutenberg.org/ebooks/32474 (Lockhart transl., ch. LXXXVII) ; https://www.pbs.org/conquistadors/cortes/cortes_e02.html",
+  "confidence": "high"
+ },
+ {
+  "kind": "timeline",
+  "text": "The Spaniards were lodged in the palace of Axayacatl, Moctezuma's father, near the sacred precinct, and Moctezuma was later held there. About 6 days after the Spaniards entered the city (mid-November 1519; the exact date is disputed), Cortés seized him, using the Qualpopoca attack on Spaniards at the coast as a pretext. Script: 'held in his father's old palace' (NOT 'his own palace').",
+  "source": "https://en.wikipedia.org/wiki/Palace_of_Axayacatl ; https://en.wikipedia.org/wiki/Moctezuma_II ; https://www.historians.org/resource/cortes-decides-to-imprison-moctezuma/",
+  "confidence": "high"
+ },
+ {
+  "kind": "sensory",
+  "text": "Florentine Codex Book 12 ch. 17 (Nahua account): after Moctezuma was seized, a cannon was fired and panic spread through the city, and people 'could only sleep with dread'. Then the crier ordered everything the Spaniards needed: white tortillas, turkey hens, eggs, clean water, firewood, charcoal, cooking pots, water jars and fodder for the horses. Main material for the cold open.",
+  "source": "https://www.historians.org/resource/cortes-puts-moctezuma-under-house-arrest/ ; Lockhart, We People Here (1993), Book 12 ch.17",
+  "confidence": "high"
+ },
+ {
+  "kind": "sensory",
+  "text": "Florentine Codex Book 12 ch. 7: Spanish guns sounded 'like thunder', and their smoke 'had a very foul stench, striking one in the face'. The Spaniards 'clothed their bodies in iron', their 'deer' (horses) 'were as tall as the roof', and their faces were 'the color of limestone'.",
+  "source": "https://enl.wired-humanities.org/FCBk12Ch07 ; https://www.historians.org/resource/cortes-puts-moctezuma-under-house-arrest/",
+  "confidence": "high"
+ },
+ {
+  "kind": "character",
+  "text": "Cortés in 1519 was about 34 (born c. 1485; a 1529 portrait implies c. 1487). Díaz describes him as well-built and lean, with a pale, ashen complexion, dark hair and a thin dark beard.",
+  "source": "https://en.wikipedia.org/wiki/Hern%C3%A1n_Cort%C3%A9s ; https://www.gutenberg.org/ebooks/32475 (Díaz vol.2, description of Cortés: 'complexion… ash-coloured grey… beard, like that of his head, was black, but not very thick… rather lean')",
+  "confidence": "medium"
+ },
+ {
+  "kind": "timeline",
+  "text": "Spring 1520: Pánfilo de Narváez landed with orders to arrest Cortés. Cortés made a surprise night attack on him at Cempoala in late May, captured him and brought most of Narváez's men over to his side.",
+  "source": "https://en.wikipedia.org/wiki/Battle_of_Cempoala ; https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Aztec_Empire",
+  "confidence": "high"
+ },
+ {
+  "kind": "timeline",
+  "text": "May 1520: while Cortés was away, Alvarado attacked Mexica nobles during the Toxcatl festival at the Great Temple (motive disputed), and the Spaniards were then besieged in their palace. One sentence, no images.",
+  "source": "https://en.wikipedia.org/wiki/Massacre_in_the_Great_Temple_of_Tenochtitlan ; https://en.wikipedia.org/wiki/Palace_of_Axayacatl",
+  "confidence": "high"
+ },
+ {
+  "kind": "timeline",
+  "text": "Late June 1520: Moctezuma died in Spanish custody. The Spanish version says his own people stoned him, while Native accounts say the Spaniards killed him. Script: 'died in Spanish custody — and nobody agrees how.' Do NOT use the 'molten gold' story (fringe).",
+  "source": "https://en.wikipedia.org/wiki/Moctezuma_II ; https://www.npr.org/2019/11/10/777220132/500-years-later-the-spanish-conquest-of-mexico-is-still-being-debated",
+  "confidence": "high"
+ },
+ {
+  "kind": "timeline",
+  "text": "Noche Triste (night of June 30–July 1, 1520): the Spaniards slipped out at night in the rain along the western (Tlacopan) causeway, carrying a portable bridge because the causeway's bridges had been removed. Warriors in hundreds of canoes attacked them, and some soldiers, weighed down by gold and gear, fell into the lake and drowned. Losses are strongly disputed. Script: 'hundreds of Spaniards and thousands of allies'.",
+  "source": "https://en.wikipedia.org/wiki/La_Noche_Triste ; https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Aztec_Empire",
+  "confidence": "high"
+ },
+ {
+  "kind": "sensory",
+  "text": "A melted gold bar found in 1981 in central Mexico City (about 15 ft down, at a construction site) was dated by X-ray fluorescence to 1519–1520 and is thought to have been lost during the Spanish retreat of June 30, 1520 (the 'Noche Triste'). It is held at the National Museum of Anthropology.",
+  "source": "https://mexicocity.cdmx.gob.mx/venues/tree-of-the-victorious-night/?lang=en ; https://phys.org/news/2020-01-gold-bar-mexico-aztec-treasure.html",
+  "confidence": "high"
+ },
+ {
+  "kind": "sensory",
+  "text": "The ahuehuete (Montezuma cypress) at Popotla: according to legend, Cortés sat and wept beneath it after the retreat. In 2021, for the 500th anniversary, Mexico City officially renamed it from 'Tree of the Sad Night' to 'Tree of the Victorious Night'.",
+  "source": "https://mexicocity.cdmx.gob.mx/venues/tree-of-the-victorious-night/?lang=en ; https://www.chilango.com/ciudad/realmente-tuvo-una-noche-triste-hernan-cortes-en-este-arbol/",
+  "confidence": "high"
+ },
+ {
+  "kind": "timeline",
+  "text": "After Otumba (July 7, 1520), the Spaniards escaped to Tlaxcala, and Tlaxcala took the defeated men in instead of handing them to the Mexica. According to Díaz, only about 440 Spaniards were left, all wounded.",
+  "source": "https://en.wikipedia.org/wiki/Battle_of_Otumba ; https://www.historians.org/resource/spaniards-learn-that-the-tlaxcalans-continue-to-support-them/ ; Díaz, Historia verdadera (Cortés's speech at Tlaxcala)",
+  "confidence": "medium"
+ },
+ {
+  "kind": "sensory",
+  "text": "Smallpox arrived with Narváez's expedition (Veracruz coast, spring 1520) and reached Tenochtitlan around late September–October 1520. Florentine Codex Book 12 ch.29: it lasted 'a full sixty days'; the sick were unable to change position or turn on their sides, 'many just starved to death', and some lost an eye or were blinded. Images: mats, blankets, empty streets; NO sores, NO bodies.",
+  "source": "https://enl.wired-humanities.org/FCBk12Ch29 ; https://users.pop.umn.edu/~rmccaa/vircatas/",
+  "confidence": "high"
+ },
+ {
+  "kind": "number",
+  "text": "Smallpox death rate in 1520 is disputed: McCaa puts it somewhere between one-tenth and one-half, probably near the middle, and rejects 'half' (from Motolinía) as too high; Wikipedia's '40%' and 'about 50%' lack a solid primary source. Estimates vary. Script: 'killed a huge share of the city'; do NOT say 'half' or '40%'.",
+  "source": "https://users.pop.umn.edu/~rmccaa/vircatas/ ; https://en.wikipedia.org/wiki/Fall_of_Tenochtitlan",
+  "confidence": "medium"
+ },
+ {
+  "kind": "character",
+  "text": "Cuitláhuac, Moctezuma's brother (born c. 1476, so in his forties), took the throne after the Spaniards retreated and died of smallpox in late 1520 (around late November–early December). Do NOT use '80 days' as a firm fact (Annals of Tenochtitlan say 80 days; Martyr says about four months). Script: 'his brother took the throne — and was dead within months.'",
+  "source": "https://users.pop.umn.edu/~rmccaa/vircatas/ ; https://en.wikipedia.org/wiki/List_of_tlatoque_of_Tenochtitlan ; https://www.britannica.com/biography/Cuitlahuac",
+  "confidence": "medium"
+ },
+ {
+  "kind": "character",
+  "text": "Cuauhtémoc, the last emperor, took the throne around early 1521 (often given as February 1521; some say late 1520). Birth year is uncertain (c. 1495, other estimates up to c. 1502), so he was in his early-to-mid twenties. He was Moctezuma's nephew and son-in-law (married Moctezuma's daughter Tecuichpo). Draw a young warrior.",
+  "source": "https://en.wikipedia.org/wiki/Fall_of_Tenochtitlan ; https://www.newworldencyclopedia.org/entry/Cuauht%C3%A9moc ; https://www.britannica.com/biography/Cuauhtemoc",
+  "confidence": "high"
+ },
+ {
+  "kind": "timeline",
+  "text": "Texcoco, a founding member of the Triple Alliance, switched sides at the end of 1520 when its ruler Coanacoch fled to Tenochtitlan. Cortés installed a pro-Spanish ruler (later Ixtlilxochitl II), and Texcoco supplied men and canoes and served as the base for the siege. A faction of Texcocan warriors stayed loyal to Tenochtitlan.",
+  "source": "https://en.wikipedia.org/wiki/Fall_of_Tenochtitlan ; https://en.wikipedia.org/wiki/Ixtlilxochitl_II ; https://www.noticonquista.unam.mx/sites/default/files/2020-11/inoue-texcoco-en-la-conquista-final.pdf",
+  "confidence": "high"
+ },
+ {
+  "kind": "number",
+  "text": "13 brigantines (shallow-draft sailing ships with oars, about 40 ft long, carrying cannon) were built in Tlaxcala under shipwright Martín López, carried over the mountains in pieces by a huge Tlaxcalan convoy (Feb 1521) and reassembled at Texcoco. Cortés: 'the thirteen brigantines'.",
+  "source": "https://www.historians.org/resource/cortes-begins-to-retake-tenochtitlan-with-brigantines/ ; https://www.noticonquista.unam.mx/sites/default/files/2020-10/trejo-y-pinzon-labrar-bergantines-final.pdf",
+  "confidence": "high"
+ },
+ {
+  "kind": "number",
+  "text": "Cortés says a canal 'full half a league' long (well over a mile), about 12 ft deep and 12 ft wide, was dug to float the ships into the lake. It took 50 days, with more than 8,000 people working on it every day. The ships were launched April 28, 1521. These are Cortés's numbers and may be inflated.",
+  "source": "https://www.historians.org/resource/cortes-constructs-brigantines-as-crucial-weapon/ ; https://webdoc.sub.gwdg.de/ebook/p/2005/uni_virginia/xroads.virginia.edu/~hyper/prescott/bk06_ch01.html",
+  "confidence": "medium"
+ },
+ {
+  "kind": "sensory",
+  "text": "The first lake battle (Cortés): more than 500 canoes ('so far as we could judge') came out to fight, and the brigantines, using sail and oar with a fair wind, broke 'an immense number of canoes'. Iztapalapa sent up smoke signals from its temple towers to the lakeside towns. The canoe count is Cortés's estimate.",
+  "source": "https://www.historians.org/resource/cortes-begins-to-retake-tenochtitlan-with-brigantines/ ; https://en.wikipedia.org/wiki/Fall_of_Tenochtitlan",
+  "confidence": "medium"
+ },
+ {
+  "kind": "timeline",
+  "text": "Late May 1521, at the start of the siege: forces under Alvarado and Olid marched to Chapultepec and cut the aqueduct that carried fresh water into the city.",
+  "source": "https://en.wikipedia.org/wiki/Fall_of_Tenochtitlan ; https://www.noticonquista.unam.mx/sites/default/files/2021-07/arriaga-el-asedio-final.pdf ; https://mexicocity.cdmx.gob.mx/venues/banos-moctezuma/?lang=en",
+  "confidence": "high"
+ },
+ {
+  "kind": "number",
+  "text": "The siege's length depends on when you start counting: Cortés says 75 days (from April 30), Britannica/INAH 93 days (May 22–Aug 13, 1521). Script: 'nearly three months'.",
+  "source": "https://www.historians.org/resource/cuauhtemoc-is-taken-prisoner/ ; https://www.britannica.com/event/Battle-of-Tenochtitlan ; https://www.inah.gob.mx/images/boletines/2025/391/Boletin%20391.pdf",
+  "confidence": "high"
+ },
+ {
+  "kind": "number",
+  "text": "The besieging force: roughly 900 Spaniards (counts vary, about 800–1,300) and tens of thousands of Indigenous warriors (estimates vary widely). Historian Matthew Restall: Spain's Native allies outnumbered the conquistadors about 50 to 1; he calls it the 'Spanish-Aztec war'. Script: 'for every Spaniard, dozens of Native warriors'.",
+  "source": "https://en.wikipedia.org/wiki/Fall_of_Tenochtitlan ; https://www.npr.org/2019/11/10/777220132/500-years-later-the-spanish-conquest-of-mexico-is-still-being-debated ; https://www.britannica.com/event/Battle-of-Tenochtitlan",
+  "confidence": "high"
+ },
+ {
+  "kind": "sensory",
+  "text": "Inside the besieged city (Florentine Codex Book 12): hunger; people ate lizards, swallows, maize straw and salt-flat grass; the only drinking water was brackish; many fell sick with dysentery.",
+  "source": "https://digfir-published.macmillanusa.com/thinkingthroughsources/thinkingthroughsources_ch13_10.html ; https://enl.wired-humanities.org/node/36738",
+  "confidence": "high"
+ },
+ {
+  "kind": "sensory",
+  "text": "Cortés himself wrote that he set fire to the great palaces on the square and to Moctezuma's aviary buildings: 'although it grieved me much, yet as it grieved the enemy more'. Images: birds flying from the cages, burning roofs, no people.",
+  "source": "https://www.historians.org/resource/cortes-decides-to-destroy-tenochtitlan/",
+  "confidence": "high"
+ },
+ {
+  "kind": "timeline",
+  "text": "August 13, 1521: a brigantine under Garci Holguín caught a canoe on the lake and captured Cuauhtémoc. According to Cortés, Cuauhtémoc put his hand on Cortés's dagger and told him to strike him dead (hedge this).",
+  "source": "https://www.historians.org/resource/cuauhtemoc-is-taken-prisoner/ ; https://en.wikipedia.org/wiki/Fall_of_Tenochtitlan",
+  "confidence": "high"
+ },
+ {
+  "kind": "sensory",
+  "text": "Lament from the Anales de Tlatelolco (anonymous Nahuatl annal, perhaps as early as 1528): 'Broken spears lie in the roads… we have chewed dry twigs and salt grasses.' Lockhart argues 'spears' is a mistranslation (mitl 'arrow' vs omitl 'bone' — 'broken bones'). Avoid the line about 'water turned red'.",
+  "source": "https://www.pbs.org/conquistadors/cortes/cortes_i02.html ; https://en.wikipedia.org/wiki/The_Broken_Spears ; https://muse.jhu.edu/article/316678/pdf",
+  "confidence": "high"
+ },
+ {
+  "kind": "timeline",
+  "text": "After 1521: Tlaxcala received privileges, including exemption from tribute and forced labor (encomienda). Huexotzinco, a former ally of Cortés, sued Spanish officials (the First Audiencia under Nuño de Guzmán) around 1531 over excessive tribute (the Huexotzinco Codex is at the Library of Congress). Cortés had Cuauhtémoc executed in 1525.",
+  "source": "https://en.wikipedia.org/wiki/San_Esteban_de_Nueva_Tlaxcala ; https://en.wikipedia.org/wiki/Huexotzinco_Codex ; https://www.britannica.com/biography/Cuauhtemoc ; https://www.newworldencyclopedia.org/entry/Cuauht%C3%A9moc",
+  "confidence": "high"
+ },
+ {
+  "kind": "timeline",
+  "text": "Today: the Great Temple was torn down after 1521, its stones reused for the new city, and a church (later the cathedral) was built on part of the precinct. On February 21, 1978, electric company workers digging a line hit the Coyolxauhqui stone (about 3.25 m across), which led to the Templo Mayor excavation. The museum opened in 1987 (Oct 12); the historic center became a UNESCO World Heritage site in 1987.",
+  "source": "https://en.wikipedia.org/wiki/Templo_Mayor ; https://en.wikipedia.org/wiki/Coyolxauhqui_Stone ; https://lugares.inah.gob.mx/en/node/4236 ; https://www.worldheritagesite.org/list/id/412",
+  "confidence": "high"
+ },
+ {
+  "kind": "number",
+  "text": "Nahuatl is still the most widely spoken Indigenous language in Mexico: 1,651,958 speakers aged 3+ (2020 census), about 22% of all Indigenous-language speakers. English words from Nahuatl include tomato, avocado, chili, coyote, guacamole and chocolate (exact origins of some, e.g. chocolate, are debated).",
+  "source": "https://www.conalep.edu.mx/sites/default/files/2021-12/Informe_XIX_CENSO_.pdf ; https://iwgia.org/es/mexico/4149-mi-2021-mexico.htm",
+  "confidence": "high"
+ },
+ {
+  "kind": "sensory",
+  "text": "Mexico City is sinking because much of it sits on the clay bed of a drained lake. Mexico's coat of arms shows an eagle on a cactus on a rock in a lake, the founding legend of Tenochtitlan.",
+  "source": "https://eos.org/research-spotlights/the-looming-crisis-of-sinking-ground-in-mexico-city ; https://en.wikipedia.org/wiki/Coat_of_arms_of_Mexico",
+  "confidence": "high"
+ },
+ {
+  "kind": "sensory",
+  "text": "Chinampas still exist at Xochimilco (with Tláhuac and Milpa Alta); FAO recognized the Mexico City chinampa system as a Globally Important Agricultural Heritage System (GIAHS) in 2017.",
+  "source": "https://www.fao.org/giahs/giahsaroundtheworld/designated-sites/latin-america-and-the-caribbean/chinampa-agriculture-in-the-world-natural-and-cultural-heritage-zone-in-xochimilco-tlahuac-and-milpa-alta/en/ ; https://sfcs.fao.org/giahs/giahs-around-the-world/mexico-chinampas-agricultural-system/en ; https://en.wikipedia.org/wiki/Chinampa",
+  "confidence": "high"
+ },
+ {
+  "kind": "sensory",
+  "text": "Plaque at Tlatelolco (Plaza de las Tres Culturas): 'It was neither a triumph nor a defeat; it was the painful birth of the mestizo people that is the Mexico of today.' (Spanish: 'No fue triunfo ni derrota, fue el doloroso nacimiento del pueblo mestizo que es el México de hoy.') A candidate for the 'why it matters' section.",
+  "source": "https://hoodline.com/2016/08/the-history-of-la-plaza-de-las-tres-culturas/ ; https://delange.org/ThreeCultures/ThreeCultures.htm ; https://www.expreso.com.pe/opinion/cholo-soy/",
+  "confidence": "high"
+ },
+ {
+  "kind": "sensory",
+  "text": "The Tlatelolco market: Cortés counted 'more than sixty thousand souls' a day; a more conservative estimate (attributed to Sahagún) gives 20,000 on ordinary days and 40,000 on feast days. Díaz: the noise could be heard more than four miles away, and soldiers who had seen Rome and Constantinople had never seen a market so large, so orderly or so crowded. Script: 'tens of thousands a day'.",
+  "source": "https://www.historians.org/resource/cortes-describes-tenochtitlan/ ; https://www.gutenberg.org/ebooks/32474 ; https://en.wikipedia.org/wiki/Tenochtitlan",
+  "confidence": "high"
+ },
+ {
+  "kind": "sensory",
+  "text": "Copal resin incense burned in clay pans full of glowing embers (Díaz). Díaz first describes it on the Yucatán/Campeche coast in 1517; he also saw perfuming pans of copal in the Templo Mayor shrine in Tenochtitlan. A safe sensory detail to use instead of sacrifice imagery.",
+  "source": "https://www.gutenberg.org/ebooks/32474 ; https://revista.drclas.harvard.edu/sacred-smoke-of-copal",
+  "confidence": "high"
+ },
+ {
+  "kind": "sensory",
+  "text": "The penacho (quetzal-feather headdress with more than 1,000 small gold plates) at the Weltmuseum Wien is early 16th century. It is not certain it belonged to Moctezuma and it is not a crown; it first appears in a 1596 Habsburg inventory. Script: 'a feather headdress often linked to Moctezuma'.",
+  "source": "https://www.weltmuseumwien.at/en/exhibitions/penacho-splendour-passion ; https://www.visitingvienna.com/sights/museums/queztal-feather-headdress/ ; https://smarthistory.org/?p=2043",
+  "confidence": "high"
+ },
+ {
+  "kind": "number",
+  "text": "1545 cocoliztli epidemic after the conquest: estimates of the whole 1545–1550 epidemic run from about 5 to 15 million dead (estimates vary; up to ~80% of the Native population in some accounts). Salmonella Paratyphi C DNA found in victims' teeth (Vågene et al., Nature Ecology & Evolution 2018; preprint 2017) is a strong candidate cause, not a confirmed one. The '80% of Aztecs' figure is called misleading.",
+  "source": "https://en.wikipedia.org/wiki/Cocoliztli_epidemics ; https://www.sciencealert.com/new-evidence-links-the-collapse-of-the-aztec-society-to-a-deadly-salmonella-outbreak",
+  "confidence": "medium"
+ },
+ {
+  "kind": "number",
+  "text": "Moctezuma II's palace is said to have been about 200 m × 200 m (≈40,000 m²), roughly seven to seven-and-a-half American football fields including end zones (our own calculation).",
+  "source": "https://en.wikipedia.org/wiki/Moctezuma_II",
+  "confidence": "low"
+ },
+ {
+  "kind": "character",
+  "text": "DO NOT USE: 'Tlaxcala fought on the Mexica side in 1428' (only weak sources; Smith 2009 names only Huexotzinco), the '100,000-man army' of 1428, 'Tezozomoc built their aqueduct' (no citation), or 'the Aztecs invented chinampas' (chinampas predate the Mexica in the Basin of Mexico).",
+  "source": "Smith 2009 p.47 via https://en.wikipedia.org/wiki/Aztec_Empire ; https://en.wikipedia.org/wiki/Chapultepec_aqueduct ; https://en.wikipedia.org/wiki/Chinampa",
+  "confidence": "low"
+ }
+]

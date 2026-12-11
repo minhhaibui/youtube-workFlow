@@ -1,0 +1,212 @@
+[
+ {
+  "id": 31,
+  "kind": "character",
+  "text": "Tlaxcala was never conquered. It was surrounded by Aztec lands and lived in a state of perpetual war, governed by a council (a 'republic' of 50–200 officials).",
+  "source": "https://en.wikipedia.org/wiki/Tlaxcallan (Restall & Asselbergs 2007; Fargher et al. 2010)",
+  "confidence": "high"
+ },
+ {
+  "id": 32,
+  "kind": "sensory",
+  "text": "Tlaxcalans told Díaz they had been 'shut up within our own territory' with no 'salt for our victuals, nor cotton for our clothing'. How effective the embargo really was is still debated. Script: 'The Tlaxcalans later told the Spaniards…'",
+  "source": "https://www.gutenberg.org/ebooks/32474 ; https://en.wikipedia.org/wiki/Flower_war",
+  "confidence": "medium"
+ },
+ {
+  "id": 33,
+  "kind": "timeline",
+  "text": "The Flower Wars against Tlaxcala, Huexotzinco and Cholula definitely happened, but historians still argue about their purpose. Mention sacrifice in at most one neutral sentence, with no numbers.",
+  "source": "https://en.wikipedia.org/wiki/Flower_war",
+  "confidence": "high"
+ },
+ {
+  "id": 34,
+  "kind": "timeline",
+  "text": "The Aztecs' biggest defeat before 1519 came at the hands of the Purépecha (Tarascans) in the late 1470s (1476/1478/1479 all have sources). The Purépecha could cast bronze. Script: 'most of the army never came home'. The 90% figure belongs to one scholar (Smith).",
+  "source": "https://en.wikipedia.org/wiki/Axayacatl ; https://en.wikipedia.org/wiki/Pur%C3%A9pecha_Empire ; Smith 2009 via https://en.wikipedia.org/wiki/Aztec_Empire",
+  "confidence": "high"
+ },
+ {
+  "id": 35,
+  "kind": "timeline",
+  "text": "Ahuitzotl (1486–1502) 'swiftly more than doubled' the lands under Aztec control, reaching the Pacific coast and western Guatemala.",
+  "source": "https://en.wikipedia.org/wiki/Ahuitzotl",
+  "confidence": "medium"
+ },
+ {
+  "id": 36,
+  "kind": "character",
+  "text": "Moctezuma II took the throne in 1502, succeeding his uncle Ahuitzotl. He was born c. 1466 and had been a priest. He dismissed commoners from his court, raised taxes on merchants and demanded heavier tribute from conquered peoples.",
+  "source": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/montezuma-ii ; https://en.wikipedia.org/wiki/Moctezuma_II",
+  "confidence": "high"
+ },
+ {
+  "id": 37,
+  "kind": "character",
+  "text": "Britannica: the empire was weakened by 'the resentment of the subject tribes to the increasing demands for tribute' (and sacrificial victims). This is the strongest support for the 'tribute' throughline. Read via a search excerpt; the page itself blocked direct access.",
+  "source": "https://www.britannica.com/biography/Montezuma-II",
+  "confidence": "high"
+ },
+ {
+  "id": 38,
+  "kind": "timeline",
+  "text": "Moctezuma II squeezed even his ally Texcoco: in 1515 he installed Cacamatzin under heavy pressure, leaving Ixtlilxochitl resentful (he later sided with the Spanish). Around 1516, Huexotzinco abandoned its alliance with the empire.",
+  "source": "https://en.wikipedia.org/wiki/Cacamatzin ; https://en.wikipedia.org/wiki/Moctezuma_II",
+  "confidence": "medium"
+ },
+ {
+  "id": 39,
+  "kind": "sensory",
+  "text": "Moctezuma II in 1519 (Díaz): 'about forty', of good height, slender, hair just covering his ears, a 'scanty black beard… well shaped and thin'. He bathed every afternoon and was served more than 30 dishes at each meal. He was actually about 53 (if born c. 1466), so draw him lean and middle-aged, not old.",
+  "source": "https://www.historians.org/resource/diaz-del-castillo-describes-moctezuma-and-his-customs/ ; https://www.britannica.com/biography/Montezuma-II",
+  "confidence": "high"
+ },
+ {
+  "id": 40,
+  "kind": "timeline",
+  "text": "Cortés left Cuba in February 1519 even though Governor Velázquez had revoked his command.",
+  "source": "https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Aztec_Empire",
+  "confidence": "high"
+ },
+ {
+  "id": 41,
+  "kind": "number",
+  "text": "Cortés's expedition: 11 ships, about 500 Europeans (508–600 depending on the count), 16 horses and a few small cannon. Script: 'about five hundred men'.",
+  "source": "https://www.pbs.org/conquistadors/cortes/cortes_b01.html ; https://www.history.com/this-day-in-history/august-13/aztec-capital-falls-to-cortes",
+  "confidence": "high"
+ },
+ {
+  "id": 42,
+  "kind": "character",
+  "text": "Almost every number from this period comes from the Spanish side (Cortés's letters to the king; Díaz's memoir, written decades later and published in 1632), so treat them as accounts that favor the Spanish.",
+  "source": "https://www.historians.org/resource/diaz-del-castillo-describes-moctezuma-and-his-customs/",
+  "confidence": "high"
+ },
+ {
+  "id": 43,
+  "kind": "character",
+  "text": "Townsend (Fifth Sun, 2019): the story that the Aztecs thought Cortés was Quetzalcoatl was invented later, and Cortés's letters at the time don't mention it. Use only to debunk it.",
+  "source": "https://www.rutgers.edu/news/rutgers-scholar-receives-prize-revolutionizing-how-we-look-aztec-society",
+  "confidence": "high"
+ },
+ {
+  "id": 44,
+  "kind": "character",
+  "text": "Malintzin (Doña Marina / La Malinche): given to Cortés in March 1519 as one of 20 enslaved women at Potonchan, aged about 19–20 (birth year disputed). Translation chain: Spanish → Aguilar (Maya) → Malintzin (Nahuatl). Cortés called her 'la lengua'.",
+  "source": "https://www.worldhistory.org/article/2796/la-malinche/ ; https://worldhistorycommons.org/long-teaching-module-dona-marina-cortes-translator",
+  "confidence": "high"
+ },
+ {
+  "id": 45,
+  "kind": "timeline",
+  "text": "Cempoala, the Totonac capital, paid tribute to the Aztecs and allied with Cortés in mid-1519. The Totonacs complained about Moctezuma's tribute collectors; Cortés had them arrest 5 collectors, then secretly freed two and sent friendly word to Moctezuma. Where this happened (Cempoala or Quiahuiztlan) is disputed.",
+  "source": "https://en.wikipedia.org/wiki/Xicomecoatl ; https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Aztec_Empire",
+  "confidence": "medium"
+ },
+ {
+  "id": 46,
+  "kind": "sensory",
+  "text": "Díaz: when the tribute collectors stopped coming, the Totonacs were 'almost out of their senses for excessive joy in having shaken off the Mexican yoke'. About 30 Totonac mountain towns abandoned Moctezuma. Eyewitness, biased toward the Spanish.",
+  "source": "https://www.gutenberg.org/ebooks/32474 (ch. XLVII–XLVIII)",
+  "confidence": "high"
+ },
+ {
+  "id": 47,
+  "kind": "timeline",
+  "text": "September 1519: Tlaxcala fought Cortés in several battles, then made peace and became the Spaniards' most loyal ally against its old enemy (Britannica). Tlaxcala itself was divided: Xicotencatl the Younger opposed the alliance.",
+  "source": "https://www.britannica.com/topic/Tlaxcalan ; https://www.historians.org/resource/divisions-and-conflicts-between-the-tlaxacalans-and-the-mexicas/",
+  "confidence": "high"
+ },
+ {
+  "id": 48,
+  "kind": "timeline",
+  "text": "Cholula, October 1519: the Spaniards and their allies massacred Cholulans. The death toll (3,000–30,000) and the reasons are disputed. Ad-safety: at most one sentence, no numbers, no images.",
+  "source": "https://en.wikipedia.org/wiki/Cholula_massacre",
+  "confidence": "high"
+ },
+ {
+  "id": 49,
+  "kind": "timeline",
+  "text": "November 8, 1519: the expedition entered the city along the southern (Iztapalapa) causeway, and Cortés met Moctezuma on the causeway.",
+  "source": "https://www.mexicolore.co.uk/aztecs/spanish-invasion/road-cortes-followed-to-reach-tenochtitln",
+  "confidence": "high"
+ },
+ {
+  "id": 50,
+  "kind": "number",
+  "text": "Number of Spaniards entering the city: there is no scholarly figure, only Díaz: 'we did not even number four hundred soldiers'. Script: 'a few hundred Spaniards' / 'fewer than four hundred, by one soldier's count'. They were accompanied by thousands of Native allies (Díaz ~1,000, Tapia 40,000, Restall ~6,000).",
+  "source": "https://www.historians.org/resource/cortes-meets-moctezuma/ ; https://www.mexicolore.co.uk/aztecs/spanish-invasion/road-cortes-followed-to-reach-tenochtitln",
+  "confidence": "high"
+ },
+ {
+  "id": 51,
+  "kind": "sensory",
+  "text": "The meeting (Díaz): a causeway 'eight paces' wide, packed with people, and canoes crowded with onlookers all over the lake. Moctezuma walked under 'a marvelously rich canopy of green colored feathers with much gold and silver embroidery', wearing sandals with gold soles.",
+  "source": "https://www.historians.org/resource/cortes-meets-moctezuma/",
+  "confidence": "high"
+ },
+ {
+  "id": 52,
+  "kind": "sensory",
+  "text": "Díaz: stone towers and houses rose 'out of the midst of the lake', like the 'fairy castles' in Amadis de Gaul, and 'many of our men believed what they saw was a mere dream.' Part 2 read the full Gutenberg text; the fourth research section could not confirm the line, so recheck the chapter (LXXXVIII) before quoting.",
+  "source": "https://www.gutenberg.org/ebooks/32474 (ch. LXXXVIII) ; https://www.pbs.org/conquistadors/cortes/cortes_e02.html",
+  "confidence": "high"
+ },
+ {
+  "id": 53,
+  "kind": "timeline",
+  "text": "The Spaniards were lodged in the palace of Axayacatl, Moctezuma's father, near the sacred precinct, and Moctezuma was held right there. About 6 days after entering the city (by Cortés's account), Cortés detained him, using the Qualpopoca affair as a pretext. Script: 'held in his father's old palace' (NOT 'his own palace'). The date is disputed.",
+  "source": "https://en.wikipedia.org/wiki/Palace_of_Axayacatl ; https://www.historians.org/resource/cortes-decides-to-imprison-moctezuma/",
+  "confidence": "high"
+ },
+ {
+  "id": 54,
+  "kind": "sensory",
+  "text": "Florentine Codex Book 12 ch.17 (Nahua account): after Moctezuma was seized, a cannon fired and the whole city panicked; people slept in fear. In the morning they were ordered to bring white tortillas, turkeys, eggs, clean water, firewood, charcoal, pots and fodder for the horses. Main material for the cold open.",
+  "source": "https://www.historians.org/resource/cortes-puts-moctezuma-under-house-arrest/",
+  "confidence": "high"
+ },
+ {
+  "id": 55,
+  "kind": "sensory",
+  "text": "Florentine Codex ch.7: Spanish guns boomed like thunder and a foul-smelling smoke hit people in the face. The men were dressed all in iron, the 'deer' (horses) stood as tall as rooftops, and their faces were 'the color of lime'.",
+  "source": "https://enl.wired-humanities.org/FCBk12Ch07",
+  "confidence": "high"
+ },
+ {
+  "id": 56,
+  "kind": "character",
+  "text": "Cortés in 1519 was about 34 (born c. 1485; one portrait suggests c. 1487). He was lean, with dark brown hair and a thin beard.",
+  "source": "https://www.worldhistory.org/image/16090/hernan-cortes-by-weiditz",
+  "confidence": "medium"
+ },
+ {
+  "id": 57,
+  "kind": "timeline",
+  "text": "Spring 1520: Narváez landed with orders to arrest Cortés. Cortés surprised him at Cempoala and brought Narváez's men over to his side.",
+  "source": "https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Aztec_Empire",
+  "confidence": "high"
+ },
+ {
+  "id": 58,
+  "kind": "timeline",
+  "text": "May 1520: while Cortés was away, Alvarado attacked Mexica nobles during the Toxcatl festival at the Great Temple (motive disputed), and the Spaniards were then besieged in the palace. One sentence, no images.",
+  "source": "https://en.wikipedia.org/wiki/Massacre_in_the_Great_Temple_of_Tenochtitlan",
+  "confidence": "high"
+ },
+ {
+  "id": 59,
+  "kind": "timeline",
+  "text": "Late June 1520: Moctezuma died in Spanish custody. The Spanish version says his own people stoned him; the Aztec version says the Spaniards killed him. Script: 'died in Spanish custody — and nobody agrees how.' Do NOT use the 'molten gold' story (fringe).",
+  "source": "https://www.britannica.com/biography/Montezuma-II ; https://www.npr.org/2019/11/10/777220132/500-years-later-the-spanish-conquest-of-mexico-is-still-being-debated",
+  "confidence": "high"
+ },
+ {
+  "id": 60,
+  "kind": "timeline",
+  "text": "Noche Triste (June 30–July 1, 1520): the Spaniards retreated at night, in the rain, along the Tlacopan causeway, carrying a portable bridge because the causeway bridges had been removed. They were attacked from canoes, and many drowned under the weight of armor and gold. Losses are strongly disputed; script: 'hundreds of Spaniards and thousands of allies'.",
+  "source": "https://en.wikipedia.org/wiki/La_Noche_Triste",
+  "confidence": "high"
+ }
+]

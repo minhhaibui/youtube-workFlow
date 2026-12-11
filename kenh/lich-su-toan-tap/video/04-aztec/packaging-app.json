@@ -1,0 +1,43 @@
+{
+ "titles": [
+  {
+   "title": "The ENTIRE History of the Aztec Empire (Full Documentary)",
+   "why": "Khuôn gốc, không thêm gì: rõ ràng, dễ tìm, hợp với người tìm 'Aztec Empire history'. Gần như không có khoảng trống tò mò nên chỉ nên làm phương án dự phòng hoặc để thử A/B."
+  },
+  {
+   "title": "The ENTIRE History of the Aztec Empire: From Swamp Exiles to Masters of Mexico (Full Documentary)",
+   "why": "Đặt điểm đầu thấp (dân lưu vong ở vùng đầm lầy) cạnh đỉnh cao (làm chủ Mexico). Người xem tò mò làm sao đi được từ đầu này đến đầu kia nhưng chưa biết cái kết."
+  },
+  {
+   "title": "The ENTIRE History of the Aztec Empire — and Why It Fell So Fast (Full Documentary)",
+   "why": "Hứa kể trọn câu chuyện, đồng thời bỏ ngỏ một câu hỏi: vì sao một đế chế hùng mạnh lại sụp nhanh đến vậy? Câu này chạm đúng phần 'kết cục' trong angle mà không lộ đáp án (liên minh bản địa, dịch bệnh, Cortés)."
+  },
+  {
+   "title": "The ENTIRE History of the Aztecs: The Empire Built on a Lake (Full Documentary)",
+   "why": "Hình ảnh lạ và cụ thể (một đế chế xây trên hồ) khiến người xem thắc mắc. Nhắc đến nguồn gốc Tenochtitlan nhưng chưa nói gì về số phận của nó."
+  },
+  {
+   "title": "The ENTIRE History of the Aztec Empire: What Really Destroyed Tenochtitlan (Full Documentary)",
+   "why": "Chữ 'Really' ngầm bảo rằng cách hiểu phổ biến chưa đủ, nên người xem muốn biết sự thật. Đổi lại, tên Tenochtitlan có thể hơi lạ với một phần khán giả Mỹ phổ thông."
+  }
+ ],
+ "recommended": 3,
+ "concepts": [
+  {
+   "concept": "Cận mặt Moctezuma, chiếm nửa trái khung hình. Đội mũ lông quetzal, nhìn thẳng ra ngoài với ánh mắt bàng hoàng. Nửa phải là Tenochtitlan đang cháy trên mặt hồ, khói đen bốc lên. Chữ đặt ở góc trên bên phải, đè lên vùng khói tối.",
+   "emotion": "Bàng hoàng, sợ hãi: mắt mở to, miệng hé, khuôn mặt của một vị vua vừa nhận ra mình đang mất tất cả.",
+   "image_prompt": "Cinematic digital painting, extreme close-up of an Aztec emperor wearing a towering green quetzal feather headdress and gold jewelry, eyes wide with shock and dread, mouth slightly open, face lit by orange firelight, left half of frame; right half shows the island city of Tenochtitlan burning on a lake at dusk, great temple pyramid silhouetted against thick black smoke, embers in the air, dramatic high contrast, deep shadows, empty dark smoky area top right for text, 16:9, hyper-detailed, epic historical documentary style"
+  },
+  {
+   "concept": "Chia đôi trước và sau. Bên trái là Tenochtitlan rực rỡ, kênh rạch tấp nập, tông vàng ấm. Bên phải là chính cảnh đó thành đống đổ nát xám xịt. Ở giữa là một chiến binh đại bàng quỳ gối, ngẩng nhìn sang phía đổ nát.",
+   "emotion": "Đau đớn, tuyệt vọng: lông mày nhíu lại, nước mắt và bụi trên mặt, miệng gào lên không thành tiếng.",
+   "image_prompt": "Cinematic split-screen digital painting, left side: glorious Aztec capital Tenochtitlan in golden sunlight, colorful temples, canals full of canoes, vibrant and alive; right side: the same city in gray ruins, collapsed pyramid, smoke and ash, cold desaturated tones; center foreground: an Aztec eagle warrior in feathered helmet kneeling, face turned toward the ruins, anguished expression, tears cutting through dust on his face, dramatic rim lighting, strong contrast between warm and cold halves, space at top center for text, 16:9, epic documentary style"
+  },
+  {
+   "concept": "Đặt góc thấp, nhìn lên chân Đại Kim Tự Tháp đang sụp đổ. Phía trước là bóng một conquistador Tây Ban Nha cầm kiếm, nhìn từ sau lưng. Trên đỉnh tháp, một tư tế Aztec quay lại với khuôn mặt đầy giận dữ. Ánh sáng đỏ như máu.",
+   "emotion": "Phẫn nộ, thách thức: hàm nghiến chặt, mắt trừng trừng nhìn thẳng ra ngoài, khuôn mặt của người không chịu khuất phục.",
+   "image_prompt": "Low-angle cinematic digital painting of the Great Temple of Tenochtitlan crumbling, stone blocks falling, blood-red sky and smoke; in the foreground the dark silhouette of a Spanish conquistador in steel helmet holding a sword, seen from behind; at the top of the pyramid an Aztec priest in feathered regalia turning toward the viewer, furious defiant expression, clenched jaw, glaring eyes, face lit by red firelight, dramatic god rays through smoke, high contrast, clear dark sky area on one side for text, 16:9, epic historical documentary style"
+  }
+ ],
+ "thumb_text": "WHY IT FELL SO FAST"
+}
